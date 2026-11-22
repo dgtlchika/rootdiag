@@ -1,0 +1,7 @@
+#!/bin/sh
+# モック getenforce
+case "$MOCK_SCENARIO" in
+  rooted) echo "Permissive" ;;
+  *) echo "Enforcing" ;;
+esac
+exit 0

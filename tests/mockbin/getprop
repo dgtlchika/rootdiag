@@ -1,0 +1,41 @@
+#!/bin/sh
+# モック getprop: $MOCK_SCENARIO = clean | rooted で返す値を切り替える
+case "$MOCK_SCENARIO" in
+  rooted)
+    case "$1" in
+      ro.product.manufacturer) echo "ACME" ;;
+      ro.product.model) echo "Test Phone Pro" ;;
+      ro.build.version.release) echo "15" ;;
+      ro.build.id) echo "AP3A.240905.015" ;;
+      ro.boot.verifiedbootstate) echo "orange" ;;
+      ro.boot.vbmeta.device_state) echo "unlocked" ;;
+      ro.boot.flash.locked) echo "0" ;;
+      ro.debuggable) echo "1" ;;
+      ro.build.tags) echo "test-keys" ;;
+      ro.build.type) echo "userdebug" ;;
+      ro.secure) echo "0" ;;
+      ro.build.fingerprint) echo "acme/test/test:15/AP3A/123:userdebug/test-keys" ;;
+      ro.build.version.security_patch) echo "2025-01-05" ;;
+      *) echo "" ;;
+    esac
+    ;;
+  *)
+    case "$1" in
+      ro.product.manufacturer) echo "ACME" ;;
+      ro.product.model) echo "Test Phone" ;;
+      ro.build.version.release) echo "15" ;;
+      ro.build.id) echo "AP3A.240905.015" ;;
+      ro.boot.verifiedbootstate) echo "green" ;;
+      ro.boot.vbmeta.device_state) echo "locked" ;;
+      ro.boot.flash.locked) echo "1" ;;
+      ro.debuggable) echo "0" ;;
+      ro.build.tags) echo "release-keys" ;;
+      ro.build.type) echo "user" ;;
+      ro.secure) echo "1" ;;
+      ro.build.fingerprint) echo "acme/test/test:15/AP3A/123:user/release-keys" ;;
+      ro.build.version.security_patch) echo "2025-01-05" ;;
+      *) echo "" ;;
+    esac
+    ;;
+esac
+exit 0

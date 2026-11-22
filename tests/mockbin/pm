@@ -1,0 +1,14 @@
+#!/bin/sh
+# モック pm: pm list packages の形だけを再現する
+if [ "$1" = "list" ] && [ "$2" = "packages" ]; then
+  echo "package:com.android.chrome"
+  echo "package:com.google.android.gm"
+  echo "package:com.example.app"
+  case "$MOCK_SCENARIO" in
+    rooted)
+      echo "package:com.topjohnwu.magisk"
+      echo "package:org.lsposed.manager"
+      ;;
+  esac
+fi
+exit 0

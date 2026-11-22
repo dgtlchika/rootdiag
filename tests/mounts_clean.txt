@@ -1,0 +1,5 @@
+tmpfs /dev tmpfs rw,nosuid,relatime 0 0
+/dev/block/dm-5 / ext4 ro,seclabel,relatime 0 0
+/dev/block/dm-6 /vendor ext4 ro,seclabel,relatime 0 0
+tmpfs /mnt tmpfs rw,nosuid,nodev,noexec,relatime 0 0
+overlay /product overlay ro,seclabel,relatime 0 0

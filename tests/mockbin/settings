@@ -1,0 +1,21 @@
+#!/bin/sh
+# モック settings: settings get global <key> の形だけを再現する
+if [ "$1" = "get" ] && [ "$2" = "global" ]; then
+  case "$MOCK_SCENARIO" in
+    rooted)
+      case "$3" in
+        adb_enabled) echo "1" ;;
+        development_settings_enabled) echo "1" ;;
+        *) echo "null" ;;
+      esac
+      ;;
+    *)
+      case "$3" in
+        adb_enabled) echo "0" ;;
+        development_settings_enabled) echo "0" ;;
+        *) echo "null" ;;
+      esac
+      ;;
+  esac
+fi
+exit 0

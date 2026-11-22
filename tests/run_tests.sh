@@ -1,0 +1,148 @@
+#!/bin/sh
+# rootdiag 簡易テスト
+# モックコマンドで「検出あり / なし / コマンド不在」の分岐が壊れないかを確認する。
+# 実機検証ではない（開発環境でのモックテスト）。
+#
+# 使い方: sh tests/run_tests.sh
+
+set -u
+
+cd "$(dirname "$0")/.."
+ROOT=$(pwd)
+SCRIPT="$ROOT/rootdiag.sh"
+SHBIN=$(command -v sh)
+TMPD=$(mktemp -d)
+trap 'rm -rf "$TMPD"' EXIT
+
+PASS=0
+FAIL=0
+
+ok() {
+  PASS=$((PASS + 1))
+  echo "PASS: $1"
+}
+
+ng() {
+  FAIL=$((FAIL + 1))
+  echo "FAIL: $1"
+}
+
+expect_contains() {
+  # $1=説明 $2=出力 $3=含まれているべき文字列
+  case "$2" in
+    *"$3"*) ok "$1" ;;
+    *) ng "$1 (missing: $3)" ;;
+  esac
+}
+
+expect_rc0() {
+  # $1=説明 $2=終了コード
+  if [ "$2" = "0" ]; then
+    ok "$1"
+  else
+    ng "$1 (rc=$2)"
+  fi
+}
+
+# 最小 PATH 用の bin（ls / cat / date へのシンボリックリンクだけを置く）
+mkdir -p "$TMPD/minbin"
+for _c in ls cat date; do
+  ln -s "$(command -v "$_c")" "$TMPD/minbin/$_c"
+done
+
+echo "== 構文チェック =="
+if sh -n "$SCRIPT"; then
+  ok "sh -n rootdiag.sh"
+else
+  ng "sh -n rootdiag.sh"
+fi
+
+echo ""
+echo "== シナリオA: 純正寄り環境（モック clean） =="
+OUT_A=$(MOCK_SCENARIO=clean ROOTDIAG_MOUNTS="$ROOT/tests/mounts_clean.txt" PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+RC_A=$?
+expect_rc0 "A: 終了コード 0" "$RC_A"
+expect_contains "A: 検出あり 0件" "$OUT_A" "集計: 検出あり 0件"
+expect_contains "A: su 系は【なし】" "$OUT_A" "- suバイナリ系: 【なし】"
+expect_contains "A: SELinux Enforcing" "$OUT_A" "SELinux: Enforcing"
+expect_contains "A: Play Integrity は【未確認】" "$OUT_A" "- Play Integrity / SafetyNet系: 【未確認】"
+
+echo ""
+echo "== シナリオB: root化環境（モック rooted） =="
+CREATED_SYS=0
+CREATED_DATA=0
+if [ "$(id -u)" = "0" ]; then
+  # 絶対パスの分岐を試すため、実ファイルがある状態を一時的に作る
+  if [ ! -e /system/xbin/su ]; then
+    mkdir -p /system/xbin
+    : > /system/xbin/su
+    chmod +x /system/xbin/su
+    CREATED_SYS=1
+  fi
+  if [ ! -e /data/adb/magisk ]; then
+    mkdir -p /data/adb/magisk
+    CREATED_DATA=1
+  fi
+fi
+
+OUT_B=$(MOCK_SCENARIO=rooted ROOTDIAG_MOUNTS="$ROOT/tests/mounts_rooted.txt" PATH="$ROOT/tests/mockbin-rooted:$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+RC_B=$?
+expect_rc0 "B: 終了コード 0" "$RC_B"
+expect_contains "B: su バイナリ検出" "$OUT_B" "[検出あり] su バイナリ:"
+expect_contains "B: Magisk パッケージ検出" "$OUT_B" "Magisk(com.topjohnwu.magisk)"
+expect_contains "B: verifiedbootstate=orange 検出" "$OUT_B" "ro.boot.verifiedbootstate = orange"
+expect_contains "B: SELinux Permissive 検出" "$OUT_B" "SELinux: Permissive"
+expect_contains "B: マウント検出" "$OUT_B" "[検出あり] マウント状態:"
+expect_contains "B: ブート系サマリ【検出あり】" "$OUT_B" "- ブート状態（Verified Boot）系: 【検出あり】"
+if [ "$CREATED_SYS" = "1" ]; then
+  expect_contains "B: 絶対パス /system/xbin/su 検出" "$OUT_B" "/system/xbin/su"
+fi
+if [ "$CREATED_DATA" = "1" ]; then
+  expect_contains "B: /data/adb/magisk 検出" "$OUT_B" "/data/adb/magisk"
+fi
+
+# 後片付け（作った場合のみ）
+if [ "$CREATED_SYS" = "1" ]; then
+  rm -f /system/xbin/su
+  rmdir /system/xbin /system 2>/dev/null
+fi
+if [ "$CREATED_DATA" = "1" ]; then
+  rmdir /data/adb/magisk /data/adb /data 2>/dev/null
+fi
+
+echo ""
+echo "== シナリオC: コマンド不在環境（getprop / pm / settings / getenforce なし） =="
+OUT_C=$(ROOTDIAG_MOUNTS="$ROOT/tests/mounts_clean.txt" PATH="$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+RC_C=$?
+expect_rc0 "C: 終了コード 0" "$RC_C"
+expect_contains "C: サマリまで到達する" "$OUT_C" "切り分けサマリ"
+expect_contains "C: pm 不在は未確認" "$OUT_C" "pm コマンドが使えないため確認できませんでした"
+expect_contains "C: getprop 不在でも su は判定できる" "$OUT_C" "su バイナリ: 主要な配置場所には見つかりませんでした"
+N_UNK_C=$(printf '%s\n' "$OUT_C" | grep -c "未確認")
+if [ "$N_UNK_C" -ge 5 ]; then
+  ok "C: 未確認が複数出る (${N_UNK_C}行)"
+else
+  ng "C: 未確認の行が少なすぎる (${N_UNK_C}行)"
+fi
+
+echo ""
+echo "== シナリオD: --save =="
+OUT_D=$(MOCK_SCENARIO=clean ROOTDIAG_MOUNTS="$ROOT/tests/mounts_clean.txt" PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" --save "$TMPD/saved.txt" 2>&1)
+RC_D=$?
+expect_rc0 "D: 終了コード 0" "$RC_D"
+if [ -s "$TMPD/saved.txt" ]; then
+  ok "D: 保存ファイルが作られる"
+else
+  ng "D: 保存ファイルが作られる"
+fi
+SAVED=$(cat "$TMPD/saved.txt" 2>/dev/null)
+expect_contains "D: 保存内容にサマリが含まれる" "$SAVED" "切り分けサマリ"
+expect_contains "D: 画面に保存先が通知される" "$OUT_D" "結果を保存しました"
+
+echo ""
+echo "=================================="
+echo "結果: PASS ${PASS} / FAIL ${FAIL}"
+if [ "$FAIL" -gt 0 ]; then
+  exit 1
+fi
+exit 0

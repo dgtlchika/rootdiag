@@ -1,0 +1,93 @@
+# rootdiag
+
+Android端末の「root環境まわりで何が見えているか」を読み取り専用でチェックし、銀行アプリやWalletなどが止まるときの原因切り分けに使う診断ツールです。POSIXシェルスクリプト1枚（`rootdiag.sh`）で動き、Termux または adb shell から実行できます。
+
+> **診断専用です。** rootdiag は端末の状態を「見るだけ」のツールです。検知の回避・隠蔽は一切しませんし、そのための手順も扱いません。銀行アプリ個別の回避方法も書いていません。目的は「どの種類のチェックで引っかかりやすいか」を切り分けることです。
+
+## 使い方
+
+端末に `rootdiag.sh` を置いて実行します。
+
+```sh
+# Termux / adb shell 共通
+sh rootdiag.sh
+
+# 結果をテキストファイルにも保存する
+sh rootdiag.sh --save
+sh rootdiag.sh --save result.txt
+```
+
+- root権限は不要です。rootが無い環境でも動き、権限や道具の都合で取れない項目は「未確認」と表示して続行します。
+- 外部への通信は一切しません。
+
+## チェック項目
+
+各項目を「検出あり / なし / 未確認 / 情報」のいずれかで表示します。
+
+| # | 項目 | 内容 |
+|---|------|------|
+| 1 | suバイナリ | 主要な配置場所（/system/xbin/su など）とPATH上の su の有無 |
+| 2 | ルート管理アプリ・関連ツール | Magisk / KernelSU / APatch 系などの既知パッケージ、関連コマンド、/data/adb 配下などの痕跡 |
+| 3 | 主要プロパティ | ro.boot.verifiedbootstate、ro.boot.vbmeta.device_state、ro.boot.flash.locked、ro.debuggable、ro.build.tags、ro.build.type、ro.secure、ro.build.fingerprint（情報表示）、ro.build.version.security_patch（情報表示） |
+| 4 | SELinux | getenforce の結果（Enforcing / Permissive） |
+| 5 | 開発者向け設定 | USBデバッグ（adb_enabled）、開発者オプションの有効・無効 |
+| 6 | busybox / システム改変 | busybox の有無（情報表示）、/system の rw マウントや overlay マウントの有無 |
+| 7 | Play Integrity / SafetyNet | 端末側では確定できないため、常に「未確認（サーバー側判定）」と表示します |
+
+最後に、カテゴリ別（suバイナリ系 / ルート管理アプリ系 / ブート状態系 / ビルド属性系 / SELinux系 / システム改変系 / 開発者向け設定系 / Play Integrity系）の切り分けサマリを日本語で表示します。
+
+## 出力の読み方
+
+- **検出あり**: その方式で探すチェックでは「見えている」状態です。アプリが止まる原因の候補になります。
+- **なし**: その項目については純正に近い状態でした。
+- **未確認**: 権限不足・コマンド不在などで判定できませんでした。「問題なし」ではありません。
+- **情報**: 判定ではなく値の表示です（fingerprint など）。
+
+注意: アプリごとの判定ロジックは非公開です。このツールの結果は切り分けの目安であり、「このアプリが動く/動かない」を保証するものではありません。特に Play Integrity / SafetyNet はサーバー側判定のため、ローカルの項目がすべて「なし」でも弾かれることがあります。
+
+## APK版（Androidアプリ）
+
+シェル版と同じチェックを、通常のAndroidアプリとして実行できる版も用意しています（`app/` 配下）。
+
+- パッケージ名: `com.dgtlchika.rootdiag` / バージョン: 1.0.0（versionCode 1）
+- 対象: Android 8.0（API 26）以上
+- 画面: 「診断を実行」ボタン → 結果リスト＋切り分けサマリ（日本語）。結果テキストの共有（他アプリへ送信）と保存（アプリ専用フォルダにテキスト保存）ができます。
+- パーミッションは一切要求しません。外部通信もしません（オフライン動作）。
+- チェック内容はシェル版と同一構成です（端末情報＋全7カテゴリ）。ただしAPK版は通常のアプリ権限で確認できる範囲だけが対象で、/data/adb 配下などアプリからは辿れない場所は「未確認」と表示します。シェル版（特に adb shell）とは確認できる範囲が異なる場合があります。
+- 成果物: `app/rootdiag.apk`（署名済み release ビルド）。
+
+### ビルド方法
+
+依存ゼロの素のアプリのため、Android Gradle Plugin は使わず、SDKのコマンドラインツールで直接ビルドします。
+
+```sh
+# 前提: JDK 17 と Android SDK（platform android-34 / build-tools 34.0.0）
+#       署名用キーストア（リポジトリ外の安全な場所に保管）
+cd app
+./build.sh
+```
+
+`build.sh` は aapt2 → javac → d8 → zipalign → apksigner の順に実行し、署名検証まで行います。ツールチェーンやキーストアの場所は環境変数（`JAVA_HOME` / `ANDROID_HOME` / `KEYSTORE` / `KEYSTORE_PASS_FILE`）で上書きできます。
+
+## 制限・正直な注意書き
+
+- **実機検証は未実施です。** 開発はモック環境でのテスト（`tests/run_tests.sh`、全24件パス）までで、実際のAndroid端末での動作確認はまだ行っていません。端末やROMによっては表示が想定と異なる可能性があります。
+- **APK版もビルド済み・実機未検証です。** 署名とパッケージ情報の検証（apksigner / aapt）までは確認していますが、実機へのインストールと動作確認は未実施です（開発環境から実機へ接続する手段がないため）。
+- Termux環境では、アプリの権限の都合で「未確認」になる項目が増えます（例: /data/adb 配下は権限不足で確認できないことがあります）。
+- Termux の `tsu` など、環境によっては正規の su ラッパーが「suバイナリ」として検出されることがあります。
+
+## テスト
+
+```sh
+sh tests/run_tests.sh
+```
+
+モックコマンド（getprop / pm / settings / getenforce）で「純正寄り」「root化」「コマンド不在」「--save」の4シナリオを回し、分岐を確認します。
+
+## English summary
+
+**rootdiag** is a read-only diagnostic shell script for Android (Termux or adb shell). It checks common root-environment indicators — su binaries, root-manager packages (Magisk / KernelSU / APatch), verified-boot and build properties, SELinux mode, developer settings, busybox, and /system mount state — and prints a categorized summary in Japanese showing which kinds of checks your device is most likely to trip. It is a **diagnostics-only** tool: it performs no detection evasion or hiding of any kind. Play Integrity / SafetyNet verdicts are server-side and are honestly reported as "unverifiable from the device". Note: not yet tested on real hardware; validation so far is via the bundled mock test suite.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).

@@ -1,0 +1,3 @@
+#!/bin/sh
+# モック su (rooted シナリオで PATH 上に置くダミー)
+exit 0

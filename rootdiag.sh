@@ -1,0 +1,648 @@
+#!/bin/sh
+# rootdiag - root環境の診断ツール（銀行アプリ等が止まる原因の切り分け用）
+#
+# Android端末上で動く POSIX シェルスクリプト。
+# Termux または adb shell から実行する。
+#
+# 【診断専用】このツールは読み取り専用のチェックだけを行う。
+# 検知の回避・隠蔽は一切しない。あくまで「端末の何が見えているか」を
+# 確認し、どの種類のチェックで引っかかりやすいかを切り分けるための道具。
+#
+# 使い方:
+#   sh rootdiag.sh           画面に結果を表示
+#   sh rootdiag.sh --save    結果をテキストファイルにも保存
+#   sh rootdiag.sh --save result.txt   保存先を指定
+#
+# root が無い環境でも動く。取れない項目は「未確認」と表示して続行する。
+#
+# Version: 1.0.0
+# License: MIT
+
+VERSION="1.0.0"
+
+# ---------------------------------------------------------------------------
+# 引数処理
+# ---------------------------------------------------------------------------
+
+SAVE_FILE=""
+
+usage() {
+  printf '%s\n' "使い方: sh rootdiag.sh [--save [保存先ファイル]]"
+  printf '%s\n' "  --save            結果をテキストファイルにも保存する"
+  printf '%s\n' "  -h, --help        この使い方を表示する"
+}
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --save)
+      SAVE_FILE="__auto__"
+      if [ $# -ge 2 ]; then
+        case "$2" in
+          -*) : ;;
+          *) SAVE_FILE="$2"; shift ;;
+        esac
+      fi
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      printf '不明なオプションです: %s\n' "$1" >&2
+      usage >&2
+      exit 2
+      ;;
+  esac
+  shift
+done
+
+if [ "$SAVE_FILE" = "__auto__" ]; then
+  _ts=$(date '+%Y%m%d_%H%M%S' 2>/dev/null)
+  if [ -n "$_ts" ]; then
+    SAVE_FILE="rootdiag_${_ts}.txt"
+  else
+    SAVE_FILE="rootdiag_result.txt"
+  fi
+fi
+
+if [ -n "$SAVE_FILE" ]; then
+  if ! : > "$SAVE_FILE" 2>/dev/null; then
+    printf '警告: %s に書き込めないため、保存なしで続行します\n' "$SAVE_FILE" >&2
+    SAVE_FILE=""
+  fi
+fi
+
+# ---------------------------------------------------------------------------
+# 出力ヘルパー
+# ---------------------------------------------------------------------------
+
+# p "text" : 画面に出し、--save 時はファイルにも追記する
+p() {
+  printf '%s\n' "$1"
+  if [ -n "$SAVE_FILE" ]; then
+    printf '%s\n' "$1" >> "$SAVE_FILE" 2>/dev/null
+  fi
+}
+
+# ---------------------------------------------------------------------------
+# 集計とカテゴリ状態
+# ---------------------------------------------------------------------------
+
+N_HIT=0
+N_CLEAR=0
+N_UNKNOWN=0
+N_INFO=0
+
+# カテゴリ: hit / clear / unknown（初期値は unknown、clear は格上げのみ、hit が最優先）
+CAT_SU="unknown"        # suバイナリ系
+CAT_MGR="unknown"       # ルート管理アプリ系
+CAT_BOOT="unknown"      # ブート状態（Verified Boot）系
+CAT_BUILD="unknown"     # ビルド属性系
+CAT_SELINUX="unknown"   # SELinux系
+CAT_SYSTEM="unknown"    # システム改変系
+CAT_DEV="unknown"       # 開発者向け設定系
+
+cat_update() {
+  # $1=カテゴリ変数名 $2=hit/clear/unknown
+  eval "_cur=\$$1"
+  case "$2" in
+    hit)
+      eval "$1=hit"
+      ;;
+    clear)
+      if [ "$_cur" = "unknown" ]; then
+        eval "$1=clear"
+      fi
+      ;;
+    *)
+      : ;;
+  esac
+}
+
+r_hit() {
+  N_HIT=$((N_HIT + 1))
+  p "[検出あり] $1"
+  if [ -n "$2" ]; then cat_update "$2" hit; fi
+}
+
+r_clear() {
+  N_CLEAR=$((N_CLEAR + 1))
+  p "[なし]     $1"
+  if [ -n "$2" ]; then cat_update "$2" clear; fi
+}
+
+r_unknown() {
+  N_UNKNOWN=$((N_UNKNOWN + 1))
+  p "[未確認]   $1"
+  # 未確認はカテゴリ状態を変えない（判定できなかっただけ）
+}
+
+r_info() {
+  N_INFO=$((N_INFO + 1))
+  p "[情報]     $1"
+}
+
+# ---------------------------------------------------------------------------
+# 環境ヘルパー
+# ---------------------------------------------------------------------------
+
+# find_cmd name : PATH -> /system/bin -> /system/xbin の順に探し、パスを出す（なければ空）
+find_cmd() {
+  if command -v "$1" >/dev/null 2>&1; then
+    command -v "$1"
+  elif [ -x "/system/bin/$1" ]; then
+    printf '%s\n' "/system/bin/$1"
+  elif [ -x "/system/xbin/$1" ]; then
+    printf '%s\n' "/system/xbin/$1"
+  else
+    printf '%s\n' ""
+  fi
+}
+
+# path_state path : exists / missing / denied のいずれかを出す
+path_state() {
+  if [ -e "$1" ]; then
+    printf '%s\n' "exists"
+    return
+  fi
+  _err=$(ls -d "$1" 2>&1 >/dev/null)
+  case "$_err" in
+    *[Pp]ermission*)
+      printf '%s\n' "denied"
+      ;;
+    *)
+      printf '%s\n' "missing"
+      ;;
+  esac
+}
+
+GETPROP=$(find_cmd getprop)
+GETENFORCE=$(find_cmd getenforce)
+SETTINGS=$(find_cmd settings)
+PM=$(find_cmd pm)
+
+# prop name : プロパティ値を出す（getprop が無ければ空）
+prop() {
+  if [ -n "$GETPROP" ]; then
+    "$GETPROP" "$1" 2>/dev/null
+  else
+    printf '%s\n' ""
+  fi
+}
+
+# ---------------------------------------------------------------------------
+# ヘッダー
+# ---------------------------------------------------------------------------
+
+_now=$(date '+%Y-%m-%d %H:%M:%S' 2>/dev/null)
+
+p "================================================================"
+p " rootdiag v${VERSION} - root環境 診断レポート（読み取り専用）"
+if [ -n "$_now" ]; then
+  p " 実行日時: $_now"
+fi
+p "================================================================"
+p ""
+
+p "■ 端末情報"
+_maker=$(prop ro.product.manufacturer)
+_model=$(prop ro.product.model)
+_rel=$(prop ro.build.version.release)
+_bid=$(prop ro.build.id)
+if [ -n "${_maker}${_model}${_rel}${_bid}" ]; then
+  if [ -n "$_model" ]; then r_info "機種: ${_maker} ${_model}"; fi
+  if [ -n "$_rel" ]; then r_info "Android バージョン: ${_rel}"; fi
+  if [ -n "$_bid" ]; then r_info "ビルドID: ${_bid}"; fi
+else
+  r_unknown "端末情報: getprop が使えないため取得できませんでした"
+fi
+p ""
+
+# ---------------------------------------------------------------------------
+# 1. su バイナリ
+# ---------------------------------------------------------------------------
+
+p "■ 1. su バイナリの存在"
+
+SU_PATHS="/system/bin/su /system/xbin/su /sbin/su /su/bin/su /data/local/su /data/local/bin/su /data/local/xbin/su /system/sd/xbin/su /system/bin/failsafe/su /vendor/bin/su /system/sbin/su"
+_su_found=""
+_su_denied=0
+
+for _path in $SU_PATHS; do
+  _st=$(path_state "$_path")
+  case "$_st" in
+    exists) _su_found="${_su_found} ${_path}" ;;
+    denied) _su_denied=1 ;;
+  esac
+done
+
+_su_in_path=$(command -v su 2>/dev/null)
+if [ -n "$_su_in_path" ]; then
+  case " ${_su_found} " in
+    *" ${_su_in_path} "*) : ;;
+    *) _su_found="${_su_found} ${_su_in_path}(PATH)" ;;
+  esac
+fi
+
+if [ -n "$_su_found" ]; then
+  r_hit "su バイナリ:${_su_found}" "CAT_SU"
+elif [ "$_su_denied" = "1" ]; then
+  r_unknown "su バイナリ: 権限不足で確認できない場所がありました"
+else
+  r_clear "su バイナリ: 主要な配置場所には見つかりませんでした" "CAT_SU"
+fi
+p ""
+
+# ---------------------------------------------------------------------------
+# 2. ルート管理アプリ / 関連パッケージ・痕跡
+# ---------------------------------------------------------------------------
+
+p "■ 2. ルート管理アプリ・関連ツール"
+
+KNOWN_PKGS="com.topjohnwu.magisk|Magisk io.github.vvb2060.magisk|Magisk Alpha me.weishu.kernelsu|KernelSU me.bmax.apatch|APatch eu.chainfire.supersu|SuperSU com.noshufou.android.su|Superuser com.koushikdutta.superuser|Superuser(Koushik) com.kingroot.kinguser|KingRoot org.lsposed.manager|LSPosed de.robv.android.xposed.installer|Xposed Installer"
+_mgr_found=""
+_pm_ok=1
+
+if [ -n "$PM" ]; then
+  _pkg_list=$("$PM" list packages 2>/dev/null)
+  if [ -n "$_pkg_list" ]; then
+    for _pair in $KNOWN_PKGS; do
+      _pkg=${_pair%%|*}
+      _label=${_pair#*|}
+      for _installed in $_pkg_list; do
+        if [ "$_installed" = "package:${_pkg}" ]; then
+          _mgr_found="${_mgr_found} ${_label}(${_pkg})"
+        fi
+      done
+    done
+  else
+    _pm_ok=0
+  fi
+else
+  _pm_ok=0
+fi
+
+# コマンドとしての痕跡（PATH 上の magisk / ksud / apd）
+for _cmd in magisk ksud apd; do
+  _cp=$(command -v "$_cmd" 2>/dev/null)
+  if [ -n "$_cp" ]; then
+    _mgr_found="${_mgr_found} ${_cmd}コマンド(${_cp})"
+  fi
+done
+
+# パスとしての痕跡
+MGR_PATHS="/data/adb/magisk /data/adb/modules /data/adb/ksu /data/adb/ap /sbin/.magisk /data/data/com.topjohnwu.magisk"
+_mgr_denied=0
+for _path in $MGR_PATHS; do
+  _st=$(path_state "$_path")
+  case "$_st" in
+    exists) _mgr_found="${_mgr_found} ${_path}" ;;
+    denied) _mgr_denied=1 ;;
+  esac
+done
+
+if [ -n "$_mgr_found" ]; then
+  r_hit "ルート管理系の痕跡:${_mgr_found}" "CAT_MGR"
+elif [ "$_pm_ok" = "0" ]; then
+  r_unknown "パッケージ一覧: pm コマンドが使えないため確認できませんでした"
+elif [ "$_mgr_denied" = "1" ]; then
+  r_unknown "ルート管理系の痕跡: パッケージは見つかりませんでしたが、権限不足で確認できない場所がありました"
+else
+  r_clear "ルート管理系の痕跡: 既知のパッケージ・配置場所には見つかりませんでした" "CAT_MGR"
+fi
+p ""
+
+# ---------------------------------------------------------------------------
+# 3. 主要プロパティ
+# ---------------------------------------------------------------------------
+
+p "■ 3. 主要プロパティ（getprop）"
+
+if [ -z "$GETPROP" ]; then
+  r_unknown "プロパティ: getprop が使えないため、このセクションは確認できませんでした"
+else
+  # --- ブート状態系 ---
+  _vbs=$(prop ro.boot.verifiedbootstate)
+  case "$_vbs" in
+    green)
+      r_clear "ro.boot.verifiedbootstate = green（検証OK・ロック状態）" "CAT_BOOT"
+      ;;
+    orange|yellow|red)
+      r_hit "ro.boot.verifiedbootstate = ${_vbs}（ブートローダーのアンロック等を示す値です）" "CAT_BOOT"
+      ;;
+    "")
+      r_unknown "ro.boot.verifiedbootstate: 値が取得できませんでした"
+      ;;
+    *)
+      r_info "ro.boot.verifiedbootstate = ${_vbs}"
+      ;;
+  esac
+
+  _vbmeta=$(prop ro.boot.vbmeta.device_state)
+  case "$_vbmeta" in
+    locked)
+      r_clear "ro.boot.vbmeta.device_state = locked" "CAT_BOOT"
+      ;;
+    unlocked)
+      r_hit "ro.boot.vbmeta.device_state = unlocked" "CAT_BOOT"
+      ;;
+    "")
+      r_unknown "ro.boot.vbmeta.device_state: 値が取得できませんでした"
+      ;;
+    *)
+      r_info "ro.boot.vbmeta.device_state = ${_vbmeta}"
+      ;;
+  esac
+
+  _flash=$(prop ro.boot.flash.locked)
+  case "$_flash" in
+    1)
+      r_clear "ro.boot.flash.locked = 1（ロックされています）" "CAT_BOOT"
+      ;;
+    0)
+      r_hit "ro.boot.flash.locked = 0（アンロックされています）" "CAT_BOOT"
+      ;;
+    "")
+      r_unknown "ro.boot.flash.locked: 値が取得できませんでした"
+      ;;
+    *)
+      r_info "ro.boot.flash.locked = ${_flash}"
+      ;;
+  esac
+
+  # --- ビルド属性系 ---
+  _dbg=$(prop ro.debuggable)
+  case "$_dbg" in
+    1)
+      r_hit "ro.debuggable = 1（デバッグ可能なビルドです）" "CAT_BUILD"
+      ;;
+    0)
+      r_clear "ro.debuggable = 0" "CAT_BUILD"
+      ;;
+    "")
+      r_unknown "ro.debuggable: 値が取得できませんでした"
+      ;;
+    *)
+      r_info "ro.debuggable = ${_dbg}"
+      ;;
+  esac
+
+  _tags=$(prop ro.build.tags)
+  case "$_tags" in
+    *test-keys*)
+      r_hit "ro.build.tags = ${_tags}（test-keys で署名されたビルドです）" "CAT_BUILD"
+      ;;
+    *release-keys*)
+      r_clear "ro.build.tags = ${_tags}" "CAT_BUILD"
+      ;;
+    "")
+      r_unknown "ro.build.tags: 値が取得できませんでした"
+      ;;
+    *)
+      r_info "ro.build.tags = ${_tags}"
+      ;;
+  esac
+
+  _btype=$(prop ro.build.type)
+  case "$_btype" in
+    user)
+      r_clear "ro.build.type = user" "CAT_BUILD"
+      ;;
+    userdebug|eng)
+      r_hit "ro.build.type = ${_btype}（開発用ビルドです）" "CAT_BUILD"
+      ;;
+    "")
+      r_unknown "ro.build.type: 値が取得できませんでした"
+      ;;
+    *)
+      r_info "ro.build.type = ${_btype}"
+      ;;
+  esac
+
+  _secure=$(prop ro.secure)
+  case "$_secure" in
+    1)
+      r_clear "ro.secure = 1" "CAT_BUILD"
+      ;;
+    0)
+      r_hit "ro.secure = 0" "CAT_BUILD"
+      ;;
+    "")
+      r_unknown "ro.secure: 値が取得できませんでした"
+      ;;
+    *)
+      r_info "ro.secure = ${_secure}"
+      ;;
+  esac
+
+  # --- 情報表示のみ ---
+  _fp=$(prop ro.build.fingerprint)
+  if [ -n "$_fp" ]; then
+    r_info "ro.build.fingerprint = ${_fp}"
+  else
+    r_unknown "ro.build.fingerprint: 値が取得できませんでした"
+  fi
+
+  _patch=$(prop ro.build.version.security_patch)
+  if [ -n "$_patch" ]; then
+    r_info "ro.build.version.security_patch = ${_patch}"
+  else
+    r_unknown "ro.build.version.security_patch: 値が取得できませんでした"
+  fi
+fi
+p ""
+
+# ---------------------------------------------------------------------------
+# 4. SELinux
+# ---------------------------------------------------------------------------
+
+p "■ 4. SELinux の状態"
+
+_se_state=""
+if [ -n "$GETENFORCE" ]; then
+  _se_state=$("$GETENFORCE" 2>/dev/null)
+fi
+if [ -z "$_se_state" ] && [ -r /sys/fs/selinux/enforce ]; then
+  _enf=$(cat /sys/fs/selinux/enforce 2>/dev/null)
+  case "$_enf" in
+    1) _se_state="Enforcing" ;;
+    0) _se_state="Permissive" ;;
+  esac
+fi
+
+case "$_se_state" in
+  Enforcing)
+    r_clear "SELinux: Enforcing（強制モード）" "CAT_SELINUX"
+    ;;
+  Permissive)
+    r_hit "SELinux: Permissive（許可モード。純正環境では通常この値になりません）" "CAT_SELINUX"
+    ;;
+  *)
+    r_unknown "SELinux: 状態を取得できませんでした"
+    ;;
+esac
+p ""
+
+# ---------------------------------------------------------------------------
+# 5. 開発者向け設定
+# ---------------------------------------------------------------------------
+
+p "■ 5. 開発者向け設定"
+
+if [ -z "$SETTINGS" ]; then
+  r_unknown "開発者向け設定: settings コマンドが使えないため確認できませんでした"
+else
+  _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
+  case "$_adb" in
+    1)
+      r_hit "USBデバッグ (adb_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "USBデバッグ (adb_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "USBデバッグ (adb_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _dev=$("$SETTINGS" get global development_settings_enabled 2>/dev/null)
+  case "$_dev" in
+    1)
+      r_hit "開発者オプション (development_settings_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "開発者オプション (development_settings_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "開発者オプション (development_settings_enabled): 値が取得できませんでした"
+      ;;
+  esac
+fi
+p ""
+
+# ---------------------------------------------------------------------------
+# 6. busybox / システム改変の痕跡
+# ---------------------------------------------------------------------------
+
+p "■ 6. busybox とシステム改変の痕跡"
+
+_bb=$(command -v busybox 2>/dev/null)
+if [ -z "$_bb" ]; then
+  for _path in /system/xbin/busybox /system/bin/busybox; do
+    if [ "$(path_state "$_path")" = "exists" ]; then
+      _bb="$_path"
+    fi
+  done
+fi
+if [ -n "$_bb" ]; then
+  r_info "busybox: ${_bb} にあります（busybox の存在だけでは root の証拠にはなりません）"
+else
+  r_info "busybox: 見つかりませんでした"
+fi
+
+# マウント状態（/ と /system の overlay / /system の rw を確認）
+# テスト用に ROOTDIAG_MOUNTS でマウント情報ファイルを差し替え可能
+MOUNTS_FILE=${ROOTDIAG_MOUNTS:-/proc/mounts}
+_mnt_state="unknown"
+_mnt_detail=""
+if [ -r "$MOUNTS_FILE" ]; then
+  _mnt_state="clear"
+  while read -r _src _dst _type _opts _rest; do
+    case "$_dst" in
+      /|/system)
+        if [ "$_type" = "overlay" ]; then
+          _mnt_state="hit"
+          _mnt_detail="${_dst} に overlay マウントがあります"
+        fi
+        if [ "$_dst" = "/system" ]; then
+          case ",${_opts}," in
+            *,rw,*)
+              _mnt_state="hit"
+              _mnt_detail="/system が読み書き可能（rw）でマウントされています"
+              ;;
+          esac
+        fi
+        ;;
+    esac
+  done < "$MOUNTS_FILE"
+fi
+
+case "$_mnt_state" in
+  hit)
+    r_hit "マウント状態: ${_mnt_detail}" "CAT_SYSTEM"
+    ;;
+  clear)
+    r_clear "マウント状態: /system の rw マウントや overlay は見つかりませんでした" "CAT_SYSTEM"
+    ;;
+  *)
+    r_unknown "マウント状態: /proc/mounts が読めないため確認できませんでした"
+    ;;
+esac
+p ""
+
+# ---------------------------------------------------------------------------
+# 7. Play Integrity / SafetyNet
+# ---------------------------------------------------------------------------
+
+p "■ 7. Play Integrity / SafetyNet"
+r_unknown "Play Integrity / SafetyNet: 端末側だけでは確定できません（判定は Google のサーバー側で行われます）。このツールの項目がすべて「なし」でも、サーバー側の判定で弾かれることはあります"
+p ""
+
+# ---------------------------------------------------------------------------
+# 切り分けサマリ
+# ---------------------------------------------------------------------------
+
+p "================================================================"
+p " 切り分けサマリ"
+p "================================================================"
+p "集計: 検出あり ${N_HIT}件 / なし ${N_CLEAR}件 / 未確認 ${N_UNKNOWN}件 / 情報 ${N_INFO}件"
+p ""
+
+cat_line() {
+  # $1=表示名 $2=カテゴリ変数名 $3=検出あり時の説明 $4=なし時の説明
+  eval "_st=\$$2"
+  case "$_st" in
+    hit)
+      p "- ${1}: 【検出あり】${3}"
+      ;;
+    clear)
+      p "- ${1}: 【なし】${4}"
+      ;;
+    *)
+      p "- ${1}: 【未確認】この環境では判定できませんでした（権限や道具の制限）"
+      ;;
+  esac
+}
+
+cat_line "suバイナリ系" "CAT_SU" \
+  "su の存在を直接探すタイプのチェックで引っかかりやすい状態です" \
+  "su を探すタイプのチェックでは目立ちにくい状態です"
+cat_line "ルート管理アプリ系" "CAT_MGR" \
+  "ルート管理アプリや関連ツールの痕跡を探すチェックで引っかかりやすい状態です" \
+  "既知の管理アプリ・痕跡は見つかりませんでした"
+cat_line "ブート状態（Verified Boot）系" "CAT_BOOT" \
+  "ブートローダーのアンロックや検証状態を見るチェックで引っかかりやすい状態です" \
+  "ブート状態は純正に近い値でした"
+cat_line "ビルド属性系" "CAT_BUILD" \
+  "test-keys や debuggable など、ビルドの属性を見るチェックで引っかかりやすい状態です" \
+  "ビルド属性は量産向けビルドの値でした"
+cat_line "SELinux系" "CAT_SELINUX" \
+  "SELinux が Permissive のため、このチェックで引っかかりやすい状態です" \
+  "SELinux は Enforcing でした"
+cat_line "システム改変系" "CAT_SYSTEM" \
+  "/system のマウント状態を見るチェックで引っかかりやすい状態です" \
+  "/system のマウント状態に改変の痕跡は見つかりませんでした"
+cat_line "開発者向け設定系" "CAT_DEV" \
+  "開発者オプションや USBデバッグの有効化を見るチェックで引っかかることがあります" \
+  "開発者向け設定は無効でした"
+p "- Play Integrity / SafetyNet系: 【未確認】端末側では判定できません（サーバー側判定）"
+p ""
+p "※ この結果は「端末の何が見えているか」の切り分け用です。"
+p "※ アプリごとの判定ロジックは非公開のため、最終的な可否は保証できません。"
+p "※ rootdiag は診断専用ツールです。検知の回避・隠蔽は行いません。"
+
+if [ -n "$SAVE_FILE" ]; then
+  printf '結果を保存しました: %s\n' "$SAVE_FILE"
+fi
+
+exit 0
