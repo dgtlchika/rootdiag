@@ -56,6 +56,10 @@ sh rootdiag.sh --save result.txt
 - チェック内容はシェル版と同一構成です（端末情報＋全7カテゴリ）。ただしAPK版は通常のアプリ権限で確認できる範囲だけが対象で、/data/adb 配下などアプリからは辿れない場所は「未確認」と表示します。シェル版（特に adb shell）とは確認できる範囲が異なる場合があります。
 - 成果物: `app/rootdiag.apk`（署名済み release ビルド）。
 
+![APK版の実行画面（Pixel 9 Pro XL、Android 17）](docs/screenshot-apk.png)
+
+*APK版の実行画面（Pixel 9 Pro XL、Android 17）*
+
 ### ビルド方法
 
 依存ゼロの素のアプリのため、Android Gradle Plugin は使わず、SDKのコマンドラインツールで直接ビルドします。
@@ -71,8 +75,8 @@ cd app
 
 ## 制限・正直な注意書き
 
-- **実機検証は未実施です。** 開発はモック環境でのテスト（`tests/run_tests.sh`、全24件パス）までで、実際のAndroid端末での動作確認はまだ行っていません。端末やROMによっては表示が想定と異なる可能性があります。
-- **APK版もビルド済み・実機未検証です。** 署名とパッケージ情報の検証（apksigner / aapt）までは確認していますが、実機へのインストールと動作確認は未実施です（開発環境から実機へ接続する手段がないため）。
+- **シェル版の実機検証は未実施です。** シェル版の開発はモック環境でのテスト（`tests/run_tests.sh`、全24件パス）までで、実際のAndroid端末での動作確認はまだ行っていません。端末やROMによっては表示が想定と異なる可能性があります。（APK版は実機検証済み。下記参照）
+- **APK版は Pixel 9 Pro XL（Android 17）で実機検証済みです（2026-11-23）。** 検出2件（suバイナリとMagiskの痕跡）は検証端末のroot状態と整合し、未確認4件はアプリ権限の範囲によるものでした。署名とパッケージ情報の検証（apksigner / aapt）も確認済みです。
 - Termux環境では、アプリの権限の都合で「未確認」になる項目が増えます（例: /data/adb 配下は権限不足で確認できないことがあります）。
 - Termux の `tsu` など、環境によっては正規の su ラッパーが「suバイナリ」として検出されることがあります。
 
@@ -86,7 +90,7 @@ sh tests/run_tests.sh
 
 ## English summary
 
-**rootdiag** is a read-only diagnostic shell script for Android (Termux or adb shell). It checks common root-environment indicators — su binaries, root-manager packages (Magisk / KernelSU / APatch), verified-boot and build properties, SELinux mode, developer settings, busybox, and /system mount state — and prints a categorized summary in Japanese showing which kinds of checks your device is most likely to trip. It is a **diagnostics-only** tool: it performs no detection evasion or hiding of any kind. Play Integrity / SafetyNet verdicts are server-side and are honestly reported as "unverifiable from the device". Note: not yet tested on real hardware; validation so far is via the bundled mock test suite.
+**rootdiag** is a read-only diagnostic shell script for Android (Termux or adb shell). It checks common root-environment indicators — su binaries, root-manager packages (Magisk / KernelSU / APatch), verified-boot and build properties, SELinux mode, developer settings, busybox, and /system mount state — and prints a categorized summary in Japanese showing which kinds of checks your device is most likely to trip. It is a **diagnostics-only** tool: it performs no detection evasion or hiding of any kind. Play Integrity / SafetyNet verdicts are server-side and are honestly reported as "unverifiable from the device". Note: the APK build has been verified on a real device (Pixel 9 Pro XL, Android 17, 2026-11-23); the shell version has so far been validated via the bundled mock test suite only.
 
 ## License
 
