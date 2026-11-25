@@ -95,3 +95,13 @@ sh tests/run_tests.sh
 ## License
 
 MIT License. See [LICENSE](LICENSE).
+
+---
+
+## 関連リンク
+
+このツールは「デジタル地下室」が公開しているOSSの一つです。root化まわりの解説や、作った過程・関連ツールは以下にまとめています。
+
+- note（デジタル地下室・記事目次）: https://note.com/sumaho_lab/n/n96ded41773ed
+- BOOTH（デジタル地下室）: https://digital-basement.booth.pm/
+- X: https://x.com/dgtl_chika
