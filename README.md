@@ -106,6 +106,13 @@ MIT License. See [LICENSE](LICENSE).
 
 ---
 
+## 実測ベースライン
+
+同一端末（Pixel 9 Pro XL / Android 17）で状態だけを変えて計測した記録:
+
+- [Verified Boot の3状態](docs/baseline-verified-boot.md) — 純正・lock / 純正・unlock / props偽装ありの比較
+- [root化とモジュールの積み増し（Stage C–K）](docs/baseline-root-stages.md) — Magisk root化直後からモジュールを1つずつ追加した9段階の計測
+
 ## 関連リンク
 
 このツールは「デジタル地下室」が公開しているOSSの一つです。root化まわりの解説や、作った過程・関連ツールは以下にまとめています。
