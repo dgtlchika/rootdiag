@@ -90,6 +90,12 @@ sh tests/run_tests.sh
 
 モックコマンド（getprop / pm / settings / getenforce）で「純正寄り」「root化」「コマンド不在」「--save」の4シナリオを回し、分岐を確認します。
 
+## ロードマップ
+
+- [v1.1: Key Attestation result display (APK)](https://github.com/dgtlchika/rootdiag/issues/1) — APK版に Key Attestation の結果表示を追加。あわせて、リリース形式を JA/EN 2フレーバー（日本語版・英語版のAPKを単一コードベースからビルド）に移行
+- [v1.2: JSON report output and run-to-run diff](https://github.com/dgtlchika/rootdiag/issues/2) — レポートのJSON出力と、実行間の差分表示
+- [v1.3: Additional checks (Widevine level, GMS presence, Zygisk/LSPosed traces)](https://github.com/dgtlchika/rootdiag/issues/3) — チェック項目の拡充（Widevineレベル、GMSの有無、Zygisk/LSPosedの痕跡）
+
 ## English summary
 
 **rootdiag** is a read-only diagnostic shell script for Android (Termux or adb shell). It checks common root-environment indicators — su binaries, root-manager packages (Magisk / KernelSU / APatch), verified-boot and build properties, SELinux mode, developer settings, busybox, and /system mount state — and prints a categorized summary in Japanese showing which kinds of checks your device is most likely to trip. It is a **diagnostics-only** tool: it performs no detection evasion or hiding of any kind. Play Integrity / SafetyNet verdicts are server-side and are honestly reported as "unverifiable from the device". Note: the APK build has been verified on a real device (Pixel 9 Pro XL, Android 17, 2026-11-23); the shell version has so far been validated via the bundled mock test suite only.
