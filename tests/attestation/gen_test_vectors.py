@@ -60,7 +60,16 @@ def root_of_trust(key, locked, state, boot_hash=None):
     body = octet(key) + boolean(locked) + enumerated(state)
     if boot_hash is not None:
         body += octet(boot_hash)
-    return ctx(709, sequence(body))
+    # AOSP スキーマ: rootOfTrust は [704] EXPLICIT
+    return ctx(704, sequence(body))
+
+
+def attestation_application_id():
+    # [709] は attestationApplicationId（OCTET STRING で包まれた SEQUENCE）。
+    # RootOfTrust と取り違えやすい実在タグなので、テストに含めて
+    # 「読み飛ばされる」ことを保証する。
+    inner = sequence(tlv(b"\x31", octet(b"com.dgtlchika.rootdiag")) + tlv(b"\x31", octet(b"\x01" * 32)))
+    return ctx(709, octet(inner))
 
 
 def key_description(version, sec_level, km_version, km_sec, sw, tee):
@@ -80,7 +89,12 @@ def key_description(version, sec_level, km_version, km_sec, sw, tee):
 
 # ケース1: TEE attestation、RootOfTrust は teeEnforced 側、Verified / locked
 sw1 = ctx(1, tlv(b"\x31", integer(1)))  # purpose = {SIGN}
-tee1 = ctx(702, integer(0)) + root_of_trust(b"\x11" * 32, True, 0, b"\x22" * 32)
+tee1 = (
+    ctx(702, integer(0))            # origin
+    + ctx(705, integer(150000))     # osVersion
+    + attestation_application_id()  # [709] は RootOfTrust ではない
+    + root_of_trust(b"\x11" * 32, True, 0, b"\x22" * 32)
+)
 case1 = key_description(100, 1, 100, 1, sw1, tee1)
 
 # ケース2: Software attestation、RootOfTrust は softwareEnforced 側、Unlocked / unlocked、hash なし

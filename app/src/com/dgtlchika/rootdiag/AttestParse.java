@@ -17,7 +17,7 @@ package com.dgtlchika.rootdiag;
  *     uniqueId                  OCTET STRING,
  *     softwareEnforced          AuthorizationList,
  *     teeEnforced               AuthorizationList }
- *   RootOfTrust ::= SEQUENCE {   -- AuthorizationList 内の [709]
+ *   RootOfTrust ::= SEQUENCE {   -- AuthorizationList 内の [704] EXPLICIT
  *     verifiedBootKey   OCTET STRING,
  *     deviceLocked      BOOLEAN,
  *     verifiedBootState ENUMERATED,
@@ -40,8 +40,8 @@ public final class AttestParse {
     public static final int BOOT_UNLOCKED = 2;
     public static final int BOOT_FAILED = 3;
 
-    /** AuthorizationList 内の RootOfTrust のタグ番号 */
-    private static final int TAG_ROOT_OF_TRUST = 709;
+    /** AuthorizationList 内の RootOfTrust のタグ番号（AOSP スキーマの [704]） */
+    private static final int TAG_ROOT_OF_TRUST = 704;
 
     public static final class Result {
         public int attestationVersion = -1;

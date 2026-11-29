@@ -3,7 +3,7 @@
 このプロジェクトの主な変更を記録します。
 形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に準拠します。
 
-## [1.1.0] - Unreleased（開発中）
+## [1.1.0] - 2026-11-29
 
 v1.1 のテーマは「ブート整合性の証拠を端末側で増やす」（roadmap Issue #1）。
 Play Integrity のサーバー側判定に依存しない材料を、端末内で読める範囲で追加する。
@@ -20,9 +20,13 @@ Play Integrity のサーバー側判定に依存しない材料を、端末内�
   - `ro.boot.vbmeta.digest`（情報表示）、`ro.boot.vbmeta.hash_alg`（情報表示）、`ro.boot.veritymode`（enforcing=なし / disabled=検出あり、ブート状態系カテゴリに反映）
   - モックテストに新プロパティのシナリオと期待値を追加（全27件）
 
+### Fixed
+
+- 実機検証（Pixel 9 Pro XL、Android 17）で判明した AttestParse のタグ番号の誤りを修正：RootOfTrust のタグは AOSP スキーマの **[704]** が正しく、初版は [709]（attestationApplicationId）を誤認していたため実機の証明書で解析に失敗していた。テストベクタ側も同じ誤りを含んでいたため単体テストでは検出できなかった（ベクタに [705] osVersion と [709] の実在タグを追加し、読み飛ばしも検証するようにした）。あわせて、解析・取得に失敗した場合は例外の詳細（クラス名とメッセージ）を結果に表示するよう改善
+
 ### Notes
 
-- リリース前に Pixel 9 Pro XL での実機検証を行う（Issue #1 の前提条件）。この変更時点では未実施のため、タグと配布用APKの差し替えは行っていない。
+- Pixel 9 Pro XL（Android 17）での実機検証を実施済み：Key Attestation の取得・解析、vbmeta／verity プロパティの表示を確認。実機では getprop が green／locked を示す一方、証明書側の RootOfTrust は Unlocked を示し、プロパティとハードウェア証明の食い違いを本機能で確認できた。
 - 設計原則（読み取り専用・権限なし・完全オフライン・検知回避は扱わない）は変更なし。
 
 ## [1.0.0] - 2026-11-23

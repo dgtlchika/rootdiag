@@ -655,7 +655,15 @@ unknown("Key Attestation: この端末は attestation 拡張を返しません�
 line("");
 return;
 }
-AttestParse.Result r = AttestParse.parse(ext);
+AttestParse.Result r;
+try {
+r = AttestParse.parse(ext);
+} catch (Exception e) {
+unknown("Key Attestation: 証明書の解析に失敗しました（" + e.getClass().getSimpleName()
++ (e.getMessage() != null ? ": " + e.getMessage() : "") + "）");
+line("");
+return;
+}
 info("attestation セキュリティレベル: " + secLevelName(r.attestationSecurityLevel)
 + "（鍵の証明レベル: " + secLevelName(r.keymasterSecurityLevel) + "）");
 if (!r.hasRootOfTrust) {
@@ -692,7 +700,8 @@ info("verifiedBootHash: あり（ブートイメージのハッシュが証明�
 }
 line("※ ここで表示するのは端末が提示した証明書の内容です。チェーンが Google のルート証明書まで正しいかと、失効していないかの確認はオフラインでは行っていません");
 } catch (Exception e) {
-unknown("Key Attestation: 取得できませんでした（" + e.getClass().getSimpleName() + "）");
+unknown("Key Attestation: 取得できませんでした（" + e.getClass().getSimpleName()
++ (e.getMessage() != null ? ": " + e.getMessage() : "") + "）");
 }
 line("");
 }
