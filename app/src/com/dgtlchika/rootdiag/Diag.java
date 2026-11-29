@@ -5,6 +5,8 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.provider.Settings;
+import android.security.keystore.KeyGenParameterSpec;
+import android.security.keystore.KeyProperties;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -12,6 +14,11 @@ import java.io.FileReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.lang.reflect.Method;
+import java.security.KeyPairGenerator;
+import java.security.KeyStore;
+import java.security.SecureRandom;
+import java.security.cert.Certificate;
+import java.security.cert.X509Certificate;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -26,7 +33,7 @@ import java.util.concurrent.TimeUnit;
 */
 public class Diag {
 
-public static final String VERSION = "1.0.0";
+public static final String VERSION = "1.1.0";
 
 // カテゴリ状態: unknown（初期） < clear < hit（hit が最優先で固定、clear は unknown からのみ格上げ）
 private static final int ST_UNKNOWN = 0;
@@ -216,6 +223,7 @@ checkSelinux();
 checkDevSettings();
 checkSystemMods();
 checkPlayIntegrity();
+checkAttestation();
 summary();
 }
 
@@ -371,6 +379,36 @@ unknown("ro.boot.flash.locked: 値が取得できませんでした");
 break;
 default:
 info("ro.boot.flash.locked = " + flash);
+}
+
+// --- ブート整合性の材料（vbmeta / verity） ---
+String vdigest = prop("ro.boot.vbmeta.digest");
+if (vdigest.length() > 0) {
+info("ro.boot.vbmeta.digest = " + vdigest + "（vbmeta のダイジェスト。端末側では照合先がないため参考情報です）");
+} else {
+unknown("ro.boot.vbmeta.digest: 値が取得できませんでした");
+}
+
+String vhalg = prop("ro.boot.vbmeta.hash_alg");
+if (vhalg.length() > 0) {
+info("ro.boot.vbmeta.hash_alg = " + vhalg);
+} else {
+unknown("ro.boot.vbmeta.hash_alg: 値が取得できませんでした");
+}
+
+String verity = prop("ro.boot.veritymode");
+switch (verity) {
+case "enforcing":
+clear("ro.boot.veritymode = enforcing（dm-verity が有効です）", CAT_BOOT);
+break;
+case "disabled":
+hit("ro.boot.veritymode = disabled（dm-verity が無効化されています）", CAT_BOOT);
+break;
+case "":
+unknown("ro.boot.veritymode: 値が取得できませんでした");
+break;
+default:
+info("ro.boot.veritymode = " + verity);
 }
 
 // --- ビルド属性系 ---
@@ -586,6 +624,90 @@ private void checkPlayIntegrity() {
 line("■ 7. Play Integrity / SafetyNet");
 unknown("Play Integrity / SafetyNet: 端末側だけでは確定できません（判定は Google のサーバー側で行われます）。このツールの項目がすべて「なし」でも、サーバー側の判定で弾かれることはあります");
 line("");
+}
+
+private void checkAttestation() {
+line("■ 8. Key Attestation（端末の鍵証明）");
+try {
+KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+ks.load(null);
+String alias = "rootdiag_attest";
+if (ks.containsAlias(alias)) ks.deleteEntry(alias);
+byte[] challenge = new byte[16];
+new SecureRandom().nextBytes(challenge);
+KeyPairGenerator kpg = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore");
+kpg.initialize(new KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_SIGN)
+.setDigests(KeyProperties.DIGEST_SHA256)
+.setAttestationChallenge(challenge)
+.build());
+kpg.generateKeyPair();
+Certificate[] chain = ks.getCertificateChain(alias);
+// 確認用に作った鍵は残さない
+try { ks.deleteEntry(alias); } catch (Exception ignored) {}
+if (chain == null || chain.length == 0 || !(chain[0] instanceof X509Certificate)) {
+unknown("Key Attestation: 証明書チェーンを取得できませんでした");
+line("");
+return;
+}
+byte[] ext = ((X509Certificate) chain[0]).getExtensionValue("1.3.6.1.4.1.11129.2.1.17");
+if (ext == null) {
+unknown("Key Attestation: この端末は attestation 拡張を返しませんでした");
+line("");
+return;
+}
+AttestParse.Result r = AttestParse.parse(ext);
+info("attestation セキュリティレベル: " + secLevelName(r.attestationSecurityLevel)
++ "（鍵の証明レベル: " + secLevelName(r.keymasterSecurityLevel) + "）");
+if (!r.hasRootOfTrust) {
+unknown("Key Attestation: RootOfTrust（ブート状態の証明）が含まれていませんでした");
+} else {
+switch (r.verifiedBootState) {
+case AttestParse.BOOT_VERIFIED:
+clear("Verified Boot の証明: Verified（純正の鍵で検証済み）", CAT_BOOT);
+break;
+case AttestParse.BOOT_SELF_SIGNED:
+hit("Verified Boot の証明: SelfSigned（純正ではない鍵で署名されています）", CAT_BOOT);
+break;
+case AttestParse.BOOT_UNLOCKED:
+hit("Verified Boot の証明: Unlocked（ブートローダーがアンロックされています）", CAT_BOOT);
+break;
+case AttestParse.BOOT_FAILED:
+hit("Verified Boot の証明: Failed（検証に失敗しています）", CAT_BOOT);
+break;
+default:
+info("Verified Boot の証明: 不明な状態値 (" + r.verifiedBootState + ")");
+}
+if (r.deviceLocked) {
+clear("デバイスのロック状態（証明書側）: ロックされています", CAT_BOOT);
+} else {
+hit("デバイスのロック状態（証明書側）: アンロックされています", CAT_BOOT);
+}
+if (r.verifiedBootKeyHex.length() > 0) {
+String k = r.verifiedBootKeyHex;
+info("verifiedBootKey: " + k.substring(0, Math.min(16, k.length())) + "…（先頭のみ表示）");
+}
+if (r.verifiedBootHashHex.length() > 0) {
+info("verifiedBootHash: あり（ブートイメージのハッシュが証明書に含まれています）");
+}
+}
+line("※ ここで表示するのは端末が提示した証明書の内容です。チェーンが Google のルート証明書まで正しいかと、失効していないかの確認はオフラインでは行っていません");
+} catch (Exception e) {
+unknown("Key Attestation: 取得できませんでした（" + e.getClass().getSimpleName() + "）");
+}
+line("");
+}
+
+private static String secLevelName(int level) {
+switch (level) {
+case AttestParse.SEC_SOFTWARE:
+return "Software（ソフトウェア）";
+case AttestParse.SEC_TRUSTED_ENVIRONMENT:
+return "TrustedEnvironment（TEE）";
+case AttestParse.SEC_STRONG_BOX:
+return "StrongBox（専用チップ）";
+default:
+return "不明 (" + level + ")";
+}
 }
 
 private void summary() {

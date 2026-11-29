@@ -15,14 +15,14 @@
 #
 # root が無い環境でも動く。取れない項目は「未確認」と表示して続行する。
 #
-# Version: 1.0.0
+# Version: 1.1.0
 # License: MIT
 
 # shellcheck disable=SC2034,SC2154
 # 理由: カテゴリ変数 CAT_* と _cur は cat_update() の中で eval による間接参照・
 # 代入を行うため、静的解析では「未使用」「未代入」に見える（誤検出）。
 # 実挙動には影響しないため、コードは変更せずこの2件のみ無効化する。
-VERSION="1.0.0"
+VERSION="1.1.0"
 
 # ---------------------------------------------------------------------------
 # 引数処理
@@ -371,6 +371,37 @@ else
       ;;
     *)
       r_info "ro.boot.flash.locked = ${_flash}"
+      ;;
+  esac
+
+  # --- ブート整合性の材料（vbmeta / verity） ---
+  _vdigest=$(prop ro.boot.vbmeta.digest)
+  if [ -n "$_vdigest" ]; then
+    r_info "ro.boot.vbmeta.digest = ${_vdigest}（vbmeta のダイジェスト。端末側では照合先がないため参考情報です）"
+  else
+    r_unknown "ro.boot.vbmeta.digest: 値が取得できませんでした"
+  fi
+
+  _vhalg=$(prop ro.boot.vbmeta.hash_alg)
+  if [ -n "$_vhalg" ]; then
+    r_info "ro.boot.vbmeta.hash_alg = ${_vhalg}"
+  else
+    r_unknown "ro.boot.vbmeta.hash_alg: 値が取得できませんでした"
+  fi
+
+  _verity=$(prop ro.boot.veritymode)
+  case "$_verity" in
+    enforcing)
+      r_clear "ro.boot.veritymode = enforcing（dm-verity が有効です）" "CAT_BOOT"
+      ;;
+    disabled)
+      r_hit "ro.boot.veritymode = disabled（dm-verity が無効化されています）" "CAT_BOOT"
+      ;;
+    "")
+      r_unknown "ro.boot.veritymode: 値が取得できませんでした"
+      ;;
+    *)
+      r_info "ro.boot.veritymode = ${_verity}"
       ;;
   esac
 

@@ -10,6 +10,9 @@ case "$MOCK_SCENARIO" in
       ro.boot.verifiedbootstate) echo "orange" ;;
       ro.boot.vbmeta.device_state) echo "unlocked" ;;
       ro.boot.flash.locked) echo "0" ;;
+      ro.boot.vbmeta.digest) echo "99990000aaaabbbbccccddddeeeeffff00001111222233334444555566667777" ;;
+      ro.boot.vbmeta.hash_alg) echo "sha256" ;;
+      ro.boot.veritymode) echo "disabled" ;;
       ro.debuggable) echo "1" ;;
       ro.build.tags) echo "test-keys" ;;
       ro.build.type) echo "userdebug" ;;
@@ -28,6 +31,9 @@ case "$MOCK_SCENARIO" in
       ro.boot.verifiedbootstate) echo "green" ;;
       ro.boot.vbmeta.device_state) echo "locked" ;;
       ro.boot.flash.locked) echo "1" ;;
+      ro.boot.vbmeta.digest) echo "aaaa1111bbbb2222cccc3333dddd4444eeee5555ffff6666aaaa1111bbbb2222" ;;
+      ro.boot.vbmeta.hash_alg) echo "sha256" ;;
+      ro.boot.veritymode) echo "enforcing" ;;
       ro.debuggable) echo "0" ;;
       ro.build.tags) echo "release-keys" ;;
       ro.build.type) echo "user" ;;
