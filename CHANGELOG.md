@@ -3,6 +3,16 @@
 このプロジェクトの主な変更を記録します。
 形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に準拠します。
 
+## [Unreleased]
+
+### Added
+
+- シェル版に `--json [保存先]` オプションを追加（Issue #2 の前半）
+  - テキストレポートと同じ内容を機械可読な JSON で出力する：端末情報、集計（検出あり／なし／未確認／情報）、カテゴリ状態（su／root_manager／boot／build／selinux／system／developer／play_integrity）、全チェック項目の配列（status と message）
+  - 読み取り専用・外部通信なし・追加パーミッションなしの設計原則は変更なし
+  - モックテストにシナリオE（--json）を追加し、clean／rooted 両環境で JSON のパースとカテゴリ・集計の一致を検証（全29件）
+  - Issue #2 の残り（2レポート間の diff 表示）は未実装
+
 ## [1.1.0] - 2026-11-29
 
 v1.1 のテーマは「ブート整合性の証拠を端末側で増やす」（roadmap Issue #1）。

@@ -17,6 +17,10 @@ sh rootdiag.sh
 # 結果をテキストファイルにも保存する
 sh rootdiag.sh --save
 sh rootdiag.sh --save result.txt
+
+# 結果を JSON ファイルにも保存する（機械可読形式。Issue #2）
+sh rootdiag.sh --json
+sh rootdiag.sh --json result.json
 ```
 
 - root権限は不要です。rootが無い環境でも動き、権限や道具の都合で取れない項目は「未確認」と表示して続行します。

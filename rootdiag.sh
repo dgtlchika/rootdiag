@@ -12,6 +12,8 @@
 #   sh rootdiag.sh           画面に結果を表示
 #   sh rootdiag.sh --save    結果をテキストファイルにも保存
 #   sh rootdiag.sh --save result.txt   保存先を指定
+#   sh rootdiag.sh --json    結果を JSON ファイルにも保存（機械可読形式）
+#   sh rootdiag.sh --json result.json  保存先を指定
 #
 # root が無い環境でも動く。取れない項目は「未確認」と表示して続行する。
 #
@@ -29,10 +31,12 @@ VERSION="1.1.0"
 # ---------------------------------------------------------------------------
 
 SAVE_FILE=""
+JSON_FILE=""
 
 usage() {
-  printf '%s\n' "使い方: sh rootdiag.sh [--save [保存先ファイル]]"
+  printf '%s\n' "使い方: sh rootdiag.sh [--save [保存先ファイル]] [--json [保存先ファイル]]"
   printf '%s\n' "  --save            結果をテキストファイルにも保存する"
+  printf '%s\n' "  --json            結果を JSON ファイルにも保存する（機械可読形式）"
   printf '%s\n' "  -h, --help        この使い方を表示する"
 }
 
@@ -44,6 +48,15 @@ while [ $# -gt 0 ]; do
         case "$2" in
           -*) : ;;
           *) SAVE_FILE="$2"; shift ;;
+        esac
+      fi
+      ;;
+    --json)
+      JSON_FILE="__auto__"
+      if [ $# -ge 2 ]; then
+        case "$2" in
+          -*) : ;;
+          *) JSON_FILE="$2"; shift ;;
         esac
       fi
       ;;
@@ -76,6 +89,22 @@ if [ -n "$SAVE_FILE" ]; then
   fi
 fi
 
+if [ "$JSON_FILE" = "__auto__" ]; then
+  _ts=$(date '+%Y%m%d_%H%M%S' 2>/dev/null)
+  if [ -n "$_ts" ]; then
+    JSON_FILE="rootdiag_${_ts}.json"
+  else
+    JSON_FILE="rootdiag_result.json"
+  fi
+fi
+
+if [ -n "$JSON_FILE" ]; then
+  if ! : > "$JSON_FILE" 2>/dev/null; then
+    printf '警告: %s に書き込めないため、JSON保存なしで続行します\n' "$JSON_FILE" >&2
+    JSON_FILE=""
+  fi
+fi
+
 # ---------------------------------------------------------------------------
 # 出力ヘルパー
 # ---------------------------------------------------------------------------
@@ -85,6 +114,31 @@ p() {
   printf '%s\n' "$1"
   if [ -n "$SAVE_FILE" ]; then
     printf '%s\n' "$1" >> "$SAVE_FILE" 2>/dev/null
+  fi
+}
+
+# ---------------------------------------------------------------------------
+# JSON 出力ヘルパー（--json 用）
+# ---------------------------------------------------------------------------
+
+# json_escape "text" : JSON 文字列として安全な形にエスケープして出す
+# （バックスラッシュとダブルクォートをエスケープし、改行は空白に置換する）
+json_escape() {
+  printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr '\n' ' '
+}
+
+# JSON の checks 配列（{"status": ..., "message": ...} の列）。r_* が追記する
+JSON_CHECKS=""
+
+# json_add_check status "message" : checks 配列に1件追加する
+json_add_check() {
+  _je=$(json_escape "$2")
+  _entry="{\"status\": \"${1}\", \"message\": \"${_je}\"}"
+  if [ -n "$JSON_CHECKS" ]; then
+    JSON_CHECKS="${JSON_CHECKS},
+    ${_entry}"
+  else
+    JSON_CHECKS="    ${_entry}"
   fi
 }
 
@@ -126,24 +180,28 @@ cat_update() {
 r_hit() {
   N_HIT=$((N_HIT + 1))
   p "[検出あり] $1"
+  json_add_check "hit" "$1"
   if [ -n "$2" ]; then cat_update "$2" hit; fi
 }
 
 r_clear() {
   N_CLEAR=$((N_CLEAR + 1))
   p "[なし]     $1"
+  json_add_check "clear" "$1"
   if [ -n "$2" ]; then cat_update "$2" clear; fi
 }
 
 r_unknown() {
   N_UNKNOWN=$((N_UNKNOWN + 1))
   p "[未確認]   $1"
+  json_add_check "unknown" "$1"
   # 未確認はカテゴリ状態を変えない（判定できなかっただけ）
 }
 
 r_info() {
   N_INFO=$((N_INFO + 1))
   p "[情報]     $1"
+  json_add_check "info" "$1"
 }
 
 # ---------------------------------------------------------------------------
@@ -678,6 +736,47 @@ p "※ rootdiag は診断専用ツールです。検知の回避・隠蔽は行�
 
 if [ -n "$SAVE_FILE" ]; then
   printf '結果を保存しました: %s\n' "$SAVE_FILE"
+fi
+
+# ---------------------------------------------------------------------------
+# JSON レポート書き出し（--json 指定時）
+# ---------------------------------------------------------------------------
+
+if [ -n "$JSON_FILE" ]; then
+  {
+    printf '{\n'
+    printf '  "tool": "rootdiag",\n'
+    printf '  "version": "%s",\n' "$(json_escape "$VERSION")"
+    printf '  "generated_at": "%s",\n' "$(json_escape "$_now")"
+    printf '  "device": {\n'
+    printf '    "manufacturer": "%s",\n' "$(json_escape "$_maker")"
+    printf '    "model": "%s",\n' "$(json_escape "$_model")"
+    printf '    "android_version": "%s",\n' "$(json_escape "$_rel")"
+    printf '    "build_id": "%s"\n' "$(json_escape "$_bid")"
+    printf '  },\n'
+    printf '  "counts": {"hit": %s, "clear": %s, "unknown": %s, "info": %s},\n' "$N_HIT" "$N_CLEAR" "$N_UNKNOWN" "$N_INFO"
+    printf '  "categories": {\n'
+    printf '    "su": "%s",\n' "$CAT_SU"
+    printf '    "root_manager": "%s",\n' "$CAT_MGR"
+    printf '    "boot": "%s",\n' "$CAT_BOOT"
+    printf '    "build": "%s",\n' "$CAT_BUILD"
+    printf '    "selinux": "%s",\n' "$CAT_SELINUX"
+    printf '    "system": "%s",\n' "$CAT_SYSTEM"
+    printf '    "developer": "%s",\n' "$CAT_DEV"
+    printf '    "play_integrity": "unknown"\n'
+    printf '  },\n'
+    printf '  "checks": [\n'
+    if [ -n "$JSON_CHECKS" ]; then
+      printf '%s\n' "$JSON_CHECKS"
+    fi
+    printf '  ]\n'
+    printf '}\n'
+  } > "$JSON_FILE" 2>/dev/null
+  if [ -s "$JSON_FILE" ]; then
+    printf 'JSONを保存しました: %s\n' "$JSON_FILE"
+  else
+    printf '警告: %s へのJSON書き込みに失敗しました\n' "$JSON_FILE" >&2
+  fi
 fi
 
 exit 0

@@ -143,6 +143,40 @@ expect_contains "D: 保存内容にサマリが含まれる" "$SAVED" "切り分
 expect_contains "D: 画面に保存先が通知される" "$OUT_D" "結果を保存しました"
 
 echo ""
+echo "== シナリオE: --json =="
+OUT_E=$(MOCK_SCENARIO=clean ROOTDIAG_MOUNTS="$ROOT/tests/mounts_clean.txt" PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" --json "$TMPD/out_clean.json" 2>&1)
+RC_E=$?
+expect_rc0 "E: 終了コード 0" "$RC_E"
+if [ -s "$TMPD/out_clean.json" ]; then
+  ok "E: JSONファイルが作られる"
+else
+  ng "E: JSONファイルが作られる"
+fi
+expect_contains "E: 画面にJSON保存先が通知される" "$OUT_E" "JSONを保存しました"
+OUT_E2=$(MOCK_SCENARIO=rooted ROOTDIAG_MOUNTS="$ROOT/tests/mounts_rooted.txt" PATH="$ROOT/tests/mockbin-rooted:$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" --json "$TMPD/out_rooted.json" 2>&1)
+if command -v python3 >/dev/null 2>&1; then
+  if python3 - "$TMPD/out_clean.json" "$TMPD/out_rooted.json" <<'PYEOF'
+import json, sys
+clean = json.load(open(sys.argv[1], encoding="utf-8"))
+rooted = json.load(open(sys.argv[2], encoding="utf-8"))
+assert clean["tool"] == "rootdiag", clean.get("tool")
+assert clean["counts"]["hit"] == 0, clean["counts"]
+assert clean["categories"]["su"] == "clear", clean["categories"]
+assert clean["categories"]["play_integrity"] == "unknown", clean["categories"]
+assert isinstance(clean["checks"], list) and len(clean["checks"]) > 0
+assert rooted["categories"]["boot"] == "hit", rooted["categories"]
+assert rooted["counts"]["hit"] >= 1, rooted["counts"]
+PYEOF
+  then
+    ok "E: JSONの内容（clean/rooted のカテゴリと集計）"
+  else
+    ng "E: JSONの内容（clean/rooted のカテゴリと集計）"
+  fi
+else
+  echo "SKIP: python3 がないため JSON の中身の検証を省略"
+fi
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
