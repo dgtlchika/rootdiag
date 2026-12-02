@@ -3,6 +3,7 @@ package com.dgtlchika.rootdiag;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.media.MediaDrm;
 import android.os.Build;
 import android.provider.Settings;
 import android.security.keystore.KeyGenParameterSpec;
@@ -224,6 +225,7 @@ checkDevSettings();
 checkSystemMods();
 checkPlayIntegrity();
 checkAttestation();
+checkGoogleDrm();
 summary();
 }
 
@@ -717,6 +719,68 @@ return "StrongBox（専用チップ）";
 default:
 return "不明 (" + level + ")";
 }
+}
+
+private void checkGoogleDrm() {
+line("■ 9. Google サービスと DRM");
+
+// --- GMS の有無（シェル版セクション8と同じ流儀：情報表示のみ） ---
+String[][] gmsPkgs = {
+{"com.google.android.gms", "Google Play 開発者サービス"},
+{"com.google.android.gsf", "Google Services Framework"},
+{"com.android.vending", "Play ストア"},
+};
+StringBuilder gmsFound = new StringBuilder();
+StringBuilder gmsMissing = new StringBuilder();
+PackageManager pm = ctx.getPackageManager();
+for (String[] pair : gmsPkgs) {
+boolean installed = false;
+try {
+pm.getPackageInfo(pair[0], 0);
+installed = true;
+} catch (Exception e) {
+installed = false;
+}
+if (installed) {
+gmsFound.append(' ').append(pair[1]);
+} else {
+gmsMissing.append(' ').append(pair[1]);
+}
+}
+if (gmsFound.length() > 0) {
+info("Google サービス: あります →" + gmsFound.toString() + "（パッケージ名の確認のみ。本物GMSかmicroGかはこの方法では区別できません）");
+}
+if (gmsMissing.length() > 0) {
+info("Google サービス: 見つかりません →" + gmsMissing.toString() + "（GMS非搭載環境の可能性があります。銀行アプリ等が前提にする場合は未充足の候補です）");
+}
+
+// --- Widevine セキュリティレベル（MediaDrm。シェル版では判定できない項目） ---
+MediaDrm drm = null;
+try {
+drm = new MediaDrm(Widevine.SCHEME_UUID);
+String level = Widevine.normalize(drm.getPropertyString(Widevine.PROPERTY_SECURITY_LEVEL));
+if (level.length() == 0) {
+unknown("Widevine セキュリティレベル: 値が取得できませんでした");
+} else {
+info("Widevine セキュリティレベル: " + Widevine.describe(level));
+}
+try {
+String version = drm.getPropertyString(MediaDrm.PROPERTY_VERSION);
+if (version != null && version.trim().length() > 0) {
+info("Widevine バージョン: " + version.trim());
+}
+} catch (Throwable ignored) {
+// バージョンは参考情報。取れなくてもレベル表示は続ける
+}
+} catch (Throwable e) {
+unknown("Widevine セキュリティレベル: 取得できませんでした（この端末では Widevine が使えない可能性があります）");
+} finally {
+if (drm != null) {
+try { drm.release(); } catch (Throwable ignored) {}
+}
+}
+line("※ Widevine レベルは DRM 動画の再生可否・画質の目安です。root の有無そのものを示す値ではありません");
+line("");
 }
 
 private void summary() {

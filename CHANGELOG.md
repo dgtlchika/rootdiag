@@ -13,6 +13,11 @@
 
 ### Added
 
+- APK版にセクション「9. Google サービスと DRM」を追加（Issue #3 の残り。これで Issue #3 の候補3件はシェル版・APK版を通して全て実装済み）
+  - GMS 系3パッケージ（Google Play 開発者サービス／Google Services Framework／Play ストア）の有無を、シェル版と同じ文言で情報表示。あわせてマニフェストの <queries> に3パッケージを追加した（Android 11 以降のパッケージ可視性では、宣言がないと導入済みでも「見つからない」になるため）
+  - Widevine セキュリティレベル (L1/L3) を MediaDrm で取得して表示し、シェル版で「未確認」だった項目を確定できるようにした。解釈ロジックは Android 非依存の Widevine ヘルパーに分離し、JVM 単体テスト（tests/drm/WidevineTest.java、全14件合格）を追加
+  - APK はビルドと署名検証までを確認。実機での表示確認は未実施のため、次回リリース時の実測課題として残す
+
 - シェル版にセクション「8. Google サービスと DRM」を追加（Issue #3 の一部）
   - Google Play 開発者サービス／Google Services Framework／Play ストアの有無を情報として表示（パッケージ名だけでは本物GMSかmicroGか区別できない旨を明記）
   - Widevine セキュリティレベル (L1/L3) はシェルからは判定できないため、Play Integrity と同じ流儀で「未確認」と理由を明示（レベルの確定はアプリ版の MediaDrm 側の課題として Issue #3 に残す）
