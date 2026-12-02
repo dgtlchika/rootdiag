@@ -21,6 +21,11 @@ sh rootdiag.sh --save result.txt
 # 結果を JSON ファイルにも保存する（機械可読形式。Issue #2）
 sh rootdiag.sh --json
 sh rootdiag.sh --json result.json
+
+# 2つの JSON レポートを比べて変化だけを表示する（Issue #2）
+# OS アップデートやアプリ導入の前後で何が変わったかを確認する用。
+# 終了コード: 変化なし=0 / 変化あり=1 / エラー=2
+sh rootdiag.sh --diff old.json new.json
 ```
 
 - root権限は不要です。rootが無い環境でも動き、権限や道具の都合で取れない項目は「未確認」と表示して続行します。

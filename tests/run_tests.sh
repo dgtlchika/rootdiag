@@ -177,6 +177,31 @@ else
 fi
 
 echo ""
+echo "== シナリオF: --diff =="
+# シナリオEで作った clean / rooted の JSON を再利用する
+OUT_F1=$("$SHBIN" "$SCRIPT" --diff "$TMPD/out_clean.json" "$TMPD/out_clean.json" 2>&1)
+RC_F1=$?
+expect_rc0 "F: 同一ファイル同士は終了コード 0" "$RC_F1"
+expect_contains "F: 同一ファイル同士は変化なし" "$OUT_F1" "変化はありませんでした"
+OUT_F2=$("$SHBIN" "$SCRIPT" --diff "$TMPD/out_clean.json" "$TMPD/out_rooted.json" 2>&1)
+RC_F2=$?
+if [ "$RC_F2" = "1" ]; then
+  ok "F: 変化ありは終了コード 1"
+else
+  ng "F: 変化ありは終了コード 1 (rc=$RC_F2)"
+fi
+expect_contains "F: カテゴリの変化が出る" "$OUT_F2" "カテゴリの変化"
+expect_contains "F: ブート系の変化が出る" "$OUT_F2" "ブート状態（Verified Boot）系: 【なし】→【検出あり】"
+expect_contains "F: まとめ行が出る" "$OUT_F2" "まとめ: 変化"
+OUT_F3=$("$SHBIN" "$SCRIPT" --diff "$TMPD/no-such.json" "$TMPD/out_clean.json" 2>&1)
+RC_F3=$?
+if [ "$RC_F3" = "2" ]; then
+  ok "F: 読めないファイルは終了コード 2"
+else
+  ng "F: 読めないファイルは終了コード 2 (rc=$RC_F3)"
+fi
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

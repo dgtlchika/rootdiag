@@ -22,6 +22,14 @@ sh rootdiag.sh
 # Also save the result as a text file
 sh rootdiag.sh --save
 sh rootdiag.sh --save result.txt
+
+# Also save the result as JSON (machine-readable)
+sh rootdiag.sh --json
+sh rootdiag.sh --json result.json
+
+# Compare two JSON reports and show only what changed
+# (exit code: 0 = no changes, 1 = changes found, 2 = error)
+sh rootdiag.sh --diff old.json new.json
 ```
 
 ## What it checks

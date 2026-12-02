@@ -14,6 +14,9 @@
 #   sh rootdiag.sh --save result.txt   保存先を指定
 #   sh rootdiag.sh --json    結果を JSON ファイルにも保存（機械可読形式）
 #   sh rootdiag.sh --json result.json  保存先を指定
+#   sh rootdiag.sh --diff old.json new.json
+#                            2つの JSON レポートを比べて変化だけを表示
+#                            （変化なし=終了コード0／変化あり=1／エラー=2）
 #
 # root が無い環境でも動く。取れない項目は「未確認」と表示して続行する。
 #
@@ -32,11 +35,15 @@ VERSION="1.1.0"
 
 SAVE_FILE=""
 JSON_FILE=""
+DIFF_OLD=""
+DIFF_NEW=""
 
 usage() {
   printf '%s\n' "使い方: sh rootdiag.sh [--save [保存先ファイル]] [--json [保存先ファイル]]"
+  printf '%s\n' "使い方: sh rootdiag.sh --diff 旧.json 新.json"
   printf '%s\n' "  --save            結果をテキストファイルにも保存する"
   printf '%s\n' "  --json            結果を JSON ファイルにも保存する（機械可読形式）"
+  printf '%s\n' "  --diff            2つの JSON レポートを比べて変化だけを表示する"
   printf '%s\n' "  -h, --help        この使い方を表示する"
 }
 
@@ -60,6 +67,16 @@ while [ $# -gt 0 ]; do
         esac
       fi
       ;;
+    --diff)
+      if [ $# -lt 3 ]; then
+        printf '%s\n' "--diff には比較する2つの JSON ファイルが必要です" >&2
+        usage >&2
+        exit 2
+      fi
+      DIFF_OLD="$2"
+      DIFF_NEW="$3"
+      shift 2
+      ;;
     -h|--help)
       usage
       exit 0
@@ -72,6 +89,179 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+
+# ---------------------------------------------------------------------------
+# --diff モード: 2つの JSON レポート（--json の出力）を比べて変化だけ出す
+# ---------------------------------------------------------------------------
+# 前提は rootdiag.sh 自身が出した JSON 同士の比較。checks は message を
+# キーに突き合わせるため、値を含むメッセージ（例: プロパティ値）が変わると
+# 「消えた＋新しく出た」のペアとして出る（単純比較という割り切り）。
+# 終了コード: 変化なし=0／変化あり=1／ファイルが読めない等=2
+
+if [ -n "$DIFF_OLD" ]; then
+  for _f in "$DIFF_OLD" "$DIFF_NEW"; do
+    if [ ! -r "$_f" ]; then
+      printf '読み込めません: %s\n' "$_f" >&2
+      exit 2
+    fi
+    if ! grep -q '"tool": "rootdiag"' "$_f" 2>/dev/null; then
+      printf 'rootdiag の JSON レポートではないようです: %s\n' "$_f" >&2
+      exit 2
+    fi
+  done
+  awk '
+    function jp(s) {
+      if (s == "hit") return "検出あり"
+      if (s == "clear") return "なし"
+      if (s == "unknown") return "未確認"
+      if (s == "info") return "情報"
+      return s
+    }
+    function catlabel(k) {
+      if (k == "su") return "suバイナリ系"
+      if (k == "root_manager") return "ルート管理アプリ系"
+      if (k == "boot") return "ブート状態（Verified Boot）系"
+      if (k == "build") return "ビルド属性系"
+      if (k == "selinux") return "SELinux系"
+      if (k == "system") return "システム改変系"
+      if (k == "developer") return "開発者向け設定系"
+      if (k == "play_integrity") return "Play Integrity / SafetyNet系"
+      return k
+    }
+    function getnum(line, key,   pat) {
+      pat = "\"" key "\": [0-9]+"
+      if (match(line, pat)) {
+        return substr(line, RSTART + length(key) + 4, RLENGTH - length(key) - 4) + 0
+      }
+      return -1
+    }
+    FNR == NR { side = 1 }
+    FNR != NR { side = 2 }
+    {
+      line = $0
+      if (match(line, /"generated_at": "[^"]*"/)) {
+        v = substr(line, RSTART + 17, RLENGTH - 18)
+        if (side == 1) gen_old = v; else gen_new = v
+      }
+      if (match(line, /"model": "[^"]*"/)) {
+        v = substr(line, RSTART + 10, RLENGTH - 11)
+        if (side == 1) mod_old = v; else mod_new = v
+      }
+      if (index(line, "\"counts\":") > 0) {
+        if (side == 1) {
+          co["hit"] = getnum(line, "hit"); co["clear"] = getnum(line, "clear")
+          co["unknown"] = getnum(line, "unknown"); co["info"] = getnum(line, "info")
+        } else {
+          cn["hit"] = getnum(line, "hit"); cn["clear"] = getnum(line, "clear")
+          cn["unknown"] = getnum(line, "unknown"); cn["info"] = getnum(line, "info")
+        }
+      }
+      # カテゴリ行: "su": "hit" のような行（checks 行は {"status": で始まるため除外）
+      if (index(line, "{\"status\":") == 0 && match(line, /"[a-z_]+": "(hit|clear|unknown)"/)) {
+        k = substr(line, RSTART + 1, RLENGTH - 1)
+        q = index(k, "\"")
+        key = substr(k, 1, q - 1)
+        val = substr(k, q + 4, length(k) - q - 4)
+        if (key == "su" || key == "root_manager" || key == "boot" || key == "build" || key == "selinux" || key == "system" || key == "developer" || key == "play_integrity") {
+          if (side == 1) cato[key] = val; else catn[key] = val
+        }
+      }
+      # checks 行: {"status": "...", "message": "..."}
+      i = index(line, "\"status\": \"")
+      if (i > 0) {
+        rest = substr(line, i + 11)
+        q = index(rest, "\"")
+        st = substr(rest, 1, q - 1)
+        j = index(rest, "\"message\": \"")
+        if (j > 0) {
+          msg = substr(rest, j + 12)
+          sub(/"\},?$/, "", msg)
+          if (side == 1) {
+            if (!(msg in so)) { no++; ord_o[no] = msg }
+            so[msg] = st
+          } else {
+            if (!(msg in sn)) { nn++; ord_n[nn] = msg }
+            sn[msg] = st
+          }
+        }
+      }
+    }
+    END {
+      changes = 0
+      printf "=== レポート比較 ===\n"
+      printf "旧: %s（%s, %s）\n", FILENAME_OLD, gen_old, mod_old
+      printf "新: %s（%s, %s）\n", FILENAME_NEW, gen_new, mod_new
+      printf "\n"
+      # カテゴリ
+      ncat = split("su root_manager boot build selinux system developer play_integrity", cats, " ")
+      cat_changes = 0
+      out = ""
+      for (c = 1; c <= ncat; c++) {
+        k = cats[c]
+        if ((k in cato) || (k in catn)) {
+          if (cato[k] != catn[k]) {
+            out = out sprintf("  - %s: 【%s】→【%s】\n", catlabel(k), jp(cato[k]), jp(catn[k]))
+            cat_changes++
+          }
+        }
+      }
+      if (cat_changes > 0) {
+        printf "■ カテゴリの変化\n%s\n", out
+        changes += cat_changes
+      }
+      # 件数
+      cnt_out = ""
+      split("hit clear unknown info", cks, " ")
+      for (c = 1; c <= 4; c++) {
+        k = cks[c]
+        if (co[k] != cn[k]) {
+          d = cn[k] - co[k]
+          cnt_out = cnt_out sprintf("  - %s: %d → %d（%+d）\n", jp(k), co[k], cn[k], d)
+        }
+      }
+      if (cnt_out != "") {
+        printf "■ 件数の変化\n%s\n", cnt_out
+      }
+      # 変化したチェック
+      ch_out = ""; nch = 0
+      for (r = 1; r <= no; r++) {
+        m = ord_o[r]
+        if ((m in sn) && sn[m] != so[m]) {
+          ch_out = ch_out sprintf("  - [%s → %s] %s\n", jp(so[m]), jp(sn[m]), m)
+          nch++
+        }
+      }
+      if (nch > 0) { printf "■ 変化したチェック\n%s\n", ch_out; changes += nch }
+      # 新しく出たチェック
+      ad_out = ""; nad = 0
+      for (r = 1; r <= nn; r++) {
+        m = ord_n[r]
+        if (!(m in so)) {
+          ad_out = ad_out sprintf("  - [%s] %s\n", jp(sn[m]), m)
+          nad++
+        }
+      }
+      if (nad > 0) { printf "■ 新しく出たチェック\n%s\n", ad_out; changes += nad }
+      # 消えたチェック
+      rm_out = ""; nrm = 0
+      for (r = 1; r <= no; r++) {
+        m = ord_o[r]
+        if (!(m in sn)) {
+          rm_out = rm_out sprintf("  - [%s] %s\n", jp(so[m]), m)
+          nrm++
+        }
+      }
+      if (nrm > 0) { printf "■ 消えたチェック\n%s\n", rm_out; changes += nrm }
+      if (changes == 0 && cnt_out == "") {
+        printf "変化はありませんでした\n"
+        exit 0
+      }
+      printf "まとめ: 変化 %d 件（カテゴリ %d 件／チェック %d 件）\n", changes, cat_changes, nch + nad + nrm
+      exit 1
+    }
+  ' FILENAME_OLD="$DIFF_OLD" FILENAME_NEW="$DIFF_NEW" "$DIFF_OLD" "$DIFF_NEW"
+  exit $?
+fi
 
 if [ "$SAVE_FILE" = "__auto__" ]; then
   _ts=$(date '+%Y%m%d_%H%M%S' 2>/dev/null)
