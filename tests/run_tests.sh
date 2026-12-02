@@ -164,6 +164,8 @@ assert clean["counts"]["hit"] == 0, clean["counts"]
 assert clean["categories"]["su"] == "clear", clean["categories"]
 assert clean["categories"]["play_integrity"] == "unknown", clean["categories"]
 assert isinstance(clean["checks"], list) and len(clean["checks"]) > 0
+assert all(c["message"] for c in clean["checks"]), "empty message in JSON checks"
+assert any("su バイナリ" in c["message"] for c in clean["checks"]), clean["checks"][:2]
 assert rooted["categories"]["boot"] == "hit", rooted["categories"]
 assert rooted["counts"]["hit"] >= 1, rooted["counts"]
 PYEOF

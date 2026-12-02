@@ -313,8 +313,26 @@ p() {
 
 # json_escape "text" : JSON 文字列として安全な形にエスケープして出す
 # （バックスラッシュとダブルクォートをエスケープし、改行は空白に置換する）
+# sed / tr には頼らない：最小環境（モックの minbin 相当）では両方とも無く、
+# その場合に JSON の message が全て空になる実測済みのバグがあったため、
+# シェルの組み込み機能だけで1文字ずつ処理する。マルチバイト文字は
+# バイト列のまま素通しされるので壊れない（\ と " は UTF-8 の
+# 後続バイトには現れない）。
 json_escape() {
-  printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr '\n' ' '
+  _je_s=$1
+  _je_out=""
+  while [ -n "$_je_s" ]; do
+    _je_c=${_je_s%"${_je_s#?}"}
+    _je_s=${_je_s#?}
+    case "$_je_c" in
+      \\) _je_out="${_je_out}\\\\" ;;
+      '"') _je_out="${_je_out}\\\"" ;;
+      "
+") _je_out="${_je_out} " ;;
+      *) _je_out="${_je_out}${_je_c}" ;;
+    esac
+  done
+  printf '%s' "$_je_out"
 }
 
 # JSON の checks 配列（{"status": ..., "message": ...} の列）。r_* が追記する

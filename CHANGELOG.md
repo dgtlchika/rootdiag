@@ -5,6 +5,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- `--json` の message が、sed / tr の無い最小環境では全て空文字になるバグを修正
+  - 原因は `json_escape` が sed と tr のパイプラインだったこと（モックの最小 PATH で実測：25件全ての message が空だった）。`--diff` の突き合わせも message がキーなので同じ環境では壊れていた
+  - `json_escape` をシェルの組み込み機能だけの実装に書き換え（マルチバイト文字はバイト列のまま素通し）。シナリオEに message の内容アサーションを追加して回帰を検出できるようにした
+
 ### Added
 
 - シェル版にセクション「8. Google サービスと DRM」を追加（Issue #3 の一部）
