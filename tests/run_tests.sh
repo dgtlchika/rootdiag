@@ -202,6 +202,21 @@ else
 fi
 
 echo ""
+echo "== シナリオG: Google サービス / Widevine / Zygisk系モジュール名（Issue #3） =="
+# OUT_A はシナリオA（clean、GMS あり）の全出力
+expect_contains "G: GMS ありが見える" "$OUT_A" "Google サービス: あります"
+expect_contains "G: Widevine は未確認（シェルでは判定不可）" "$OUT_A" "Widevine セキュリティレベル (L1/L3): シェルからは判定できません"
+OUT_G2=$(MOCK_SCENARIO=nogms ROOTDIAG_MOUNTS="$ROOT/tests/mounts_clean.txt" PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+expect_contains "G: GMS なしが見える" "$OUT_G2" "Google サービス: 見つかりません"
+mkdir -p "$TMPD/modules/zygisk_lsposed" "$TMPD/modules/ordinary_module"
+OUT_G3=$(MOCK_SCENARIO=clean ROOTDIAG_MOUNTS="$ROOT/tests/mounts_clean.txt" ROOTDIAG_MODULES_DIR="$TMPD/modules" PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+expect_contains "G: Zygisk/LSPosed系モジュール名を検出" "$OUT_G3" "Zygisk/LSPosed系モジュール(zygisk_lsposed)"
+case "$OUT_G3" in
+  *ordinary_module*) ng "G: 無関係なモジュール名は出ない" ;;
+  *) ok "G: 無関係なモジュール名は出ない" ;;
+esac
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -543,7 +543,7 @@ for _cmd in magisk ksud apd; do
 done
 
 # パスとしての痕跡
-MGR_PATHS="/data/adb/magisk /data/adb/modules /data/adb/ksu /data/adb/ap /sbin/.magisk /data/data/com.topjohnwu.magisk"
+MGR_PATHS="/data/adb/magisk /data/adb/modules /data/adb/ksu /data/adb/ap /data/adb/lspd /sbin/.magisk /data/data/com.topjohnwu.magisk"
 _mgr_denied=0
 for _path in $MGR_PATHS; do
   _st=$(path_state "$_path")
@@ -552,6 +552,23 @@ for _path in $MGR_PATHS; do
     denied) _mgr_denied=1 ;;
   esac
 done
+
+# モジュール名としての痕跡（Zygisk / LSPosed 系。読み取り専用の名前照合のみ）
+# テスト用に ROOTDIAG_MODULES_DIR でモジュール置き場を差し替え可能
+MODULES_DIR=${ROOTDIAG_MODULES_DIR:-/data/adb/modules}
+if [ -d "$MODULES_DIR" ]; then
+  for _mod in "$MODULES_DIR"/*; do
+    [ -d "$_mod" ] || continue
+    _mod_name=${_mod##*/}
+    # 大小文字の吸収は tr に頼らずシェルの文字クラスで行う
+    # （最小環境では tr が無いことがモックテストで判明したため）
+    case "$_mod_name" in
+      *[zZ][yY][gG][iI][sS][kK]*|*[lL][sS][pP][oO][sS][eE][dD]*|*[rR][iI][rR][uU]*)
+        _mgr_found="${_mgr_found} Zygisk/LSPosed系モジュール(${_mod_name})"
+        ;;
+    esac
+  done
+fi
 
 if [ -n "$_mgr_found" ]; then
   r_hit "ルート管理系の痕跡:${_mgr_found}" "CAT_MGR"
@@ -869,6 +886,47 @@ p ""
 
 p "■ 7. Play Integrity / SafetyNet"
 r_unknown "Play Integrity / SafetyNet: 端末側だけでは確定できません（判定は Google のサーバー側で行われます）。このツールの項目がすべて「なし」でも、サーバー側の判定で弾かれることはあります"
+p ""
+
+# ---------------------------------------------------------------------------
+# 8. Google サービスと DRM（Issue #3）
+# ---------------------------------------------------------------------------
+
+p "■ 8. Google サービスと DRM"
+
+if [ -n "$PM" ]; then
+  _gms_list=$("$PM" list packages 2>/dev/null)
+else
+  _gms_list=""
+fi
+if [ -n "$_gms_list" ]; then
+  _gms_found=""
+  _gms_missing=""
+  for _pair in "com.google.android.gms|Google Play 開発者サービス" "com.google.android.gsf|Google Services Framework" "com.android.vending|Play ストア"; do
+    _pkg=${_pair%%|*}
+    _label=${_pair#*|}
+    _has=0
+    for _installed in $_gms_list; do
+      if [ "$_installed" = "package:${_pkg}" ]; then
+        _has=1
+      fi
+    done
+    if [ "$_has" = "1" ]; then
+      _gms_found="${_gms_found} ${_label}"
+    else
+      _gms_missing="${_gms_missing} ${_label}"
+    fi
+  done
+  if [ -n "$_gms_found" ]; then
+    r_info "Google サービス: あります →${_gms_found}（パッケージ名の確認のみ。本物GMSかmicroGかはこの方法では区別できません）"
+  fi
+  if [ -n "$_gms_missing" ]; then
+    r_info "Google サービス: 見つかりません →${_gms_missing}（GMS非搭載環境の可能性があります。銀行アプリ等が前提にする場合は未充足の候補です）"
+  fi
+else
+  r_unknown "Google サービス: pm コマンドが使えないため確認できませんでした"
+fi
+r_unknown "Widevine セキュリティレベル (L1/L3): シェルからは判定できません（端末内の MediaDrm による判定が必要なため、アプリ版での確認項目です）"
 p ""
 
 # ---------------------------------------------------------------------------

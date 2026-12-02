@@ -7,6 +7,13 @@
 
 ### Added
 
+- シェル版にセクション「8. Google サービスと DRM」を追加（Issue #3 の一部）
+  - Google Play 開発者サービス／Google Services Framework／Play ストアの有無を情報として表示（パッケージ名だけでは本物GMSかmicroGか区別できない旨を明記）
+  - Widevine セキュリティレベル (L1/L3) はシェルからは判定できないため、Play Integrity と同じ流儀で「未確認」と理由を明示（レベルの確定はアプリ版の MediaDrm 側の課題として Issue #3 に残す）
+  - モック pm に GMS 系パッケージと `nogms` シナリオを追加し、シナリオGで有無の両分岐を検証
+- ルート管理系の痕跡に Zygisk / LSPosed 系モジュール名の照合を追加（Issue #3 の一部）
+  - `/data/adb/modules` 配下のモジュール名に zygisk／lsposed／riru を含むものを検出（読み取り専用の名前照合のみ）。痕跡パスに `/data/adb/lspd` も追加
+  - テスト用に `ROOTDIAG_MODULES_DIR` でモジュール置き場を差し替え可能にし、シナリオGで検証
 - シェル版に `--json [保存先]` オプションを追加（Issue #2 の前半）
   - テキストレポートと同じ内容を機械可読な JSON で出力する：端末情報、集計（検出あり／なし／未確認／情報）、カテゴリ状態（su／root_manager／boot／build／selinux／system／developer／play_integrity）、全チェック項目の配列（status と message）
   - 読み取り専用・外部通信なし・追加パーミッションなしの設計原則は変更なし

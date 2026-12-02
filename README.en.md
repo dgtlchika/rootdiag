@@ -39,12 +39,13 @@ Each item is reported as **Detected / Not found / Unverified / Info**:
 | # | Item | Details |
 |---|------|---------|
 | 1 | su binaries | Common locations (e.g. `/system/xbin/su`) and `su` on PATH |
-| 2 | Root managers & related tools | Known packages (Magisk / KernelSU / APatch families), related commands, traces under `/data/adb` |
+| 2 | Root managers & related tools | Known packages (Magisk / KernelSU / APatch families), related commands, traces under `/data/adb`, Zygisk / LSPosed module-name matching |
 | 3 | Key properties | `ro.boot.verifiedbootstate`, `ro.boot.vbmeta.device_state`, `ro.boot.flash.locked`, `ro.debuggable`, `ro.build.tags`, `ro.build.type`, `ro.secure`, fingerprint & security patch level (info) |
 | 4 | SELinux | `getenforce` result (Enforcing / Permissive) |
 | 5 | Developer settings | USB debugging (`adb_enabled`), developer options on/off |
 | 6 | busybox / system modification | busybox presence (info), `/system` mounted rw, overlay mounts |
 | 7 | Play Integrity / SafetyNet | Cannot be determined on-device — always reported as "Unverified (server-side verdict)" |
+| 8 | Google services & DRM | Presence of Google Play services and friends (info only; package names cannot distinguish genuine GMS from microG). The Widevine level (L1/L3) cannot be judged from a shell and is reported as "Unverified" with the reason |
 
 At the end it prints a categorized triage summary (su binaries / root managers / boot state / build properties / SELinux / system modification / developer settings / Play Integrity).
 

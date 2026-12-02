@@ -5,6 +5,17 @@ if [ "$1" = "list" ] && [ "$2" = "packages" ]; then
   echo "package:com.google.android.gm"
   echo "package:com.example.app"
   case "$MOCK_SCENARIO" in
+    nogms)
+      # GMS 非搭載環境の再現（Google サービス系を出さない）
+      :
+      ;;
+    *)
+      echo "package:com.google.android.gms"
+      echo "package:com.google.android.gsf"
+      echo "package:com.android.vending"
+      ;;
+  esac
+  case "$MOCK_SCENARIO" in
     rooted)
       echo "package:com.topjohnwu.magisk"
       echo "package:org.lsposed.manager"
