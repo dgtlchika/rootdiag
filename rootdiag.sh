@@ -959,7 +959,7 @@ _instr_unknown=0
 _instr_found=""
 _instr_denied=0
 # テスト用に検索パスと TCP 情報ファイルを差し替え可能
-FRIDA_PATHS=${ROOTDIAG_FRIDA_PATHS:-"/data/local/tmp/frida-server /data/local/tmp/frida-agent /data/local/bin/frida-server /data/local/bin/frida-agent /data/local/xbin/frida-server /data/local/xbin/frida-agent /system/bin/frida-server /system/bin/frida-agent /system/xbin/frida-server /system/xbin/frida-agent"}
+FRIDA_PATHS=${ROOTDIAG_FRIDA_PATHS:-"/data/local/tmp/frida-server /data/local/tmp/frida-agent /data/local/tmp/frida-agent.so /data/local/bin/frida-server /data/local/bin/frida-agent /data/local/bin/frida-agent.so /data/local/xbin/frida-server /data/local/xbin/frida-agent /data/local/xbin/frida-agent.so /system/bin/frida-server /system/bin/frida-agent /system/bin/frida-agent.so /system/xbin/frida-server /system/xbin/frida-agent /system/xbin/frida-agent.so"}
 for _path in $FRIDA_PATHS; do
   case "$(path_state "$_path")" in
     exists) _instr_found="${_instr_found} ${_path}" ;;

@@ -261,6 +261,19 @@ OUT_H_UNKNOWN=$(MOCK_SCENARIO=clean MOCK_PS=empty ROOTDIAG_TCP_FILE="$TMPD/missi
 expect_contains "H: 空のプロセス一覧は未確認" "$OUT_H_UNKNOWN" "[未確認]   動的インストルメンテーションプロセス:"
 expect_contains "H: 読めない TCP は未確認" "$OUT_H_UNKNOWN" "[未確認]   Frida 既定 TCP ポート 27042:"
 expect_contains "H: 未確認をサマリに反映" "$OUT_H_UNKNOWN" "- 動的インストルメンテーション系: 【未確認】"
+cat > "$TMPD/instrbin/ls" <<'EOF'
+#!/bin/sh
+case "$2" in
+  */frida-server) echo "Permission denied" >&2; exit 1 ;;
+esac
+exec /bin/ls "$@"
+EOF
+chmod +x "$TMPD/instrbin/ls"
+rm "$TMPD/instrbin/objection"
+printf 'sl local_address rem_address st\n' > "$ROOTDIAG_TCP_FILE"
+OUT_H_DENIED=$(PATH="$TMPD/instrbin:$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+expect_contains "H: ファイル権限不足は未確認" "$OUT_H_DENIED" "[未確認]   Frida ファイル:"
+expect_contains "H: ファイル権限不足をサマリに反映" "$OUT_H_DENIED" "- 動的インストルメンテーション系: 【未確認】"
 printf 'invalid\n' > "$ROOTDIAG_TCP_FILE"
 OUT_H_BAD=$(PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
 expect_contains "H: 不正な TCP 情報は未確認" "$OUT_H_BAD" "[未確認]   Frida 既定 TCP ポート 27042:"
