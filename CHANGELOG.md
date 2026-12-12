@@ -5,6 +5,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- シェル版にカスタムROM / aftermarket build の痕跡チェックを追加
+  - `ro.lineage.version` / `ro.mod.version` / `ro.cm.version` と `org.lineageos.*` / `com.cyanogenmod.*` パッケージ名を読み取り、実際に見えた値・名前だけを検出として表示
+  - 結果をカスタムROM系カテゴリと `--json` の `custom_rom` に反映。モックテストで検出あり／なしとJSON出力を検証
+
 ## [1.2.0] - 2026-12-02
 
 v1.2.0 のテーマは「レポートの機械可読化と Google サービス／DRM の可視化」（Issue #2・#3 の完了）。

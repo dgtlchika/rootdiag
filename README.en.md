@@ -46,8 +46,9 @@ Each item is reported as **Detected / Not found / Unverified / Info**:
 | 6 | busybox / system modification | busybox presence (info), `/system` mounted rw, overlay mounts |
 | 7 | Play Integrity / SafetyNet | Cannot be determined on-device — always reported as "Unverified (server-side verdict)" |
 | 8 | Google services & DRM | Presence of Google Play services and friends (info only; package names cannot distinguish genuine GMS from microG). The Widevine level (L1/L3) cannot be judged from a shell and is reported as "Unverified" with the reason |
+| 9 | Aftermarket ROM traces (shell only) | Checks `ro.lineage.version`, `ro.mod.version`, `ro.cm.version`, and package names matching `org.lineageos.*` / `com.cyanogenmod.*` (visible names and values only) |
 
-At the end it prints a categorized triage summary (su binaries / root managers / boot state / build properties / SELinux / system modification / developer settings / Play Integrity).
+At the end it prints a categorized triage summary (su binaries / root managers / boot state / build properties / SELinux / system modification / developer settings / aftermarket ROM / Play Integrity). The aftermarket ROM check is shell-only; the APK retains its existing seven categories.
 
 **How to read the results:** "Detected" means that kind of check can see something on this device — a candidate cause when an app refuses to run. "Unverified" does *not* mean "no problem": it means the item could not be judged. App-side verdict logic is not public, so results are a triage aid, not a guarantee that any given app will or will not run. Play Integrity / SafetyNet in particular are server-side: a device can be refused even when every local item reads "Not found".
 
@@ -72,7 +73,7 @@ The same checks as a regular Android app (`app/` in this repository):
 sh tests/run_tests.sh
 ```
 
-Runs four mock scenarios (near-stock / rooted / missing commands / `--save`) against stubbed `getprop` / `pm` / `settings` / `getenforce` commands.
+Runs mock scenarios (near-stock / rooted / missing commands / `--save` / aftermarket ROM traces, among others) against stubbed `getprop` / `pm` / `settings` / `getenforce` commands.
 
 ## License
 
