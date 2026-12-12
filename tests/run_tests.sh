@@ -49,6 +49,10 @@ mkdir -p "$TMPD/minbin"
 for _c in ls cat date; do
   ln -s "$(command -v "$_c")" "$TMPD/minbin/$_c"
 done
+ROOTDIAG_FRIDA_PATHS="$TMPD/frida-server $TMPD/frida-agent"
+ROOTDIAG_TCP_FILE="$TMPD/tcp"
+export ROOTDIAG_FRIDA_PATHS ROOTDIAG_TCP_FILE
+printf 'sl local_address rem_address st\n' > "$ROOTDIAG_TCP_FILE"
 
 echo "== 構文チェック =="
 if sh -n "$SCRIPT"; then
@@ -217,6 +221,68 @@ case "$OUT_G3" in
   *ordinary_module*) ng "G: 無関係なモジュール名は出ない" ;;
   *) ok "G: 無関係なモジュール名は出ない" ;;
 esac
+
+echo ""
+echo "== シナリオH: Frida / 動的インストルメンテーション =="
+OUT_H=$(MOCK_SCENARIO=clean PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" --json "$TMPD/instr_clean.json" 2>&1)
+expect_contains "H: ファイルなし" "$OUT_H" "[なし]     Frida ファイル:"
+expect_contains "H: コマンドなし" "$OUT_H" "[なし]     動的インストルメンテーションコマンド:"
+expect_contains "H: プロセスなし" "$OUT_H" "[なし]     動的インストルメンテーションプロセス:"
+expect_contains "H: ポートなし" "$OUT_H" "[なし]     Frida 既定 TCP ポート 27042:"
+expect_contains "H: サマリなし" "$OUT_H" "- 動的インストルメンテーション系: 【なし】"
+
+: > "$TMPD/frida-agent"
+OUT_H_FILE=$(PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+expect_contains "H: ファイル検出" "$OUT_H_FILE" "[検出あり] Frida ファイル: $TMPD/frida-agent"
+rm "$TMPD/frida-agent"
+
+mkdir "$TMPD/instrbin"
+ln -s "$SHBIN" "$TMPD/instrbin/objection"
+OUT_H_CMD=$(PATH="$TMPD/instrbin:$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+expect_contains "H: コマンド検出" "$OUT_H_CMD" "[検出あり] 動的インストルメンテーションコマンド: objection("
+
+OUT_H_PS=$(MOCK_PS=hit PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+expect_contains "H: プロセス検出" "$OUT_H_PS" "[検出あり] 動的インストルメンテーションプロセス: frida-server"
+
+cat > "$ROOTDIAG_TCP_FILE" <<'EOF'
+sl local_address rem_address st
+0: 0100007F:69A2 00000000:0000 01
+1: 0100007F:1234 0100007F:69A2 0A
+EOF
+OUT_H_OTHER=$(PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+expect_contains "H: 接続中・リモートポートはリスナーではない" "$OUT_H_OTHER" "[なし]     Frida 既定 TCP ポート 27042:"
+printf '2: 00000000:69A2 00000000:0000 0A\n' >> "$ROOTDIAG_TCP_FILE"
+OUT_H_TCP=$(MOCK_SCENARIO=clean MOCK_PS=error PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" --json "$TMPD/instr_hit.json" 2>&1)
+expect_contains "H: ポート検出" "$OUT_H_TCP" "[検出あり] Frida 既定 TCP ポート 27042:"
+expect_contains "H: 未確認より検出を優先" "$OUT_H_TCP" "- 動的インストルメンテーション系: 【検出あり】"
+expect_contains "H: ps 失敗は未確認" "$OUT_H_TCP" "[未確認]   動的インストルメンテーションプロセス:"
+
+OUT_H_UNKNOWN=$(MOCK_SCENARIO=clean MOCK_PS=empty ROOTDIAG_TCP_FILE="$TMPD/missing" PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" --json "$TMPD/instr_unknown.json" 2>&1)
+expect_contains "H: 空のプロセス一覧は未確認" "$OUT_H_UNKNOWN" "[未確認]   動的インストルメンテーションプロセス:"
+expect_contains "H: 読めない TCP は未確認" "$OUT_H_UNKNOWN" "[未確認]   Frida 既定 TCP ポート 27042:"
+expect_contains "H: 未確認をサマリに反映" "$OUT_H_UNKNOWN" "- 動的インストルメンテーション系: 【未確認】"
+printf 'invalid\n' > "$ROOTDIAG_TCP_FILE"
+OUT_H_BAD=$(PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+expect_contains "H: 不正な TCP 情報は未確認" "$OUT_H_BAD" "[未確認]   Frida 既定 TCP ポート 27042:"
+
+if command -v python3 >/dev/null 2>&1; then
+  if python3 - "$TMPD/instr_clean.json" "$TMPD/instr_hit.json" "$TMPD/instr_unknown.json" <<'PYEOF'
+import json, sys
+for path, expected in zip(sys.argv[1:], ("clear", "hit", "unknown")):
+    with open(path, encoding="utf-8") as f:
+        report = json.load(f)
+    assert report["categories"]["instrumentation"] == expected
+    checks = report["checks"]
+    assert any(c["status"] == expected and "27042" in c["message"] for c in checks)
+PYEOF
+  then
+    ok "H: JSON のカテゴリとチェック"
+  else
+    ng "H: JSON のカテゴリとチェック"
+  fi
+fi
+OUT_H_DIFF=$("$SHBIN" "$SCRIPT" --diff "$TMPD/instr_clean.json" "$TMPD/instr_hit.json" 2>&1)
+expect_contains "H: diff のカテゴリ変化" "$OUT_H_DIFF" "動的インストルメンテーション系: 【なし】→【検出あり】"
 
 echo ""
 echo "=================================="
