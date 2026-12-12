@@ -2,7 +2,7 @@
 
 [日本語版はこちら / Japanese README](README.md)
 
-**rootdiag** is a read-only diagnostic tool that shows what a rooted Android environment "looks like" from the outside — built to help narrow down why banking apps, Wallet and similar apps refuse to run on a device. It is a single POSIX shell script (`rootdiag.sh`) that runs from Termux or an adb shell, plus an APK version that runs the same checks as a regular Android app.
+**rootdiag** is a read-only diagnostic tool that shows what a rooted Android environment "looks like" from the outside — built to help narrow down why banking apps, Wallet and similar apps refuse to run on a device. It is a single POSIX shell script (`rootdiag.sh`) that runs from Termux or an adb shell, plus an APK version with similar checks.
 
 > **Diagnostics only.** rootdiag only *looks* at the state of a device. It does not perform any detection evasion or hiding, and it does not cover techniques for either. It also does not provide per-app bypass instructions. Its purpose is triage: identifying *which kind* of check a device is likely to trip.
 
@@ -49,12 +49,17 @@ Each item is reported as **Detected / Not found / Unverified / Info**:
 | 9 | Aftermarket ROM traces (shell only) | Checks `ro.lineage.version`, `ro.mod.version`, `ro.cm.version`, and package names matching `org.lineageos.*` / `com.cyanogenmod.*` (visible names and values only) |
 
 At the end it prints a categorized triage summary (su binaries / root managers / boot state / build properties / SELinux / system modification / developer settings / aftermarket ROM / Play Integrity). The aftermarket ROM check is shell-only; the APK retains its existing seven categories.
+| 10 | Dynamic instrumentation (shell only) | Frida server/agent files in common locations, `frida`, `frida-ps` and `objection` commands, visible process names, and a TCP listener on port 27042 |
+
+At the end it prints a categorized triage summary (su binaries / root managers / boot state / build properties / SELinux / system modification / developer settings / dynamic instrumentation / Play Integrity).
+
+The instrumentation checks only cover visible traces, not every possible installation or process. A listener on port 27042 is not necessarily Frida. If a source cannot be inspected and no trace is found, the category is "Unverified".
 
 **How to read the results:** "Detected" means that kind of check can see something on this device — a candidate cause when an app refuses to run. "Unverified" does *not* mean "no problem": it means the item could not be judged. App-side verdict logic is not public, so results are a triage aid, not a guarantee that any given app will or will not run. Play Integrity / SafetyNet in particular are server-side: a device can be refused even when every local item reads "Not found".
 
 ## APK version
 
-The same checks as a regular Android app (`app/` in this repository):
+Similar checks as a regular Android app (`app/` in this repository); the dynamic instrumentation section is shell-only:
 
 - Package: `com.dgtlchika.rootdiag`, version 1.0.0 — Android 8.0 (API 26) or later
 - **Requests no permissions at all**, and works fully offline
@@ -63,7 +68,7 @@ The same checks as a regular Android app (`app/` in this repository):
 
 ## Honest limitations
 
-- The **shell version has not yet been verified on a real device** — development testing so far is the bundled mock suite (`tests/run_tests.sh`, 24 cases, all passing). Output may differ on some devices/ROMs.
+- The **shell version has not yet been verified on a real device** — development testing so far is the bundled mock suite (`tests/run_tests.sh`). Output may differ on some devices/ROMs.
 - The **APK version is device-verified** (Pixel 9 Pro XL, Android 17, 2026-11-23); its 2 detections matched the test device's rooted state, and its 4 "unverified" items were due to normal app-permission limits.
 - Under Termux, more items tend to come back "Unverified" for permission reasons.
 
@@ -74,6 +79,7 @@ sh tests/run_tests.sh
 ```
 
 Runs mock scenarios (near-stock / rooted / missing commands / `--save` / aftermarket ROM traces, among others) against stubbed `getprop` / `pm` / `settings` / `getenforce` commands.
+Runs mock scenarios for near-stock, rooted, missing-command, save/JSON/diff, Google service and instrumentation checks.
 
 ## License
 
