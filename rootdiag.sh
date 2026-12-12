@@ -125,6 +125,7 @@ if [ -n "$DIFF_OLD" ]; then
       if (k == "selinux") return "SELinux系"
       if (k == "system") return "システム改変系"
       if (k == "developer") return "開発者向け設定系"
+      if (k == "instrumentation") return "動的インストルメンテーション系"
       if (k == "play_integrity") return "Play Integrity / SafetyNet系"
       return k
     }
@@ -162,7 +163,7 @@ if [ -n "$DIFF_OLD" ]; then
         q = index(k, "\"")
         key = substr(k, 1, q - 1)
         val = substr(k, q + 4, length(k) - q - 4)
-        if (key == "su" || key == "root_manager" || key == "boot" || key == "build" || key == "selinux" || key == "system" || key == "developer" || key == "play_integrity") {
+        if (key == "su" || key == "root_manager" || key == "boot" || key == "build" || key == "selinux" || key == "system" || key == "developer" || key == "instrumentation" || key == "play_integrity") {
           if (side == 1) cato[key] = val; else catn[key] = val
         }
       }
@@ -193,7 +194,7 @@ if [ -n "$DIFF_OLD" ]; then
       printf "新: %s（%s, %s）\n", FILENAME_NEW, gen_new, mod_new
       printf "\n"
       # カテゴリ
-      ncat = split("su root_manager boot build selinux system developer play_integrity", cats, " ")
+      ncat = split("su root_manager boot build selinux system developer instrumentation play_integrity", cats, " ")
       cat_changes = 0
       out = ""
       for (c = 1; c <= ncat; c++) {
@@ -367,6 +368,7 @@ CAT_BUILD="unknown"     # ビルド属性系
 CAT_SELINUX="unknown"   # SELinux系
 CAT_SYSTEM="unknown"    # システム改変系
 CAT_DEV="unknown"       # 開発者向け設定系
+CAT_INSTRUMENTATION="unknown" # 動的インストルメンテーション系
 
 cat_update() {
   # $1=カテゴリ変数名 $2=hit/clear/unknown
@@ -948,6 +950,103 @@ r_unknown "Widevine セキュリティレベル (L1/L3): シェルからは判�
 p ""
 
 # ---------------------------------------------------------------------------
+# 9. Frida / 動的インストルメンテーション
+# ---------------------------------------------------------------------------
+
+p "■ 9. Frida / 動的インストルメンテーション"
+_instr_hit=0
+_instr_unknown=0
+_instr_found=""
+_instr_denied=0
+# テスト用に検索パスと TCP 情報ファイルを差し替え可能
+FRIDA_PATHS=${ROOTDIAG_FRIDA_PATHS:-"/data/local/tmp/frida-server /data/local/tmp/frida-agent /data/local/tmp/frida-agent.so /data/local/bin/frida-server /data/local/bin/frida-agent /data/local/bin/frida-agent.so /data/local/xbin/frida-server /data/local/xbin/frida-agent /data/local/xbin/frida-agent.so /system/bin/frida-server /system/bin/frida-agent /system/bin/frida-agent.so /system/xbin/frida-server /system/xbin/frida-agent /system/xbin/frida-agent.so"}
+for _path in $FRIDA_PATHS; do
+  case "$(path_state "$_path")" in
+    exists) _instr_found="${_instr_found} ${_path}" ;;
+    denied) _instr_denied=1 ;;
+  esac
+done
+if [ -n "$_instr_found" ]; then
+  r_hit "Frida ファイル:${_instr_found}"
+  _instr_hit=1
+elif [ "$_instr_denied" = 1 ]; then
+  r_unknown "Frida ファイル: 権限不足で確認できない場所がありました"
+  _instr_unknown=1
+else
+  r_clear "Frida ファイル: 主要な配置場所には見つかりませんでした"
+fi
+
+_instr_found=""
+for _cmd in frida frida-ps objection; do
+  _cp=$(find_cmd "$_cmd")
+  [ -z "$_cp" ] || _instr_found="${_instr_found} ${_cmd}(${_cp})"
+done
+if [ -n "$_instr_found" ]; then
+  r_hit "動的インストルメンテーションコマンド:${_instr_found}"
+  _instr_hit=1
+else
+  r_clear "動的インストルメンテーションコマンド: 見つかりませんでした"
+fi
+
+_ps=$(find_cmd ps)
+_proc_found=""
+_proc_seen=0
+if [ -n "$_ps" ] && _processes=$("$_ps" -A -o comm 2>/dev/null) && [ -n "$_processes" ]; then
+  for _proc in $_processes; do
+    case "$_proc" in
+      COMMAND|COMM|comm) continue ;;
+    esac
+    _proc_seen=1
+    case "$_proc" in
+      *[fF][rR][iI][dD][aA]*|*[oO][bB][jJ][eE][cC][tT][iI][oO][nN]*)
+        _proc_found="${_proc_found} ${_proc}" ;;
+    esac
+  done
+fi
+if [ -n "$_proc_found" ]; then
+  r_hit "動的インストルメンテーションプロセス:${_proc_found}"
+  _instr_hit=1
+elif [ "$_proc_seen" = 1 ]; then
+  r_clear "動的インストルメンテーションプロセス: 見つかりませんでした"
+else
+  r_unknown "動的インストルメンテーションプロセス: 一覧を取得できませんでした"
+  _instr_unknown=1
+fi
+
+TCP_FILE=${ROOTDIAG_TCP_FILE:-/proc/net/tcp}
+_tcp_state=$(
+  (
+    read -r _h1 _h2 _h3 _h4 _rest || exit 1
+    [ "$_h1 $_h2 $_h3 $_h4" = "sl local_address rem_address st" ] || exit 1
+    while read -r _slot _local _remote _state _rest; do
+      case "$_local" in
+        *:????) : ;;
+        *) exit 1 ;;
+      esac
+      case "$_local:$_state" in
+        *:69[Aa]2:0[Aa]) printf '%s\n' hit; exit 0 ;;
+      esac
+    done
+    printf '%s\n' clear
+  ) 2>/dev/null < "$TCP_FILE"
+)
+case "$_tcp_state" in
+  hit)
+    r_hit "Frida 既定 TCP ポート 27042: リスナーが見つかりました（Frida とは限りません）"
+    _instr_hit=1 ;;
+  clear) r_clear "Frida 既定 TCP ポート 27042: リスナーは見つかりませんでした" ;;
+  *)
+    r_unknown "Frida 既定 TCP ポート 27042: /proc/net/tcp を確認できませんでした"
+    _instr_unknown=1 ;;
+esac
+if [ "$_instr_hit" = 1 ]; then
+  cat_update CAT_INSTRUMENTATION hit
+elif [ "$_instr_unknown" = 0 ]; then
+  cat_update CAT_INSTRUMENTATION clear
+fi
+p ""
+
+# ---------------------------------------------------------------------------
 # 切り分けサマリ
 # ---------------------------------------------------------------------------
 
@@ -994,6 +1093,9 @@ cat_line "システム改変系" "CAT_SYSTEM" \
 cat_line "開発者向け設定系" "CAT_DEV" \
   "開発者オプションや USBデバッグの有効化を見るチェックで引っかかることがあります" \
   "開発者向け設定は無効でした"
+cat_line "動的インストルメンテーション系" "CAT_INSTRUMENTATION" \
+  "Frida などの痕跡を探すチェックで引っかかることがあります" \
+  "確認した範囲に Frida などの痕跡は見つかりませんでした"
 p "- Play Integrity / SafetyNet系: 【未確認】端末側では判定できません（サーバー側判定）"
 p ""
 p "※ この結果は「端末の何が見えているか」の切り分け用です。"
@@ -1029,6 +1131,7 @@ if [ -n "$JSON_FILE" ]; then
     printf '    "selinux": "%s",\n' "$CAT_SELINUX"
     printf '    "system": "%s",\n' "$CAT_SYSTEM"
     printf '    "developer": "%s",\n' "$CAT_DEV"
+    printf '    "instrumentation": "%s",\n' "$CAT_INSTRUMENTATION"
     printf '    "play_integrity": "unknown"\n'
     printf '  },\n'
     printf '  "checks": [\n'
