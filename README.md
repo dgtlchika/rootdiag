@@ -45,7 +45,10 @@ sh rootdiag.sh --diff old.json new.json
 | 6 | busybox / システム改変 | busybox の有無（情報表示）、/system の rw マウントや overlay マウントの有無 |
 | 7 | Play Integrity / SafetyNet | 端末側では確定できないため、常に「未確認（サーバー側判定）」と表示します |
 | 8 | Google サービスと DRM | Google Play 開発者サービス等の有無（情報表示。本物GMSかmicroGかは区別できません）。Widevine レベル (L1/L3) はシェルからは判定できないため「未確認」と明示します |
-| 9 | 動的インストルメンテーション（シェル版のみ） | 主要な配置場所の Frida server/agent ファイル、`frida` / `frida-ps` / `objection` コマンド、見えるプロセス名、TCP 27042 番のリスナー |
+| 9 | カスタムROMの痕跡（シェル版） | `ro.lineage.version` / `ro.mod.version` / `ro.cm.version` と `org.lineageos.*` / `com.cyanogenmod.*` パッケージ名を確認（見えている名前・値の照合のみ） |
+
+最後に、カテゴリ別（suバイナリ系 / ルート管理アプリ系 / ブート状態系 / ビルド属性系 / SELinux系 / システム改変系 / 開発者向け設定系 / カスタムROM系 / Play Integrity系）の切り分けサマリを日本語で表示します。カスタムROMの痕跡チェックはシェル版のみです。APK版は従来どおり7カテゴリです。
+| 10 | 動的インストルメンテーション（シェル版のみ） | 主要な配置場所の Frida server/agent ファイル、`frida` / `frida-ps` / `objection` コマンド、見えるプロセス名、TCP 27042 番のリスナー |
 
 最後に、カテゴリ別（suバイナリ系 / ルート管理アプリ系 / ブート状態系 / ビルド属性系 / SELinux系 / システム改変系 / 開発者向け設定系 / 動的インストルメンテーション系 / Play Integrity系）の切り分けサマリを日本語で表示します。
 
@@ -102,6 +105,7 @@ cd app
 sh tests/run_tests.sh
 ```
 
+モックコマンド（getprop / pm / settings / getenforce）で「純正寄り」「root化」「コマンド不在」「--save」「カスタムROMの痕跡」などのシナリオを回し、分岐を確認します。
 モックを使い、純正寄り・root化・コマンド不在・保存／JSON／差分・Google サービス・動的インストルメンテーションの各シナリオを確認します。
 
 ## ロードマップ

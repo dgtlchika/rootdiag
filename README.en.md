@@ -46,7 +46,10 @@ Each item is reported as **Detected / Not found / Unverified / Info**:
 | 6 | busybox / system modification | busybox presence (info), `/system` mounted rw, overlay mounts |
 | 7 | Play Integrity / SafetyNet | Cannot be determined on-device — always reported as "Unverified (server-side verdict)" |
 | 8 | Google services & DRM | Presence of Google Play services and friends (info only; package names cannot distinguish genuine GMS from microG). The Widevine level (L1/L3) cannot be judged from a shell and is reported as "Unverified" with the reason |
-| 9 | Dynamic instrumentation (shell only) | Frida server/agent files in common locations, `frida`, `frida-ps` and `objection` commands, visible process names, and a TCP listener on port 27042 |
+| 9 | Aftermarket ROM traces (shell only) | Checks `ro.lineage.version`, `ro.mod.version`, `ro.cm.version`, and package names matching `org.lineageos.*` / `com.cyanogenmod.*` (visible names and values only) |
+
+At the end it prints a categorized triage summary (su binaries / root managers / boot state / build properties / SELinux / system modification / developer settings / aftermarket ROM / Play Integrity). The aftermarket ROM check is shell-only; the APK retains its existing seven categories.
+| 10 | Dynamic instrumentation (shell only) | Frida server/agent files in common locations, `frida`, `frida-ps` and `objection` commands, visible process names, and a TCP listener on port 27042 |
 
 At the end it prints a categorized triage summary (su binaries / root managers / boot state / build properties / SELinux / system modification / developer settings / dynamic instrumentation / Play Integrity).
 
@@ -75,6 +78,7 @@ Similar checks as a regular Android app (`app/` in this repository); the dynamic
 sh tests/run_tests.sh
 ```
 
+Runs mock scenarios (near-stock / rooted / missing commands / `--save` / aftermarket ROM traces, among others) against stubbed `getprop` / `pm` / `settings` / `getenforce` commands.
 Runs mock scenarios for near-stock, rooted, missing-command, save/JSON/diff, Google service and instrumentation checks.
 
 ## License

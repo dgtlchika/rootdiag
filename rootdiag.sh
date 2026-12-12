@@ -125,6 +125,7 @@ if [ -n "$DIFF_OLD" ]; then
       if (k == "selinux") return "SELinux系"
       if (k == "system") return "システム改変系"
       if (k == "developer") return "開発者向け設定系"
+      if (k == "custom_rom") return "カスタムROM系"
       if (k == "instrumentation") return "動的インストルメンテーション系"
       if (k == "play_integrity") return "Play Integrity / SafetyNet系"
       return k
@@ -163,7 +164,7 @@ if [ -n "$DIFF_OLD" ]; then
         q = index(k, "\"")
         key = substr(k, 1, q - 1)
         val = substr(k, q + 4, length(k) - q - 4)
-        if (key == "su" || key == "root_manager" || key == "boot" || key == "build" || key == "selinux" || key == "system" || key == "developer" || key == "instrumentation" || key == "play_integrity") {
+        if (key == "su" || key == "root_manager" || key == "boot" || key == "build" || key == "selinux" || key == "system" || key == "developer" || key == "custom_rom" || key == "instrumentation" || key == "play_integrity") {
           if (side == 1) cato[key] = val; else catn[key] = val
         }
       }
@@ -194,7 +195,7 @@ if [ -n "$DIFF_OLD" ]; then
       printf "新: %s（%s, %s）\n", FILENAME_NEW, gen_new, mod_new
       printf "\n"
       # カテゴリ
-      ncat = split("su root_manager boot build selinux system developer instrumentation play_integrity", cats, " ")
+      ncat = split("su root_manager boot build selinux system developer custom_rom instrumentation play_integrity", cats, " ")
       cat_changes = 0
       out = ""
       for (c = 1; c <= ncat; c++) {
@@ -368,6 +369,7 @@ CAT_BUILD="unknown"     # ビルド属性系
 CAT_SELINUX="unknown"   # SELinux系
 CAT_SYSTEM="unknown"    # システム改変系
 CAT_DEV="unknown"       # 開発者向け設定系
+CAT_ROM="unknown"       # カスタムROM系
 CAT_INSTRUMENTATION="unknown" # 動的インストルメンテーション系
 
 cat_update() {
@@ -950,10 +952,52 @@ r_unknown "Widevine セキュリティレベル (L1/L3): シェルからは判�
 p ""
 
 # ---------------------------------------------------------------------------
-# 9. Frida / 動的インストルメンテーション
+# 9. カスタムROM / aftermarket build の痕跡
 # ---------------------------------------------------------------------------
 
-p "■ 9. Frida / 動的インストルメンテーション"
+p "■ 9. カスタムROM / aftermarket build の痕跡"
+
+_rom_found=""
+_rom_props_ok=0
+_rom_pm_ok=0
+if [ -n "$GETPROP" ]; then
+  _rom_props_ok=1
+  for _rom_prop in ro.lineage.version ro.mod.version ro.cm.version; do
+    _rom_value=$(prop "$_rom_prop")
+    if [ -n "$_rom_value" ]; then
+      _rom_found="${_rom_found} ${_rom_prop}=${_rom_value}"
+    fi
+  done
+fi
+
+if [ -n "$PM" ]; then
+  _rom_pkg_list=$("$PM" list packages 2>/dev/null)
+  if [ -n "$_rom_pkg_list" ]; then
+    _rom_pm_ok=1
+    for _rom_installed in $_rom_pkg_list; do
+      case "$_rom_installed" in
+        package:org.lineageos.*|package:com.cyanogenmod.*)
+          _rom_found="${_rom_found} ${_rom_installed#package:}"
+          ;;
+      esac
+    done
+  fi
+fi
+
+if [ -n "$_rom_found" ]; then
+  r_hit "カスタムROMの痕跡:${_rom_found}" "CAT_ROM"
+elif [ "$_rom_props_ok" = "0" ] || [ "$_rom_pm_ok" = "0" ]; then
+  r_unknown "カスタムROMの痕跡: getprop または pm が使えず確認できませんでした"
+else
+  r_clear "カスタムROMの痕跡: 既知のプロパティ・パッケージは見つかりませんでした" "CAT_ROM"
+fi
+p ""
+
+# ---------------------------------------------------------------------------
+# 10. Frida / 動的インストルメンテーション
+# ---------------------------------------------------------------------------
+
+p "■ 10. Frida / 動的インストルメンテーション"
 _instr_hit=0
 _instr_unknown=0
 _instr_found=""
@@ -1093,6 +1137,9 @@ cat_line "システム改変系" "CAT_SYSTEM" \
 cat_line "開発者向け設定系" "CAT_DEV" \
   "開発者オプションや USBデバッグの有効化を見るチェックで引っかかることがあります" \
   "開発者向け設定は無効でした"
+cat_line "カスタムROM系" "CAT_ROM" \
+  "カスタムROM固有のプロパティやパッケージ名が見えています" \
+  "既知のカスタムROM固有の痕跡は見つかりませんでした"
 cat_line "動的インストルメンテーション系" "CAT_INSTRUMENTATION" \
   "Frida などの痕跡を探すチェックで引っかかることがあります" \
   "確認した範囲に Frida などの痕跡は見つかりませんでした"
@@ -1131,6 +1178,7 @@ if [ -n "$JSON_FILE" ]; then
     printf '    "selinux": "%s",\n' "$CAT_SELINUX"
     printf '    "system": "%s",\n' "$CAT_SYSTEM"
     printf '    "developer": "%s",\n' "$CAT_DEV"
+    printf '    "custom_rom": "%s",\n' "$CAT_ROM"
     printf '    "instrumentation": "%s",\n' "$CAT_INSTRUMENTATION"
     printf '    "play_integrity": "unknown"\n'
     printf '  },\n'

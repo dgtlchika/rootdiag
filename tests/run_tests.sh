@@ -72,6 +72,8 @@ expect_contains "A: SELinux Enforcing" "$OUT_A" "SELinux: Enforcing"
 expect_contains "A: Play Integrity は【未確認】" "$OUT_A" "- Play Integrity / SafetyNet系: 【未確認】"
 expect_contains "A: veritymode = enforcing" "$OUT_A" "ro.boot.veritymode = enforcing"
 expect_contains "A: vbmeta.digest が表示される" "$OUT_A" "ro.boot.vbmeta.digest = aaaa1111"
+expect_contains "A: カスタムROMの痕跡なし" "$OUT_A" "カスタムROMの痕跡: 既知のプロパティ・パッケージは見つかりませんでした"
+expect_contains "A: カスタムROM系サマリ【なし】" "$OUT_A" "- カスタムROM系: 【なし】"
 
 echo ""
 echo "== シナリオB: root化環境（モック rooted） =="
@@ -125,6 +127,7 @@ expect_rc0 "C: 終了コード 0" "$RC_C"
 expect_contains "C: サマリまで到達する" "$OUT_C" "切り分けサマリ"
 expect_contains "C: pm 不在は未確認" "$OUT_C" "pm コマンドが使えないため確認できませんでした"
 expect_contains "C: getprop 不在でも su は判定できる" "$OUT_C" "su バイナリ: 主要な配置場所には見つかりませんでした"
+expect_contains "C: カスタムROMは未確認" "$OUT_C" "カスタムROMの痕跡: getprop または pm が使えず確認できませんでした"
 N_UNK_C=$(printf '%s\n' "$OUT_C" | grep -c "未確認")
 if [ "$N_UNK_C" -ge 5 ]; then
   ok "C: 未確認が複数出る (${N_UNK_C}行)"
@@ -158,25 +161,50 @@ else
 fi
 expect_contains "E: 画面にJSON保存先が通知される" "$OUT_E" "JSONを保存しました"
 OUT_E2=$(MOCK_SCENARIO=rooted ROOTDIAG_MOUNTS="$ROOT/tests/mounts_rooted.txt" PATH="$ROOT/tests/mockbin-rooted:$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" --json "$TMPD/out_rooted.json" 2>&1)
+OUT_E3=$(MOCK_SCENARIO=customrom ROOTDIAG_MOUNTS="$ROOT/tests/mounts_clean.txt" PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" --json "$TMPD/out_customrom.json" 2>&1)
+OUT_E4=$(MOCK_SCENARIO=romprop ROOTDIAG_MOUNTS="$ROOT/tests/mounts_clean.txt" PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" --json "$TMPD/out_romprop.json" 2>&1)
+OUT_E5=$(MOCK_SCENARIO=rompackage ROOTDIAG_MOUNTS="$ROOT/tests/mounts_clean.txt" PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" --json "$TMPD/out_rompackage.json" 2>&1)
+expect_contains "E: カスタムROMのプロパティとパッケージが検出される" "$OUT_E3" "カスタムROMの痕跡: ro.lineage.version=22.2 org.lineageos.updater com.cyanogenmod.settings"
 if command -v python3 >/dev/null 2>&1; then
-  if python3 - "$TMPD/out_clean.json" "$TMPD/out_rooted.json" <<'PYEOF'
+  if python3 - "$TMPD/out_clean.json" "$TMPD/out_rooted.json" "$TMPD/out_customrom.json" "$TMPD/out_romprop.json" "$TMPD/out_rompackage.json" <<'PYEOF'
 import json, sys
 clean = json.load(open(sys.argv[1], encoding="utf-8"))
 rooted = json.load(open(sys.argv[2], encoding="utf-8"))
+customrom = json.load(open(sys.argv[3], encoding="utf-8"))
+romprop = json.load(open(sys.argv[4], encoding="utf-8"))
+rompackage = json.load(open(sys.argv[5], encoding="utf-8"))
 assert clean["tool"] == "rootdiag", clean.get("tool")
 assert clean["counts"]["hit"] == 0, clean["counts"]
 assert clean["categories"]["su"] == "clear", clean["categories"]
+assert clean["categories"]["custom_rom"] == "clear", clean["categories"]
 assert clean["categories"]["play_integrity"] == "unknown", clean["categories"]
 assert isinstance(clean["checks"], list) and len(clean["checks"]) > 0
 assert all(c["message"] for c in clean["checks"]), "empty message in JSON checks"
 assert any("su バイナリ" in c["message"] for c in clean["checks"]), clean["checks"][:2]
 assert rooted["categories"]["boot"] == "hit", rooted["categories"]
 assert rooted["counts"]["hit"] >= 1, rooted["counts"]
+assert customrom["categories"]["custom_rom"] == "hit", customrom["categories"]
+rom_checks = [c for c in customrom["checks"] if "カスタムROMの痕跡" in c["message"]]
+assert len(rom_checks) == 1 and rom_checks[0]["status"] == "hit", rom_checks
+assert "ro.lineage.version=22.2" in rom_checks[0]["message"], rom_checks
+assert "org.lineageos.updater" in rom_checks[0]["message"], rom_checks
+assert "com.cyanogenmod.settings" in rom_checks[0]["message"], rom_checks
+assert "org.lineageosomething.app" not in rom_checks[0]["message"], rom_checks
+prop_checks = [c for c in romprop["checks"] if "カスタムROMの痕跡" in c["message"]]
+assert romprop["categories"]["custom_rom"] == "hit", romprop["categories"]
+assert len(prop_checks) == 1 and prop_checks[0]["status"] == "hit", prop_checks
+assert "ro.lineage.version=22.2" in prop_checks[0]["message"], prop_checks
+assert "org.lineageos." not in prop_checks[0]["message"], prop_checks
+package_checks = [c for c in rompackage["checks"] if "カスタムROMの痕跡" in c["message"]]
+assert rompackage["categories"]["custom_rom"] == "hit", rompackage["categories"]
+assert len(package_checks) == 1 and package_checks[0]["status"] == "hit", package_checks
+assert "org.lineageos.updater" in package_checks[0]["message"], package_checks
+assert "ro.lineage.version=" not in package_checks[0]["message"], package_checks
 PYEOF
   then
-    ok "E: JSONの内容（clean/rooted のカテゴリと集計）"
+    ok "E: JSONの内容（clean/rooted/custom ROM/property/package のカテゴリと集計）"
   else
-    ng "E: JSONの内容（clean/rooted のカテゴリと集計）"
+    ng "E: JSONの内容（clean/rooted/custom ROM/property/package のカテゴリと集計）"
   fi
 else
   echo "SKIP: python3 がないため JSON の中身の検証を省略"

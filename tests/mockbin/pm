@@ -16,6 +16,11 @@ if [ "$1" = "list" ] && [ "$2" = "packages" ]; then
       ;;
   esac
   case "$MOCK_SCENARIO" in
+    customrom|rompackage)
+      echo "package:org.lineageos.updater"
+      echo "package:com.cyanogenmod.settings"
+      echo "package:org.lineageosomething.app"
+      ;;
     rooted)
       echo "package:com.topjohnwu.magisk"
       echo "package:org.lsposed.manager"
