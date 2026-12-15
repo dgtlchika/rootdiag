@@ -35,6 +35,14 @@ expect_contains() {
   esac
 }
 
+expect_not_contains() {
+  # $1=説明 $2=出力 $3=含まれていてはいけない文字列
+  case "$2" in
+    *"$3"*) ng "$1 (unexpected: $3)" ;;
+    *) ok "$1" ;;
+  esac
+}
+
 expect_rc0() {
   # $1=説明 $2=終了コード
   if [ "$2" = "0" ]; then
@@ -68,6 +76,8 @@ RC_A=$?
 expect_rc0 "A: 終了コード 0" "$RC_A"
 expect_contains "A: 検出あり 0件" "$OUT_A" "集計: 検出あり 0件"
 expect_contains "A: su 系は【なし】" "$OUT_A" "- suバイナリ系: 【なし】"
+expect_not_contains "A: KernelSU コマンド痕跡なし" "$OUT_A" "ksudコマンド("
+expect_not_contains "A: APatch コマンド痕跡なし" "$OUT_A" "apdコマンド("
 expect_contains "A: SELinux Enforcing" "$OUT_A" "SELinux: Enforcing"
 expect_contains "A: Play Integrity は【未確認】" "$OUT_A" "- Play Integrity / SafetyNet系: 【未確認】"
 expect_contains "A: veritymode = enforcing" "$OUT_A" "ro.boot.veritymode = enforcing"
@@ -98,6 +108,8 @@ RC_B=$?
 expect_rc0 "B: 終了コード 0" "$RC_B"
 expect_contains "B: su バイナリ検出" "$OUT_B" "[検出あり] su バイナリ:"
 expect_contains "B: Magisk パッケージ検出" "$OUT_B" "Magisk(com.topjohnwu.magisk)"
+expect_contains "B: KernelSU コマンド検出" "$OUT_B" "ksudコマンド("
+expect_contains "B: APatch コマンド検出" "$OUT_B" "apdコマンド("
 expect_contains "B: verifiedbootstate=orange 検出" "$OUT_B" "ro.boot.verifiedbootstate = orange"
 expect_contains "B: veritymode = disabled 検出" "$OUT_B" "ro.boot.veritymode = disabled"
 expect_contains "B: SELinux Permissive 検出" "$OUT_B" "SELinux: Permissive"

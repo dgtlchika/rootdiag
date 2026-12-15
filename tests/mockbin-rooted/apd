@@ -1,0 +1,3 @@
+#!/bin/sh
+# モック apd (rooted シナリオで PATH 上に置くダミー)
+exit 0
