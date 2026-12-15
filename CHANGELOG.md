@@ -11,6 +11,7 @@
   - `ro.lineage.version` / `ro.mod.version` / `ro.cm.version` と `org.lineageos.*` / `com.cyanogenmod.*` パッケージ名を読み取り、実際に見えた値・名前だけを検出として表示
   - 結果をカスタムROM系カテゴリと `--json` の `custom_rom` に反映。モックテストで検出あり／なしとJSON出力を検証
 - シェル版に Frida / 動的インストルメンテーションの読み取り専用チェックを追加。ファイル、コマンド、プロセス名、TCP 27042 番のリスナーを確認し、結果をサマリ・JSON・差分に反映する。確認できない情報は「未確認」とする。
+- ルート管理系の痕跡に Play Integrity Fix / Tricky Store / SafetyNet Fix / MagiskHide Props Config の検出を追加し、後続の判定結果がマスクされる可能性を注記。`/data/adb/tricky_store` の存在も独立表示
 
 ## [1.2.0] - 2026-12-02
 

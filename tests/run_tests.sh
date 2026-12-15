@@ -35,6 +35,14 @@ expect_contains() {
   esac
 }
 
+expect_not_contains() {
+  # $1=説明 $2=出力 $3=含まれていてはいけない文字列
+  case "$2" in
+    *"$3"*) ng "$1 (unexpected: $3)" ;;
+    *) ok "$1" ;;
+  esac
+}
+
 expect_rc0() {
   # $1=説明 $2=終了コード
   if [ "$2" = "0" ]; then
@@ -49,6 +57,7 @@ mkdir -p "$TMPD/minbin"
 for _c in ls cat date; do
   ln -s "$(command -v "$_c")" "$TMPD/minbin/$_c"
 done
+mkdir -p "$TMPD/clean_modules" "$TMPD/tricky_store"
 ROOTDIAG_FRIDA_PATHS="$TMPD/frida-server $TMPD/frida-agent"
 ROOTDIAG_TCP_FILE="$TMPD/tcp"
 export ROOTDIAG_FRIDA_PATHS ROOTDIAG_TCP_FILE
@@ -63,7 +72,7 @@ fi
 
 echo ""
 echo "== シナリオA: 純正寄り環境（モック clean） =="
-OUT_A=$(MOCK_SCENARIO=clean ROOTDIAG_MOUNTS="$ROOT/tests/mounts_clean.txt" PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+OUT_A=$(MOCK_SCENARIO=clean ROOTDIAG_MOUNTS="$ROOT/tests/mounts_clean.txt" ROOTDIAG_MODULES_DIR="$TMPD/clean_modules" ROOTDIAG_TRICKY_STORE_DIR="$TMPD/no_tricky_store" PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
 RC_A=$?
 expect_rc0 "A: 終了コード 0" "$RC_A"
 expect_contains "A: 検出あり 0件" "$OUT_A" "集計: 検出あり 0件"
@@ -74,6 +83,8 @@ expect_contains "A: veritymode = enforcing" "$OUT_A" "ro.boot.veritymode = enfor
 expect_contains "A: vbmeta.digest が表示される" "$OUT_A" "ro.boot.vbmeta.digest = aaaa1111"
 expect_contains "A: カスタムROMの痕跡なし" "$OUT_A" "カスタムROMの痕跡: 既知のプロパティ・パッケージは見つかりませんでした"
 expect_contains "A: カスタムROM系サマリ【なし】" "$OUT_A" "- カスタムROM系: 【なし】"
+expect_not_contains "A: integrity spoofing note は出ない" "$OUT_A" "note: integrity spoofing module present"
+expect_not_contains "A: Tricky Store ディレクトリ行は出ない" "$OUT_A" "Tricky Store data directory:"
 
 echo ""
 echo "== シナリオB: root化環境（モック rooted） =="
@@ -93,11 +104,17 @@ if [ "$(id -u)" = "0" ]; then
   fi
 fi
 
-OUT_B=$(MOCK_SCENARIO=rooted ROOTDIAG_MOUNTS="$ROOT/tests/mounts_rooted.txt" PATH="$ROOT/tests/mockbin-rooted:$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
+OUT_B=$(MOCK_SCENARIO=rooted ROOTDIAG_MOUNTS="$ROOT/tests/mounts_rooted.txt" ROOTDIAG_MODULES_DIR="$ROOT/tests/mockbin-rooted/modules" ROOTDIAG_TRICKY_STORE_DIR="$TMPD/tricky_store" PATH="$ROOT/tests/mockbin-rooted:$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
 RC_B=$?
 expect_rc0 "B: 終了コード 0" "$RC_B"
 expect_contains "B: su バイナリ検出" "$OUT_B" "[検出あり] su バイナリ:"
 expect_contains "B: Magisk パッケージ検出" "$OUT_B" "Magisk(com.topjohnwu.magisk)"
+expect_contains "B: 大小文字を区別せず Play Integrity Fix を検出" "$OUT_B" "integrity spoofing module(PlayIntegrityFix)"
+expect_contains "B: Tricky Store を検出" "$OUT_B" "integrity spoofing module(tricky_store)"
+expect_contains "B: SafetyNet Fix を検出" "$OUT_B" "integrity spoofing module(safetynet-fix)"
+expect_contains "B: MagiskHide Props Config を検出" "$OUT_B" "integrity spoofing module(magiskhidepropsconf)"
+expect_contains "B: integrity spoofing note" "$OUT_B" "note: integrity spoofing module present — verdicts in later sections may be masked"
+expect_contains "B: Tricky Store ディレクトリを独立表示" "$OUT_B" "Tricky Store data directory: $TMPD/tricky_store"
 expect_contains "B: verifiedbootstate=orange 検出" "$OUT_B" "ro.boot.verifiedbootstate = orange"
 expect_contains "B: veritymode = disabled 検出" "$OUT_B" "ro.boot.veritymode = disabled"
 expect_contains "B: SELinux Permissive 検出" "$OUT_B" "SELinux: Permissive"

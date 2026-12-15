@@ -1,0 +1,6 @@
+id=magiskhidepropsconf
+name=MagiskHide Props Config mock
+version=1
+versionCode=1
+author=rootdiag tests
+description=Mock module fixture
