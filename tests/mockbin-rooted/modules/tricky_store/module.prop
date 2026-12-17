@@ -1,0 +1,6 @@
+id=tricky_store
+name=Tricky Store mock
+version=1
+versionCode=1
+author=rootdiag tests
+description=Mock module fixture

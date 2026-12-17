@@ -578,6 +578,7 @@ done
 # モジュール名としての痕跡（Zygisk / LSPosed 系。読み取り専用の名前照合のみ）
 # テスト用に ROOTDIAG_MODULES_DIR でモジュール置き場を差し替え可能
 MODULES_DIR=${ROOTDIAG_MODULES_DIR:-/data/adb/modules}
+_integrity_spoofing=0
 if [ -d "$MODULES_DIR" ]; then
   for _mod in "$MODULES_DIR"/*; do
     [ -d "$_mod" ] || continue
@@ -587,6 +588,12 @@ if [ -d "$MODULES_DIR" ]; then
     case "$_mod_name" in
       *[zZ][yY][gG][iI][sS][kK]*|*[lL][sS][pP][oO][sS][eE][dD]*|*[rR][iI][rR][uU]*)
         _mgr_found="${_mgr_found} Zygisk/LSPosed系モジュール(${_mod_name})"
+        ;;
+    esac
+    case "$_mod_name" in
+      [pP][lL][aA][yY][iI][nN][tT][eE][gG][rR][iI][tT][yY][fF][iI][xX]|[tT][rR][iI][cC][kK][yY]_[sS][tT][oO][rR][eE]|[sS][aA][fF][eE][tT][yY][nN][eE][tT]-[fF][iI][xX]|[mM][aA][gG][iI][sS][kK][hH][iI][dD][eE][pP][rR][oO][pP][sS][cC][oO][nN][fF])
+        _mgr_found="${_mgr_found} integrity spoofing module(${_mod_name})"
+        _integrity_spoofing=1
         ;;
     esac
   done
@@ -600,6 +607,13 @@ elif [ "$_mgr_denied" = "1" ]; then
   r_unknown "ルート管理系の痕跡: パッケージは見つかりませんでしたが、権限不足で確認できない場所がありました"
 else
   r_clear "ルート管理系の痕跡: 既知のパッケージ・配置場所には見つかりませんでした" "CAT_MGR"
+fi
+if [ "$_integrity_spoofing" = "1" ]; then
+  r_info "note: integrity spoofing module present — verdicts in later sections may be masked"
+fi
+TRICKY_STORE_DIR=${ROOTDIAG_TRICKY_STORE_DIR:-/data/adb/tricky_store}
+if [ -d "$TRICKY_STORE_DIR" ]; then
+  r_info "Tricky Store data directory: ${TRICKY_STORE_DIR}"
 fi
 p ""
 

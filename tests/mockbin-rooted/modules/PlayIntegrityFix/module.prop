@@ -1,0 +1,6 @@
+id=PlayIntegrityFix
+name=Play Integrity Fix mock
+version=1
+versionCode=1
+author=rootdiag tests
+description=Mock module fixture
