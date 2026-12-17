@@ -1,0 +1,3 @@
+#!/bin/sh
+# モック ksud (rooted シナリオで PATH 上に置くダミー)
+exit 0
