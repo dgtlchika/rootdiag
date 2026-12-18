@@ -1369,6 +1369,32 @@ else
       ;;
   esac
 
+  _bton=$("$SETTINGS" get global bluetooth_on 2>/dev/null)
+  case "$_bton" in
+    1)
+      r_hit "Bluetooth (bluetooth_on) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Bluetooth (bluetooth_on) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Bluetooth (bluetooth_on): 値が取得できませんでした"
+      ;;
+  esac
+
+  _wifion=$("$SETTINGS" get global wifi_on 2>/dev/null)
+  case "$_wifion" in
+    1)
+      r_hit "Wi-Fi (wifi_on) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-Fi (wifi_on) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fi (wifi_on): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

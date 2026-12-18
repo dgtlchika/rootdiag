@@ -553,6 +553,13 @@ expect_contains "AL: clean はタイムゾーンの自動設定が有効" "$OUT_
 expect_contains "AL: rooted はタイムゾーンの自動設定が手動" "$OUT_B" "タイムゾーンの自動設定 (auto_time_zone) = 0"
 
 echo ""
+echo "== シナリオAM: Bluetooth／Wi-Fi =="
+expect_contains "AM: clean はBluetoothが無効" "$OUT_A" "Bluetooth (bluetooth_on) = 0"
+expect_contains "AM: rooted はBluetoothが有効" "$OUT_B" "Bluetooth (bluetooth_on) = 1"
+expect_contains "AM: clean はWi-Fiが無効" "$OUT_A" "Wi-Fi (wifi_on) = 0"
+expect_contains "AM: rooted はWi-Fiが有効" "$OUT_B" "Wi-Fi (wifi_on) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
