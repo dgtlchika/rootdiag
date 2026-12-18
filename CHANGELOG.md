@@ -159,6 +159,10 @@
   - USBマスストレージ（`settings get global usb_mass_storage_enabled`）：有効（1）の場合はUSBマスストレージが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14481行目。「USB Mass Storage Enabled」と記載されている）
   - テザリングのDUN APN必須（`settings get global tether_dun_required`）：必須（1）の場合はテザリングにDUN APNが必須の設定として「検出あり」に分類し、不要（0）の場合は「検出なし」（同上、14416行目。「Used to require DUN APN on the device or not」と記載されている）
   - モックテストにシナリオAYを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - Wi-Fiウェイクアップ（`settings get global wifi_wakeup_enabled`）：有効（1）の場合はWi-Fiを自動でオンにするウェイクアップ機能が有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14748行目。「Value to specify if Wi-Fi Wakeup feature is enabled. Type: int (0 for false, 1 for true)」と記載されている。キー自体は非推奨化されているが Global の実在キーとして確認）
+  - 不良Wi-Fiの回避（`settings get global network_avoid_bad_wifi`）：回避する（1）の場合はインターネット接続を失ったWi-Fiから自動で切り替える設定として「検出あり」に分類し、回避しない（0）の場合は「検出なし」（同上、14550行目。「Whether to automatically switch away from wifi networks that lose Internet access」と記載されている。未設定（null）はユーザーへ確認する意味のため「未確認」に分類）
+  - モックテストにシナリオAZを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

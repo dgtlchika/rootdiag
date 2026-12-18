@@ -644,6 +644,13 @@ expect_contains "AY: clean はテザリングのDUN APN必須が無効" "$OUT_A"
 expect_contains "AY: rooted はテザリングのDUN APN必須を検出" "$OUT_B" "テザリングのDUN APN必須 (tether_dun_required) = 1"
 
 echo ""
+echo "== シナリオAZ: Wi-Fiウェイクアップ／不良Wi-Fiの回避 =="
+expect_contains "AZ: clean はWi-Fiウェイクアップが無効" "$OUT_A" "Wi-Fiウェイクアップ (wifi_wakeup_enabled) = 0"
+expect_contains "AZ: rooted はWi-Fiウェイクアップを検出" "$OUT_B" "Wi-Fiウェイクアップ (wifi_wakeup_enabled) = 1"
+expect_contains "AZ: clean は不良Wi-Fiの回避が無効" "$OUT_A" "不良Wi-Fiの回避 (network_avoid_bad_wifi) = 0"
+expect_contains "AZ: rooted は不良Wi-Fiの回避を検出" "$OUT_B" "不良Wi-Fiの回避 (network_avoid_bad_wifi) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

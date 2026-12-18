@@ -80,6 +80,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         adb_disconnect_sessions_on_revoke) echo "1" ;;
         usb_mass_storage_enabled) echo "1" ;;
         tether_dun_required) echo "1" ;;
+        wifi_wakeup_enabled) echo "1" ;;
+        network_avoid_bad_wifi) echo "1" ;;
         debug_view_attributes_application_package) echo "com.example.viewattr" ;;
         show_restart_in_crash_dialog) echo "1" ;;
         disable_window_blurs) echo "1" ;;
@@ -164,6 +166,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         adb_disconnect_sessions_on_revoke) echo "0" ;;
         usb_mass_storage_enabled) echo "0" ;;
         tether_dun_required) echo "0" ;;
+        wifi_wakeup_enabled) echo "0" ;;
+        network_avoid_bad_wifi) echo "0" ;;
         show_restart_in_crash_dialog) echo "0" ;;
         disable_window_blurs) echo "0" ;;
         send_action_app_error) echo "0" ;;

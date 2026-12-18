@@ -1701,6 +1701,32 @@ else
       ;;
   esac
 
+  _wifiwake=$("$SETTINGS" get global wifi_wakeup_enabled 2>/dev/null)
+  case "$_wifiwake" in
+    1)
+      r_hit "Wi-Fiウェイクアップ (wifi_wakeup_enabled) = 1（Wi-Fiを自動でオンにするウェイクアップ機能が有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-Fiウェイクアップ (wifi_wakeup_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fiウェイクアップ (wifi_wakeup_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _badawifi=$("$SETTINGS" get global network_avoid_bad_wifi 2>/dev/null)
+  case "$_badawifi" in
+    1)
+      r_hit "不良Wi-Fiの回避 (network_avoid_bad_wifi) = 1（インターネット接続を失ったWi-Fiから自動で切り替える設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "不良Wi-Fiの回避 (network_avoid_bad_wifi) = 0（不良Wi-Fiを回避しない設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "不良Wi-Fiの回避 (network_avoid_bad_wifi): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
