@@ -504,6 +504,13 @@ expect_contains "AE: clean は通知チャンネル警告が無効" "$OUT_A" "�
 expect_contains "AE: rooted は通知チャンネル警告の有効を検出" "$OUT_B" "通知チャンネル警告の表示 (show_notification_channel_warnings) = 1"
 
 echo ""
+echo "== シナリオAF: 強制ディスプレイサイズ／ディスプレイ拡大縮小の強制 =="
+expect_contains "AF: clean は強制ディスプレイサイズが未設定" "$OUT_A" "強制ディスプレイサイズ (display_size_forced) は設定されていません"
+expect_contains "AF: rooted は強制ディスプレイサイズを検出" "$OUT_B" "強制ディスプレイサイズ (display_size_forced) = 1080,1920"
+expect_contains "AF: clean はディスプレイ拡大縮小の強制が無効" "$OUT_A" "ディスプレイ拡大縮小の強制 (display_scaling_force) = 0"
+expect_contains "AF: rooted はディスプレイ拡大縮小の強制を検出" "$OUT_B" "ディスプレイ拡大縮小の強制 (display_scaling_force) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -1190,6 +1190,29 @@ else
       ;;
   esac
 
+  _dsize=$("$SETTINGS" get global display_size_forced 2>/dev/null)
+  case "$_dsize" in
+    ""|null)
+      r_clear "強制ディスプレイサイズ (display_size_forced) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "強制ディスプレイサイズ (display_size_forced) = ${_dsize}（ディスプレイサイズが実サイズと異なる値に強制設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _dscale=$("$SETTINGS" get global display_scaling_force 2>/dev/null)
+  case "$_dscale" in
+    1)
+      r_hit "ディスプレイ拡大縮小の強制 (display_scaling_force) = 1（有効です。ディスプレイの拡大縮小が無効化されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ディスプレイ拡大縮小の強制 (display_scaling_force) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ディスプレイ拡大縮小の強制 (display_scaling_force): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

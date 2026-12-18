@@ -79,6 +79,10 @@
   - ディスプレイカットアウトのエミュレーション（`settings get global emulate_display_cutout`）：有効（1）の場合はノッチ等の切り欠き表示がエミュレーションされている設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名と説明を確認、17291行目）
   - 通知チャンネル警告の表示（`settings get global show_notification_channel_warnings`）：有効（1）の場合は有効なチャンネルを指定しない通知でトーストが表示される開発者向け設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名と説明を確認、18814行目）
   - モックテストにシナリオAEを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - 強制ディスプレイサイズ（`settings get global display_size_forced`）：値（幅,高さ）が設定されている場合はディスプレイサイズが実サイズと異なる値に強制設定されている状態として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名と説明を確認、13789行目）
+  - ディスプレイ拡大縮小の強制（`settings get global display_scaling_force`）：有効（1）の場合はディスプレイの拡大縮小が無効化されている設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13797行目）
+  - モックテストにシナリオAFを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
