@@ -19,6 +19,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         pointer_location) echo "1" ;;
         enable_gpu_debug_layers) echo "1" ;;
         gpu_debug_app) echo "com.example.gpuapp" ;;
+        debug_view_attributes) echo "1" ;;
+        tether_offload_disabled) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -37,6 +39,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         show_touches) echo "0" ;;
         pointer_location) echo "0" ;;
         enable_gpu_debug_layers) echo "0" ;;
+        debug_view_attributes) echo "0" ;;
+        tether_offload_disabled) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

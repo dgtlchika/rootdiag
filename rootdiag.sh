@@ -1016,6 +1016,32 @@ else
       r_hit "GPUデバッグアプリ (gpu_debug_app) = ${_gpuapp}（GPUデバッグレイヤーを読み込めるアプリが指定されています）" "CAT_DEV"
       ;;
   esac
+
+  _viewattr=$("$SETTINGS" get global debug_view_attributes 2>/dev/null)
+  case "$_viewattr" in
+    1)
+      r_hit "ビュー属性の検査 (debug_view_attributes) = 1（有効です。ビューの属性を検査できる設定になっています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ビュー属性の検査 (debug_view_attributes) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ビュー属性の検査 (debug_view_attributes): 値が取得できませんでした"
+      ;;
+  esac
+
+  _tetheroff=$("$SETTINGS" get global tether_offload_disabled 2>/dev/null)
+  case "$_tetheroff" in
+    1)
+      r_hit "テザリングハードウェアアクセラレーション (tether_offload_disabled) = 1（無効化されています。テザリングのハードウェア支援がオフになっている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "テザリングハードウェアアクセラレーション (tether_offload_disabled) = 0（有効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "テザリングハードウェアアクセラレーション (tether_offload_disabled): 値が取得できませんでした"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）

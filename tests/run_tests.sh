@@ -394,6 +394,13 @@ expect_contains "O: rooted はGPUデバッグレイヤーの有効を検出" "$O
 expect_contains "O: rooted はGPUデバッグアプリの指定を検出" "$OUT_B" "GPUデバッグアプリ (gpu_debug_app) = com.example.gpuapp"
 
 echo ""
+echo "== シナリオP: ビュー属性の検査 / テザリングハードウェアアクセラレーション =="
+expect_contains "P: clean はビュー属性の検査が無効" "$OUT_A" "ビュー属性の検査 (debug_view_attributes) = 0"
+expect_contains "P: clean はテザリングハードウェアアクセラレーションが有効" "$OUT_A" "テザリングハードウェアアクセラレーション (tether_offload_disabled) = 0"
+expect_contains "P: rooted はビュー属性の検査の有効を検出" "$OUT_B" "ビュー属性の検査 (debug_view_attributes) = 1"
+expect_contains "P: rooted はテザリングハードウェアアクセラレーションの無効化を検出" "$OUT_B" "テザリングハードウェアアクセラレーション (tether_offload_disabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

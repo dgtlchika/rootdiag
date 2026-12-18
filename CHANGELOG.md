@@ -33,6 +33,10 @@
   - デバッグアプリ（`settings get global debug_app`）：パッケージ名が設定されている場合はデバッグ対象アプリが指定されている状態として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」
   - モックテストにシナリオMを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
+  - ビュー属性の検査（`settings get global debug_view_attributes`）：有効（1）の場合はビューの属性を検査できる設定として「検出あり」に分類（AOSP の Settings.java で Settings.Global のキー名を確認）
+  - テザリングハードウェアアクセラレーション（`settings get global tether_offload_disabled`）：無効化（1）の場合はテザリングのハードウェア支援がオフになっている設定として「検出あり」に分類し、有効（0）の場合は「検出なし」（同上）
+  - モックテストにシナリオPを追加
+- シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - GPUデバッグレイヤー（`settings get global enable_gpu_debug_layers`）：有効（1）の場合はGPUデバッグレイヤーの読み込みが許可される設定として「検出あり」に分類（AOSP の Settings.java で Settings.Global のキー名を確認）
   - GPUデバッグアプリ（`settings get global gpu_debug_app`）：パッケージ名が設定されている場合はGPUデバッグレイヤーを読み込めるアプリが指定されている状態として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」
   - モックテストにシナリオOを追加
