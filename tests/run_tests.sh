@@ -497,6 +497,13 @@ expect_contains "AD: clean はANRダイアログ表示が無効" "$OUT_A" "バ�
 expect_contains "AD: rooted はANRダイアログ表示の有効を検出" "$OUT_B" "バックグラウンドプロセスのANRダイアログ表示 (anr_show_background) = 1"
 
 echo ""
+echo "== シナリオAE: ディスプレイカットアウト／通知チャンネル警告 =="
+expect_contains "AE: clean はカットアウトエミュレーションが無効" "$OUT_A" "ディスプレイカットアウトのエミュレーション (emulate_display_cutout) = 0"
+expect_contains "AE: rooted はカットアウトエミュレーションの有効を検出" "$OUT_B" "ディスプレイカットアウトのエミュレーション (emulate_display_cutout) = 1"
+expect_contains "AE: clean は通知チャンネル警告が無効" "$OUT_A" "通知チャンネル警告の表示 (show_notification_channel_warnings) = 0"
+expect_contains "AE: rooted は通知チャンネル警告の有効を検出" "$OUT_B" "通知チャンネル警告の表示 (show_notification_channel_warnings) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

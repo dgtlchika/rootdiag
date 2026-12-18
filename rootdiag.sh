@@ -1164,6 +1164,32 @@ else
       ;;
   esac
 
+  _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
+  case "$_cutout" in
+    0)
+      r_clear "ディスプレイカットアウトのエミュレーション (emulate_display_cutout) = 0（無効です）" "CAT_DEV"
+      ;;
+    1)
+      r_hit "ディスプレイカットアウトのエミュレーション (emulate_display_cutout) = 1（有効です。ノッチ等の切り欠き表示がエミュレーションされている設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ディスプレイカットアウトのエミュレーション (emulate_display_cutout): 値が取得できませんでした"
+      ;;
+  esac
+
+  _chanwarn=$("$SETTINGS" get global show_notification_channel_warnings 2>/dev/null)
+  case "$_chanwarn" in
+    1)
+      r_hit "通知チャンネル警告の表示 (show_notification_channel_warnings) = 1（有効です。有効なチャンネルを指定しない通知でトーストが表示される開発者向け設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "通知チャンネル警告の表示 (show_notification_channel_warnings) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通知チャンネル警告の表示 (show_notification_channel_warnings): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
