@@ -354,6 +354,12 @@ expect_contains "I: rooted は無線デバッグ有効を検出" "$OUT_B" "無�
 expect_contains "I: rooted は OEMロック解除の許可を検出" "$OUT_B" "OEMロック解除 (sys.oem_unlock_allowed) = 1"
 expect_contains "I: コマンド不在では OEMロック解除は未確認" "$OUT_C" "OEMロック解除 (sys.oem_unlock_allowed): getprop が使えないため確認できませんでした"
 echo ""
+echo "== シナリオJ: 充電中画面常時オン / ウィンドウアニメーションスケール =="
+expect_contains "J: clean は画面常時オン無効" "$OUT_A" "充電中画面常時オン (stay_on_while_plugged_in) = 0"
+expect_contains "J: clean はアニメーションスケール既定値" "$OUT_A" "ウィンドウアニメーションスケール (window_animation_scale) = 1.0"
+expect_contains "J: rooted は画面常時オン有効を検出" "$OUT_B" "充電中画面常時オン (stay_on_while_plugged_in) = 7"
+expect_contains "J: rooted はアニメーションスケール変更を検出" "$OUT_B" "ウィンドウアニメーションスケール (window_animation_scale) = 0.5"
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

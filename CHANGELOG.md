@@ -16,6 +16,10 @@
   - 無線デバッグ（`settings get global adb_wifi_enabled`）：有効な場合は Wi-Fi 経由で adb 接続できる状態として「検出あり」に分類
   - OEMロック解除の許可状態（`getprop sys.oem_unlock_allowed`）：開発者オプションの「OEM ロック解除」に対応するプロパティで、許可されている場合はブートローダー解除の下準備が有効な状態として「検出あり」に分類。getprop が使えない環境では「未確認」
   - モックテストにシナリオIを追加（clean／rooted／コマンド不在の3分岐）。プロパティ名を壊す mutation で新規テストのみが落ちることも確認済み
+- シェル版のセクション5（開発者向け設定）にさらに2項目を追加
+  - 充電中画面常時オン（`settings get global stay_on_while_plugged_in`）：0 以外の値（ビットマスク）は有効として「検出あり」に分類
+  - ウィンドウアニメーションスケール（`settings get global window_animation_scale`）：既定値（1／1.0）以外は変更ありとして「検出あり」に分類
+  - モックテストにシナリオJを追加。キー名を壊す mutation で新規テストのみが落ちることも確認済み
 
 
 ## [1.2.0] - 2026-12-02

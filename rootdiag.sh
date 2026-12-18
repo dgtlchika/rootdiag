@@ -866,6 +866,32 @@ else
       r_unknown "無線デバッグ (adb_wifi_enabled): 値が取得できませんでした"
       ;;
   esac
+
+  _stay=$("$SETTINGS" get global stay_on_while_plugged_in 2>/dev/null)
+  case "$_stay" in
+    0)
+      r_clear "充電中画面常時オン (stay_on_while_plugged_in) = 0（無効です）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "充電中画面常時オン (stay_on_while_plugged_in): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "充電中画面常時オン (stay_on_while_plugged_in) = ${_stay}（有効です。充電中は画面が消えません）" "CAT_DEV"
+      ;;
+  esac
+
+  _anim=$("$SETTINGS" get global window_animation_scale 2>/dev/null)
+  case "$_anim" in
+    1|1.0)
+      r_clear "ウィンドウアニメーションスケール (window_animation_scale) = ${_anim}（既定値です）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "ウィンドウアニメーションスケール (window_animation_scale): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ウィンドウアニメーションスケール (window_animation_scale) = ${_anim}（既定値から変更されています）" "CAT_DEV"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）
