@@ -574,6 +574,13 @@ expect_contains "AO: clean はヘッドアップ通知が有効" "$OUT_A" "ヘ�
 expect_contains "AO: rooted はヘッドアップ通知の無効化を検出" "$OUT_B" "ヘッドアップ通知 (heads_up_notifications_enabled) = 0"
 
 echo ""
+echo "== シナリオAP: インストール場所の選択／デフォルトのインストール場所 =="
+expect_contains "AP: clean はインストール場所の選択が無効" "$OUT_A" "インストール場所の選択 (set_install_location) = 0"
+expect_contains "AP: rooted はインストール場所の選択を検出" "$OUT_B" "インストール場所の選択 (set_install_location) = 1"
+expect_contains "AP: clean はデフォルトのインストール場所が自動" "$OUT_A" "デフォルトのインストール場所 (default_install_location) = 0"
+expect_contains "AP: rooted はデフォルトのインストール場所の固定を検出" "$OUT_B" "デフォルトのインストール場所 (default_install_location) = 2"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

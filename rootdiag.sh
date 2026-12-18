@@ -1444,6 +1444,32 @@ else
       ;;
   esac
 
+  _setinstall=$("$SETTINGS" get global set_install_location 2>/dev/null)
+  case "$_setinstall" in
+    1)
+      r_hit "インストール場所の選択 (set_install_location) = 1（ユーザーがデフォルトのインストール場所を選べる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "インストール場所の選択 (set_install_location) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "インストール場所の選択 (set_install_location): 値が取得できませんでした"
+      ;;
+  esac
+
+  _definstall=$("$SETTINGS" get global default_install_location 2>/dev/null)
+  case "$_definstall" in
+    0)
+      r_clear "デフォルトのインストール場所 (default_install_location) = 0（自動：システムが判断します）" "CAT_DEV"
+      ;;
+    1|2)
+      r_hit "デフォルトのインストール場所 (default_install_location) = $_definstall（自動以外に固定されている設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "デフォルトのインストール場所 (default_install_location): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

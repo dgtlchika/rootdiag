@@ -66,6 +66,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         http_proxy) echo "192.0.2.10:8080" ;;
         captive_portal_mode) echo "0" ;;
         mobile_data) echo "0" ;;
+        set_install_location) echo "1" ;;
+        default_install_location) echo "2" ;;
         heads_up_notifications_enabled) echo "0" ;;
         low_power) echo "1" ;;
         mobile_data_always_on) echo "1" ;;
@@ -130,6 +132,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_on) echo "0" ;;
         captive_portal_mode) echo "1" ;;
         mobile_data) echo "1" ;;
+        set_install_location) echo "0" ;;
+        default_install_location) echo "0" ;;
         heads_up_notifications_enabled) echo "1" ;;
         low_power) echo "0" ;;
         mobile_data_always_on) echo "0" ;;
