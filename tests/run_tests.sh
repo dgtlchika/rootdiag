@@ -492,6 +492,11 @@ expect_contains "AC: rooted はデスクトップモード強制の有効を検�
 expect_contains "AC: rooted はサイズ変更不可アプリのマルチウィンドウ表示の有効を検出" "$OUT_B" "サイズ変更不可アプリのマルチウィンドウ表示 (enable_non_resizable_multi_window) = 1"
 
 echo ""
+echo "== シナリオAD: バックグラウンドプロセスのANRダイアログ表示 =="
+expect_contains "AD: clean はANRダイアログ表示が無効" "$OUT_A" "バックグラウンドプロセスのANRダイアログ表示 (anr_show_background) = 0"
+expect_contains "AD: rooted はANRダイアログ表示の有効を検出" "$OUT_B" "バックグラウンドプロセスのANRダイアログ表示 (anr_show_background) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

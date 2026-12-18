@@ -1151,6 +1151,19 @@ else
       ;;
   esac
 
+  _anrbg=$("$SETTINGS" get secure anr_show_background 2>/dev/null)
+  case "$_anrbg" in
+    1)
+      r_hit "バックグラウンドプロセスのANRダイアログ表示 (anr_show_background) = 1（有効です。不可視のバックグラウンドプロセスのANRでもダイアログが表示され、ANR／クラッシュダイアログの抑制が無効になる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "バックグラウンドプロセスのANRダイアログ表示 (anr_show_background) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "バックグラウンドプロセスのANRダイアログ表示 (anr_show_background): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

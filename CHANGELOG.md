@@ -72,6 +72,9 @@
   - 外部ディスプレイでのデスクトップモード強制（`settings get global force_desktop_mode_on_external_displays`）：有効（1）の場合は外部ディスプレイでデスクトップモードが強制される設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13687行目）
   - サイズ変更不可アプリのマルチウィンドウ表示（`settings get global enable_non_resizable_multi_window`）：有効（1）の場合はサイズ変更不可のアプリもマルチウィンドウに表示できる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13699行目）
   - モックテストにシナリオACを追加
+- シェル版のセクション5（開発者向け設定）に1項目を追加（初の Settings.Secure 名前空間のチェック）
+  - バックグラウンドプロセスのANRダイアログ表示（`settings get secure anr_show_background`）：有効（1）の場合は不可視のバックグラウンドプロセスのANRでもダイアログが表示され、ANR／クラッシュダイアログの抑制が無効になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Secure のキー名と説明を確認、9958行目）
+  - モックテストにシナリオADを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
