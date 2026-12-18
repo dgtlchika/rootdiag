@@ -59,6 +59,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         zen_mode) echo "1" ;;
         airplane_mode_on) echo "1" ;;
         data_roaming) echo "1" ;;
+        auto_time) echo "0" ;;
+        auto_time_zone) echo "0" ;;
         low_power) echo "1" ;;
         mobile_data_always_on) echo "1" ;;
         wifi_verbose_logging_enabled) echo "1" ;;
@@ -116,6 +118,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         zen_mode) echo "0" ;;
         airplane_mode_on) echo "0" ;;
         data_roaming) echo "0" ;;
+        auto_time) echo "1" ;;
+        auto_time_zone) echo "1" ;;
         low_power) echo "0" ;;
         mobile_data_always_on) echo "0" ;;
         wifi_verbose_logging_enabled) echo "0" ;;

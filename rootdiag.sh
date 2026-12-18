@@ -1343,6 +1343,32 @@ else
       ;;
   esac
 
+  _autotime=$("$SETTINGS" get global auto_time 2>/dev/null)
+  case "$_autotime" in
+    0)
+      r_hit "日時の自動設定 (auto_time) = 0（手動です。日時が自動設定でない状態です）" "CAT_DEV"
+      ;;
+    1)
+      r_clear "日時の自動設定 (auto_time) = 1（自動です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "日時の自動設定 (auto_time): 値が取得できませんでした"
+      ;;
+  esac
+
+  _autotz=$("$SETTINGS" get global auto_time_zone 2>/dev/null)
+  case "$_autotz" in
+    0)
+      r_hit "タイムゾーンの自動設定 (auto_time_zone) = 0（手動です。タイムゾーンが自動設定でない状態です）" "CAT_DEV"
+      ;;
+    1)
+      r_clear "タイムゾーンの自動設定 (auto_time_zone) = 1（自動です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "タイムゾーンの自動設定 (auto_time_zone): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

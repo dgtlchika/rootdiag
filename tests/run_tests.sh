@@ -546,6 +546,13 @@ expect_contains "AK: clean はデータローミングが無効" "$OUT_A" "デ�
 expect_contains "AK: rooted はデータローミングを検出" "$OUT_B" "データローミング (data_roaming) = 1"
 
 echo ""
+echo "== シナリオAL: 日時の自動設定／タイムゾーンの自動設定 =="
+expect_contains "AL: clean は日時の自動設定が有効" "$OUT_A" "日時の自動設定 (auto_time) = 1"
+expect_contains "AL: rooted は日時の自動設定が手動" "$OUT_B" "日時の自動設定 (auto_time) = 0"
+expect_contains "AL: clean はタイムゾーンの自動設定が有効" "$OUT_A" "タイムゾーンの自動設定 (auto_time_zone) = 1"
+expect_contains "AL: rooted はタイムゾーンの自動設定が手動" "$OUT_B" "タイムゾーンの自動設定 (auto_time_zone) = 0"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
