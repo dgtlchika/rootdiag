@@ -658,6 +658,13 @@ expect_contains "BA: clean はキャプティブポータルのHTTPS検証が有
 expect_contains "BA: rooted はキャプティブポータルのHTTPS検証の無効化を検出" "$OUT_B" "キャプティブポータルのHTTPS検証 (captive_portal_use_https) = 0"
 
 echo ""
+echo "== シナリオBB: キャプティブポータルのHTTP検証URL／Wi-Fiスリープポリシー =="
+expect_contains "BB: clean はキャプティブポータルのHTTP検証URLが未設定" "$OUT_A" "キャプティブポータルのHTTP検証URL (captive_portal_http_url) は設定されていません"
+expect_contains "BB: rooted はキャプティブポータルのHTTP検証URLの指定を検出" "$OUT_B" "キャプティブポータルのHTTP検証URL (captive_portal_http_url) = http://connectivitycheck.example.com/generate_204"
+expect_contains "BB: clean はWi-Fiスリープポリシーが標準" "$OUT_A" "Wi-Fiスリープポリシー (wifi_sleep_policy) = 0"
+expect_contains "BB: rooted はWi-Fiスリープポリシーのスリープなしを検出" "$OUT_B" "Wi-Fiスリープポリシー (wifi_sleep_policy) = 2"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -1753,6 +1753,29 @@ else
       ;;
   esac
 
+  _cphttp=$("$SETTINGS" get global captive_portal_http_url 2>/dev/null)
+  case "$_cphttp" in
+    ""|null)
+      r_clear "キャプティブポータルのHTTP検証URL (captive_portal_http_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャプティブポータルのHTTP検証URL (captive_portal_http_url) = ${_cphttp}（標準と異なる検証先URLが指定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _wifisleep=$("$SETTINGS" get global wifi_sleep_policy 2>/dev/null)
+  case "$_wifisleep" in
+    2)
+      r_hit "Wi-Fiスリープポリシー (wifi_sleep_policy) = 2（Wi-Fiをスリープさせない設定です）" "CAT_DEV"
+      ;;
+    0|1)
+      r_clear "Wi-Fiスリープポリシー (wifi_sleep_policy) = ${_wifisleep}（標準のスリープポリシーです）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fiスリープポリシー (wifi_sleep_policy): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

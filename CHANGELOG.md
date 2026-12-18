@@ -167,6 +167,10 @@
   - オープンネットワークの通知（`settings get global wifi_networks_available_notification_on`）：通知する（1）の場合は接続可能なオープンネットワークが見つかった時に通知する設定として「検出あり」に分類し、通知しない（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14641行目。「Whether to notify the user of open networks」と記載されている。キー自体は Android O 以降この設定では制御されない旨の非推奨注記があるが Global の実在キーとして確認）
   - キャプティブポータルのHTTPS検証（`settings get global captive_portal_use_https`）：無効化（0）の場合はネットワーク検証でのHTTPS使用が無効化されている設定として「検出あり」に分類し、有効（1）の場合は「検出なし」（同上、15537行目。「Whether to use HTTPS for network validation. This is enabled by default and the setting needs to be set to 0 to disable it」と記載されているため、通常と逆に 0 を「検出あり」とする）
   - モックテストにシナリオBAを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - キャプティブポータルのHTTP検証URL（`settings get global captive_portal_http_url`）：URLが設定されている場合は標準と異なる検証先URLが指定されている設定として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、15498行目。「The URL used for HTTP captive portal detection upon a new connection. A 204 response code from the server is used for validation」と記載されている）
+  - Wi-Fiスリープポリシー（`settings get global wifi_sleep_policy`）：スリープさせない（2）の場合はWi-Fiをスリープさせない設定として「検出あり」に分類し、標準（0）／充電中のみスリープさせない（1）の場合は「検出なし」（同上、13220行目。「The policy for deciding when Wi-Fi should go to sleep」と記載され、値は WIFI_SLEEP_POLICY_DEFAULT／NEVER_WHILE_PLUGGED／NEVER のいずれか。キー自体は非推奨化されているが Global の実在キーとして確認）
+  - モックテストにシナリオBBを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
