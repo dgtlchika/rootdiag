@@ -155,6 +155,10 @@
   - ADBセッションの失効時切断（`settings get global adb_disconnect_sessions_on_revoke`）：有効（1）の場合はデバッグ承認の取り消し時に既存のADBセッション（USB／Wi-Fi両方）を切断する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13472行目。「Whether existing ADB sessions over both USB and Wifi should be terminated when the user revokes debugging authorizations」と記載されている）
   - ビュー属性の保存を許可されたアプリ（`settings get global debug_view_attributes_application_package`）：パッケージ名が設定されている場合はビューの属性データを保存できるアプリが指定されている設定として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、13487行目。「Which application package is allowed to save View attribute data」と記載されている）
   - モックテストにシナリオAXを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - USBマスストレージ（`settings get global usb_mass_storage_enabled`）：有効（1）の場合はUSBマスストレージが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14481行目。「USB Mass Storage Enabled」と記載されている）
+  - テザリングのDUN APN必須（`settings get global tether_dun_required`）：必須（1）の場合はテザリングにDUN APNが必須の設定として「検出あり」に分類し、不要（0）の場合は「検出なし」（同上、14416行目。「Used to require DUN APN on the device or not」と記載されている）
+  - モックテストにシナリオAYを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

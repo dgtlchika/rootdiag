@@ -637,6 +637,13 @@ expect_contains "AX: clean はビュー属性の保存を許可されたアプ�
 expect_contains "AX: rooted はビュー属性の保存を許可されたアプリを検出" "$OUT_B" "ビュー属性の保存を許可されたアプリ (debug_view_attributes_application_package) = com.example.viewattr"
 
 echo ""
+echo "== シナリオAY: USBマスストレージ／テザリングのDUN APN必須 =="
+expect_contains "AY: clean はUSBマスストレージが無効" "$OUT_A" "USBマスストレージ (usb_mass_storage_enabled) = 0"
+expect_contains "AY: rooted はUSBマスストレージを検出" "$OUT_B" "USBマスストレージ (usb_mass_storage_enabled) = 1"
+expect_contains "AY: clean はテザリングのDUN APN必須が無効" "$OUT_A" "テザリングのDUN APN必須 (tether_dun_required) = 0"
+expect_contains "AY: rooted はテザリングのDUN APN必須を検出" "$OUT_B" "テザリングのDUN APN必須 (tether_dun_required) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

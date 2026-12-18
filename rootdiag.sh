@@ -1675,6 +1675,32 @@ else
       ;;
   esac
 
+  _usbmass=$("$SETTINGS" get global usb_mass_storage_enabled 2>/dev/null)
+  case "$_usbmass" in
+    1)
+      r_hit "USBマスストレージ (usb_mass_storage_enabled) = 1（USBマスストレージが有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "USBマスストレージ (usb_mass_storage_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "USBマスストレージ (usb_mass_storage_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _dunreq=$("$SETTINGS" get global tether_dun_required 2>/dev/null)
+  case "$_dunreq" in
+    1)
+      r_hit "テザリングのDUN APN必須 (tether_dun_required) = 1（テザリングにDUN APNが必須の設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "テザリングのDUN APN必須 (tether_dun_required) = 0（DUN APNは必須ではありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "テザリングのDUN APN必須 (tether_dun_required): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
