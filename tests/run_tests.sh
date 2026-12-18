@@ -595,6 +595,13 @@ expect_contains "AR: clean は初回クラッシュダイアログが無効" "$O
 expect_contains "AR: rooted は初回クラッシュダイアログを検出" "$OUT_B" "初回クラッシュダイアログ (show_first_crash_dialog) = 1"
 
 echo ""
+echo "== シナリオAS: ウィンドウブラーの無効化／アプリエラーの報告送信 =="
+expect_contains "AS: clean はウィンドウブラーの無効化が無効" "$OUT_A" "ウィンドウブラーの無効化 (disable_window_blurs) = 0"
+expect_contains "AS: rooted はウィンドウブラーの無効化を検出" "$OUT_B" "ウィンドウブラーの無効化 (disable_window_blurs) = 1"
+expect_contains "AS: clean はアプリエラーの報告送信が無効" "$OUT_A" "アプリエラーの報告送信 (send_action_app_error) = 0"
+expect_contains "AS: rooted はアプリエラーの報告送信を検出" "$OUT_B" "アプリエラーの報告送信 (send_action_app_error) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

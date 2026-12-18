@@ -1522,6 +1522,32 @@ else
       ;;
   esac
 
+  _winblur=$("$SETTINGS" get global disable_window_blurs 2>/dev/null)
+  case "$_winblur" in
+    1)
+      r_hit "ウィンドウブラーの無効化 (disable_window_blurs) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ウィンドウブラーの無効化 (disable_window_blurs) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ウィンドウブラーの無効化 (disable_window_blurs): 値が取得できませんでした"
+      ;;
+  esac
+
+  _apperr=$("$SETTINGS" get global send_action_app_error 2>/dev/null)
+  case "$_apperr" in
+    1)
+      r_hit "アプリエラーの報告送信 (send_action_app_error) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アプリエラーの報告送信 (send_action_app_error) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アプリエラーの報告送信 (send_action_app_error): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

@@ -131,6 +131,10 @@
   - ARTデバッグ可能アプリの検証（`settings get global art_verifier_verify_debuggable`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、16132行目。0=無効／1=有効と記載されている）
   - 初回クラッシュダイアログ（`settings get global show_first_crash_dialog`）：有効（1）の場合はフォアグラウンドプロセスのクラッシュ時にダイアログを表示する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、19085行目。0以外の値でダイアログを表示する旨が記載されている）
   - モックテストにシナリオARを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - ウィンドウブラーの無効化（`settings get global disable_window_blurs`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、16506行目。boolean（1 or 0）と記載されている）
+  - アプリエラーの報告送信（`settings get global send_action_app_error`）：有効（1）の場合はクラッシュ／ANR時に ACTION_APP_ERROR を送る設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、15232行目。int（0 = disallow, 1 = allow）と記載されている）
+  - モックテストにシナリオASを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
