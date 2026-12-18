@@ -32,6 +32,10 @@
   - アクティビティを保持しない（`settings get global always_finish_activities`）：0 以外の場合はアクティビティが不要になると直ちに終了する設定として「検出あり」に分類（Android公式 Settings.Global ドキュメントでキー名と意味を確認）
   - デバッグアプリ（`settings get global debug_app`）：パッケージ名が設定されている場合はデバッグ対象アプリが指定されている状態として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」
   - モックテストにシナリオMを追加
+- シェル版のセクション5（開発者向け設定）にさらに2項目を追加
+  - タップを表示（`settings get global show_touches`）：有効（1）の場合は画面タップ位置が視覚的に表示される設定として「検出あり」に分類（AOSP の Settings.java で Settings.Global のキー名を確認）
+  - ポインタの位置（`settings get global pointer_location`）：有効（1）の場合はタッチ座標のオーバーレイが表示される設定として「検出あり」に分類
+  - モックテストにシナリオNを追加
 
 
 ## [1.2.0] - 2026-12-02

@@ -380,6 +380,13 @@ expect_contains "M: rooted はアクティビティ保持しないの有効を�
 expect_contains "M: rooted はデバッグアプリの指定を検出" "$OUT_B" "デバッグアプリ (debug_app) = com.example.debugapp"
 
 echo ""
+echo "== シナリオN: タップを表示 / ポインタの位置 =="
+expect_contains "N: clean はタップを表示が無効" "$OUT_A" "タップを表示 (show_touches) = 0"
+expect_contains "N: clean はポインタの位置が無効" "$OUT_A" "ポインタの位置 (pointer_location) = 0"
+expect_contains "N: rooted はタップを表示の有効を検出" "$OUT_B" "タップを表示 (show_touches) = 1"
+expect_contains "N: rooted はポインタの位置の有効を検出" "$OUT_B" "ポインタの位置 (pointer_location) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

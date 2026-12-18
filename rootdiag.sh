@@ -967,6 +967,32 @@ else
       r_hit "デバッグアプリ (debug_app) = ${_debugapp}（デバッグ対象アプリが指定されています）" "CAT_DEV"
       ;;
   esac
+
+  _showtouch=$("$SETTINGS" get global show_touches 2>/dev/null)
+  case "$_showtouch" in
+    1)
+      r_hit "タップを表示 (show_touches) = 1（有効です。画面タップ位置が視覚的に表示される設定になっています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "タップを表示 (show_touches) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "タップを表示 (show_touches): 値が取得できませんでした"
+      ;;
+  esac
+
+  _ptrloc=$("$SETTINGS" get global pointer_location 2>/dev/null)
+  case "$_ptrloc" in
+    1)
+      r_hit "ポインタの位置 (pointer_location) = 1（有効です。タッチ座標のオーバーレイが表示される設定になっています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ポインタの位置 (pointer_location) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ポインタの位置 (pointer_location): 値が取得できませんでした"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）
