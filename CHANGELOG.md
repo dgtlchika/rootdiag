@@ -24,6 +24,10 @@
   - 画面遷移アニメーションスケール（`settings get global transition_animation_scale`）：既定値（1／1.0）以外は変更ありとして「検出あり」に分類
   - アニメーター再生時間スケール（`settings get global animator_duration_scale`）：同上
   - モックテストにシナリオKを追加
+- シェル版のセクション5（開発者向け設定）にさらに2項目を追加
+  - USB経由のインストール確認（`settings get global verifier_verify_adb_installs`）：無効（0）の場合は USB 経由でインストールされるアプリの検証がオフになっている状態として「検出あり」に分類
+  - デバッガ待機（`settings get global wait_for_debugger`）：有効（1）の場合はデバッグ対象アプリがデバッガの接続を待つ設定として「検出あり」に分類
+  - モックテストにシナリオLを追加
 
 
 ## [1.2.0] - 2026-12-02

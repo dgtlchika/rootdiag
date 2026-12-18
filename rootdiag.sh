@@ -918,6 +918,32 @@ else
       r_hit "アニメーター再生時間スケール (animator_duration_scale) = ${_animdur}（既定値から変更されています）" "CAT_DEV"
       ;;
   esac
+
+  _verifyadb=$("$SETTINGS" get global verifier_verify_adb_installs 2>/dev/null)
+  case "$_verifyadb" in
+    1)
+      r_clear "USB経由のインストール確認 (verifier_verify_adb_installs) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_hit "USB経由のインストール確認 (verifier_verify_adb_installs) = 0（無効です。USB経由でインストールされるアプリの検証がオフになっています）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "USB経由のインストール確認 (verifier_verify_adb_installs): 値が取得できませんでした"
+      ;;
+  esac
+
+  _waitdbg=$("$SETTINGS" get global wait_for_debugger 2>/dev/null)
+  case "$_waitdbg" in
+    1)
+      r_hit "デバッガ待機 (wait_for_debugger) = 1（有効です。デバッグ対象アプリがデバッガの接続を待つ設定になっています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "デバッガ待機 (wait_for_debugger) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "デバッガ待機 (wait_for_debugger): 値が取得できませんでした"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）

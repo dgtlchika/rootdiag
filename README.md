@@ -41,7 +41,7 @@ sh rootdiag.sh --diff old.json new.json
 | 2 | ルート管理アプリ・関連ツール | Magisk / KernelSU / APatch 系などの既知パッケージ、関連コマンド、/data/adb 配下などの痕跡、モジュール名からの Zygisk / LSPosed 系の検出（名前照合のみ） |
 | 3 | 主要プロパティ | ro.boot.verifiedbootstate、ro.boot.vbmeta.device_state、ro.boot.flash.locked、ro.debuggable、ro.build.tags、ro.build.type、ro.secure、ro.build.fingerprint（情報表示）、ro.build.version.security_patch（情報表示） |
 | 4 | SELinux | getenforce の結果（Enforcing / Permissive） |
-| 5 | 開発者向け設定 | USBデバッグ（adb_enabled）、開発者オプション、無線デバッグ（adb_wifi_enabled）、OEMロック解除の許可状態（sys.oem_unlock_allowed）、充電中画面常時オン（stay_on_while_plugged_in）、ウィンドウアニメーションスケール（window_animation_scale）、画面遷移アニメーションスケール（transition_animation_scale）、アニメーター再生時間スケール（animator_duration_scale）の有効・無効・変更状態 |
+| 5 | 開発者向け設定 | USBデバッグ（adb_enabled）、開発者オプション、無線デバッグ（adb_wifi_enabled）、OEMロック解除の許可状態（sys.oem_unlock_allowed）、充電中画面常時オン（stay_on_while_plugged_in）、ウィンドウアニメーションスケール（window_animation_scale）、画面遷移アニメーションスケール（transition_animation_scale）、アニメーター再生時間スケール（animator_duration_scale）、USB経由のインストール確認（verifier_verify_adb_installs）、デバッガ待機（wait_for_debugger）の有効・無効・変更状態 |
 | 6 | busybox / システム改変 | busybox の有無（情報表示）、/system の rw マウントや overlay マウントの有無 |
 | 7 | Play Integrity / SafetyNet | 端末側では確定できないため、常に「未確認（サーバー側判定）」と表示します |
 | 8 | Google サービスと DRM | Google Play 開発者サービス等の有無（情報表示。本物GMSかmicroGかは区別できません）。Widevine レベル (L1/L3) はシェルからは判定できないため「未確認」と明示します |
