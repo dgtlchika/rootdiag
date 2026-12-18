@@ -602,6 +602,13 @@ expect_contains "AS: clean はアプリエラーの報告送信が無効" "$OUT_
 expect_contains "AS: rooted はアプリエラーの報告送信を検出" "$OUT_B" "アプリエラーの報告送信 (send_action_app_error) = 1"
 
 echo ""
+echo "== シナリオAT: エラーダイアログの非表示／バック操作のプレビューアニメーション =="
+expect_contains "AT: clean はエラーダイアログの非表示が無効" "$OUT_A" "エラーダイアログの非表示 (hide_error_dialogs) = 0"
+expect_contains "AT: rooted はエラーダイアログの非表示を検出" "$OUT_B" "エラーダイアログの非表示 (hide_error_dialogs) = 1"
+expect_contains "AT: clean はバック操作のプレビューアニメーションが無効" "$OUT_A" "バック操作のプレビューアニメーション (enable_back_animation) = 0"
+expect_contains "AT: rooted はバック操作のプレビューアニメーションを検出" "$OUT_B" "バック操作のプレビューアニメーション (enable_back_animation) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

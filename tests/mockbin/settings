@@ -70,6 +70,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_connected_mac_randomization_enabled) echo "1" ;;
         art_verifier_verify_debuggable) echo "1" ;;
         show_first_crash_dialog) echo "1" ;;
+        hide_error_dialogs) echo "1" ;;
+        enable_back_animation) echo "1" ;;
         disable_window_blurs) echo "1" ;;
         send_action_app_error) echo "1" ;;
         set_install_location) echo "1" ;;
@@ -142,6 +144,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_connected_mac_randomization_enabled) echo "0" ;;
         art_verifier_verify_debuggable) echo "0" ;;
         show_first_crash_dialog) echo "0" ;;
+        hide_error_dialogs) echo "0" ;;
+        enable_back_animation) echo "0" ;;
         disable_window_blurs) echo "0" ;;
         send_action_app_error) echo "0" ;;
         set_install_location) echo "0" ;;

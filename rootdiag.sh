@@ -1548,6 +1548,32 @@ else
       ;;
   esac
 
+  _hideerr=$("$SETTINGS" get global hide_error_dialogs 2>/dev/null)
+  case "$_hideerr" in
+    1)
+      r_hit "エラーダイアログの非表示 (hide_error_dialogs) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "エラーダイアログの非表示 (hide_error_dialogs) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "エラーダイアログの非表示 (hide_error_dialogs): 値が取得できませんでした"
+      ;;
+  esac
+
+  _backanim=$("$SETTINGS" get global enable_back_animation 2>/dev/null)
+  case "$_backanim" in
+    1)
+      r_hit "バック操作のプレビューアニメーション (enable_back_animation) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "バック操作のプレビューアニメーション (enable_back_animation) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "バック操作のプレビューアニメーション (enable_back_animation): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

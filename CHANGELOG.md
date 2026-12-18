@@ -135,6 +135,10 @@
   - ウィンドウブラーの無効化（`settings get global disable_window_blurs`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、16506行目。boolean（1 or 0）と記載されている）
   - アプリエラーの報告送信（`settings get global send_action_app_error`）：有効（1）の場合はクラッシュ／ANR時に ACTION_APP_ERROR を送る設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、15232行目。int（0 = disallow, 1 = allow）と記載されている）
   - モックテストにシナリオASを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - エラーダイアログの非表示（`settings get global hide_error_dialogs`）：有効（1）の場合はクラッシュ／ANRダイアログを表示しない設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、16990行目。0以外の値で全てのシステムエラーダイアログを隠す旨が記載されている）
+  - バック操作のプレビューアニメーション（`settings get global enable_back_animation`）：有効（1）の場合はバックジェスチャー／バックボタンでプレビューアニメーションを再生する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、17379行目）
+  - モックテストにシナリオATを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
