@@ -511,6 +511,13 @@ expect_contains "AF: clean はディスプレイ拡大縮小の強制が無効" 
 expect_contains "AF: rooted はディスプレイ拡大縮小の強制を検出" "$OUT_B" "ディスプレイ拡大縮小の強制 (display_scaling_force) = 1"
 
 echo ""
+echo "== シナリオAG: Wi-Fiスキャン／BLEスキャンを常に許可 =="
+expect_contains "AG: clean はWi-Fiスキャンを常に許可が無効" "$OUT_A" "Wi-Fiスキャンを常に許可 (wifi_scan_always_enabled) = 0"
+expect_contains "AG: rooted はWi-Fiスキャンを常に許可を検出" "$OUT_B" "Wi-Fiスキャンを常に許可 (wifi_scan_always_enabled) = 1"
+expect_contains "AG: clean はBLEスキャンを常に許可が無効" "$OUT_A" "BLEスキャンを常に許可 (ble_scan_always_enabled) = 0"
+expect_contains "AG: rooted はBLEスキャンを常に許可を検出" "$OUT_B" "BLEスキャンを常に許可 (ble_scan_always_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

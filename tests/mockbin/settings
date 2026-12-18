@@ -50,6 +50,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         show_notification_channel_warnings) echo "1" ;;
         display_size_forced) echo "1080,1920" ;;
         display_scaling_force) echo "1" ;;
+        wifi_scan_always_enabled) echo "1" ;;
+        ble_scan_always_enabled) echo "1" ;;
         mobile_data_always_on) echo "1" ;;
         wifi_verbose_logging_enabled) echo "1" ;;
         force_allow_on_external) echo "1" ;;
@@ -97,6 +99,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         emulate_display_cutout) echo "0" ;;
         show_notification_channel_warnings) echo "0" ;;
         display_scaling_force) echo "0" ;;
+        wifi_scan_always_enabled) echo "0" ;;
+        ble_scan_always_enabled) echo "0" ;;
         mobile_data_always_on) echo "0" ;;
         wifi_verbose_logging_enabled) echo "0" ;;
         force_allow_on_external) echo "0" ;;

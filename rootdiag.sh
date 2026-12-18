@@ -1213,6 +1213,32 @@ else
       ;;
   esac
 
+  _wifiscan=$("$SETTINGS" get global wifi_scan_always_enabled 2>/dev/null)
+  case "$_wifiscan" in
+    1)
+      r_hit "Wi-Fiスキャンを常に許可 (wifi_scan_always_enabled) = 1（有効です。Wi-Fiオフ時でもスキャンが可能な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-Fiスキャンを常に許可 (wifi_scan_always_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fiスキャンを常に許可 (wifi_scan_always_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _blescan=$("$SETTINGS" get global ble_scan_always_enabled 2>/dev/null)
+  case "$_blescan" in
+    1)
+      r_hit "BLEスキャンを常に許可 (ble_scan_always_enabled) = 1（有効です。Bluetoothオフ時でもBLEスキャンが可能な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "BLEスキャンを常に許可 (ble_scan_always_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "BLEスキャンを常に許可 (ble_scan_always_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
