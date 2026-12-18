@@ -1776,6 +1776,29 @@ else
       ;;
   esac
 
+  _cphttps=$("$SETTINGS" get global captive_portal_https_url 2>/dev/null)
+  case "$_cphttps" in
+    ""|null)
+      r_clear "キャプティブポータルのHTTPS検証URL (captive_portal_https_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャプティブポータルのHTTPS検証URL (captive_portal_https_url) = ${_cphttps}（標準と異なる検証先URLが指定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _netrec=$("$SETTINGS" get global network_recommendations_enabled 2>/dev/null)
+  case "$_netrec" in
+    1)
+      r_hit "ネットワークの推奨 (network_recommendations_enabled) = 1（ネットワークの推奨が有効な設定です）" "CAT_DEV"
+      ;;
+    0|-1)
+      r_clear "ネットワークの推奨 (network_recommendations_enabled) = ${_netrec}（ネットワークの推奨が無効な設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ネットワークの推奨 (network_recommendations_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

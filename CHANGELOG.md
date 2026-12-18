@@ -171,6 +171,10 @@
   - キャプティブポータルのHTTP検証URL（`settings get global captive_portal_http_url`）：URLが設定されている場合は標準と異なる検証先URLが指定されている設定として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、15498行目。「The URL used for HTTP captive portal detection upon a new connection. A 204 response code from the server is used for validation」と記載されている）
   - Wi-Fiスリープポリシー（`settings get global wifi_sleep_policy`）：スリープさせない（2）の場合はWi-Fiをスリープさせない設定として「検出あり」に分類し、標準（0）／充電中のみスリープさせない（1）の場合は「検出なし」（同上、13220行目。「The policy for deciding when Wi-Fi should go to sleep」と記載され、値は WIFI_SLEEP_POLICY_DEFAULT／NEVER_WHILE_PLUGGED／NEVER のいずれか。キー自体は非推奨化されているが Global の実在キーとして確認）
   - モックテストにシナリオBBを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - キャプティブポータルのHTTPS検証URL（`settings get global captive_portal_https_url`）：URLが設定されている場合は標準と異なる検証先URLが指定されている設定として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、15489行目。「The URL used for HTTPS captive portal detection upon a new connection. A 204 response code from the server is used for validation」と記載されている）
+  - ネットワークの推奨（`settings get global network_recommendations_enabled`）：有効（1）の場合はネットワークの推奨が有効な設定として「検出あり」に分類し、無効（0）／強制無効（-1）の場合は「検出なし」（同上、14807行目。有効値は1、無効は0、強制無効は-1と記載され、キーは非推奨化されているが Global の実在キーとして確認）
+  - モックテストにシナリオBCを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
