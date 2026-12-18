@@ -1727,6 +1727,32 @@ else
       ;;
   esac
 
+  _wifinotif=$("$SETTINGS" get global wifi_networks_available_notification_on 2>/dev/null)
+  case "$_wifinotif" in
+    1)
+      r_hit "オープンネットワークの通知 (wifi_networks_available_notification_on) = 1（接続可能なオープンネットワークが見つかった時に通知する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "オープンネットワークの通知 (wifi_networks_available_notification_on) = 0（通知しません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "オープンネットワークの通知 (wifi_networks_available_notification_on): 値が取得できませんでした"
+      ;;
+  esac
+
+  _cphttps=$("$SETTINGS" get global captive_portal_use_https 2>/dev/null)
+  case "$_cphttps" in
+    0)
+      r_hit "キャプティブポータルのHTTPS検証 (captive_portal_use_https) = 0（ネットワーク検証でのHTTPS使用が無効化されている設定です）" "CAT_DEV"
+      ;;
+    1)
+      r_clear "キャプティブポータルのHTTPS検証 (captive_portal_use_https) = 1（HTTPSでネットワーク検証を行う設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "キャプティブポータルのHTTPS検証 (captive_portal_use_https): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

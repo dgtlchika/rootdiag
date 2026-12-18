@@ -651,6 +651,13 @@ expect_contains "AZ: clean は不良Wi-Fiの回避が無効" "$OUT_A" "不良Wi-
 expect_contains "AZ: rooted は不良Wi-Fiの回避を検出" "$OUT_B" "不良Wi-Fiの回避 (network_avoid_bad_wifi) = 1"
 
 echo ""
+echo "== シナリオBA: オープンネットワークの通知／キャプティブポータルのHTTPS検証 =="
+expect_contains "BA: clean はオープンネットワークの通知が無効" "$OUT_A" "オープンネットワークの通知 (wifi_networks_available_notification_on) = 0"
+expect_contains "BA: rooted はオープンネットワークの通知を検出" "$OUT_B" "オープンネットワークの通知 (wifi_networks_available_notification_on) = 1"
+expect_contains "BA: clean はキャプティブポータルのHTTPS検証が有効" "$OUT_A" "キャプティブポータルのHTTPS検証 (captive_portal_use_https) = 1"
+expect_contains "BA: rooted はキャプティブポータルのHTTPS検証の無効化を検出" "$OUT_B" "キャプティブポータルのHTTPS検証 (captive_portal_use_https) = 0"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

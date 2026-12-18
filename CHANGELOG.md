@@ -163,6 +163,10 @@
   - Wi-Fiウェイクアップ（`settings get global wifi_wakeup_enabled`）：有効（1）の場合はWi-Fiを自動でオンにするウェイクアップ機能が有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14748行目。「Value to specify if Wi-Fi Wakeup feature is enabled. Type: int (0 for false, 1 for true)」と記載されている。キー自体は非推奨化されているが Global の実在キーとして確認）
   - 不良Wi-Fiの回避（`settings get global network_avoid_bad_wifi`）：回避する（1）の場合はインターネット接続を失ったWi-Fiから自動で切り替える設定として「検出あり」に分類し、回避しない（0）の場合は「検出なし」（同上、14550行目。「Whether to automatically switch away from wifi networks that lose Internet access」と記載されている。未設定（null）はユーザーへ確認する意味のため「未確認」に分類）
   - モックテストにシナリオAZを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - オープンネットワークの通知（`settings get global wifi_networks_available_notification_on`）：通知する（1）の場合は接続可能なオープンネットワークが見つかった時に通知する設定として「検出あり」に分類し、通知しない（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14641行目。「Whether to notify the user of open networks」と記載されている。キー自体は Android O 以降この設定では制御されない旨の非推奨注記があるが Global の実在キーとして確認）
+  - キャプティブポータルのHTTPS検証（`settings get global captive_portal_use_https`）：無効化（0）の場合はネットワーク検証でのHTTPS使用が無効化されている設定として「検出あり」に分類し、有効（1）の場合は「検出なし」（同上、15537行目。「Whether to use HTTPS for network validation. This is enabled by default and the setting needs to be set to 0 to disable it」と記載されているため、通常と逆に 0 を「検出あり」とする）
+  - モックテストにシナリオBAを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
