@@ -560,6 +560,13 @@ expect_contains "AM: clean はWi-Fiが無効" "$OUT_A" "Wi-Fi (wifi_on) = 0"
 expect_contains "AM: rooted はWi-Fiが有効" "$OUT_B" "Wi-Fi (wifi_on) = 1"
 
 echo ""
+echo "== シナリオAN: グローバルHTTPプロキシ／キャプティブポータル検出 =="
+expect_contains "AN: clean はプロキシ未設定" "$OUT_A" "グローバルHTTPプロキシ (http_proxy) は設定されていません"
+expect_contains "AN: rooted はプロキシを検出" "$OUT_B" "グローバルHTTPプロキシ (http_proxy) = 192.0.2.10:8080"
+expect_contains "AN: clean はキャプティブポータル検出が標準" "$OUT_A" "キャプティブポータル検出 (captive_portal_mode) = 1"
+expect_contains "AN: rooted はキャプティブポータル検出の変更を検出" "$OUT_B" "キャプティブポータル検出 (captive_portal_mode) = 0"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

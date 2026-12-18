@@ -1395,6 +1395,29 @@ else
       ;;
   esac
 
+  _httpproxy=$("$SETTINGS" get global http_proxy 2>/dev/null)
+  case "$_httpproxy" in
+    ""|null)
+      r_clear "グローバルHTTPプロキシ (http_proxy) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバルHTTPプロキシ (http_proxy) = ${_httpproxy}（全通信がプロキシ経由になる設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _cpmode=$("$SETTINGS" get global captive_portal_mode 2>/dev/null)
+  case "$_cpmode" in
+    1)
+      r_clear "キャプティブポータル検出 (captive_portal_mode) = 1（標準の検出です）" "CAT_DEV"
+      ;;
+    0|2)
+      r_hit "キャプティブポータル検出 (captive_portal_mode) = ${_cpmode}（標準と異なる検出設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "キャプティブポータル検出 (captive_portal_mode): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
