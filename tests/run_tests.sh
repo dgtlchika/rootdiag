@@ -478,6 +478,13 @@ expect_contains "AA: rooted は本番許可リストの指定を検出" "$OUT_B"
 expect_contains "AA: rooted はSPHALライブラリの指定を検出" "$OUT_B" "更新可能ドライバーのSPHALライブラリ (updatable_driver_sphal_libraries) = libexample.so"
 
 echo ""
+echo "== シナリオAB: ANGLE EGL機能リスト / バージョン別本番拒否リスト =="
+expect_contains "AB: clean はANGLE EGL機能リスト未設定" "$OUT_A" "ANGLE EGL機能リスト (angle_egl_features) は設定されていません"
+expect_contains "AB: clean はバージョン別本番拒否リスト未設定" "$OUT_A" "更新可能ドライバーのバージョン別本番拒否リスト (updatable_driver_production_denylists) は設定されていません"
+expect_contains "AB: rooted はANGLE EGL機能リストの指定を検出" "$OUT_B" "ANGLE EGL機能リスト (angle_egl_features) = feature1:feature2"
+expect_contains "AB: rooted はバージョン別本番拒否リストの指定を検出" "$OUT_B" "更新可能ドライバーのバージョン別本番拒否リスト (updatable_driver_production_denylists) = com.example.denyapp"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

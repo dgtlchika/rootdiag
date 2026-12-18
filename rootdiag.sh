@@ -1089,6 +1089,16 @@ else
       ;;
   esac
 
+  _angleegl=$("$SETTINGS" get global angle_egl_features 2>/dev/null)
+  case "$_angleegl" in
+    ""|null)
+      r_clear "ANGLE EGL機能リスト (angle_egl_features) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ANGLE EGL機能リスト (angle_egl_features) = ${_angleegl}（ANGLEのEGL機能リストが指定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _forceresize=$("$SETTINGS" get global force_resizable_activities 2>/dev/null)
   case "$_forceresize" in
     1)
@@ -1267,6 +1277,16 @@ else
       ;;
     *)
       r_hit "更新可能ドライバーの本番拒否リスト (updatable_driver_production_denylist) = ${_updtdeny}（更新可能ドライバーの本番ビルドの使用が禁止されたアプリが指定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _updtdenys=$("$SETTINGS" get global updatable_driver_production_denylists 2>/dev/null)
+  case "$_updtdenys" in
+    ""|null)
+      r_clear "更新可能ドライバーのバージョン別本番拒否リスト (updatable_driver_production_denylists) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "更新可能ドライバーのバージョン別本番拒否リスト (updatable_driver_production_denylists) = ${_updtdenys}（更新可能ドライバーのバージョン別の本番拒否リストが指定されています）" "CAT_DEV"
       ;;
   esac
 
