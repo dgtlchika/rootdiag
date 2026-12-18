@@ -892,6 +892,32 @@ else
       r_hit "ウィンドウアニメーションスケール (window_animation_scale) = ${_anim}（既定値から変更されています）" "CAT_DEV"
       ;;
   esac
+
+  _trans=$("$SETTINGS" get global transition_animation_scale 2>/dev/null)
+  case "$_trans" in
+    1|1.0)
+      r_clear "画面遷移アニメーションスケール (transition_animation_scale) = ${_trans}（既定値です）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "画面遷移アニメーションスケール (transition_animation_scale): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "画面遷移アニメーションスケール (transition_animation_scale) = ${_trans}（既定値から変更されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _animdur=$("$SETTINGS" get global animator_duration_scale 2>/dev/null)
+  case "$_animdur" in
+    1|1.0)
+      r_clear "アニメーター再生時間スケール (animator_duration_scale) = ${_animdur}（既定値です）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "アニメーター再生時間スケール (animator_duration_scale): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "アニメーター再生時間スケール (animator_duration_scale) = ${_animdur}（既定値から変更されています）" "CAT_DEV"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）

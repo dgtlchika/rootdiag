@@ -9,6 +9,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         adb_wifi_enabled) echo "1" ;;
         stay_on_while_plugged_in) echo "7" ;;
         window_animation_scale) echo "0.5" ;;
+        transition_animation_scale) echo "0.5" ;;
+        animator_duration_scale) echo "0.5" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -19,6 +21,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         adb_wifi_enabled) echo "0" ;;
         stay_on_while_plugged_in) echo "0" ;;
         window_animation_scale) echo "1.0" ;;
+        transition_animation_scale) echo "1.0" ;;
+        animator_duration_scale) echo "1.0" ;;
         *) echo "null" ;;
       esac
       ;;

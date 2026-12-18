@@ -20,6 +20,10 @@
   - 充電中画面常時オン（`settings get global stay_on_while_plugged_in`）：0 以外の値（ビットマスク）は有効として「検出あり」に分類
   - ウィンドウアニメーションスケール（`settings get global window_animation_scale`）：既定値（1／1.0）以外は変更ありとして「検出あり」に分類
   - モックテストにシナリオJを追加。キー名を壊す mutation で新規テストのみが落ちることも確認済み
+- シェル版のセクション5（開発者向け設定）にアニメーションスケールの残り2項目を追加し、開発者オプションの3スケールを揃えた
+  - 画面遷移アニメーションスケール（`settings get global transition_animation_scale`）：既定値（1／1.0）以外は変更ありとして「検出あり」に分類
+  - アニメーター再生時間スケール（`settings get global animator_duration_scale`）：同上
+  - モックテストにシナリオKを追加
 
 
 ## [1.2.0] - 2026-12-02

@@ -360,6 +360,12 @@ expect_contains "J: clean はアニメーションスケール既定値" "$OUT_A
 expect_contains "J: rooted は画面常時オン有効を検出" "$OUT_B" "充電中画面常時オン (stay_on_while_plugged_in) = 7"
 expect_contains "J: rooted はアニメーションスケール変更を検出" "$OUT_B" "ウィンドウアニメーションスケール (window_animation_scale) = 0.5"
 echo ""
+echo "== シナリオK: 画面遷移 / アニメーター再生時間スケール =="
+expect_contains "K: clean は画面遷移スケール既定値" "$OUT_A" "画面遷移アニメーションスケール (transition_animation_scale) = 1.0"
+expect_contains "K: clean はアニメーター再生時間スケール既定値" "$OUT_A" "アニメーター再生時間スケール (animator_duration_scale) = 1.0"
+expect_contains "K: rooted は画面遷移スケール変更を検出" "$OUT_B" "画面遷移アニメーションスケール (transition_animation_scale) = 0.5"
+expect_contains "K: rooted はアニメーター再生時間スケール変更を検出" "$OUT_B" "アニメーター再生時間スケール (animator_duration_scale) = 0.5"
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
