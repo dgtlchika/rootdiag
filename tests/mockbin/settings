@@ -27,6 +27,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         show_angle_in_use_dialog_box) echo "1" ;;
         force_resizable_activities) echo "1" ;;
         enable_freeform_support) echo "1" ;;
+        mobile_data_always_on) echo "1" ;;
+        wifi_verbose_logging_enabled) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -51,6 +53,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         show_angle_in_use_dialog_box) echo "0" ;;
         force_resizable_activities) echo "0" ;;
         enable_freeform_support) echo "0" ;;
+        mobile_data_always_on) echo "0" ;;
+        wifi_verbose_logging_enabled) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

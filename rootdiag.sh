@@ -1114,6 +1114,32 @@ else
       r_unknown "フリーフォームウィンドウサポート (enable_freeform_support): 値が取得できませんでした"
       ;;
   esac
+
+  _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
+  case "$_mobdata" in
+    1)
+      r_hit "モバイルデータを常にオン (mobile_data_always_on) = 1（有効です。Wi-Fi接続中もモバイルデータをアクティブに保つ設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "モバイルデータを常にオン (mobile_data_always_on) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "モバイルデータを常にオン (mobile_data_always_on): 値が取得できませんでした"
+      ;;
+  esac
+
+  _wifiverbose=$("$SETTINGS" get global wifi_verbose_logging_enabled 2>/dev/null)
+  case "$_wifiverbose" in
+    1)
+      r_hit "Wi-Fiの詳細ログ (wifi_verbose_logging_enabled) = 1（有効です。Wi-Fiの詳細なログ記録が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-Fiの詳細ログ (wifi_verbose_logging_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fiの詳細ログ (wifi_verbose_logging_enabled): 値が取得できませんでした"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）

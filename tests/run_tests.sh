@@ -422,6 +422,13 @@ expect_contains "S: rooted はアクティビティのサイズ変更を強制�
 expect_contains "S: rooted はフリーフォームウィンドウサポートの有効を検出" "$OUT_B" "フリーフォームウィンドウサポート (enable_freeform_support) = 1"
 
 echo ""
+echo "== シナリオT: モバイルデータを常にオン / Wi-Fiの詳細ログ =="
+expect_contains "T: clean はモバイルデータを常にオンが無効" "$OUT_A" "モバイルデータを常にオン (mobile_data_always_on) = 0"
+expect_contains "T: clean はWi-Fiの詳細ログが無効" "$OUT_A" "Wi-Fiの詳細ログ (wifi_verbose_logging_enabled) = 0"
+expect_contains "T: rooted はモバイルデータを常にオンの有効を検出" "$OUT_B" "モバイルデータを常にオン (mobile_data_always_on) = 1"
+expect_contains "T: rooted はWi-Fiの詳細ログの有効を検出" "$OUT_B" "Wi-Fiの詳細ログ (wifi_verbose_logging_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
