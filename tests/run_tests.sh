@@ -581,6 +581,13 @@ expect_contains "AP: clean はデフォルトのインストール場所が自�
 expect_contains "AP: rooted はデフォルトのインストール場所の固定を検出" "$OUT_B" "デフォルトのインストール場所 (default_install_location) = 2"
 
 echo ""
+echo "== シナリオAQ: Wi-Fiディスプレイ認証モード／Wi-Fi接続時のMACランダム化 =="
+expect_contains "AQ: clean はWi-Fiディスプレイ認証モードが無効" "$OUT_A" "Wi-Fiディスプレイ認証モード (wifi_display_certification_on) = 0"
+expect_contains "AQ: rooted はWi-Fiディスプレイ認証モードを検出" "$OUT_B" "Wi-Fiディスプレイ認証モード (wifi_display_certification_on) = 1"
+expect_contains "AQ: clean はWi-Fi接続時のMACランダム化が無効" "$OUT_A" "Wi-Fi接続時のMACランダム化 (wifi_connected_mac_randomization_enabled) = 0"
+expect_contains "AQ: rooted はWi-Fi接続時のMACランダム化を検出" "$OUT_B" "Wi-Fi接続時のMACランダム化 (wifi_connected_mac_randomization_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

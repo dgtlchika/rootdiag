@@ -1470,6 +1470,32 @@ else
       ;;
   esac
 
+  _wfdcert=$("$SETTINGS" get global wifi_display_certification_on 2>/dev/null)
+  case "$_wfdcert" in
+    1)
+      r_hit "Wi-Fiディスプレイ認証モード (wifi_display_certification_on) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-Fiディスプレイ認証モード (wifi_display_certification_on) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fiディスプレイ認証モード (wifi_display_certification_on): 値が取得できませんでした"
+      ;;
+  esac
+
+  _wifimacrand=$("$SETTINGS" get global wifi_connected_mac_randomization_enabled 2>/dev/null)
+  case "$_wifimacrand" in
+    1)
+      r_hit "Wi-Fi接続時のMACランダム化 (wifi_connected_mac_randomization_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-Fi接続時のMACランダム化 (wifi_connected_mac_randomization_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fi接続時のMACランダム化 (wifi_connected_mac_randomization_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
