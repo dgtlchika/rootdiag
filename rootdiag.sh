@@ -1042,6 +1042,26 @@ else
       r_unknown "テザリングハードウェアアクセラレーション (tether_offload_disabled): 値が取得できませんでした"
       ;;
   esac
+
+  _overlaydisp=$("$SETTINGS" get global overlay_display_devices 2>/dev/null)
+  case "$_overlaydisp" in
+    ""|null)
+      r_clear "セカンダリディスプレイのシミュレーション (overlay_display_devices) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "セカンダリディスプレイのシミュレーション (overlay_display_devices) = ${_overlaydisp}（仮想ディスプレイの表示仕様が指定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _anglepkg=$("$SETTINGS" get global angle_debug_package 2>/dev/null)
+  case "$_anglepkg" in
+    ""|null)
+      r_clear "ANGLEデバッグパッケージ (angle_debug_package) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ANGLEデバッグパッケージ (angle_debug_package) = ${_anglepkg}（ANGLEデバッグ用のパッケージが指定されています）" "CAT_DEV"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）

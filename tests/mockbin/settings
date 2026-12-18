@@ -21,6 +21,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         gpu_debug_app) echo "com.example.gpuapp" ;;
         debug_view_attributes) echo "1" ;;
         tether_offload_disabled) echo "1" ;;
+        overlay_display_devices) echo "1280x720/320" ;;
+        angle_debug_package) echo "com.example.angle" ;;
         *) echo "null" ;;
       esac
       ;;

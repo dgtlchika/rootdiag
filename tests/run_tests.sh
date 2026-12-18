@@ -401,6 +401,13 @@ expect_contains "P: rooted はビュー属性の検査の有効を検出" "$OUT_
 expect_contains "P: rooted はテザリングハードウェアアクセラレーションの無効化を検出" "$OUT_B" "テザリングハードウェアアクセラレーション (tether_offload_disabled) = 1"
 
 echo ""
+echo "== シナリオQ: セカンダリディスプレイのシミュレーション / ANGLEデバッグパッケージ =="
+expect_contains "Q: clean はセカンダリディスプレイのシミュレーション未設定" "$OUT_A" "セカンダリディスプレイのシミュレーション (overlay_display_devices) は設定されていません"
+expect_contains "Q: clean はANGLEデバッグパッケージ未設定" "$OUT_A" "ANGLEデバッグパッケージ (angle_debug_package) は設定されていません"
+expect_contains "Q: rooted はセカンダリディスプレイのシミュレーション指定を検出" "$OUT_B" "セカンダリディスプレイのシミュレーション (overlay_display_devices) = 1280x720/320"
+expect_contains "Q: rooted はANGLEデバッグパッケージの指定を検出" "$OUT_B" "ANGLEデバッグパッケージ (angle_debug_package) = com.example.angle"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
