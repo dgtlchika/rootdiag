@@ -436,6 +436,13 @@ expect_contains "U: rooted は外部ストレージへの書き込みを強制�
 expect_contains "U: rooted はGPUデバッグレイヤーアプリの指定を検出" "$OUT_B" "GPUデバッグレイヤーアプリ (gpu_debug_layer_app) = com.example.gpulayer"
 
 echo ""
+echo "== シナリオV: 電源メニューのバグレポート / GPUデバッグレイヤー =="
+expect_contains "V: clean は電源メニューのバグレポートが無効" "$OUT_A" "電源メニューのバグレポート (bugreport_in_power_menu) = 0"
+expect_contains "V: clean はGPUデバッグレイヤー未設定" "$OUT_A" "GPUデバッグレイヤー (gpu_debug_layers) は設定されていません"
+expect_contains "V: rooted は電源メニューのバグレポートの有効を検出" "$OUT_B" "電源メニューのバグレポート (bugreport_in_power_menu) = 1"
+expect_contains "V: rooted はGPUデバッグレイヤーの指定を検出" "$OUT_B" "GPUデバッグレイヤー (gpu_debug_layers) = com.example.layer"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -1163,6 +1163,29 @@ else
       r_hit "GPUデバッグレイヤーアプリ (gpu_debug_layer_app) = ${_gpulayerapp}（GPUデバッグレイヤーの探索対象アプリが指定されています）" "CAT_DEV"
       ;;
   esac
+
+  _bugreport=$("$SETTINGS" get global bugreport_in_power_menu 2>/dev/null)
+  case "$_bugreport" in
+    1)
+      r_hit "電源メニューのバグレポート (bugreport_in_power_menu) = 1（有効です。電源メニューにバグレポート取得が追加されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "電源メニューのバグレポート (bugreport_in_power_menu) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "電源メニューのバグレポート (bugreport_in_power_menu): 値が取得できませんでした"
+      ;;
+  esac
+
+  _gpulayers=$("$SETTINGS" get global gpu_debug_layers 2>/dev/null)
+  case "$_gpulayers" in
+    ""|null)
+      r_clear "GPUデバッグレイヤー (gpu_debug_layers) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "GPUデバッグレイヤー (gpu_debug_layers) = ${_gpulayers}（読み込むGPUデバッグレイヤーが指定されています）" "CAT_DEV"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）

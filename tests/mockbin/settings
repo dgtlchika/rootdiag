@@ -31,6 +31,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_verbose_logging_enabled) echo "1" ;;
         force_allow_on_external) echo "1" ;;
         gpu_debug_layer_app) echo "com.example.gpulayer" ;;
+        bugreport_in_power_menu) echo "1" ;;
+        gpu_debug_layers) echo "com.example.layer" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -58,6 +60,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         mobile_data_always_on) echo "0" ;;
         wifi_verbose_logging_enabled) echo "0" ;;
         force_allow_on_external) echo "0" ;;
+        bugreport_in_power_menu) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;
