@@ -1265,6 +1265,32 @@ else
       ;;
   esac
 
+  _shadow=$("$SETTINGS" get global render_shadows_in_compositor 2>/dev/null)
+  case "$_shadow" in
+    1)
+      r_hit "ウィンドウ影のコンポジター描画 (render_shadows_in_compositor) = 1（有効です。ウィンドウの影をシステムコンポジターが描画する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ウィンドウ影のコンポジター描画 (render_shadows_in_compositor) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ウィンドウ影のコンポジター描画 (render_shadows_in_compositor): 値が取得できませんでした"
+      ;;
+  esac
+
+  _rtl=$("$SETTINGS" get global debug.force_rtl 2>/dev/null)
+  case "$_rtl" in
+    1)
+      r_hit "RTLレイアウトの強制 (debug.force_rtl) = 1（有効です。レイアウト方向が右から左へ強制される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "RTLレイアウトの強制 (debug.force_rtl) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "RTLレイアウトの強制 (debug.force_rtl): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

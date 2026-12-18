@@ -525,6 +525,13 @@ expect_contains "AH: clean はWi-Fiディスプレイが無効" "$OUT_A" "Wi-Fi�
 expect_contains "AH: rooted はWi-Fiディスプレイを検出" "$OUT_B" "Wi-Fiディスプレイ (wifi_display_on) = 1"
 
 echo ""
+echo "== シナリオAI: ウィンドウ影のコンポジター描画／RTLレイアウトの強制 =="
+expect_contains "AI: clean はウィンドウ影のコンポジター描画が無効" "$OUT_A" "ウィンドウ影のコンポジター描画 (render_shadows_in_compositor) = 0"
+expect_contains "AI: rooted はウィンドウ影のコンポジター描画を検出" "$OUT_B" "ウィンドウ影のコンポジター描画 (render_shadows_in_compositor) = 1"
+expect_contains "AI: clean はRTLレイアウトの強制が無効" "$OUT_A" "RTLレイアウトの強制 (debug.force_rtl) = 0"
+expect_contains "AI: rooted はRTLレイアウトの強制を検出" "$OUT_B" "RTLレイアウトの強制 (debug.force_rtl) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

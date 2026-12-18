@@ -54,6 +54,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         ble_scan_always_enabled) echo "1" ;;
         theater_mode_on) echo "1" ;;
         wifi_display_on) echo "1" ;;
+        render_shadows_in_compositor) echo "1" ;;
+        debug.force_rtl) echo "1" ;;
         mobile_data_always_on) echo "1" ;;
         wifi_verbose_logging_enabled) echo "1" ;;
         force_allow_on_external) echo "1" ;;
@@ -105,6 +107,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         ble_scan_always_enabled) echo "0" ;;
         theater_mode_on) echo "0" ;;
         wifi_display_on) echo "0" ;;
+        render_shadows_in_compositor) echo "0" ;;
+        debug.force_rtl) echo "0" ;;
         mobile_data_always_on) echo "0" ;;
         wifi_verbose_logging_enabled) echo "0" ;;
         force_allow_on_external) echo "0" ;;
