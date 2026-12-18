@@ -679,6 +679,13 @@ expect_contains "BD: clean はWi-FiのDHCPリトライ上限が未取得" "$OUT_
 expect_contains "BD: rooted はWi-FiのDHCPリトライ上限の明示設定を検出" "$OUT_B" "Wi-FiのDHCPリトライ上限 (wifi_max_dhcp_retry_count) = 9"
 
 echo ""
+echo "== シナリオBE: Wi-Fiの国コード／Wi-Fiの周波数帯 =="
+expect_contains "BE: clean はWi-Fiの国コードが未設定" "$OUT_A" "Wi-Fiの国コード (wifi_country_code) は設定されていません"
+expect_contains "BE: rooted はWi-Fiの国コードの指定を検出" "$OUT_B" "Wi-Fiの国コード (wifi_country_code) = JP"
+expect_contains "BE: clean はWi-Fiの周波数帯が未取得" "$OUT_A" "Wi-Fiの周波数帯 (wifi_frequency_band): 値が取得できませんでした"
+expect_contains "BE: rooted はWi-Fiの周波数帯の明示設定を検出" "$OUT_B" "Wi-Fiの周波数帯 (wifi_frequency_band) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

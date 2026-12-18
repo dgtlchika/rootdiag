@@ -1819,6 +1819,26 @@ else
       ;;
   esac
 
+  _wificc=$("$SETTINGS" get global wifi_country_code 2>/dev/null)
+  case "$_wificc" in
+    ""|null)
+      r_clear "Wi-Fiの国コード (wifi_country_code) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiの国コード (wifi_country_code) = ${_wificc}（802.11の国コードが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _wifiband=$("$SETTINGS" get global wifi_frequency_band 2>/dev/null)
+  case "$_wifiband" in
+    ""|null)
+      r_unknown "Wi-Fiの周波数帯 (wifi_frequency_band): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "Wi-Fiの周波数帯 (wifi_frequency_band) = ${_wifiband}（Wi-Fiの動作周波数帯が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

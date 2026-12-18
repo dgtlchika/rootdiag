@@ -96,6 +96,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         captive_portal_https_url) echo "https://connectivitycheck.example.com/generate_204" ;;
         captive_portal_fallback_url) echo "http://fallback.example.com/generate_204" ;;
         wifi_max_dhcp_retry_count) echo "9" ;;
+        wifi_country_code) echo "JP" ;;
+        wifi_frequency_band) echo "1" ;;
         network_recommendations_enabled) echo "1" ;;
         wifi_sleep_policy) echo "2" ;;
         mobile_data_always_on) echo "1" ;;
