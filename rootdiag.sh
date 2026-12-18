@@ -1229,6 +1229,26 @@ else
       r_hit "グラフィックスドライバー選択対象アプリ (angle_gl_driver_selection_pkgs) = ${_angleselpkgs}（グラフィックスドライバーの選択が指定されたアプリがあります）" "CAT_DEV"
       ;;
   esac
+
+  _updtoptout=$("$SETTINGS" get global updatable_driver_production_opt_out_apps 2>/dev/null)
+  case "$_updtoptout" in
+    ""|null)
+      r_clear "更新可能ドライバーの本番オプトアウトアプリ (updatable_driver_production_opt_out_apps) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "更新可能ドライバーの本番オプトアウトアプリ (updatable_driver_production_opt_out_apps) = ${_updtoptout}（更新可能ドライバーの本番ビルドをオプトアウトしたアプリが指定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _angleselvals=$("$SETTINGS" get global angle_gl_driver_selection_values 2>/dev/null)
+  case "$_angleselvals" in
+    ""|null)
+      r_clear "グラフィックスドライバー選択値 (angle_gl_driver_selection_values) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グラフィックスドライバー選択値 (angle_gl_driver_selection_values) = ${_angleselvals}（グラフィックスドライバーの選択値が指定されています）" "CAT_DEV"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）

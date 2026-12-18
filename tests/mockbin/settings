@@ -37,6 +37,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         updatable_driver_all_apps) echo "1" ;;
         updatable_driver_production_opt_in_apps) echo "com.example.prodapp" ;;
         angle_gl_driver_selection_pkgs) echo "com.example.prodapp" ;;
+        updatable_driver_production_opt_out_apps) echo "com.example.prodapp" ;;
+        angle_gl_driver_selection_values) echo "angle" ;;
         *) echo "null" ;;
       esac
       ;;

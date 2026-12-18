@@ -457,6 +457,13 @@ expect_contains "X: rooted は本番オプトインアプリの指定を検出" 
 expect_contains "X: rooted はドライバー選択対象アプリの指定を検出" "$OUT_B" "グラフィックスドライバー選択対象アプリ (angle_gl_driver_selection_pkgs) = com.example.prodapp"
 
 echo ""
+echo "== シナリオY: 更新可能ドライバーの本番オプトアウトアプリ / グラフィックスドライバー選択値 =="
+expect_contains "Y: clean は本番オプトアウトアプリ未設定" "$OUT_A" "更新可能ドライバーの本番オプトアウトアプリ (updatable_driver_production_opt_out_apps) は設定されていません"
+expect_contains "Y: clean はドライバー選択値未設定" "$OUT_A" "グラフィックスドライバー選択値 (angle_gl_driver_selection_values) は設定されていません"
+expect_contains "Y: rooted は本番オプトアウトアプリの指定を検出" "$OUT_B" "更新可能ドライバーの本番オプトアウトアプリ (updatable_driver_production_opt_out_apps) = com.example.prodapp"
+expect_contains "Y: rooted はドライバー選択値の指定を検出" "$OUT_B" "グラフィックスドライバー選択値 (angle_gl_driver_selection_values) = angle"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
