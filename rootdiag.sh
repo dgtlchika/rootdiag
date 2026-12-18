@@ -1799,6 +1799,26 @@ else
       ;;
   esac
 
+  _cpfb=$("$SETTINGS" get global captive_portal_fallback_url 2>/dev/null)
+  case "$_cpfb" in
+    ""|null)
+      r_clear "キャプティブポータルのフォールバックURL (captive_portal_fallback_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャプティブポータルのフォールバックURL (captive_portal_fallback_url) = ${_cpfb}（標準と異なるフォールバック検証先URLが指定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _dhcpretry=$("$SETTINGS" get global wifi_max_dhcp_retry_count 2>/dev/null)
+  case "$_dhcpretry" in
+    ""|null)
+      r_unknown "Wi-FiのDHCPリトライ上限 (wifi_max_dhcp_retry_count): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "Wi-FiのDHCPリトライ上限 (wifi_max_dhcp_retry_count) = ${_dhcpretry}（DHCPリトライ上限が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

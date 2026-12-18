@@ -175,6 +175,10 @@
   - キャプティブポータルのHTTPS検証URL（`settings get global captive_portal_https_url`）：URLが設定されている場合は標準と異なる検証先URLが指定されている設定として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、15489行目。「The URL used for HTTPS captive portal detection upon a new connection. A 204 response code from the server is used for validation」と記載されている）
   - ネットワークの推奨（`settings get global network_recommendations_enabled`）：有効（1）の場合はネットワークの推奨が有効な設定として「検出あり」に分類し、無効（0）／強制無効（-1）の場合は「検出なし」（同上、14807行目。有効値は1、無効は0、強制無効は-1と記載され、キーは非推奨化されているが Global の実在キーとして確認）
   - モックテストにシナリオBCを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - キャプティブポータルのフォールバックURL（`settings get global captive_portal_fallback_url`）：URLが設定されている場合は標準と異なるフォールバック検証先URLが指定されている設定として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、15507行目。「The URL used for fallback HTTP captive portal detection」と記載されている）
+  - Wi-FiのDHCPリトライ上限（`settings get global wifi_max_dhcp_retry_count`）：値が明示的に設定されている場合は「検出あり」に分類し、取得できない（空／null）場合は「未確認」（同上、15036行目。IPアドレス取得に失敗したアクセスポイントへの再接続試行回数の上限と記載されている）
+  - モックテストにシナリオBDを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

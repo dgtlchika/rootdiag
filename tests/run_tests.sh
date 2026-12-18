@@ -672,6 +672,13 @@ expect_contains "BC: clean はネットワークの推奨が無効" "$OUT_A" "�
 expect_contains "BC: rooted はネットワークの推奨の有効を検出" "$OUT_B" "ネットワークの推奨 (network_recommendations_enabled) = 1"
 
 echo ""
+echo "== シナリオBD: キャプティブポータルのフォールバックURL／Wi-FiのDHCPリトライ上限 =="
+expect_contains "BD: clean はキャプティブポータルのフォールバックURLが未設定" "$OUT_A" "キャプティブポータルのフォールバックURL (captive_portal_fallback_url) は設定されていません"
+expect_contains "BD: rooted はキャプティブポータルのフォールバックURLの指定を検出" "$OUT_B" "キャプティブポータルのフォールバックURL (captive_portal_fallback_url) = http://fallback.example.com/generate_204"
+expect_contains "BD: clean はWi-FiのDHCPリトライ上限が未取得" "$OUT_A" "Wi-FiのDHCPリトライ上限 (wifi_max_dhcp_retry_count): 値が取得できませんでした"
+expect_contains "BD: rooted はWi-FiのDHCPリトライ上限の明示設定を検出" "$OUT_B" "Wi-FiのDHCPリトライ上限 (wifi_max_dhcp_retry_count) = 9"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
