@@ -28,6 +28,10 @@
   - USB経由のインストール確認（`settings get global verifier_verify_adb_installs`）：無効（0）の場合は USB 経由でインストールされるアプリの検証がオフになっている状態として「検出あり」に分類
   - デバッガ待機（`settings get global wait_for_debugger`）：有効（1）の場合はデバッグ対象アプリがデバッガの接続を待つ設定として「検出あり」に分類
   - モックテストにシナリオLを追加
+- シェル版のセクション5（開発者向け設定）にさらに2項目を追加
+  - アクティビティを保持しない（`settings get global always_finish_activities`）：0 以外の場合はアクティビティが不要になると直ちに終了する設定として「検出あり」に分類（Android公式 Settings.Global ドキュメントでキー名と意味を確認）
+  - デバッグアプリ（`settings get global debug_app`）：パッケージ名が設定されている場合はデバッグ対象アプリが指定されている状態として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」
+  - モックテストにシナリオMを追加
 
 
 ## [1.2.0] - 2026-12-02

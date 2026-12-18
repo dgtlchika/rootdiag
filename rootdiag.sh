@@ -944,6 +944,29 @@ else
       r_unknown "デバッガ待機 (wait_for_debugger): 値が取得できませんでした"
       ;;
   esac
+
+  _finishact=$("$SETTINGS" get global always_finish_activities 2>/dev/null)
+  case "$_finishact" in
+    0)
+      r_clear "アクティビティを保持しない (always_finish_activities) = 0（無効です）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "アクティビティを保持しない (always_finish_activities): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "アクティビティを保持しない (always_finish_activities) = ${_finishact}（有効です。アクティビティが不要になると直ちに終了する設定になっています）" "CAT_DEV"
+      ;;
+  esac
+
+  _debugapp=$("$SETTINGS" get global debug_app 2>/dev/null)
+  case "$_debugapp" in
+    ""|null)
+      r_clear "デバッグアプリ (debug_app) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "デバッグアプリ (debug_app) = ${_debugapp}（デバッグ対象アプリが指定されています）" "CAT_DEV"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）

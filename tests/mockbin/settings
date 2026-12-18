@@ -13,6 +13,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         animator_duration_scale) echo "0.5" ;;
         verifier_verify_adb_installs) echo "0" ;;
         wait_for_debugger) echo "1" ;;
+        always_finish_activities) echo "1" ;;
+        debug_app) echo "com.example.debugapp" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -27,6 +29,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         animator_duration_scale) echo "1.0" ;;
         verifier_verify_adb_installs) echo "1" ;;
         wait_for_debugger) echo "0" ;;
+        always_finish_activities) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

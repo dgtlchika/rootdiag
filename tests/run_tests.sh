@@ -373,6 +373,13 @@ expect_contains "L: rooted はインストール確認の無効を検出" "$OUT_
 expect_contains "L: rooted はデバッガ待機の有効を検出" "$OUT_B" "デバッガ待機 (wait_for_debugger) = 1"
 
 echo ""
+echo "== シナリオM: アクティビティを保持しない / デバッグアプリ =="
+expect_contains "M: clean はアクティビティ保持しないが無効" "$OUT_A" "アクティビティを保持しない (always_finish_activities) = 0"
+expect_contains "M: clean はデバッグアプリ未設定" "$OUT_A" "デバッグアプリ (debug_app) は設定されていません"
+expect_contains "M: rooted はアクティビティ保持しないの有効を検出" "$OUT_B" "アクティビティを保持しない (always_finish_activities) = 1"
+expect_contains "M: rooted はデバッグアプリの指定を検出" "$OUT_B" "デバッグアプリ (debug_app) = com.example.debugapp"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
