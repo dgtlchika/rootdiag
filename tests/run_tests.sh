@@ -567,6 +567,13 @@ expect_contains "AN: clean はキャプティブポータル検出が標準" "$O
 expect_contains "AN: rooted はキャプティブポータル検出の変更を検出" "$OUT_B" "キャプティブポータル検出 (captive_portal_mode) = 0"
 
 echo ""
+echo "== シナリオAO: モバイルデータ／ヘッドアップ通知 =="
+expect_contains "AO: clean はモバイルデータ許可" "$OUT_A" "モバイルデータ (mobile_data) = 1"
+expect_contains "AO: rooted はモバイルデータ無効化を検出" "$OUT_B" "モバイルデータ (mobile_data) = 0"
+expect_contains "AO: clean はヘッドアップ通知が有効" "$OUT_A" "ヘッドアップ通知 (heads_up_notifications_enabled) = 1"
+expect_contains "AO: rooted はヘッドアップ通知の無効化を検出" "$OUT_B" "ヘッドアップ通知 (heads_up_notifications_enabled) = 0"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

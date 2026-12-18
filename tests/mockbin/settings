@@ -65,6 +65,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_on) echo "1" ;;
         http_proxy) echo "192.0.2.10:8080" ;;
         captive_portal_mode) echo "0" ;;
+        mobile_data) echo "0" ;;
+        heads_up_notifications_enabled) echo "0" ;;
         low_power) echo "1" ;;
         mobile_data_always_on) echo "1" ;;
         wifi_verbose_logging_enabled) echo "1" ;;
@@ -127,6 +129,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         bluetooth_on) echo "0" ;;
         wifi_on) echo "0" ;;
         captive_portal_mode) echo "1" ;;
+        mobile_data) echo "1" ;;
+        heads_up_notifications_enabled) echo "1" ;;
         low_power) echo "0" ;;
         mobile_data_always_on) echo "0" ;;
         wifi_verbose_logging_enabled) echo "0" ;;

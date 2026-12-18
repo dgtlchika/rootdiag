@@ -1418,6 +1418,32 @@ else
       ;;
   esac
 
+  _mobiledata=$("$SETTINGS" get global mobile_data 2>/dev/null)
+  case "$_mobiledata" in
+    1)
+      r_clear "モバイルデータ (mobile_data) = 1（許可されています）" "CAT_DEV"
+      ;;
+    0)
+      r_hit "モバイルデータ (mobile_data) = 0（ユーザーにより無効化されている設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "モバイルデータ (mobile_data): 値が取得できませんでした"
+      ;;
+  esac
+
+  _headsup=$("$SETTINGS" get global heads_up_notifications_enabled 2>/dev/null)
+  case "$_headsup" in
+    1)
+      r_clear "ヘッドアップ通知 (heads_up_notifications_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_hit "ヘッドアップ通知 (heads_up_notifications_enabled) = 0（無効化されている設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ヘッドアップ通知 (heads_up_notifications_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
