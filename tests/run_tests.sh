@@ -464,6 +464,13 @@ expect_contains "Y: rooted は本番オプトアウトアプリの指定を検�
 expect_contains "Y: rooted はドライバー選択値の指定を検出" "$OUT_B" "グラフィックスドライバー選択値 (angle_gl_driver_selection_values) = angle"
 
 echo ""
+echo "== シナリオZ: 更新可能ドライバーのプレリリースオプトインアプリ / 本番拒否リスト =="
+expect_contains "Z: clean はプレリリースオプトインアプリ未設定" "$OUT_A" "更新可能ドライバーのプレリリースオプトインアプリ (updatable_driver_prerelease_opt_in_apps) は設定されていません"
+expect_contains "Z: clean は本番拒否リスト未設定" "$OUT_A" "更新可能ドライバーの本番拒否リスト (updatable_driver_production_denylist) は設定されていません"
+expect_contains "Z: rooted はプレリリースオプトインアプリの指定を検出" "$OUT_B" "更新可能ドライバーのプレリリースオプトインアプリ (updatable_driver_prerelease_opt_in_apps) = com.example.preapp"
+expect_contains "Z: rooted は本番拒否リストの指定を検出" "$OUT_B" "更新可能ドライバーの本番拒否リスト (updatable_driver_production_denylist) = com.example.denyapp"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

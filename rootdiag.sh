@@ -1249,6 +1249,26 @@ else
       r_hit "グラフィックスドライバー選択値 (angle_gl_driver_selection_values) = ${_angleselvals}（グラフィックスドライバーの選択値が指定されています）" "CAT_DEV"
       ;;
   esac
+
+  _updtprein=$("$SETTINGS" get global updatable_driver_prerelease_opt_in_apps 2>/dev/null)
+  case "$_updtprein" in
+    ""|null)
+      r_clear "更新可能ドライバーのプレリリースオプトインアプリ (updatable_driver_prerelease_opt_in_apps) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "更新可能ドライバーのプレリリースオプトインアプリ (updatable_driver_prerelease_opt_in_apps) = ${_updtprein}（更新可能ドライバーのプレリリースビルドへオプトインしたアプリが指定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _updtdeny=$("$SETTINGS" get global updatable_driver_production_denylist 2>/dev/null)
+  case "$_updtdeny" in
+    ""|null)
+      r_clear "更新可能ドライバーの本番拒否リスト (updatable_driver_production_denylist) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "更新可能ドライバーの本番拒否リスト (updatable_driver_production_denylist) = ${_updtdeny}（更新可能ドライバーの本番ビルドの使用が禁止されたアプリが指定されています）" "CAT_DEV"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）
