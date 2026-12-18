@@ -408,6 +408,13 @@ expect_contains "Q: rooted はセカンダリディスプレイのシミュレ�
 expect_contains "Q: rooted はANGLEデバッグパッケージの指定を検出" "$OUT_B" "ANGLEデバッグパッケージ (angle_debug_package) = com.example.angle"
 
 echo ""
+echo "== シナリオR: ANGLEを全アプリに使用 / ANGLE使用中ダイアログ =="
+expect_contains "R: clean はANGLEを全アプリに使用が無効" "$OUT_A" "ANGLEを全アプリに使用 (angle_gl_driver_all_angle) = 0"
+expect_contains "R: clean はANGLE使用中ダイアログが無効" "$OUT_A" "ANGLE使用中ダイアログ (show_angle_in_use_dialog_box) = 0"
+expect_contains "R: rooted はANGLEを全アプリに使用の有効を検出" "$OUT_B" "ANGLEを全アプリに使用 (angle_gl_driver_all_angle) = 1"
+expect_contains "R: rooted はANGLE使用中ダイアログの有効を検出" "$OUT_B" "ANGLE使用中ダイアログ (show_angle_in_use_dialog_box) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

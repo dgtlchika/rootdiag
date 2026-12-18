@@ -1062,6 +1062,32 @@ else
       r_hit "ANGLEデバッグパッケージ (angle_debug_package) = ${_anglepkg}（ANGLEデバッグ用のパッケージが指定されています）" "CAT_DEV"
       ;;
   esac
+
+  _angleall=$("$SETTINGS" get global angle_gl_driver_all_angle 2>/dev/null)
+  case "$_angleall" in
+    1)
+      r_hit "ANGLEを全アプリに使用 (angle_gl_driver_all_angle) = 1（有効です。全てのアプリがANGLEをOpenGLドライバーとして使う設定になっています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ANGLEを全アプリに使用 (angle_gl_driver_all_angle) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ANGLEを全アプリに使用 (angle_gl_driver_all_angle): 値が取得できませんでした"
+      ;;
+  esac
+
+  _angleshow=$("$SETTINGS" get global show_angle_in_use_dialog_box 2>/dev/null)
+  case "$_angleshow" in
+    1)
+      r_hit "ANGLE使用中ダイアログ (show_angle_in_use_dialog_box) = 1（有効です。ANGLE使用時にダイアログを表示する設定になっています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ANGLE使用中ダイアログ (show_angle_in_use_dialog_box) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ANGLE使用中ダイアログ (show_angle_in_use_dialog_box): 値が取得できませんでした"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）

@@ -23,6 +23,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         tether_offload_disabled) echo "1" ;;
         overlay_display_devices) echo "1280x720/320" ;;
         angle_debug_package) echo "com.example.angle" ;;
+        angle_gl_driver_all_angle) echo "1" ;;
+        show_angle_in_use_dialog_box) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -43,6 +45,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         enable_gpu_debug_layers) echo "0" ;;
         debug_view_attributes) echo "0" ;;
         tether_offload_disabled) echo "0" ;;
+        angle_gl_driver_all_angle) echo "0" ;;
+        show_angle_in_use_dialog_box) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;
