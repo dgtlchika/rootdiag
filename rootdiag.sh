@@ -1600,6 +1600,32 @@ else
       ;;
   esac
 
+  _adaptconn=$("$SETTINGS" get global adaptive_connectivity_enabled 2>/dev/null)
+  case "$_adaptconn" in
+    1)
+      r_hit "アダプティブ接続 (adaptive_connectivity_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アダプティブ接続 (adaptive_connectivity_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アダプティブ接続 (adaptive_connectivity_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _agps=$("$SETTINGS" get global assisted_gps_enabled 2>/dev/null)
+  case "$_agps" in
+    1)
+      r_hit "アシストGPS (assisted_gps_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アシストGPS (assisted_gps_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アシストGPS (assisted_gps_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

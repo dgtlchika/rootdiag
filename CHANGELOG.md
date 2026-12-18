@@ -143,6 +143,10 @@
   - Wi-Fiスキャンのスロットリング（`settings get global wifi_scan_throttle_enabled`）：有効（1）の場合は Wi-Fi スキャンの頻度制限が有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14862行目。int（0 for false, 1 for true）と記載されている）
   - クラッシュダイアログの再起動オプション（`settings get global show_restart_in_crash_dialog`）：有効（1）の場合はクラッシュダイアログにアプリ再起動の選択肢を表示する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、19092行目。0以外の値で再起動オプションを表示する旨が記載されている）
   - モックテストにシナリオAUを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - アダプティブ接続（`settings get global adaptive_connectivity_enabled`）：有効（1）の場合は接続状況に応じてネットワークを切り替える設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、12565行目。「Whether the Adaptive connectivity option is enabled」と記載されている）
+  - アシストGPS（`settings get global assisted_gps_enabled`）：有効（1）の場合は測位を補助するアシストGPSが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13495行目。「Whether assisted GPS should be enabled or not」と記載されている）
+  - モックテストにシナリオAVを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

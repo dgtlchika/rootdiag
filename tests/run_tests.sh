@@ -616,6 +616,13 @@ expect_contains "AU: clean はクラッシュダイアログの再起動オプ�
 expect_contains "AU: rooted はクラッシュダイアログの再起動オプションを検出" "$OUT_B" "クラッシュダイアログの再起動オプション (show_restart_in_crash_dialog) = 1"
 
 echo ""
+echo "== シナリオAV: アダプティブ接続／アシストGPS =="
+expect_contains "AV: clean はアダプティブ接続が無効" "$OUT_A" "アダプティブ接続 (adaptive_connectivity_enabled) = 0"
+expect_contains "AV: rooted はアダプティブ接続を検出" "$OUT_B" "アダプティブ接続 (adaptive_connectivity_enabled) = 1"
+expect_contains "AV: clean はアシストGPSが無効" "$OUT_A" "アシストGPS (assisted_gps_enabled) = 0"
+expect_contains "AV: rooted はアシストGPSを検出" "$OUT_B" "アシストGPS (assisted_gps_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
