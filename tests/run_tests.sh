@@ -471,6 +471,13 @@ expect_contains "Z: rooted はプレリリースオプトインアプリの指�
 expect_contains "Z: rooted は本番拒否リストの指定を検出" "$OUT_B" "更新可能ドライバーの本番拒否リスト (updatable_driver_production_denylist) = com.example.denyapp"
 
 echo ""
+echo "== シナリオAA: 更新可能ドライバーの本番許可リスト / SPHALライブラリ =="
+expect_contains "AA: clean は本番許可リスト未設定" "$OUT_A" "更新可能ドライバーの本番許可リスト (updatable_driver_production_allowlist) は設定されていません"
+expect_contains "AA: clean はSPHALライブラリ未設定" "$OUT_A" "更新可能ドライバーのSPHALライブラリ (updatable_driver_sphal_libraries) は設定されていません"
+expect_contains "AA: rooted は本番許可リストの指定を検出" "$OUT_B" "更新可能ドライバーの本番許可リスト (updatable_driver_production_allowlist) = com.example.allowapp"
+expect_contains "AA: rooted はSPHALライブラリの指定を検出" "$OUT_B" "更新可能ドライバーのSPHALライブラリ (updatable_driver_sphal_libraries) = libexample.so"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

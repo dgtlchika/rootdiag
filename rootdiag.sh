@@ -1269,6 +1269,26 @@ else
       r_hit "更新可能ドライバーの本番拒否リスト (updatable_driver_production_denylist) = ${_updtdeny}（更新可能ドライバーの本番ビルドの使用が禁止されたアプリが指定されています）" "CAT_DEV"
       ;;
   esac
+
+  _updtallow=$("$SETTINGS" get global updatable_driver_production_allowlist 2>/dev/null)
+  case "$_updtallow" in
+    ""|null)
+      r_clear "更新可能ドライバーの本番許可リスト (updatable_driver_production_allowlist) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "更新可能ドライバーの本番許可リスト (updatable_driver_production_allowlist) = ${_updtallow}（更新可能ドライバーの本番ビルドの使用が許可されたアプリが指定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _updtsphal=$("$SETTINGS" get global updatable_driver_sphal_libraries 2>/dev/null)
+  case "$_updtsphal" in
+    ""|null)
+      r_clear "更新可能ドライバーのSPHALライブラリ (updatable_driver_sphal_libraries) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "更新可能ドライバーのSPHALライブラリ (updatable_driver_sphal_libraries) = ${_updtsphal}（更新可能ドライバーからアクセスできるSPHALライブラリが指定されています）" "CAT_DEV"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）
