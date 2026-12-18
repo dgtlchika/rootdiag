@@ -347,6 +347,13 @@ OUT_H_DIFF=$("$SHBIN" "$SCRIPT" --diff "$TMPD/instr_clean.json" "$TMPD/instr_hit
 expect_contains "H: diff のカテゴリ変化" "$OUT_H_DIFF" "動的インストルメンテーション系: 【なし】→【検出あり】"
 
 echo ""
+echo "== シナリオI: 無線デバッグ / OEMロック解除（開発者向け設定の追加分） =="
+expect_contains "I: clean は無線デバッグ無効" "$OUT_A" "無線デバッグ (adb_wifi_enabled) = 0"
+expect_contains "I: clean は OEMロック解除が不許可" "$OUT_A" "OEMロック解除 (sys.oem_unlock_allowed) = 0"
+expect_contains "I: rooted は無線デバッグ有効を検出" "$OUT_B" "無線デバッグ (adb_wifi_enabled) = 1"
+expect_contains "I: rooted は OEMロック解除の許可を検出" "$OUT_B" "OEMロック解除 (sys.oem_unlock_allowed) = 1"
+expect_contains "I: コマンド不在では OEMロック解除は未確認" "$OUT_C" "OEMロック解除 (sys.oem_unlock_allowed): getprop が使えないため確認できませんでした"
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

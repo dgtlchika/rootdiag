@@ -853,6 +853,40 @@ else
       r_unknown "開発者オプション (development_settings_enabled): 値が取得できませんでした"
       ;;
   esac
+
+  _adbwifi=$("$SETTINGS" get global adb_wifi_enabled 2>/dev/null)
+  case "$_adbwifi" in
+    1)
+      r_hit "無線デバッグ (adb_wifi_enabled) = 1（有効です。Wi-Fi 経由で adb 接続できる状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "無線デバッグ (adb_wifi_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "無線デバッグ (adb_wifi_enabled): 値が取得できませんでした"
+      ;;
+  esac
+fi
+
+# OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）
+if [ -z "$GETPROP" ]; then
+  r_unknown "OEMロック解除 (sys.oem_unlock_allowed): getprop が使えないため確認できませんでした"
+else
+  _oem=$(prop sys.oem_unlock_allowed)
+  case "$_oem" in
+    1)
+      r_hit "OEMロック解除 (sys.oem_unlock_allowed) = 1（許可されています。ブートローダー解除の下準備が有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "OEMロック解除 (sys.oem_unlock_allowed) = 0（許可されていません）" "CAT_DEV"
+      ;;
+    "")
+      r_unknown "OEMロック解除 (sys.oem_unlock_allowed): 値が取得できませんでした"
+      ;;
+    *)
+      r_info "OEMロック解除 (sys.oem_unlock_allowed) = ${_oem}"
+      ;;
+  esac
 fi
 p ""
 

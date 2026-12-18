@@ -12,6 +12,11 @@
   - 結果をカスタムROM系カテゴリと `--json` の `custom_rom` に反映。モックテストで検出あり／なしとJSON出力を検証
 - シェル版に Frida / 動的インストルメンテーションの読み取り専用チェックを追加。ファイル、コマンド、プロセス名、TCP 27042 番のリスナーを確認し、結果をサマリ・JSON・差分に反映する。確認できない情報は「未確認」とする。
 - ルート管理系の痕跡に Play Integrity Fix / Tricky Store / SafetyNet Fix / MagiskHide Props Config の検出を追加し、後続の判定結果がマスクされる可能性を注記。`/data/adb/tricky_store` の存在も独立表示
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - 無線デバッグ（`settings get global adb_wifi_enabled`）：有効な場合は Wi-Fi 経由で adb 接続できる状態として「検出あり」に分類
+  - OEMロック解除の許可状態（`getprop sys.oem_unlock_allowed`）：開発者オプションの「OEM ロック解除」に対応するプロパティで、許可されている場合はブートローダー解除の下準備が有効な状態として「検出あり」に分類。getprop が使えない環境では「未確認」
+  - モックテストにシナリオIを追加（clean／rooted／コマンド不在の3分岐）。プロパティ名を壊す mutation で新規テストのみが落ちることも確認済み
+
 
 ## [1.2.0] - 2026-12-02
 

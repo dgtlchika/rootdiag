@@ -6,6 +6,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
       case "$3" in
         adb_enabled) echo "1" ;;
         development_settings_enabled) echo "1" ;;
+        adb_wifi_enabled) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -13,6 +14,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
       case "$3" in
         adb_enabled) echo "0" ;;
         development_settings_enabled) echo "0" ;;
+        adb_wifi_enabled) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

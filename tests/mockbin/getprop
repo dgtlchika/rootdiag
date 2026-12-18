@@ -35,6 +35,7 @@ case "$MOCK_SCENARIO" in
       ro.boot.vbmeta.digest) echo "99990000aaaabbbbccccddddeeeeffff00001111222233334444555566667777" ;;
       ro.boot.vbmeta.hash_alg) echo "sha256" ;;
       ro.boot.veritymode) echo "disabled" ;;
+      sys.oem_unlock_allowed) echo "1" ;;
       ro.debuggable) echo "1" ;;
       ro.build.tags) echo "test-keys" ;;
       ro.build.type) echo "userdebug" ;;
@@ -56,6 +57,7 @@ case "$MOCK_SCENARIO" in
       ro.boot.vbmeta.digest) echo "aaaa1111bbbb2222cccc3333dddd4444eeee5555ffff6666aaaa1111bbbb2222" ;;
       ro.boot.vbmeta.hash_alg) echo "sha256" ;;
       ro.boot.veritymode) echo "enforcing" ;;
+      sys.oem_unlock_allowed) echo "0" ;;
       ro.debuggable) echo "0" ;;
       ro.build.tags) echo "release-keys" ;;
       ro.build.type) echo "user" ;;
