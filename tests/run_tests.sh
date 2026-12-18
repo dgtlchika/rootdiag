@@ -532,6 +532,13 @@ expect_contains "AI: clean はRTLレイアウトの強制が無効" "$OUT_A" "RT
 expect_contains "AI: rooted はRTLレイアウトの強制を検出" "$OUT_B" "RTLレイアウトの強制 (debug.force_rtl) = 1"
 
 echo ""
+echo "== シナリオAJ: サイレントモード／バッテリーセーバー =="
+expect_contains "AJ: clean はサイレントモードが無効" "$OUT_A" "サイレントモード (zen_mode) = 0"
+expect_contains "AJ: rooted はサイレントモードを検出" "$OUT_B" "サイレントモード (zen_mode) = 1"
+expect_contains "AJ: clean はバッテリーセーバーが無効" "$OUT_A" "バッテリーセーバー (low_power) = 0"
+expect_contains "AJ: rooted はバッテリーセーバーを検出" "$OUT_B" "バッテリーセーバー (low_power) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

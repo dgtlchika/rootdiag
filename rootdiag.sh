@@ -1291,6 +1291,32 @@ else
       ;;
   esac
 
+  _zen=$("$SETTINGS" get global zen_mode 2>/dev/null)
+  case "$_zen" in
+    0)
+      r_clear "サイレントモード (zen_mode) = 0（無効です）" "CAT_DEV"
+      ;;
+    1|2|3)
+      r_hit "サイレントモード (zen_mode) = $_zen（有効です。通知を制限するサイレントモードが有効な設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "サイレントモード (zen_mode): 値が取得できませんでした"
+      ;;
+  esac
+
+  _lowpower=$("$SETTINGS" get global low_power 2>/dev/null)
+  case "$_lowpower" in
+    1)
+      r_hit "バッテリーセーバー (low_power) = 1（有効です。バッテリーセーバーが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "バッテリーセーバー (low_power) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "バッテリーセーバー (low_power): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
