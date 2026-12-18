@@ -33,6 +33,10 @@
   - デバッグアプリ（`settings get global debug_app`）：パッケージ名が設定されている場合はデバッグ対象アプリが指定されている状態として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」
   - モックテストにシナリオMを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
+  - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
+  - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
+  - モックテストにシナリオSを追加
+- シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - ANGLEを全アプリに使用（`settings get global angle_gl_driver_all_angle`）：有効（1）の場合は全てのアプリがANGLEをOpenGLドライバーとして使う設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、16662行目）
   - ANGLE使用中ダイアログ（`settings get global show_angle_in_use_dialog_box`）：有効（1）の場合はANGLE使用時にダイアログを表示する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、16696行目）
   - モックテストにシナリオRを追加

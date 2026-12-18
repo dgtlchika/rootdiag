@@ -415,6 +415,13 @@ expect_contains "R: rooted はANGLEを全アプリに使用の有効を検出" "
 expect_contains "R: rooted はANGLE使用中ダイアログの有効を検出" "$OUT_B" "ANGLE使用中ダイアログ (show_angle_in_use_dialog_box) = 1"
 
 echo ""
+echo "== シナリオS: アクティビティのサイズ変更を強制 / フリーフォームウィンドウサポート =="
+expect_contains "S: clean はアクティビティのサイズ変更を強制が無効" "$OUT_A" "アクティビティのサイズ変更を強制 (force_resizable_activities) = 0"
+expect_contains "S: clean はフリーフォームウィンドウサポートが無効" "$OUT_A" "フリーフォームウィンドウサポート (enable_freeform_support) = 0"
+expect_contains "S: rooted はアクティビティのサイズ変更を強制の有効を検出" "$OUT_B" "アクティビティのサイズ変更を強制 (force_resizable_activities) = 1"
+expect_contains "S: rooted はフリーフォームウィンドウサポートの有効を検出" "$OUT_B" "フリーフォームウィンドウサポート (enable_freeform_support) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

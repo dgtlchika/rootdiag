@@ -1088,6 +1088,32 @@ else
       r_unknown "ANGLE使用中ダイアログ (show_angle_in_use_dialog_box): 値が取得できませんでした"
       ;;
   esac
+
+  _forceresize=$("$SETTINGS" get global force_resizable_activities 2>/dev/null)
+  case "$_forceresize" in
+    1)
+      r_hit "アクティビティのサイズ変更を強制 (force_resizable_activities) = 1（有効です。全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アクティビティのサイズ変更を強制 (force_resizable_activities) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アクティビティのサイズ変更を強制 (force_resizable_activities): 値が取得できませんでした"
+      ;;
+  esac
+
+  _freeform=$("$SETTINGS" get global enable_freeform_support 2>/dev/null)
+  case "$_freeform" in
+    1)
+      r_hit "フリーフォームウィンドウサポート (enable_freeform_support) = 1（有効です。実験的なフリーフォームウィンドウが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "フリーフォームウィンドウサポート (enable_freeform_support) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "フリーフォームウィンドウサポート (enable_freeform_support): 値が取得できませんでした"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）
