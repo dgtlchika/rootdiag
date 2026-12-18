@@ -623,6 +623,13 @@ expect_contains "AV: clean はアシストGPSが無効" "$OUT_A" "アシストGP
 expect_contains "AV: rooted はアシストGPSを検出" "$OUT_B" "アシストGPS (assisted_gps_enabled) = 1"
 
 echo ""
+echo "== シナリオAW: 衛星モード／ロック画面からのユーザー追加 =="
+expect_contains "AW: clean は衛星モードが無効" "$OUT_A" "衛星モード (satellite_mode_enabled) = 0"
+expect_contains "AW: rooted は衛星モードを検出" "$OUT_B" "衛星モード (satellite_mode_enabled) = 1"
+expect_contains "AW: clean はロック画面からのユーザー追加が不許可" "$OUT_A" "ロック画面からのユーザー追加 (add_users_when_locked) = 0"
+expect_contains "AW: rooted はロック画面からのユーザー追加を検出" "$OUT_B" "ロック画面からのユーザー追加 (add_users_when_locked) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

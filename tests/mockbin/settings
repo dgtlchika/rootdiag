@@ -75,6 +75,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_scan_throttle_enabled) echo "1" ;;
         adaptive_connectivity_enabled) echo "1" ;;
         assisted_gps_enabled) echo "1" ;;
+        satellite_mode_enabled) echo "1" ;;
+        add_users_when_locked) echo "1" ;;
         show_restart_in_crash_dialog) echo "1" ;;
         disable_window_blurs) echo "1" ;;
         send_action_app_error) echo "1" ;;
@@ -153,6 +155,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_scan_throttle_enabled) echo "0" ;;
         adaptive_connectivity_enabled) echo "0" ;;
         assisted_gps_enabled) echo "0" ;;
+        satellite_mode_enabled) echo "0" ;;
+        add_users_when_locked) echo "0" ;;
         show_restart_in_crash_dialog) echo "0" ;;
         disable_window_blurs) echo "0" ;;
         send_action_app_error) echo "0" ;;

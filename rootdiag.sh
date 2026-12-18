@@ -1626,6 +1626,32 @@ else
       ;;
   esac
 
+  _satmode=$("$SETTINGS" get global satellite_mode_enabled 2>/dev/null)
+  case "$_satmode" in
+    1)
+      r_hit "衛星モード (satellite_mode_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "衛星モード (satellite_mode_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "衛星モード (satellite_mode_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _addusers=$("$SETTINGS" get global add_users_when_locked 2>/dev/null)
+  case "$_addusers" in
+    1)
+      r_hit "ロック画面からのユーザー追加 (add_users_when_locked) = 1（許可されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面からのユーザー追加 (add_users_when_locked) = 0（許可されていません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面からのユーザー追加 (add_users_when_locked): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

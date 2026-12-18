@@ -147,6 +147,10 @@
   - アダプティブ接続（`settings get global adaptive_connectivity_enabled`）：有効（1）の場合は接続状況に応じてネットワークを切り替える設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、12565行目。「Whether the Adaptive connectivity option is enabled」と記載されている）
   - アシストGPS（`settings get global assisted_gps_enabled`）：有効（1）の場合は測位を補助するアシストGPSが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13495行目。「Whether assisted GPS should be enabled or not」と記載されている）
   - モックテストにシナリオAVを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - 衛星モード（`settings get global satellite_mode_enabled`）：有効（1）の場合は衛星無線がオンになり他の無線がオフになる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13154行目。「When this setting is set to 0, it means the satellite mode is disabled. When this setting is set to 1, it means the satellite mode is enabled」と記載されている）
+  - ロック画面からのユーザー追加（`settings get global add_users_when_locked`）：許可（1）の場合はロック画面からユーザーやゲストを追加できる設定として「検出あり」に分類し、不許可（0）の場合は「検出なし」（同上、13049行目。「Whether users are allowed to add more users or guest from lockscreen」と記載されている）
+  - モックテストにシナリオAWを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
