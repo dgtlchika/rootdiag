@@ -27,6 +27,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         show_angle_in_use_dialog_box) echo "1" ;;
         force_resizable_activities) echo "1" ;;
         enable_freeform_support) echo "1" ;;
+        force_desktop_mode_on_external_displays) echo "1" ;;
+        enable_non_resizable_multi_window) echo "1" ;;
         mobile_data_always_on) echo "1" ;;
         wifi_verbose_logging_enabled) echo "1" ;;
         force_allow_on_external) echo "1" ;;
@@ -69,6 +71,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         show_angle_in_use_dialog_box) echo "0" ;;
         force_resizable_activities) echo "0" ;;
         enable_freeform_support) echo "0" ;;
+        force_desktop_mode_on_external_displays) echo "0" ;;
+        enable_non_resizable_multi_window) echo "0" ;;
         mobile_data_always_on) echo "0" ;;
         wifi_verbose_logging_enabled) echo "0" ;;
         force_allow_on_external) echo "0" ;;

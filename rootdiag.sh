@@ -1125,6 +1125,32 @@ else
       ;;
   esac
 
+  _desktopmode=$("$SETTINGS" get global force_desktop_mode_on_external_displays 2>/dev/null)
+  case "$_desktopmode" in
+    1)
+      r_hit "外部ディスプレイでのデスクトップモード強制 (force_desktop_mode_on_external_displays) = 1（有効です。外部ディスプレイでデスクトップモードが強制される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "外部ディスプレイでのデスクトップモード強制 (force_desktop_mode_on_external_displays) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "外部ディスプレイでのデスクトップモード強制 (force_desktop_mode_on_external_displays): 値が取得できませんでした"
+      ;;
+  esac
+
+  _nonresize=$("$SETTINGS" get global enable_non_resizable_multi_window 2>/dev/null)
+  case "$_nonresize" in
+    1)
+      r_hit "サイズ変更不可アプリのマルチウィンドウ表示 (enable_non_resizable_multi_window) = 1（有効です。サイズ変更不可のアプリもマルチウィンドウに表示できる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "サイズ変更不可アプリのマルチウィンドウ表示 (enable_non_resizable_multi_window) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "サイズ変更不可アプリのマルチウィンドウ表示 (enable_non_resizable_multi_window): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

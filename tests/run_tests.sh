@@ -485,6 +485,13 @@ expect_contains "AB: rooted はANGLE EGL機能リストの指定を検出" "$OUT
 expect_contains "AB: rooted はバージョン別本番拒否リストの指定を検出" "$OUT_B" "更新可能ドライバーのバージョン別本番拒否リスト (updatable_driver_production_denylists) = com.example.denyapp"
 
 echo ""
+echo "== シナリオAC: 外部ディスプレイでのデスクトップモード強制 / サイズ変更不可アプリのマルチウィンドウ表示 =="
+expect_contains "AC: clean はデスクトップモード強制が無効" "$OUT_A" "外部ディスプレイでのデスクトップモード強制 (force_desktop_mode_on_external_displays) = 0"
+expect_contains "AC: clean はサイズ変更不可アプリのマルチウィンドウ表示が無効" "$OUT_A" "サイズ変更不可アプリのマルチウィンドウ表示 (enable_non_resizable_multi_window) = 0"
+expect_contains "AC: rooted はデスクトップモード強制の有効を検出" "$OUT_B" "外部ディスプレイでのデスクトップモード強制 (force_desktop_mode_on_external_displays) = 1"
+expect_contains "AC: rooted はサイズ変更不可アプリのマルチウィンドウ表示の有効を検出" "$OUT_B" "サイズ変更不可アプリのマルチウィンドウ表示 (enable_non_resizable_multi_window) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
