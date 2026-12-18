@@ -1209,6 +1209,26 @@ else
       r_unknown "更新可能グラフィックスドライバーの全アプリ設定 (updatable_driver_all_apps): 値が取得できませんでした"
       ;;
   esac
+
+  _updtoptin=$("$SETTINGS" get global updatable_driver_production_opt_in_apps 2>/dev/null)
+  case "$_updtoptin" in
+    ""|null)
+      r_clear "更新可能ドライバーの本番オプトインアプリ (updatable_driver_production_opt_in_apps) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "更新可能ドライバーの本番オプトインアプリ (updatable_driver_production_opt_in_apps) = ${_updtoptin}（更新可能ドライバーの本番ビルドへオプトインしたアプリが指定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _angleselpkgs=$("$SETTINGS" get global angle_gl_driver_selection_pkgs 2>/dev/null)
+  case "$_angleselpkgs" in
+    ""|null)
+      r_clear "グラフィックスドライバー選択対象アプリ (angle_gl_driver_selection_pkgs) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グラフィックスドライバー選択対象アプリ (angle_gl_driver_selection_pkgs) = ${_angleselpkgs}（グラフィックスドライバーの選択が指定されたアプリがあります）" "CAT_DEV"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）

@@ -35,6 +35,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         gpu_debug_layers) echo "com.example.layer" ;;
         gpu_debug_layers_gles) echo "com.example.gleslayer" ;;
         updatable_driver_all_apps) echo "1" ;;
+        updatable_driver_production_opt_in_apps) echo "com.example.prodapp" ;;
+        angle_gl_driver_selection_pkgs) echo "com.example.prodapp" ;;
         *) echo "null" ;;
       esac
       ;;

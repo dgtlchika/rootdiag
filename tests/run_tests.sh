@@ -450,6 +450,13 @@ expect_contains "W: rooted はGLES用GPUデバッグレイヤーの指定を検�
 expect_contains "W: rooted は更新可能ドライバーの非既定設定を検出" "$OUT_B" "更新可能グラフィックスドライバーの全アプリ設定 (updatable_driver_all_apps) = 1"
 
 echo ""
+echo "== シナリオX: 更新可能ドライバーの本番オプトインアプリ / グラフィックスドライバー選択対象アプリ =="
+expect_contains "X: clean は本番オプトインアプリ未設定" "$OUT_A" "更新可能ドライバーの本番オプトインアプリ (updatable_driver_production_opt_in_apps) は設定されていません"
+expect_contains "X: clean はドライバー選択対象アプリ未設定" "$OUT_A" "グラフィックスドライバー選択対象アプリ (angle_gl_driver_selection_pkgs) は設定されていません"
+expect_contains "X: rooted は本番オプトインアプリの指定を検出" "$OUT_B" "更新可能ドライバーの本番オプトインアプリ (updatable_driver_production_opt_in_apps) = com.example.prodapp"
+expect_contains "X: rooted はドライバー選択対象アプリの指定を検出" "$OUT_B" "グラフィックスドライバー選択対象アプリ (angle_gl_driver_selection_pkgs) = com.example.prodapp"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
