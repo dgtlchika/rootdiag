@@ -609,6 +609,13 @@ expect_contains "AT: clean はバック操作のプレビューアニメーシ�
 expect_contains "AT: rooted はバック操作のプレビューアニメーションを検出" "$OUT_B" "バック操作のプレビューアニメーション (enable_back_animation) = 1"
 
 echo ""
+echo "== シナリオAU: Wi-Fiスキャンのスロットリング／クラッシュダイアログの再起動オプション =="
+expect_contains "AU: clean はWi-Fiスキャンのスロットリングが無効" "$OUT_A" "Wi-Fiスキャンのスロットリング (wifi_scan_throttle_enabled) = 0"
+expect_contains "AU: rooted はWi-Fiスキャンのスロットリングを検出" "$OUT_B" "Wi-Fiスキャンのスロットリング (wifi_scan_throttle_enabled) = 1"
+expect_contains "AU: clean はクラッシュダイアログの再起動オプションが無効" "$OUT_A" "クラッシュダイアログの再起動オプション (show_restart_in_crash_dialog) = 0"
+expect_contains "AU: rooted はクラッシュダイアログの再起動オプションを検出" "$OUT_B" "クラッシュダイアログの再起動オプション (show_restart_in_crash_dialog) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

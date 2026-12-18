@@ -72,6 +72,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         show_first_crash_dialog) echo "1" ;;
         hide_error_dialogs) echo "1" ;;
         enable_back_animation) echo "1" ;;
+        wifi_scan_throttle_enabled) echo "1" ;;
+        show_restart_in_crash_dialog) echo "1" ;;
         disable_window_blurs) echo "1" ;;
         send_action_app_error) echo "1" ;;
         set_install_location) echo "1" ;;
@@ -146,6 +148,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         show_first_crash_dialog) echo "0" ;;
         hide_error_dialogs) echo "0" ;;
         enable_back_animation) echo "0" ;;
+        wifi_scan_throttle_enabled) echo "0" ;;
+        show_restart_in_crash_dialog) echo "0" ;;
         disable_window_blurs) echo "0" ;;
         send_action_app_error) echo "0" ;;
         set_install_location) echo "0" ;;

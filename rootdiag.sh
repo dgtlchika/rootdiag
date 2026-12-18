@@ -1574,6 +1574,32 @@ else
       ;;
   esac
 
+  _wifithrottle=$("$SETTINGS" get global wifi_scan_throttle_enabled 2>/dev/null)
+  case "$_wifithrottle" in
+    1)
+      r_hit "Wi-Fiスキャンのスロットリング (wifi_scan_throttle_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-Fiスキャンのスロットリング (wifi_scan_throttle_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fiスキャンのスロットリング (wifi_scan_throttle_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _restartdlg=$("$SETTINGS" get global show_restart_in_crash_dialog 2>/dev/null)
+  case "$_restartdlg" in
+    1)
+      r_hit "クラッシュダイアログの再起動オプション (show_restart_in_crash_dialog) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "クラッシュダイアログの再起動オプション (show_restart_in_crash_dialog) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "クラッシュダイアログの再起動オプション (show_restart_in_crash_dialog): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
