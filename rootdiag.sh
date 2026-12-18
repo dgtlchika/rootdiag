@@ -1140,6 +1140,29 @@ else
       r_unknown "Wi-Fiの詳細ログ (wifi_verbose_logging_enabled): 値が取得できませんでした"
       ;;
   esac
+
+  _forceext=$("$SETTINGS" get global force_allow_on_external 2>/dev/null)
+  case "$_forceext" in
+    1)
+      r_hit "外部ストレージへの書き込みを強制許可 (force_allow_on_external) = 1（有効です。全てのアプリが外部ストレージへ配置可能になる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "外部ストレージへの書き込みを強制許可 (force_allow_on_external) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "外部ストレージへの書き込みを強制許可 (force_allow_on_external): 値が取得できませんでした"
+      ;;
+  esac
+
+  _gpulayerapp=$("$SETTINGS" get global gpu_debug_layer_app 2>/dev/null)
+  case "$_gpulayerapp" in
+    ""|null)
+      r_clear "GPUデバッグレイヤーアプリ (gpu_debug_layer_app) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "GPUデバッグレイヤーアプリ (gpu_debug_layer_app) = ${_gpulayerapp}（GPUデバッグレイヤーの探索対象アプリが指定されています）" "CAT_DEV"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）

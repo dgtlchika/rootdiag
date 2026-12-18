@@ -429,6 +429,13 @@ expect_contains "T: rooted はモバイルデータを常にオンの有効を�
 expect_contains "T: rooted はWi-Fiの詳細ログの有効を検出" "$OUT_B" "Wi-Fiの詳細ログ (wifi_verbose_logging_enabled) = 1"
 
 echo ""
+echo "== シナリオU: 外部ストレージへの書き込みを強制許可 / GPUデバッグレイヤーアプリ =="
+expect_contains "U: clean は外部ストレージへの書き込みを強制許可が無効" "$OUT_A" "外部ストレージへの書き込みを強制許可 (force_allow_on_external) = 0"
+expect_contains "U: clean はGPUデバッグレイヤーアプリ未設定" "$OUT_A" "GPUデバッグレイヤーアプリ (gpu_debug_layer_app) は設定されていません"
+expect_contains "U: rooted は外部ストレージへの書き込みを強制許可の有効を検出" "$OUT_B" "外部ストレージへの書き込みを強制許可 (force_allow_on_external) = 1"
+expect_contains "U: rooted はGPUデバッグレイヤーアプリの指定を検出" "$OUT_B" "GPUデバッグレイヤーアプリ (gpu_debug_layer_app) = com.example.gpulayer"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
