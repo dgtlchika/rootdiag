@@ -1239,6 +1239,32 @@ else
       ;;
   esac
 
+  _theater=$("$SETTINGS" get global theater_mode_on 2>/dev/null)
+  case "$_theater" in
+    1)
+      r_hit "シアターモード (theater_mode_on) = 1（有効です。画面を消灯し通知で起こさない設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "シアターモード (theater_mode_on) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "シアターモード (theater_mode_on): 値が取得できませんでした"
+      ;;
+  esac
+
+  _wifidisp=$("$SETTINGS" get global wifi_display_on 2>/dev/null)
+  case "$_wifidisp" in
+    1)
+      r_hit "Wi-Fiディスプレイ (wifi_display_on) = 1（有効です。ワイヤレスディスプレイ接続が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-Fiディスプレイ (wifi_display_on) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fiディスプレイ (wifi_display_on): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

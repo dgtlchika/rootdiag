@@ -518,6 +518,13 @@ expect_contains "AG: clean はBLEスキャンを常に許可が無効" "$OUT_A" 
 expect_contains "AG: rooted はBLEスキャンを常に許可を検出" "$OUT_B" "BLEスキャンを常に許可 (ble_scan_always_enabled) = 1"
 
 echo ""
+echo "== シナリオAH: シアターモード／Wi-Fiディスプレイ =="
+expect_contains "AH: clean はシアターモードが無効" "$OUT_A" "シアターモード (theater_mode_on) = 0"
+expect_contains "AH: rooted はシアターモードを検出" "$OUT_B" "シアターモード (theater_mode_on) = 1"
+expect_contains "AH: clean はWi-Fiディスプレイが無効" "$OUT_A" "Wi-Fiディスプレイ (wifi_display_on) = 0"
+expect_contains "AH: rooted はWi-Fiディスプレイを検出" "$OUT_B" "Wi-Fiディスプレイ (wifi_display_on) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
