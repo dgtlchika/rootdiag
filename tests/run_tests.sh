@@ -539,6 +539,13 @@ expect_contains "AJ: clean はバッテリーセーバーが無効" "$OUT_A" "�
 expect_contains "AJ: rooted はバッテリーセーバーを検出" "$OUT_B" "バッテリーセーバー (low_power) = 1"
 
 echo ""
+echo "== シナリオAK: 機内モード／データローミング =="
+expect_contains "AK: clean は機内モードが無効" "$OUT_A" "機内モード (airplane_mode_on) = 0"
+expect_contains "AK: rooted は機内モードを検出" "$OUT_B" "機内モード (airplane_mode_on) = 1"
+expect_contains "AK: clean はデータローミングが無効" "$OUT_A" "データローミング (data_roaming) = 0"
+expect_contains "AK: rooted はデータローミングを検出" "$OUT_B" "データローミング (data_roaming) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

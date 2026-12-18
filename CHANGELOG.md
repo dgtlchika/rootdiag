@@ -99,6 +99,10 @@
   - サイレントモード（`settings get global zen_mode`）：0以外の値（1=重要な通知のみ／2=通知なし／3=アラームのみ）の場合は通知を制限するサイレントモードが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名と値の意味を確認）
   - バッテリーセーバー（`settings get global low_power`）：有効（1）の場合はバッテリーセーバーが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上。LOW_POWER_MODE のキー名は "low_power"）
   - モックテストにシナリオAJを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - 機内モード（`settings get global airplane_mode_on`）：有効（1）の場合は機内モードが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名と説明を確認）
+  - データローミング（`settings get global data_roaming`）：有効（1）の場合はデータローミングが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上。0 = false／1 = true）
+  - モックテストにシナリオAKを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

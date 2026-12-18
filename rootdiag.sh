@@ -1317,6 +1317,32 @@ else
       ;;
   esac
 
+  _airplane=$("$SETTINGS" get global airplane_mode_on 2>/dev/null)
+  case "$_airplane" in
+    1)
+      r_hit "機内モード (airplane_mode_on) = 1（有効です。機内モードが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "機内モード (airplane_mode_on) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "機内モード (airplane_mode_on): 値が取得できませんでした"
+      ;;
+  esac
+
+  _roaming=$("$SETTINGS" get global data_roaming 2>/dev/null)
+  case "$_roaming" in
+    1)
+      r_hit "データローミング (data_roaming) = 1（有効です。データローミングが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "データローミング (data_roaming) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "データローミング (data_roaming): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
