@@ -588,6 +588,13 @@ expect_contains "AQ: clean はWi-Fi接続時のMACランダム化が無効" "$OU
 expect_contains "AQ: rooted はWi-Fi接続時のMACランダム化を検出" "$OUT_B" "Wi-Fi接続時のMACランダム化 (wifi_connected_mac_randomization_enabled) = 1"
 
 echo ""
+echo "== シナリオAR: ARTデバッグ可能アプリの検証／初回クラッシュダイアログ =="
+expect_contains "AR: clean はARTデバッグ可能アプリの検証が無効" "$OUT_A" "ARTデバッグ可能アプリの検証 (art_verifier_verify_debuggable) = 0"
+expect_contains "AR: rooted はARTデバッグ可能アプリの検証を検出" "$OUT_B" "ARTデバッグ可能アプリの検証 (art_verifier_verify_debuggable) = 1"
+expect_contains "AR: clean は初回クラッシュダイアログが無効" "$OUT_A" "初回クラッシュダイアログ (show_first_crash_dialog) = 0"
+expect_contains "AR: rooted は初回クラッシュダイアログを検出" "$OUT_B" "初回クラッシュダイアログ (show_first_crash_dialog) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -127,6 +127,10 @@
   - Wi-Fiディスプレイ認証モード（`settings get global wifi_display_certification_on`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14607行目）
   - Wi-Fi接続時のMACランダム化（`settings get global wifi_connected_mac_randomization_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、15009行目。既定は無効で、1で有効化される旨が記載されている）
   - モックテストにシナリオAQを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - ARTデバッグ可能アプリの検証（`settings get global art_verifier_verify_debuggable`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、16132行目。0=無効／1=有効と記載されている）
+  - 初回クラッシュダイアログ（`settings get global show_first_crash_dialog`）：有効（1）の場合はフォアグラウンドプロセスのクラッシュ時にダイアログを表示する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、19085行目。0以外の値でダイアログを表示する旨が記載されている）
+  - モックテストにシナリオARを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

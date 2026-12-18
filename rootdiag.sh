@@ -1496,6 +1496,32 @@ else
       ;;
   esac
 
+  _artverif=$("$SETTINGS" get global art_verifier_verify_debuggable 2>/dev/null)
+  case "$_artverif" in
+    1)
+      r_hit "ARTデバッグ可能アプリの検証 (art_verifier_verify_debuggable) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ARTデバッグ可能アプリの検証 (art_verifier_verify_debuggable) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ARTデバッグ可能アプリの検証 (art_verifier_verify_debuggable): 値が取得できませんでした"
+      ;;
+  esac
+
+  _crashdlg=$("$SETTINGS" get global show_first_crash_dialog 2>/dev/null)
+  case "$_crashdlg" in
+    1)
+      r_hit "初回クラッシュダイアログ (show_first_crash_dialog) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "初回クラッシュダイアログ (show_first_crash_dialog) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "初回クラッシュダイアログ (show_first_crash_dialog): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
