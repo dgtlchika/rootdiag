@@ -1652,6 +1652,29 @@ else
       ;;
   esac
 
+  _adbdisconn=$("$SETTINGS" get global adb_disconnect_sessions_on_revoke 2>/dev/null)
+  case "$_adbdisconn" in
+    1)
+      r_hit "ADBセッションの失効時切断 (adb_disconnect_sessions_on_revoke) = 1（デバッグ承認の取り消し時に既存のADBセッションを切断する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ADBセッションの失効時切断 (adb_disconnect_sessions_on_revoke) = 0（デバッグ承認を取り消しても既存のADBセッションは切断されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ADBセッションの失効時切断 (adb_disconnect_sessions_on_revoke): 値が取得できませんでした"
+      ;;
+  esac
+
+  _viewattrpkg=$("$SETTINGS" get global debug_view_attributes_application_package 2>/dev/null)
+  case "$_viewattrpkg" in
+    ""|null)
+      r_clear "ビュー属性の保存を許可されたアプリ (debug_view_attributes_application_package) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ビュー属性の保存を許可されたアプリ (debug_view_attributes_application_package) = ${_viewattrpkg}（ビューの属性データを保存できるアプリが指定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

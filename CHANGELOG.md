@@ -151,6 +151,10 @@
   - 衛星モード（`settings get global satellite_mode_enabled`）：有効（1）の場合は衛星無線がオンになり他の無線がオフになる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13154行目。「When this setting is set to 0, it means the satellite mode is disabled. When this setting is set to 1, it means the satellite mode is enabled」と記載されている）
   - ロック画面からのユーザー追加（`settings get global add_users_when_locked`）：許可（1）の場合はロック画面からユーザーやゲストを追加できる設定として「検出あり」に分類し、不許可（0）の場合は「検出なし」（同上、13049行目。「Whether users are allowed to add more users or guest from lockscreen」と記載されている）
   - モックテストにシナリオAWを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - ADBセッションの失効時切断（`settings get global adb_disconnect_sessions_on_revoke`）：有効（1）の場合はデバッグ承認の取り消し時に既存のADBセッション（USB／Wi-Fi両方）を切断する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13472行目。「Whether existing ADB sessions over both USB and Wifi should be terminated when the user revokes debugging authorizations」と記載されている）
+  - ビュー属性の保存を許可されたアプリ（`settings get global debug_view_attributes_application_package`）：パッケージ名が設定されている場合はビューの属性データを保存できるアプリが指定されている設定として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、13487行目。「Which application package is allowed to save View attribute data」と記載されている）
+  - モックテストにシナリオAXを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

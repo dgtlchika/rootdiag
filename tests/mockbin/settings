@@ -77,6 +77,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         assisted_gps_enabled) echo "1" ;;
         satellite_mode_enabled) echo "1" ;;
         add_users_when_locked) echo "1" ;;
+        adb_disconnect_sessions_on_revoke) echo "1" ;;
+        debug_view_attributes_application_package) echo "com.example.viewattr" ;;
         show_restart_in_crash_dialog) echo "1" ;;
         disable_window_blurs) echo "1" ;;
         send_action_app_error) echo "1" ;;
@@ -157,6 +159,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         assisted_gps_enabled) echo "0" ;;
         satellite_mode_enabled) echo "0" ;;
         add_users_when_locked) echo "0" ;;
+        adb_disconnect_sessions_on_revoke) echo "0" ;;
         show_restart_in_crash_dialog) echo "0" ;;
         disable_window_blurs) echo "0" ;;
         send_action_app_error) echo "0" ;;

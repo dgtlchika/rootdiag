@@ -630,6 +630,13 @@ expect_contains "AW: clean はロック画面からのユーザー追加が不�
 expect_contains "AW: rooted はロック画面からのユーザー追加を検出" "$OUT_B" "ロック画面からのユーザー追加 (add_users_when_locked) = 1"
 
 echo ""
+echo "== シナリオAX: ADBセッションの失効時切断／ビュー属性の保存を許可されたアプリ =="
+expect_contains "AX: clean はADBセッションの失効時切断が無効" "$OUT_A" "ADBセッションの失効時切断 (adb_disconnect_sessions_on_revoke) = 0"
+expect_contains "AX: rooted はADBセッションの失効時切断を検出" "$OUT_B" "ADBセッションの失効時切断 (adb_disconnect_sessions_on_revoke) = 1"
+expect_contains "AX: clean はビュー属性の保存を許可されたアプリが未設定" "$OUT_A" "ビュー属性の保存を許可されたアプリ (debug_view_attributes_application_package) は設定されていません"
+expect_contains "AX: rooted はビュー属性の保存を許可されたアプリを検出" "$OUT_B" "ビュー属性の保存を許可されたアプリ (debug_view_attributes_application_package) = com.example.viewattr"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
