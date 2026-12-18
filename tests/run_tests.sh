@@ -443,6 +443,13 @@ expect_contains "V: rooted は電源メニューのバグレポートの有効�
 expect_contains "V: rooted はGPUデバッグレイヤーの指定を検出" "$OUT_B" "GPUデバッグレイヤー (gpu_debug_layers) = com.example.layer"
 
 echo ""
+echo "== シナリオW: GLES用GPUデバッグレイヤー / 更新可能グラフィックスドライバーの全アプリ設定 =="
+expect_contains "W: clean はGLES用GPUデバッグレイヤー未設定" "$OUT_A" "GLES用GPUデバッグレイヤー (gpu_debug_layers_gles) は設定されていません"
+expect_contains "W: clean は更新可能ドライバー設定が既定" "$OUT_A" "更新可能グラフィックスドライバーの全アプリ設定 (updatable_driver_all_apps) = 0"
+expect_contains "W: rooted はGLES用GPUデバッグレイヤーの指定を検出" "$OUT_B" "GLES用GPUデバッグレイヤー (gpu_debug_layers_gles) = com.example.gleslayer"
+expect_contains "W: rooted は更新可能ドライバーの非既定設定を検出" "$OUT_B" "更新可能グラフィックスドライバーの全アプリ設定 (updatable_driver_all_apps) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -33,6 +33,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         gpu_debug_layer_app) echo "com.example.gpulayer" ;;
         bugreport_in_power_menu) echo "1" ;;
         gpu_debug_layers) echo "com.example.layer" ;;
+        gpu_debug_layers_gles) echo "com.example.gleslayer" ;;
+        updatable_driver_all_apps) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -61,6 +63,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_verbose_logging_enabled) echo "0" ;;
         force_allow_on_external) echo "0" ;;
         bugreport_in_power_menu) echo "0" ;;
+        updatable_driver_all_apps) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

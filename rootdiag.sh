@@ -1186,6 +1186,29 @@ else
       r_hit "GPUデバッグレイヤー (gpu_debug_layers) = ${_gpulayers}（読み込むGPUデバッグレイヤーが指定されています）" "CAT_DEV"
       ;;
   esac
+
+  _gpulayersgles=$("$SETTINGS" get global gpu_debug_layers_gles 2>/dev/null)
+  case "$_gpulayersgles" in
+    ""|null)
+      r_clear "GLES用GPUデバッグレイヤー (gpu_debug_layers_gles) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "GLES用GPUデバッグレイヤー (gpu_debug_layers_gles) = ${_gpulayersgles}（GLES向けに読み込むGPUデバッグレイヤーが指定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _updtdriver=$("$SETTINGS" get global updatable_driver_all_apps 2>/dev/null)
+  case "$_updtdriver" in
+    1|2|3)
+      r_hit "更新可能グラフィックスドライバーの全アプリ設定 (updatable_driver_all_apps) = ${_updtdriver}（既定（0）以外のドライバーが全アプリに指定されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "更新可能グラフィックスドライバーの全アプリ設定 (updatable_driver_all_apps) = 0（既定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "更新可能グラフィックスドライバーの全アプリ設定 (updatable_driver_all_apps): 値が取得できませんでした"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）
