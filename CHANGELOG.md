@@ -33,6 +33,10 @@
   - デバッグアプリ（`settings get global debug_app`）：パッケージ名が設定されている場合はデバッグ対象アプリが指定されている状態として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」
   - モックテストにシナリオMを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
+  - GPUデバッグレイヤー（`settings get global enable_gpu_debug_layers`）：有効（1）の場合はGPUデバッグレイヤーの読み込みが許可される設定として「検出あり」に分類（AOSP の Settings.java で Settings.Global のキー名を確認）
+  - GPUデバッグアプリ（`settings get global gpu_debug_app`）：パッケージ名が設定されている場合はGPUデバッグレイヤーを読み込めるアプリが指定されている状態として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」
+  - モックテストにシナリオOを追加
+- シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - タップを表示（`settings get global show_touches`）：有効（1）の場合は画面タップ位置が視覚的に表示される設定として「検出あり」に分類（AOSP の Settings.java で Settings.Global のキー名を確認）
   - ポインタの位置（`settings get global pointer_location`）：有効（1）の場合はタッチ座標のオーバーレイが表示される設定として「検出あり」に分類
   - モックテストにシナリオNを追加

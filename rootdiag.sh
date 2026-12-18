@@ -993,6 +993,29 @@ else
       r_unknown "ポインタの位置 (pointer_location): 値が取得できませんでした"
       ;;
   esac
+
+  _gpudbg=$("$SETTINGS" get global enable_gpu_debug_layers 2>/dev/null)
+  case "$_gpudbg" in
+    1)
+      r_hit "GPUデバッグレイヤー (enable_gpu_debug_layers) = 1（有効です。GPUデバッグレイヤーの読み込みが許可される設定になっています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "GPUデバッグレイヤー (enable_gpu_debug_layers) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "GPUデバッグレイヤー (enable_gpu_debug_layers): 値が取得できませんでした"
+      ;;
+  esac
+
+  _gpuapp=$("$SETTINGS" get global gpu_debug_app 2>/dev/null)
+  case "$_gpuapp" in
+    ""|null)
+      r_clear "GPUデバッグアプリ (gpu_debug_app) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "GPUデバッグアプリ (gpu_debug_app) = ${_gpuapp}（GPUデバッグレイヤーを読み込めるアプリが指定されています）" "CAT_DEV"
+      ;;
+  esac
 fi
 
 # OEM ロック解除の許可状態（開発者オプションの「OEM ロック解除」に対応するプロパティ）

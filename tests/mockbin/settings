@@ -17,6 +17,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         debug_app) echo "com.example.debugapp" ;;
         show_touches) echo "1" ;;
         pointer_location) echo "1" ;;
+        enable_gpu_debug_layers) echo "1" ;;
+        gpu_debug_app) echo "com.example.gpuapp" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -34,6 +36,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         always_finish_activities) echo "0" ;;
         show_touches) echo "0" ;;
         pointer_location) echo "0" ;;
+        enable_gpu_debug_layers) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

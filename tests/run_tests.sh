@@ -387,6 +387,13 @@ expect_contains "N: rooted はタップを表示の有効を検出" "$OUT_B" "�
 expect_contains "N: rooted はポインタの位置の有効を検出" "$OUT_B" "ポインタの位置 (pointer_location) = 1"
 
 echo ""
+echo "== シナリオO: GPUデバッグレイヤー / GPUデバッグアプリ =="
+expect_contains "O: clean はGPUデバッグレイヤーが無効" "$OUT_A" "GPUデバッグレイヤー (enable_gpu_debug_layers) = 0"
+expect_contains "O: clean はGPUデバッグアプリ未設定" "$OUT_A" "GPUデバッグアプリ (gpu_debug_app) は設定されていません"
+expect_contains "O: rooted はGPUデバッグレイヤーの有効を検出" "$OUT_B" "GPUデバッグレイヤー (enable_gpu_debug_layers) = 1"
+expect_contains "O: rooted はGPUデバッグアプリの指定を検出" "$OUT_B" "GPUデバッグアプリ (gpu_debug_app) = com.example.gpuapp"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
