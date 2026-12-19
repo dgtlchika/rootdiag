@@ -431,6 +431,10 @@
   - ストリーミング検証のタイムアウト（`settings get global streaming_verifier_timeout`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、PACKAGE_STREAMING_VERIFIER_TIMEOUT は14220行目）
   - パッケージ検証設定の表示（`settings get global verifier_setting_visible`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、PACKAGE_VERIFIER_SETTING_VISIBLE は14241行目）
   - モックテストにシナリオDOを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - WebViewのマルチプロセス描画（`settings get global webview_multiprocess`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、WEBVIEW_MULTIPROCESS は14520行目）
+  - ADB接続の許可時間（`settings get global adb_allowed_connection_time`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、ADB_ALLOWED_CONNECTION_TIME は16484行目）
+  - モックテストにシナリオDPを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

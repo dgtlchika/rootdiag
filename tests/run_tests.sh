@@ -1120,6 +1120,13 @@ expect_contains "DO: clean はパッケージ検証設定の表示が未設定" 
 expect_contains "DO: rooted はパッケージ検証設定の表示を検出" "$OUT_B" "パッケージ検証設定の表示 (verifier_setting_visible) = 0"
 
 echo ""
+echo "== シナリオDP: WebViewのマルチプロセス描画／ADB接続の許可時間 =="
+expect_contains "DP: clean はWebViewのマルチプロセス描画が未設定" "$OUT_A" "WebViewのマルチプロセス描画 (webview_multiprocess) は設定されていません"
+expect_contains "DP: rooted はWebViewのマルチプロセス描画を検出" "$OUT_B" "WebViewのマルチプロセス描画 (webview_multiprocess) = 1"
+expect_contains "DP: clean はADB接続の許可時間が未設定" "$OUT_A" "ADB接続の許可時間 (adb_allowed_connection_time) は設定されていません"
+expect_contains "DP: rooted はADB接続の許可時間を検出" "$OUT_B" "ADB接続の許可時間 (adb_allowed_connection_time) = 604800000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -170,6 +170,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "42" ;;
         network_preference) echo "1" ;;
         wifi_p2p_device_name) echo "TestP2PDevice" ;;
+        webview_multiprocess) echo "1" ;;
+        adb_allowed_connection_time) echo "604800000" ;;
         streaming_verifier_timeout) echo "15000" ;;
         verifier_setting_visible) echo "0" ;;
         verifier_timeout) echo "10000" ;;
@@ -370,6 +372,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "null" ;;
         network_preference) echo "null" ;;
         wifi_p2p_device_name) echo "null" ;;
+        webview_multiprocess) echo "null" ;;
+        adb_allowed_connection_time) echo "null" ;;
         streaming_verifier_timeout) echo "null" ;;
         verifier_setting_visible) echo "null" ;;
         verifier_timeout) echo "null" ;;

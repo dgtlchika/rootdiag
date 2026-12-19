@@ -3138,6 +3138,26 @@ else
       ;;
   esac
 
+  _webviewmultiprocess=$("$SETTINGS" get global webview_multiprocess 2>/dev/null)
+  case "$_webviewmultiprocess" in
+    ""|null)
+      r_clear "WebViewのマルチプロセス描画 (webview_multiprocess) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "WebViewのマルチプロセス描画 (webview_multiprocess) = ${_webviewmultiprocess}（WebViewのマルチプロセス描画が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _adballowedconntime=$("$SETTINGS" get global adb_allowed_connection_time 2>/dev/null)
+  case "$_adballowedconntime" in
+    ""|null)
+      r_clear "ADB接続の許可時間 (adb_allowed_connection_time) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ADB接続の許可時間 (adb_allowed_connection_time) = ${_adballowedconntime}（無線デバッグ等のADB接続が許可される時間の上限が明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
