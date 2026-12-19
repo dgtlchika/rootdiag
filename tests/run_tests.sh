@@ -889,6 +889,13 @@ expect_contains "CH: clean は16Kページサイズカーネルが無効" "$OUT_
 expect_contains "CH: rooted は16Kページサイズカーネルを検出" "$OUT_B" "16Kページサイズカーネル (enable_16k_pages) = 1"
 
 echo ""
+echo "== シナリオCI: ゲスト終了時のゲスト削除／デバイスのプロビジョニング =="
+expect_contains "CI: clean はゲスト終了時のゲスト削除が無効" "$OUT_A" "ゲスト終了時のゲスト削除 (remove_guest_on_exit) = 0"
+expect_contains "CI: rooted はゲスト終了時のゲスト削除を検出" "$OUT_B" "ゲスト終了時のゲスト削除 (remove_guest_on_exit) = 1"
+expect_contains "CI: clean はデバイスのプロビジョニングが完了" "$OUT_A" "デバイスのプロビジョニング (device_provisioned) = 1"
+expect_contains "CI: rooted はデバイスのプロビジョニング未完了を検出" "$OUT_B" "デバイスのプロビジョニング (device_provisioned) = 0"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

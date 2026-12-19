@@ -2449,6 +2449,32 @@ else
       ;;
   esac
 
+  _removeguest=$("$SETTINGS" get global remove_guest_on_exit 2>/dev/null)
+  case "$_removeguest" in
+    1)
+      r_hit "ゲスト終了時のゲスト削除 (remove_guest_on_exit) = 1（有効です。ゲストモード終了時にゲストユーザーが削除される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ゲスト終了時のゲスト削除 (remove_guest_on_exit) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ゲスト終了時のゲスト削除 (remove_guest_on_exit): 値が取得できませんでした"
+      ;;
+  esac
+
+  _deviceprov=$("$SETTINGS" get global device_provisioned 2>/dev/null)
+  case "$_deviceprov" in
+    0)
+      r_hit "デバイスのプロビジョニング (device_provisioned) = 0（未完了です。初期セットアップが完了していない状態です）" "CAT_DEV"
+      ;;
+    1)
+      r_clear "デバイスのプロビジョニング (device_provisioned) = 1（完了しています）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "デバイスのプロビジョニング (device_provisioned): 値が取得できませんでした"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)
