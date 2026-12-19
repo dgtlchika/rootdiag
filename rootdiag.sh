@@ -2035,6 +2035,32 @@ else
       ;;
   esac
 
+  _dockacc=$("$SETTINGS" get global dock_sounds_enabled_when_accessbility 2>/dev/null)
+  case "$_dockacc" in
+    1)
+      r_hit "ドック音（アクセシビリティ時） (dock_sounds_enabled_when_accessbility) = 1（有効です。アクセシビリティサービス利用時にドック接続時の音を鳴らす設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ドック音（アクセシビリティ時） (dock_sounds_enabled_when_accessbility) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ドック音（アクセシビリティ時） (dock_sounds_enabled_when_accessbility): 値が取得できませんでした"
+      ;;
+  esac
+
+  _chgsnd=$("$SETTINGS" get global charging_sounds_enabled 2>/dev/null)
+  case "$_chgsnd" in
+    1)
+      r_hit "充電音 (charging_sounds_enabled) = 1（有効です。充電開始などの充電イベントで音を鳴らす設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "充電音 (charging_sounds_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "充電音 (charging_sounds_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

@@ -742,6 +742,13 @@ expect_contains "BM: clean は電源音が無効" "$OUT_A" "電源音 (power_sou
 expect_contains "BM: rooted は電源音を検出" "$OUT_B" "電源音 (power_sounds_enabled) = 1"
 
 echo ""
+echo "== シナリオBN: ドック音（アクセシビリティ時）／充電音 =="
+expect_contains "BN: clean はドック音（アクセシビリティ時）が無効" "$OUT_A" "ドック音（アクセシビリティ時） (dock_sounds_enabled_when_accessbility) = 0"
+expect_contains "BN: rooted はドック音（アクセシビリティ時）を検出" "$OUT_B" "ドック音（アクセシビリティ時） (dock_sounds_enabled_when_accessbility) = 1"
+expect_contains "BN: clean は充電音が無効" "$OUT_A" "充電音 (charging_sounds_enabled) = 0"
+expect_contains "BN: rooted は充電音を検出" "$OUT_B" "充電音 (charging_sounds_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
