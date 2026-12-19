@@ -3038,6 +3038,26 @@ else
       ;;
   esac
 
+  _prefnetmode=$("$SETTINGS" get global preferred_network_mode 2>/dev/null)
+  case "$_prefnetmode" in
+    ""|null)
+      r_clear "優先ネットワークモード (preferred_network_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "優先ネットワークモード (preferred_network_mode) = ${_prefnetmode}（優先するネットワークモードが明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _showprocesses=$("$SETTINGS" get global show_processes 2>/dev/null)
+  case "$_showprocesses" in
+    ""|null)
+      r_clear "プロセス表示 (show_processes) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "プロセス表示 (show_processes) = ${_showprocesses}（プロセス表示の設定が明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

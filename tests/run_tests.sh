@@ -1085,6 +1085,13 @@ expect_contains "DJ: clean はWebViewプロバイダが未設定" "$OUT_A" "WebV
 expect_contains "DJ: rooted はWebViewプロバイダを検出" "$OUT_B" "WebViewプロバイダ (webview_provider) = com.example.webview"
 
 echo ""
+echo "== シナリオDK: 優先ネットワークモード／プロセス表示 =="
+expect_contains "DK: clean は優先ネットワークモードが未設定" "$OUT_A" "優先ネットワークモード (preferred_network_mode) は設定されていません"
+expect_contains "DK: rooted は優先ネットワークモードを検出" "$OUT_B" "優先ネットワークモード (preferred_network_mode) = 7"
+expect_contains "DK: clean はプロセス表示が未設定" "$OUT_A" "プロセス表示 (show_processes) は設定されていません"
+expect_contains "DK: rooted はプロセス表示を検出" "$OUT_B" "プロセス表示 (show_processes) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
