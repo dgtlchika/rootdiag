@@ -1099,6 +1099,13 @@ expect_contains "DL: clean はバックグラウンドデータ既定制限が�
 expect_contains "DL: rooted はバックグラウンドデータ既定制限を検出" "$OUT_B" "バックグラウンドデータの既定制限 (default_restrict_background_data) = 1"
 
 echo ""
+echo "== シナリオDM: 非表示APIポリシー／非表示APIの免除リスト =="
+expect_contains "DM: clean は非表示APIポリシーが未設定" "$OUT_A" "非表示APIポリシー (hidden_api_policy) は設定されていません"
+expect_contains "DM: rooted は非表示APIポリシーを検出" "$OUT_B" "非表示APIポリシー (hidden_api_policy) = 2"
+expect_contains "DM: clean は非表示APIの免除リストが未設定" "$OUT_A" "非表示APIの免除リスト (hidden_api_blacklist_exemptions) は設定されていません"
+expect_contains "DM: rooted は非表示APIの免除リストを検出" "$OUT_B" "非表示APIの免除リスト (hidden_api_blacklist_exemptions) = com.example.app"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

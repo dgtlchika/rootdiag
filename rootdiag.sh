@@ -3078,6 +3078,26 @@ else
       ;;
   esac
 
+  _hiddenapipolicy=$("$SETTINGS" get global hidden_api_policy 2>/dev/null)
+  case "$_hiddenapipolicy" in
+    ""|null)
+      r_clear "非表示APIポリシー (hidden_api_policy) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "非表示APIポリシー (hidden_api_policy) = ${_hiddenapipolicy}（非表示APIへのアクセス制限の適用段階が明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _hiddenapiexempt=$("$SETTINGS" get global hidden_api_blacklist_exemptions 2>/dev/null)
+  case "$_hiddenapiexempt" in
+    ""|null)
+      r_clear "非表示APIの免除リスト (hidden_api_blacklist_exemptions) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "非表示APIの免除リスト (hidden_api_blacklist_exemptions) = ${_hiddenapiexempt}（非表示API制限の免除対象が明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
