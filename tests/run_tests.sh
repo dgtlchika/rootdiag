@@ -1029,6 +1029,13 @@ expect_contains "DB: clean はプリペイド検出の対象URLが未設定" "$O
 expect_contains "DB: rooted はプリペイド検出の対象URLを検出" "$OUT_B" "プリペイド検出の対象URL (setup_prepaid_detection_target_url) = https://example.com/detect"
 
 echo ""
+echo "== シナリオDC: プリペイド検出のリダイレクト先ホスト／TCPの初期受信ウィンドウ =="
+expect_contains "DC: clean はプリペイド検出のリダイレクト先ホストが未設定" "$OUT_A" "プリペイド検出のリダイレクト先ホスト (setup_prepaid_detection_redir_host) は設定されていません"
+expect_contains "DC: rooted はプリペイド検出のリダイレクト先ホストを検出" "$OUT_B" "プリペイド検出のリダイレクト先ホスト (setup_prepaid_detection_redir_host) = prepaid.example.com"
+expect_contains "DC: clean はTCPの初期受信ウィンドウが未設定" "$OUT_A" "TCPの初期受信ウィンドウ (tcp_default_init_rwnd) は設定されていません"
+expect_contains "DC: rooted はTCPの初期受信ウィンドウを検出" "$OUT_B" "TCPの初期受信ウィンドウ (tcp_default_init_rwnd) = 10"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

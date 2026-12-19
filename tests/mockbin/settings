@@ -157,6 +157,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         pdp_watchdog_max_pdp_reset_fail_count) echo "5" ;;
         setup_prepaid_data_service_url) echo "https://example.com/prepaid" ;;
         setup_prepaid_detection_target_url) echo "https://example.com/detect" ;;
+        setup_prepaid_detection_redir_host) echo "prepaid.example.com" ;;
+        tcp_default_init_rwnd) echo "10" ;;
         data_stall_recovery_on_bad_network) echo "1" ;;
         sms_outgoing_check_interval_ms) echo "900000" ;;
         wifi_device_owner_configs_lockdown) echo "1" ;;
@@ -331,6 +333,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         pdp_watchdog_max_pdp_reset_fail_count) echo "null" ;;
         setup_prepaid_data_service_url) echo "null" ;;
         setup_prepaid_detection_target_url) echo "null" ;;
+        setup_prepaid_detection_redir_host) echo "null" ;;
+        tcp_default_init_rwnd) echo "null" ;;
         data_stall_recovery_on_bad_network) echo "null" ;;
         sms_outgoing_check_interval_ms) echo "null" ;;
         wifi_device_owner_configs_lockdown) echo "0" ;;

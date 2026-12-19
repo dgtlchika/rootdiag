@@ -2918,6 +2918,26 @@ else
       ;;
   esac
 
+  _prepaidredirhost=$("$SETTINGS" get global setup_prepaid_detection_redir_host 2>/dev/null)
+  case "$_prepaidredirhost" in
+    ""|null)
+      r_clear "プリペイド検出のリダイレクト先ホスト (setup_prepaid_detection_redir_host) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "プリペイド検出のリダイレクト先ホスト (setup_prepaid_detection_redir_host) = ${_prepaidredirhost}（プリペイド検出のGET後にリダイレクト先として確認するホストが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _tcpinitrwnd=$("$SETTINGS" get global tcp_default_init_rwnd 2>/dev/null)
+  case "$_tcpinitrwnd" in
+    ""|null)
+      r_clear "TCPの初期受信ウィンドウ (tcp_default_init_rwnd) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TCPの初期受信ウィンドウ (tcp_default_init_rwnd) = ${_tcpinitrwnd}（TCPの初期受信ウィンドウサイズが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)
