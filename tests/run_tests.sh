@@ -756,6 +756,13 @@ expect_contains "BO: clean はドック音声メディア出力が無効" "$OUT_
 expect_contains "BO: rooted はドック音声メディア出力を検出" "$OUT_B" "ドック音声メディア出力 (dock_audio_media_enabled) = 1"
 
 echo ""
+echo "== シナリオBP: ネットワーク統計／ユーザーの切り替え =="
+expect_contains "BP: clean はネットワーク統計が無効" "$OUT_A" "ネットワーク統計 (netstats_enabled) = 0"
+expect_contains "BP: rooted はネットワーク統計を検出" "$OUT_B" "ネットワーク統計 (netstats_enabled) = 1"
+expect_contains "BP: clean はユーザーの切り替えが無効" "$OUT_A" "ユーザーの切り替え (user_switcher_enabled) = 0"
+expect_contains "BP: rooted はユーザーの切り替えを検出" "$OUT_B" "ユーザーの切り替え (user_switcher_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

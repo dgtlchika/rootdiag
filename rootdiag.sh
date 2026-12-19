@@ -2087,6 +2087,32 @@ else
       ;;
   esac
 
+  _netstats=$("$SETTINGS" get global netstats_enabled 2>/dev/null)
+  case "$_netstats" in
+    1)
+      r_hit "ネットワーク統計 (netstats_enabled) = 1（有効です。ネットワーク使用量の統計収集が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ネットワーク統計 (netstats_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ネットワーク統計 (netstats_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _userswitch=$("$SETTINGS" get global user_switcher_enabled 2>/dev/null)
+  case "$_userswitch" in
+    1)
+      r_hit "ユーザーの切り替え (user_switcher_enabled) = 1（有効です。ユーザーの切り替え・作成が許可されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ユーザーの切り替え (user_switcher_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ユーザーの切り替え (user_switcher_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
