@@ -151,6 +151,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         data_activity_timeout_wifi) echo "15000" ;;
         pdp_watchdog_poll_interval_ms) echo "60000" ;;
         pdp_watchdog_long_poll_interval_ms) echo "900000" ;;
+        pdp_watchdog_error_poll_interval_ms) echo "30000" ;;
+        pdp_watchdog_trigger_packet_count) echo "10" ;;
         data_stall_recovery_on_bad_network) echo "1" ;;
         sms_outgoing_check_interval_ms) echo "900000" ;;
         wifi_device_owner_configs_lockdown) echo "1" ;;
@@ -319,6 +321,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         data_activity_timeout_wifi) echo "null" ;;
         pdp_watchdog_poll_interval_ms) echo "null" ;;
         pdp_watchdog_long_poll_interval_ms) echo "null" ;;
+        pdp_watchdog_error_poll_interval_ms) echo "null" ;;
+        pdp_watchdog_trigger_packet_count) echo "null" ;;
         data_stall_recovery_on_bad_network) echo "null" ;;
         sms_outgoing_check_interval_ms) echo "null" ;;
         wifi_device_owner_configs_lockdown) echo "0" ;;

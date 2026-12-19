@@ -1008,6 +1008,13 @@ expect_contains "CY: clean はPDPウォッチドッグの長時間ポーリン�
 expect_contains "CY: rooted はPDPウォッチドッグの長時間ポーリング間隔を検出" "$OUT_B" "PDPウォッチドッグの長時間ポーリング間隔 (pdp_watchdog_long_poll_interval_ms) = 900000"
 
 echo ""
+echo "== シナリオCZ: PDPウォッチドッグのエラーポーリング間隔／トリガーパケット数 =="
+expect_contains "CZ: clean はPDPウォッチドッグのエラーポーリング間隔が未設定" "$OUT_A" "PDPウォッチドッグのエラーポーリング間隔 (pdp_watchdog_error_poll_interval_ms) は設定されていません"
+expect_contains "CZ: rooted はPDPウォッチドッグのエラーポーリング間隔を検出" "$OUT_B" "PDPウォッチドッグのエラーポーリング間隔 (pdp_watchdog_error_poll_interval_ms) = 30000"
+expect_contains "CZ: clean はPDPウォッチドッグのトリガーパケット数が未設定" "$OUT_A" "PDPウォッチドッグのトリガーパケット数 (pdp_watchdog_trigger_packet_count) は設定されていません"
+expect_contains "CZ: rooted はPDPウォッチドッグのトリガーパケット数を検出" "$OUT_B" "PDPウォッチドッグのトリガーパケット数 (pdp_watchdog_trigger_packet_count) = 10"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

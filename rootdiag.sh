@@ -2858,6 +2858,26 @@ else
       ;;
   esac
 
+  _pdperrorpoll=$("$SETTINGS" get global pdp_watchdog_error_poll_interval_ms 2>/dev/null)
+  case "$_pdperrorpoll" in
+    ""|null)
+      r_clear "PDPウォッチドッグのエラーポーリング間隔 (pdp_watchdog_error_poll_interval_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "PDPウォッチドッグのエラーポーリング間隔 (pdp_watchdog_error_poll_interval_ms) = ${_pdperrorpoll}（トリガーパケット数に到達した後にモバイルデータ接続のパケット数をチェックする間隔（ミリ秒）が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _pdptrigger=$("$SETTINGS" get global pdp_watchdog_trigger_packet_count 2>/dev/null)
+  case "$_pdptrigger" in
+    ""|null)
+      r_clear "PDPウォッチドッグのトリガーパケット数 (pdp_watchdog_trigger_packet_count) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "PDPウォッチドッグのトリガーパケット数 (pdp_watchdog_trigger_packet_count) = ${_pdptrigger}（受信パケットなしに送信されたパケット数で、エラーカウントダウンを開始するしきい値が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)
