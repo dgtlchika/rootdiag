@@ -980,6 +980,13 @@ expect_contains "CU: clean はSMS送信チェック間隔が未設定" "$OUT_A" 
 expect_contains "CU: rooted はSMS送信チェック間隔を検出" "$OUT_B" "SMS送信チェックの間隔 (sms_outgoing_check_interval_ms) = 900000"
 
 echo ""
+echo "== シナリオCV: SMSショートコード確認／SMSショートコード判定ルール =="
+expect_contains "CV: clean はSMSショートコード確認が未設定" "$OUT_A" "SMSショートコード確認 (sms_short_code_confirmation) は設定されていません"
+expect_contains "CV: rooted はSMSショートコード確認を検出" "$OUT_B" "SMSショートコード確認 (sms_short_code_confirmation) = 1"
+expect_contains "CV: clean はSMSショートコード判定ルールが未設定" "$OUT_A" "SMSショートコード判定ルール (sms_short_code_rule) は設定されていません"
+expect_contains "CV: rooted はSMSショートコード判定ルールを検出" "$OUT_B" "SMSショートコード判定ルール (sms_short_code_rule) = 2"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -2778,6 +2778,26 @@ else
       ;;
   esac
 
+  _smsshortconfirm=$("$SETTINGS" get global sms_short_code_confirmation 2>/dev/null)
+  case "$_smsshortconfirm" in
+    ""|null)
+      r_clear "SMSショートコード確認 (sms_short_code_confirmation) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "SMSショートコード確認 (sms_short_code_confirmation) = ${_smsshortconfirm}（プレミアムSMS等のショートコード送信時の確認動作が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _smsshortrule=$("$SETTINGS" get global sms_short_code_rule 2>/dev/null)
+  case "$_smsshortrule" in
+    ""|null)
+      r_clear "SMSショートコード判定ルール (sms_short_code_rule) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "SMSショートコード判定ルール (sms_short_code_rule) = ${_smsshortrule}（プレミアムSMSコードの判定に使う国判定ルールが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)
