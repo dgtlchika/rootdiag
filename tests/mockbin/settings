@@ -106,6 +106,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         mhl_power_charge_enabled) echo "1" ;;
         call_auto_retry) echo "1" ;;
         emergency_affordance_needed) echo "1" ;;
+        airplane_mode_radios) echo "cell,bluetooth,wifi" ;;
+        airplane_mode_toggleable_radios) echo "wifi,bluetooth" ;;
         network_recommendations_enabled) echo "1" ;;
         wifi_sleep_policy) echo "2" ;;
         mobile_data_always_on) echo "1" ;;
@@ -205,6 +207,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         mhl_power_charge_enabled) echo "0" ;;
         call_auto_retry) echo "0" ;;
         emergency_affordance_needed) echo "0" ;;
+        airplane_mode_radios) echo "null" ;;
+        airplane_mode_toggleable_radios) echo "null" ;;
         mobile_data_always_on) echo "0" ;;
         wifi_verbose_logging_enabled) echo "0" ;;
         force_allow_on_external) echo "0" ;;

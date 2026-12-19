@@ -1943,6 +1943,26 @@ else
       ;;
   esac
 
+  _apmradios=$("$SETTINGS" get global airplane_mode_radios 2>/dev/null)
+  case "$_apmradios" in
+    ""|null)
+      r_clear "機内モードで無効化する無線 (airplane_mode_radios) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "機内モードで無効化する無線 (airplane_mode_radios) = ${_apmradios}（機内モード時に無効化される無線の一覧が指定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _apmtoggle=$("$SETTINGS" get global airplane_mode_toggleable_radios 2>/dev/null)
+  case "$_apmtoggle" in
+    ""|null)
+      r_clear "機内モードで再有効化できる無線 (airplane_mode_toggleable_radios) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "機内モードで再有効化できる無線 (airplane_mode_toggleable_radios) = ${_apmtoggle}（機内モード時でも手動で再有効化できる無線の一覧が指定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

@@ -714,6 +714,13 @@ expect_contains "BI: clean は緊急アフォーダンスが不要" "$OUT_A" "�
 expect_contains "BI: rooted は緊急アフォーダンスの必要状態を検出" "$OUT_B" "緊急アフォーダンスの必要状態 (emergency_affordance_needed) = 1"
 
 echo ""
+echo "== シナリオBJ: 機内モードで無効化する無線／再有効化できる無線 =="
+expect_contains "BJ: clean は機内モードで無効化する無線が未設定" "$OUT_A" "機内モードで無効化する無線 (airplane_mode_radios) は設定されていません"
+expect_contains "BJ: rooted は機内モードで無効化する無線を検出" "$OUT_B" "機内モードで無効化する無線 (airplane_mode_radios) = cell,bluetooth,wifi"
+expect_contains "BJ: clean は機内モードで再有効化できる無線が未設定" "$OUT_A" "機内モードで再有効化できる無線 (airplane_mode_toggleable_radios) は設定されていません"
+expect_contains "BJ: rooted は機内モードで再有効化できる無線を検出" "$OUT_B" "機内モードで再有効化できる無線 (airplane_mode_toggleable_radios) = wifi,bluetooth"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
