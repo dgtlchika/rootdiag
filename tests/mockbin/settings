@@ -112,6 +112,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         bluetooth_interoperability_list) echo "00:11:22,0" ;;
         apply_ramping_ringer) echo "1" ;;
         network_watchlist_enabled) echo "1" ;;
+        dock_sounds_enabled) echo "1" ;;
+        power_sounds_enabled) echo "1" ;;
         network_recommendations_enabled) echo "1" ;;
         wifi_sleep_policy) echo "2" ;;
         mobile_data_always_on) echo "1" ;;
@@ -217,6 +219,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         bluetooth_interoperability_list) echo "null" ;;
         apply_ramping_ringer) echo "0" ;;
         network_watchlist_enabled) echo "0" ;;
+        dock_sounds_enabled) echo "0" ;;
+        power_sounds_enabled) echo "0" ;;
         mobile_data_always_on) echo "0" ;;
         wifi_verbose_logging_enabled) echo "0" ;;
         force_allow_on_external) echo "0" ;;

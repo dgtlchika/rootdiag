@@ -2009,6 +2009,32 @@ else
       ;;
   esac
 
+  _docksnd=$("$SETTINGS" get global dock_sounds_enabled 2>/dev/null)
+  case "$_docksnd" in
+    1)
+      r_hit "ドック音 (dock_sounds_enabled) = 1（有効です。ドック接続時の音を鳴らす設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ドック音 (dock_sounds_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ドック音 (dock_sounds_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _pwrsnd=$("$SETTINGS" get global power_sounds_enabled 2>/dev/null)
+  case "$_pwrsnd" in
+    1)
+      r_hit "電源音 (power_sounds_enabled) = 1（有効です。電池残量低下などの電源関連の音を鳴らす設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "電源音 (power_sounds_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "電源音 (power_sounds_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

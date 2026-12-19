@@ -211,6 +211,10 @@
   - 着信音のランピング（`settings get global apply_ramping_ringer`）：有効（1）の場合は着信音が徐々に大きくなる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13067行目。「Whether applying ramping ringer on incoming phone call ringtone. 1 = apply ramping ringer / 0 = do not apply ramping ringer」と記載されている）
   - ネットワークウォッチリスト（`settings get global network_watchlist_enabled`）：有効（1）の場合はネットワークウォッチリスト機能が有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、16429行目。「Whether or not Network Watchlist feature is enabled. Type: int (0 for false, 1 for true) Default: 0」と記載されている）
   - モックテストにシナリオBLを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - ドック音（`settings get global dock_sounds_enabled`）：有効（1）の場合はドック接続時の音を鳴らす設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13324行目。「Whether to play a sound for dock events.」と記載されている）
+  - 電源音（`settings get global power_sounds_enabled`）：有効（1）の場合は電池残量低下などの電源関連の音を鳴らす設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13367行目。「Whether to play a sound for low-battery alerts.」と記載されている）
+  - モックテストにシナリオBMを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

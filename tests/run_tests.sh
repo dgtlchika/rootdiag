@@ -735,6 +735,13 @@ expect_contains "BL: clean はネットワークウォッチリストが無効" 
 expect_contains "BL: rooted はネットワークウォッチリストを検出" "$OUT_B" "ネットワークウォッチリスト (network_watchlist_enabled) = 1"
 
 echo ""
+echo "== シナリオBM: ドック音／電源音 =="
+expect_contains "BM: clean はドック音が無効" "$OUT_A" "ドック音 (dock_sounds_enabled) = 0"
+expect_contains "BM: rooted はドック音を検出" "$OUT_B" "ドック音 (dock_sounds_enabled) = 1"
+expect_contains "BM: clean は電源音が無効" "$OUT_A" "電源音 (power_sounds_enabled) = 0"
+expect_contains "BM: rooted は電源音を検出" "$OUT_B" "電源音 (power_sounds_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
