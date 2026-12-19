@@ -798,6 +798,13 @@ expect_contains "BU: clean はネットワーク統計のUID別永続化バイ�
 expect_contains "BU: rooted はネットワーク統計のUID別永続化バイト数を検出" "$OUT_B" "ネットワーク統計のUID別永続化バイト数 (netstats_uid_persist_bytes) = 8388608"
 
 echo ""
+echo "== シナリオBV: ネットワーク統計のUIDタグ別バケット期間／ネットワーク統計のUIDタグ別永続化バイト数 =="
+expect_contains "BV: clean はネットワーク統計のUIDタグ別バケット期間が未取得" "$OUT_A" "ネットワーク統計のUIDタグ別バケット期間 (netstats_uid_tag_bucket_duration): 値が取得できませんでした"
+expect_contains "BV: rooted はネットワーク統計のUIDタグ別バケット期間を検出" "$OUT_B" "ネットワーク統計のUIDタグ別バケット期間 (netstats_uid_tag_bucket_duration) = 7200000"
+expect_contains "BV: clean はネットワーク統計のUIDタグ別永続化バイト数が未取得" "$OUT_A" "ネットワーク統計のUIDタグ別永続化バイト数 (netstats_uid_tag_persist_bytes): 値が取得できませんでした"
+expect_contains "BV: rooted はネットワーク統計のUIDタグ別永続化バイト数を検出" "$OUT_B" "ネットワーク統計のUIDタグ別永続化バイト数 (netstats_uid_tag_persist_bytes) = 16777216"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

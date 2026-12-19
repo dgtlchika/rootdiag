@@ -126,6 +126,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         netstats_dev_persist_bytes) echo "4194304" ;;
         netstats_uid_bucket_duration) echo "3600000" ;;
         netstats_uid_persist_bytes) echo "8388608" ;;
+        netstats_uid_tag_bucket_duration) echo "7200000" ;;
+        netstats_uid_tag_persist_bytes) echo "16777216" ;;
         user_switcher_enabled) echo "1" ;;
         dock_audio_media_enabled) echo "1" ;;
         dock_sounds_enabled) echo "1" ;;
