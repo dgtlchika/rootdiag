@@ -2242,6 +2242,26 @@ else
       ;;
   esac
 
+  _netstatsdevrotate=$("$SETTINGS" get global netstats_dev_rotate_age 2>/dev/null)
+  case "$_netstatsdevrotate" in
+    ""|null)
+      r_unknown "ネットワーク統計のデバイス別ローテーション期間 (netstats_dev_rotate_age): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワーク統計のデバイス別ローテーション期間 (netstats_dev_rotate_age) = ${_netstatsdevrotate}（ネットワーク統計のデバイス別ローテーション期間が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _netstatsdevdelete=$("$SETTINGS" get global netstats_dev_delete_age 2>/dev/null)
+  case "$_netstatsdevdelete" in
+    ""|null)
+      r_unknown "ネットワーク統計のデバイス別削除期間 (netstats_dev_delete_age): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワーク統計のデバイス別削除期間 (netstats_dev_delete_age) = ${_netstatsdevdelete}（ネットワーク統計のデバイス別削除期間が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

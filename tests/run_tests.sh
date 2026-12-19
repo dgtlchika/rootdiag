@@ -805,6 +805,13 @@ expect_contains "BV: clean はネットワーク統計のUIDタグ別永続化�
 expect_contains "BV: rooted はネットワーク統計のUIDタグ別永続化バイト数を検出" "$OUT_B" "ネットワーク統計のUIDタグ別永続化バイト数 (netstats_uid_tag_persist_bytes) = 16777216"
 
 echo ""
+echo "== シナリオBW: ネットワーク統計のデバイス別ローテーション期間／ネットワーク統計のデバイス別削除期間 =="
+expect_contains "BW: clean はネットワーク統計のデバイス別ローテーション期間が未取得" "$OUT_A" "ネットワーク統計のデバイス別ローテーション期間 (netstats_dev_rotate_age): 値が取得できませんでした"
+expect_contains "BW: rooted はネットワーク統計のデバイス別ローテーション期間を検出" "$OUT_B" "ネットワーク統計のデバイス別ローテーション期間 (netstats_dev_rotate_age) = 2592000000"
+expect_contains "BW: clean はネットワーク統計のデバイス別削除期間が未取得" "$OUT_A" "ネットワーク統計のデバイス別削除期間 (netstats_dev_delete_age): 値が取得できませんでした"
+expect_contains "BW: rooted はネットワーク統計のデバイス別削除期間を検出" "$OUT_B" "ネットワーク統計のデバイス別削除期間 (netstats_dev_delete_age) = 7776000000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
