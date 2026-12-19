@@ -423,6 +423,10 @@
   - 非表示APIポリシー（`settings get global hidden_api_policy`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、HIDDEN_API_POLICY は17997行目）
   - 非表示APIの免除リスト（`settings get global hidden_api_blacklist_exemptions`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、HIDDEN_API_BLACKLIST_EXEMPTIONS は17984行目）
   - モックテストにシナリオDMを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - パッケージ検証のタイムアウト（`settings get global verifier_timeout`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、PACKAGE_VERIFIER_TIMEOUT は14215行目）
+  - パッケージ検証の既定応答（`settings get global verifier_default_response`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、PACKAGE_VERIFIER_DEFAULT_RESPONSE は14232行目）
+  - モックテストにシナリオDNを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

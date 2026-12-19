@@ -1106,6 +1106,13 @@ expect_contains "DM: clean は非表示APIの免除リストが未設定" "$OUT_
 expect_contains "DM: rooted は非表示APIの免除リストを検出" "$OUT_B" "非表示APIの免除リスト (hidden_api_blacklist_exemptions) = com.example.app"
 
 echo ""
+echo "== シナリオDN: パッケージ検証のタイムアウト／パッケージ検証の既定応答 =="
+expect_contains "DN: clean はパッケージ検証のタイムアウトが未設定" "$OUT_A" "パッケージ検証のタイムアウト (verifier_timeout) は設定されていません"
+expect_contains "DN: rooted はパッケージ検証のタイムアウトを検出" "$OUT_B" "パッケージ検証のタイムアウト (verifier_timeout) = 10000"
+expect_contains "DN: clean はパッケージ検証の既定応答が未設定" "$OUT_A" "パッケージ検証の既定応答 (verifier_default_response) は設定されていません"
+expect_contains "DN: rooted はパッケージ検証の既定応答を検出" "$OUT_B" "パッケージ検証の既定応答 (verifier_default_response) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

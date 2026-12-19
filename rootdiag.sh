@@ -3098,6 +3098,26 @@ else
       ;;
   esac
 
+  _verifiertimeout=$("$SETTINGS" get global verifier_timeout 2>/dev/null)
+  case "$_verifiertimeout" in
+    ""|null)
+      r_clear "パッケージ検証のタイムアウト (verifier_timeout) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "パッケージ検証のタイムアウト (verifier_timeout) = ${_verifiertimeout}（アプリ検証の応答待ち時間上限が明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _verifierresponse=$("$SETTINGS" get global verifier_default_response 2>/dev/null)
+  case "$_verifierresponse" in
+    ""|null)
+      r_clear "パッケージ検証の既定応答 (verifier_default_response) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "パッケージ検証の既定応答 (verifier_default_response) = ${_verifierresponse}（検証側が応答しない場合の既定の扱いが明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
