@@ -763,6 +763,13 @@ expect_contains "BP: clean はユーザーの切り替えが無効" "$OUT_A" "�
 expect_contains "BP: rooted はユーザーの切り替えを検出" "$OUT_B" "ユーザーの切り替え (user_switcher_enabled) = 1"
 
 echo ""
+echo "== シナリオBQ: ネットワーク統計サンプリング／ネットワーク統計の拡張 =="
+expect_contains "BQ: clean はネットワーク統計サンプリングが無効" "$OUT_A" "ネットワーク統計サンプリング (netstats_sample_enabled) = 0"
+expect_contains "BQ: rooted はネットワーク統計サンプリングを検出" "$OUT_B" "ネットワーク統計サンプリング (netstats_sample_enabled) = 1"
+expect_contains "BQ: clean はネットワーク統計の拡張が無効" "$OUT_A" "ネットワーク統計の拡張 (netstats_augment_enabled) = 0"
+expect_contains "BQ: rooted はネットワーク統計の拡張を検出" "$OUT_B" "ネットワーク統計の拡張 (netstats_augment_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

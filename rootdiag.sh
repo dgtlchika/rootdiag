@@ -2113,6 +2113,32 @@ else
       ;;
   esac
 
+  _netstatssample=$("$SETTINGS" get global netstats_sample_enabled 2>/dev/null)
+  case "$_netstatssample" in
+    1)
+      r_hit "ネットワーク統計サンプリング (netstats_sample_enabled) = 1（有効です。ネットワーク統計のサンプリングが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ネットワーク統計サンプリング (netstats_sample_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ネットワーク統計サンプリング (netstats_sample_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _netstatsaugment=$("$SETTINGS" get global netstats_augment_enabled 2>/dev/null)
+  case "$_netstatsaugment" in
+    1)
+      r_hit "ネットワーク統計の拡張 (netstats_augment_enabled) = 1（有効です。ネットワーク統計の拡張収集が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ネットワーク統計の拡張 (netstats_augment_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ネットワーク統計の拡張 (netstats_augment_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
