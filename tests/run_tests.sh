@@ -903,6 +903,13 @@ expect_contains "CJ: clean はUWBが無効" "$OUT_A" "UWB (uwb_enabled) = 0"
 expect_contains "CJ: rooted はUWBの有効を検出" "$OUT_B" "UWB (uwb_enabled) = 1"
 
 echo ""
+echo "== シナリオCK: テザリング対応／起動時のセルラー有効化 =="
+expect_contains "CK: clean はテザリング対応が無効" "$OUT_A" "テザリング対応 (tether_supported) = 0"
+expect_contains "CK: rooted はテザリング対応を検出" "$OUT_B" "テザリング対応 (tether_supported) = 1"
+expect_contains "CK: clean は起動時のセルラー有効化が無効" "$OUT_A" "起動時のセルラー有効化 (enable_cellular_on_boot) = 0"
+expect_contains "CK: rooted は起動時のセルラー有効化を検出" "$OUT_B" "起動時のセルラー有効化 (enable_cellular_on_boot) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -132,6 +132,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         dns_resolver_success_threshold_percent) echo "75" ;;
         ntp_server) echo "time.example.com" ;;
         ntp_timeout) echo "5000" ;;
+        tether_supported) echo "1" ;;
+        enable_cellular_on_boot) echo "1" ;;
         soft_ap_timeout_enabled) echo "1" ;;
         uwb_enabled) echo "1" ;;
         remove_guest_on_exit) echo "1" ;;
@@ -270,6 +272,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         charging_vibration_enabled) echo "0" ;;
         netstats_enabled) echo "0" ;;
         netpolicy_quota_enabled) echo "0" ;;
+        tether_supported) echo "0" ;;
+        enable_cellular_on_boot) echo "0" ;;
         soft_ap_timeout_enabled) echo "0" ;;
         uwb_enabled) echo "0" ;;
         remove_guest_on_exit) echo "0" ;;

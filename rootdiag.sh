@@ -2501,6 +2501,32 @@ else
       ;;
   esac
 
+  _tethersupported=$("$SETTINGS" get global tether_supported 2>/dev/null)
+  case "$_tethersupported" in
+    1)
+      r_hit "テザリング対応 (tether_supported) = 1（有効です。テザリングが利用可能な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "テザリング対応 (tether_supported) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "テザリング対応 (tether_supported): 値が取得できませんでした"
+      ;;
+  esac
+
+  _cellularonboot=$("$SETTINGS" get global enable_cellular_on_boot 2>/dev/null)
+  case "$_cellularonboot" in
+    1)
+      r_hit "起動時のセルラー有効化 (enable_cellular_on_boot) = 1（有効です。起動時にセルラーが有効化される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "起動時のセルラー有効化 (enable_cellular_on_boot) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "起動時のセルラー有効化 (enable_cellular_on_boot): 値が取得できませんでした"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)
