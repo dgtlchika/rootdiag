@@ -728,6 +728,13 @@ expect_contains "BK: clean はBluetooth相互運用回避リストが未設定" 
 expect_contains "BK: rooted はBluetooth相互運用回避リストを検出" "$OUT_B" "Bluetooth相互運用回避リスト (bluetooth_interoperability_list) = 00:11:22,0"
 
 echo ""
+echo "== シナリオBL: 着信音のランピング／ネットワークウォッチリスト =="
+expect_contains "BL: clean は着信音のランピングが無効" "$OUT_A" "着信音のランピング (apply_ramping_ringer) = 0"
+expect_contains "BL: rooted は着信音のランピングを検出" "$OUT_B" "着信音のランピング (apply_ramping_ringer) = 1"
+expect_contains "BL: clean はネットワークウォッチリストが無効" "$OUT_A" "ネットワークウォッチリスト (network_watchlist_enabled) = 0"
+expect_contains "BL: rooted はネットワークウォッチリストを検出" "$OUT_B" "ネットワークウォッチリスト (network_watchlist_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

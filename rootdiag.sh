@@ -1983,6 +1983,32 @@ else
       ;;
   esac
 
+  _ramping=$("$SETTINGS" get global apply_ramping_ringer 2>/dev/null)
+  case "$_ramping" in
+    1)
+      r_hit "着信音のランピング (apply_ramping_ringer) = 1（有効です。着信音が徐々に大きくなる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "着信音のランピング (apply_ramping_ringer) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "着信音のランピング (apply_ramping_ringer): 値が取得できませんでした"
+      ;;
+  esac
+
+  _netwatch=$("$SETTINGS" get global network_watchlist_enabled 2>/dev/null)
+  case "$_netwatch" in
+    1)
+      r_hit "ネットワークウォッチリスト (network_watchlist_enabled) = 1（有効です。ネットワークウォッチリスト機能が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ネットワークウォッチリスト (network_watchlist_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ネットワークウォッチリスト (network_watchlist_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
