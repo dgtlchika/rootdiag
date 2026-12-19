@@ -323,6 +323,10 @@
   - Wi-Fiの常時要求（`settings get global wifi_always_requested`）：有効（1）の場合は高優先度ネットワーク接続時もWi-Fiデータ接続を維持する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、WIFI_ALWAYS_REQUESTED は13946行目。「Whether the wifi data connection should remain active even when higher priority networks like Ethernet are active (0 = disabled, 1 = enabled)」の説明を確認）
   - fstrimの強制間隔（`settings get global fstrim_mandatory_interval`）：値が設定されていれば、前回fstrimからの経過時間（ミリ秒）で起動時に強制実行する間隔が明示された設定として「検出あり」に分類し、未設定の場合は「検出なし」（同上、FSTRIM_MANDATORY_INTERVAL は14268行目。「Time since last fstrim (milliseconds) after which we force one to happen during device startup」の説明を確認）
   - モックテストにシナリオCNを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - Wi-Fiの拡張自動接続（`settings get global wifi_enhanced_auto_join`）：有効（1）の場合はフレームワークがWi-Fiへの自動接続を担う設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、WIFI_ENHANCED_AUTO_JOIN は14954行目。「whether frameworks handles wifi auto-join」の説明を確認）
+  - Wi-FiネットワークのRSSI表示（`settings get global wifi_network_show_rssi`）：有効（1）の場合は設定画面でWi-Fiネットワークの受信信号強度を表示する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、WIFI_NETWORK_SHOW_RSSI は14962行目。「whether settings show RSSI」の説明を確認）
+  - モックテストにシナリオCOを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

@@ -2602,6 +2602,32 @@ else
       ;;
   esac
 
+  _wifiautojoin=$("$SETTINGS" get global wifi_enhanced_auto_join 2>/dev/null)
+  case "$_wifiautojoin" in
+    1)
+      r_hit "Wi-Fiの拡張自動接続 (wifi_enhanced_auto_join) = 1（有効です。フレームワークがWi-Fiへの自動接続を担う設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-Fiの拡張自動接続 (wifi_enhanced_auto_join) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fiの拡張自動接続 (wifi_enhanced_auto_join): 値が取得できませんでした"
+      ;;
+  esac
+
+  _wifirssi=$("$SETTINGS" get global wifi_network_show_rssi 2>/dev/null)
+  case "$_wifirssi" in
+    1)
+      r_hit "Wi-FiネットワークのRSSI表示 (wifi_network_show_rssi) = 1（有効です。設定画面でWi-Fiネットワークの受信信号強度を表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-FiネットワークのRSSI表示 (wifi_network_show_rssi) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-FiネットワークのRSSI表示 (wifi_network_show_rssi): 値が取得できませんでした"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

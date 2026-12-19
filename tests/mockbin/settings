@@ -133,6 +133,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         ntp_server) echo "time.example.com" ;;
         ntp_timeout) echo "5000" ;;
         wifi_always_requested) echo "1" ;;
+        wifi_enhanced_auto_join) echo "1" ;;
+        wifi_network_show_rssi) echo "1" ;;
         fstrim_mandatory_interval) echo "259200000" ;;
         enable_diskstats_logging) echo "1" ;;
         dynamic_power_savings_enabled) echo "1" ;;
@@ -279,6 +281,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         netstats_enabled) echo "0" ;;
         netpolicy_quota_enabled) echo "0" ;;
         wifi_always_requested) echo "0" ;;
+        wifi_enhanced_auto_join) echo "0" ;;
+        wifi_network_show_rssi) echo "0" ;;
         fstrim_mandatory_interval) echo "null" ;;
         enable_diskstats_logging) echo "0" ;;
         dynamic_power_savings_enabled) echo "0" ;;

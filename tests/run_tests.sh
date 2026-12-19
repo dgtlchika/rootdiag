@@ -931,6 +931,13 @@ expect_contains "CN: clean はfstrimの強制間隔が未設定" "$OUT_A" "fstri
 expect_contains "CN: rooted はfstrimの強制間隔を検出" "$OUT_B" "fstrimの強制間隔 (fstrim_mandatory_interval) = 259200000"
 
 echo ""
+echo "== シナリオCO: Wi-Fiの拡張自動接続／Wi-FiネットワークのRSSI表示 =="
+expect_contains "CO: clean はWi-Fiの拡張自動接続が無効" "$OUT_A" "Wi-Fiの拡張自動接続 (wifi_enhanced_auto_join) = 0"
+expect_contains "CO: rooted はWi-Fiの拡張自動接続を検出" "$OUT_B" "Wi-Fiの拡張自動接続 (wifi_enhanced_auto_join) = 1"
+expect_contains "CO: clean はWi-FiネットワークのRSSI表示が無効" "$OUT_A" "Wi-FiネットワークのRSSI表示 (wifi_network_show_rssi) = 0"
+expect_contains "CO: rooted はWi-FiネットワークのRSSI表示を検出" "$OUT_B" "Wi-FiネットワークのRSSI表示 (wifi_network_show_rssi) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
