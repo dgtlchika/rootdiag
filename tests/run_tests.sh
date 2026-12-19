@@ -1057,6 +1057,13 @@ expect_contains "DF: clean はキャプティブポータルのその他のフ�
 expect_contains "DF: rooted はキャプティブポータルのその他のフォールバックURLを検出" "$OUT_B" "キャプティブポータルのその他のフォールバックURL (captive_portal_other_fallback_urls) = http://example.com/fallback1,http://example.com/fallback2"
 
 echo ""
+echo "== シナリオDG: キャプティブポータルのフォールバックプローブ仕様／プライベートDNSのデフォルトモード =="
+expect_contains "DG: clean はキャプティブポータルのフォールバックプローブ仕様が未設定" "$OUT_A" "キャプティブポータルのフォールバックプローブ仕様 (captive_portal_fallback_probe_specs) は設定されていません"
+expect_contains "DG: rooted はキャプティブポータルのフォールバックプローブ仕様を検出" "$OUT_B" "キャプティブポータルのフォールバックプローブ仕様 (captive_portal_fallback_probe_specs) = http://example.com/fallback-probe"
+expect_contains "DG: clean はプライベートDNSのデフォルトモードが未設定" "$OUT_A" "プライベートDNSのデフォルトモード (private_dns_default_mode) は設定されていません"
+expect_contains "DG: rooted はプライベートDNSのデフォルトモードを検出" "$OUT_B" "プライベートDNSのデフォルトモード (private_dns_default_mode) = opportunistic"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

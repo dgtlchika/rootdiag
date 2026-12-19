@@ -2998,6 +2998,26 @@ else
       ;;
   esac
 
+  _cpprobespecs=$("$SETTINGS" get global captive_portal_fallback_probe_specs 2>/dev/null)
+  case "$_cpprobespecs" in
+    ""|null)
+      r_clear "キャプティブポータルのフォールバックプローブ仕様 (captive_portal_fallback_probe_specs) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャプティブポータルのフォールバックプローブ仕様 (captive_portal_fallback_probe_specs) = ${_cpprobespecs}（キャプティブポータル検出で使う追加のプローブ仕様が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _pdnsdefault=$("$SETTINGS" get global private_dns_default_mode 2>/dev/null)
+  case "$_pdnsdefault" in
+    ""|null)
+      r_clear "プライベートDNSのデフォルトモード (private_dns_default_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "プライベートDNSのデフォルトモード (private_dns_default_mode) = ${_pdnsdefault}（プライベートDNSのデフォルトモードが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

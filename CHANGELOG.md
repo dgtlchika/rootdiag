@@ -395,6 +395,10 @@
   - グローバルプロキシのPAC URL（`settings get global global_proxy_pac_url`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、15651行目。定数名は GLOBAL_HTTP_PROXY_PAC で値が "global_proxy_pac_url"）
   - キャプティブポータルのその他のフォールバックURL（`settings get global captive_portal_other_fallback_urls`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、15517行目）
   - モックテストにシナリオDFを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - キャプティブポータルのフォールバックプローブ仕様（`settings get global captive_portal_fallback_probe_specs`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、15526行目）
+  - プライベートDNSのデフォルトモード（`settings get global private_dns_default_mode`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、15699行目）
+  - モックテストにシナリオDGを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

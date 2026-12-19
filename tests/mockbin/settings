@@ -165,6 +165,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         global_http_proxy_exclusion_list) echo "localhost,example.com" ;;
         global_proxy_pac_url) echo "http://example.com/proxy.pac" ;;
         captive_portal_other_fallback_urls) echo "http://example.com/fallback1,http://example.com/fallback2" ;;
+        captive_portal_fallback_probe_specs) echo "http://example.com/fallback-probe" ;;
+        private_dns_default_mode) echo "opportunistic" ;;
         data_stall_recovery_on_bad_network) echo "1" ;;
         sms_outgoing_check_interval_ms) echo "900000" ;;
         wifi_device_owner_configs_lockdown) echo "1" ;;
@@ -347,6 +349,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         global_http_proxy_exclusion_list) echo "null" ;;
         global_proxy_pac_url) echo "null" ;;
         captive_portal_other_fallback_urls) echo "null" ;;
+        captive_portal_fallback_probe_specs) echo "null" ;;
+        private_dns_default_mode) echo "null" ;;
         data_stall_recovery_on_bad_network) echo "null" ;;
         sms_outgoing_check_interval_ms) echo "null" ;;
         wifi_device_owner_configs_lockdown) echo "0" ;;
