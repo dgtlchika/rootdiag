@@ -2898,6 +2898,26 @@ else
       ;;
   esac
 
+  _prepaidurl=$("$SETTINGS" get global setup_prepaid_data_service_url 2>/dev/null)
+  case "$_prepaidurl" in
+    ""|null)
+      r_clear "プリペイドデータサービスのURL (setup_prepaid_data_service_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "プリペイドデータサービスのURL (setup_prepaid_data_service_url) = ${_prepaidurl}（プリペイドアカウント管理用のURLが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _prepaiddetecturl=$("$SETTINGS" get global setup_prepaid_detection_target_url 2>/dev/null)
+  case "$_prepaiddetecturl" in
+    ""|null)
+      r_clear "プリペイド検出の対象URL (setup_prepaid_detection_target_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "プリペイド検出の対象URL (setup_prepaid_detection_target_url) = ${_prepaiddetecturl}（プリペイド端末かどうかを判定するGET先のURLが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

@@ -1022,6 +1022,13 @@ expect_contains "DA: clean はPDPウォッチドッグの最大PDPリセット�
 expect_contains "DA: rooted はPDPウォッチドッグの最大PDPリセット失敗回数を検出" "$OUT_B" "PDPウォッチドッグの最大PDPリセット失敗回数 (pdp_watchdog_max_pdp_reset_fail_count) = 5"
 
 echo ""
+echo "== シナリオDB: プリペイドデータサービスのURL／プリペイド検出の対象URL =="
+expect_contains "DB: clean はプリペイドデータサービスのURLが未設定" "$OUT_A" "プリペイドデータサービスのURL (setup_prepaid_data_service_url) は設定されていません"
+expect_contains "DB: rooted はプリペイドデータサービスのURLを検出" "$OUT_B" "プリペイドデータサービスのURL (setup_prepaid_data_service_url) = https://example.com/prepaid"
+expect_contains "DB: clean はプリペイド検出の対象URLが未設定" "$OUT_A" "プリペイド検出の対象URL (setup_prepaid_detection_target_url) は設定されていません"
+expect_contains "DB: rooted はプリペイド検出の対象URLを検出" "$OUT_B" "プリペイド検出の対象URL (setup_prepaid_detection_target_url) = https://example.com/detect"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
