@@ -2798,6 +2798,26 @@ else
       ;;
   esac
 
+  _defaultdns=$("$SETTINGS" get global default_dns_server 2>/dev/null)
+  case "$_defaultdns" in
+    ""|null)
+      r_clear "デフォルトDNSサーバー (default_dns_server) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "デフォルトDNSサーバー (default_dns_server) = ${_defaultdns}（候補がない場合に使うデフォルトのDNSサーバーが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _datastallrecovery=$("$SETTINGS" get global data_stall_recovery_on_bad_network 2>/dev/null)
+  case "$_datastallrecovery" in
+    ""|null)
+      r_clear "不良ネットワーク時のデータ回復 (data_stall_recovery_on_bad_network) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "不良ネットワーク時のデータ回復 (data_stall_recovery_on_bad_network) = ${_datastallrecovery}（不良ネットワークが報告された時にセルラーデータの回復を試みるかどうかが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

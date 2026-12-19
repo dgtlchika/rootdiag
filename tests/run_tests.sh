@@ -987,6 +987,13 @@ expect_contains "CV: clean はSMSショートコード判定ルールが未設�
 expect_contains "CV: rooted はSMSショートコード判定ルールを検出" "$OUT_B" "SMSショートコード判定ルール (sms_short_code_rule) = 2"
 
 echo ""
+echo "== シナリオCW: デフォルトDNSサーバー／不良ネットワーク時のデータ回復 =="
+expect_contains "CW: clean はデフォルトDNSサーバーが未設定" "$OUT_A" "デフォルトDNSサーバー (default_dns_server) は設定されていません"
+expect_contains "CW: rooted はデフォルトDNSサーバーを検出" "$OUT_B" "デフォルトDNSサーバー (default_dns_server) = 8.8.8.8"
+expect_contains "CW: clean は不良ネットワーク時のデータ回復が未設定" "$OUT_A" "不良ネットワーク時のデータ回復 (data_stall_recovery_on_bad_network) は設定されていません"
+expect_contains "CW: rooted は不良ネットワーク時のデータ回復を検出" "$OUT_B" "不良ネットワーク時のデータ回復 (data_stall_recovery_on_bad_network) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
