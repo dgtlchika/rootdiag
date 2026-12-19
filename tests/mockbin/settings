@@ -116,6 +116,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         charging_sounds_enabled) echo "1" ;;
         charging_vibration_enabled) echo "1" ;;
         netstats_enabled) echo "1" ;;
+        netpolicy_quota_enabled) echo "1" ;;
+        netpolicy_quota_unlimited) echo "1" ;;
         netstats_sample_enabled) echo "1" ;;
         netstats_augment_enabled) echo "1" ;;
         netstats_combine_subtype_enabled) echo "1" ;;
@@ -247,6 +249,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         charging_sounds_enabled) echo "0" ;;
         charging_vibration_enabled) echo "0" ;;
         netstats_enabled) echo "0" ;;
+        netpolicy_quota_enabled) echo "0" ;;
+        netpolicy_quota_unlimited) echo "0" ;;
         netstats_sample_enabled) echo "0" ;;
         netstats_augment_enabled) echo "0" ;;
         netstats_combine_subtype_enabled) echo "0" ;;

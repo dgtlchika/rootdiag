@@ -2302,6 +2302,32 @@ else
       ;;
   esac
 
+  _netpolicyquota=$("$SETTINGS" get global netpolicy_quota_enabled 2>/dev/null)
+  case "$_netpolicyquota" in
+    1)
+      r_hit "ネットワークポリシーのクォータ (netpolicy_quota_enabled) = 1（有効です。ネットワークポリシーのクォータが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ネットワークポリシーのクォータ (netpolicy_quota_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ネットワークポリシーのクォータ (netpolicy_quota_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _netpolicyquotaunlim=$("$SETTINGS" get global netpolicy_quota_unlimited 2>/dev/null)
+  case "$_netpolicyquotaunlim" in
+    1)
+      r_hit "ネットワークポリシーのクォータ無制限 (netpolicy_quota_unlimited) = 1（有効です。ネットワークポリシーのクォータが無制限な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ネットワークポリシーのクォータ無制限 (netpolicy_quota_unlimited) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ネットワークポリシーのクォータ無制限 (netpolicy_quota_unlimited): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

@@ -826,6 +826,13 @@ expect_contains "BY: clean はネットワーク統計のUIDタグ別削除期�
 expect_contains "BY: rooted はネットワーク統計のUIDタグ別削除期間を検出" "$OUT_B" "ネットワーク統計のUIDタグ別削除期間 (netstats_uid_tag_delete_age) = 1814400000"
 
 echo ""
+echo "== シナリオBZ: ネットワークポリシーのクォータ／ネットワークポリシーのクォータ無制限 =="
+expect_contains "BZ: clean はネットワークポリシーのクォータが無効" "$OUT_A" "ネットワークポリシーのクォータ (netpolicy_quota_enabled) = 0"
+expect_contains "BZ: rooted はネットワークポリシーのクォータを検出" "$OUT_B" "ネットワークポリシーのクォータ (netpolicy_quota_enabled) = 1"
+expect_contains "BZ: clean はネットワークポリシーのクォータ無制限が無効" "$OUT_A" "ネットワークポリシーのクォータ無制限 (netpolicy_quota_unlimited) = 0"
+expect_contains "BZ: rooted はネットワークポリシーのクォータ無制限を検出" "$OUT_B" "ネットワークポリシーのクォータ無制限 (netpolicy_quota_unlimited) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
