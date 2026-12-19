@@ -2732,6 +2732,32 @@ else
       ;;
   esac
 
+  _contactmetasync=$("$SETTINGS" get global contact_metadata_sync_enabled 2>/dev/null)
+  case "$_contactmetasync" in
+    1)
+      r_hit "連絡先メタデータ同期 (contact_metadata_sync_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "連絡先メタデータ同期 (contact_metadata_sync_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "連絡先メタデータ同期 (contact_metadata_sync_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _wifilockdown=$("$SETTINGS" get global wifi_device_owner_configs_lockdown 2>/dev/null)
+  case "$_wifilockdown" in
+    1)
+      r_hit "デバイスオーナーのWi-Fi設定ロックダウン (wifi_device_owner_configs_lockdown) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "デバイスオーナーのWi-Fi設定ロックダウン (wifi_device_owner_configs_lockdown) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "デバイスオーナーのWi-Fi設定ロックダウン (wifi_device_owner_configs_lockdown): 値が取得できませんでした"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

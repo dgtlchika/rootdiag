@@ -142,6 +142,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         forced_app_standby_for_small_battery_enabled) echo "1" ;;
         user_absent_radios_off_for_small_battery_enabled) echo "1" ;;
         user_absent_touch_off_for_small_battery_enabled) echo "1" ;;
+        contact_metadata_sync_enabled) echo "1" ;;
+        wifi_device_owner_configs_lockdown) echo "1" ;;
         adaptive_battery_management_enabled) echo "1" ;;
         fstrim_mandatory_interval) echo "259200000" ;;
         enable_diskstats_logging) echo "1" ;;
@@ -298,6 +300,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         forced_app_standby_for_small_battery_enabled) echo "0" ;;
         user_absent_radios_off_for_small_battery_enabled) echo "0" ;;
         user_absent_touch_off_for_small_battery_enabled) echo "0" ;;
+        contact_metadata_sync_enabled) echo "0" ;;
+        wifi_device_owner_configs_lockdown) echo "0" ;;
         adaptive_battery_management_enabled) echo "0" ;;
         fstrim_mandatory_interval) echo "null" ;;
         enable_diskstats_logging) echo "0" ;;

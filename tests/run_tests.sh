@@ -966,6 +966,13 @@ expect_contains "CS: clean は不在時タッチオフが無効" "$OUT_A" "小�
 expect_contains "CS: rooted は不在時タッチオフを検出" "$OUT_B" "小容量バッテリー向け不在時タッチオフ (user_absent_touch_off_for_small_battery_enabled) = 1"
 
 echo ""
+echo "== シナリオCT: 連絡先メタデータ同期／デバイスオーナーのWi-Fi設定ロックダウン =="
+expect_contains "CT: clean は連絡先メタデータ同期が無効" "$OUT_A" "連絡先メタデータ同期 (contact_metadata_sync_enabled) = 0"
+expect_contains "CT: rooted は連絡先メタデータ同期を検出" "$OUT_B" "連絡先メタデータ同期 (contact_metadata_sync_enabled) = 1"
+expect_contains "CT: clean はWi-Fi設定ロックダウンが無効" "$OUT_A" "デバイスオーナーのWi-Fi設定ロックダウン (wifi_device_owner_configs_lockdown) = 0"
+expect_contains "CT: rooted はWi-Fi設定ロックダウンを検出" "$OUT_B" "デバイスオーナーのWi-Fi設定ロックダウン (wifi_device_owner_configs_lockdown) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
