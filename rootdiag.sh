@@ -2628,6 +2628,32 @@ else
       ;;
   esac
 
+  _adaptcharge=$("$SETTINGS" get global adaptive_charging_enabled 2>/dev/null)
+  case "$_adaptcharge" in
+    1)
+      r_hit "アダプティブ充電 (adaptive_charging_enabled) = 1（有効です。バッテリーを保護するために充電速度を調整する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アダプティブ充電 (adaptive_charging_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アダプティブ充電 (adaptive_charging_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _advprotect=$("$SETTINGS" get global advanced_protection_mode 2>/dev/null)
+  case "$_advprotect" in
+    1)
+      r_hit "高度な保護モード (advanced_protection_mode) = 1（有効です。高度な保護機能が有効化されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "高度な保護モード (advanced_protection_mode) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "高度な保護モード (advanced_protection_mode): 値が取得できませんでした"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

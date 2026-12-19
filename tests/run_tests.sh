@@ -938,6 +938,13 @@ expect_contains "CO: clean はWi-FiネットワークのRSSI表示が無効" "$O
 expect_contains "CO: rooted はWi-FiネットワークのRSSI表示を検出" "$OUT_B" "Wi-FiネットワークのRSSI表示 (wifi_network_show_rssi) = 1"
 
 echo ""
+echo "== シナリオCP: アダプティブ充電／高度な保護モード =="
+expect_contains "CP: clean はアダプティブ充電が無効" "$OUT_A" "アダプティブ充電 (adaptive_charging_enabled) = 0"
+expect_contains "CP: rooted はアダプティブ充電を検出" "$OUT_B" "アダプティブ充電 (adaptive_charging_enabled) = 1"
+expect_contains "CP: clean は高度な保護モードが無効" "$OUT_A" "高度な保護モード (advanced_protection_mode) = 0"
+expect_contains "CP: rooted は高度な保護モードを検出" "$OUT_B" "高度な保護モード (advanced_protection_mode) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

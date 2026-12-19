@@ -327,6 +327,10 @@
   - Wi-Fiの拡張自動接続（`settings get global wifi_enhanced_auto_join`）：有効（1）の場合はフレームワークがWi-Fiへの自動接続を担う設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、WIFI_ENHANCED_AUTO_JOIN は14954行目。「whether frameworks handles wifi auto-join」の説明を確認）
   - Wi-FiネットワークのRSSI表示（`settings get global wifi_network_show_rssi`）：有効（1）の場合は設定画面でWi-Fiネットワークの受信信号強度を表示する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、WIFI_NETWORK_SHOW_RSSI は14962行目。「whether settings show RSSI」の説明を確認）
   - モックテストにシナリオCOを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - アダプティブ充電（`settings get global adaptive_charging_enabled`）：有効（1）の場合はバッテリー保護のために充電速度を調整する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、ADAPTIVE_CHARGING_ENABLED は12772行目）
+  - 高度な保護モード（`settings get global advanced_protection_mode`）：有効（1）の場合は高度な保護機能が有効化されている設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、ADVANCED_PROTECTION_MODE は13013行目）
+  - モックテストにシナリオCPを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
