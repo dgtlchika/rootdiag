@@ -2202,6 +2202,26 @@ else
       ;;
   esac
 
+  _netstatsuidbucket=$("$SETTINGS" get global netstats_uid_bucket_duration 2>/dev/null)
+  case "$_netstatsuidbucket" in
+    ""|null)
+      r_unknown "ネットワーク統計のUID別バケット期間 (netstats_uid_bucket_duration): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワーク統計のUID別バケット期間 (netstats_uid_bucket_duration) = ${_netstatsuidbucket}（ネットワーク統計のUID別バケット期間が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _netstatsuidpersist=$("$SETTINGS" get global netstats_uid_persist_bytes 2>/dev/null)
+  case "$_netstatsuidpersist" in
+    ""|null)
+      r_unknown "ネットワーク統計のUID別永続化バイト数 (netstats_uid_persist_bytes): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワーク統計のUID別永続化バイト数 (netstats_uid_persist_bytes) = ${_netstatsuidpersist}（ネットワーク統計のUID別永続化バイト数が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

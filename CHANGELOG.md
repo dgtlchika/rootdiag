@@ -243,6 +243,10 @@
   - ネットワーク統計のデバイス別バケット期間（`settings get global netstats_dev_bucket_duration`）：値が明示的に設定されている場合は「検出あり」に分類し、取得できない場合は「未確認」（AOSP の Settings.java で Settings.Global のキー名を確認、NETSTATS_DEV_BUCKET_DURATION の定義行）
   - ネットワーク統計のデバイス別永続化バイト数（`settings get global netstats_dev_persist_bytes`）：値が明示的に設定されている場合は「検出あり」に分類し、取得できない場合は「未確認」（同上、NETSTATS_DEV_PERSIST_BYTES の定義行）
   - モックテストにシナリオBTを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - ネットワーク統計のUID別バケット期間（`settings get global netstats_uid_bucket_duration`）：値が明示的に設定されている場合は「検出あり」に分類し、取得できない場合は「未確認」（AOSP の Settings.java で Settings.Global のキー名を確認、NETSTATS_UID_BUCKET_DURATION の定義行）
+  - ネットワーク統計のUID別永続化バイト数（`settings get global netstats_uid_persist_bytes`）：値が明示的に設定されている場合は「検出あり」に分類し、取得できない場合は「未確認」（同上、NETSTATS_UID_PERSIST_BYTES の定義行）
+  - モックテストにシナリオBUを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
