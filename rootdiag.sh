@@ -2838,6 +2838,26 @@ else
       ;;
   esac
 
+  _pdppoll=$("$SETTINGS" get global pdp_watchdog_poll_interval_ms 2>/dev/null)
+  case "$_pdppoll" in
+    ""|null)
+      r_clear "PDPウォッチドッグのポーリング間隔 (pdp_watchdog_poll_interval_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "PDPウォッチドッグのポーリング間隔 (pdp_watchdog_poll_interval_ms) = ${_pdppoll}（画面オン時にモバイルデータ接続の問題を検出するためパケット数をチェックする間隔（ミリ秒）が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _pdplongpoll=$("$SETTINGS" get global pdp_watchdog_long_poll_interval_ms 2>/dev/null)
+  case "$_pdplongpoll" in
+    ""|null)
+      r_clear "PDPウォッチドッグの長時間ポーリング間隔 (pdp_watchdog_long_poll_interval_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "PDPウォッチドッグの長時間ポーリング間隔 (pdp_watchdog_long_poll_interval_ms) = ${_pdplongpoll}（画面オフ時にモバイルデータ接続の問題を検出するためパケット数をチェックする間隔（ミリ秒）が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

@@ -1001,6 +1001,13 @@ expect_contains "CX: clean はWi-Fiデータアクティビティタイムアウ
 expect_contains "CX: rooted はWi-Fiデータアクティビティタイムアウトを検出" "$OUT_B" "Wi-Fiデータアクティビティタイムアウト (data_activity_timeout_wifi) = 15000"
 
 echo ""
+echo "== シナリオCY: PDPウォッチドッグのポーリング間隔／長時間ポーリング間隔 =="
+expect_contains "CY: clean はPDPウォッチドッグのポーリング間隔が未設定" "$OUT_A" "PDPウォッチドッグのポーリング間隔 (pdp_watchdog_poll_interval_ms) は設定されていません"
+expect_contains "CY: rooted はPDPウォッチドッグのポーリング間隔を検出" "$OUT_B" "PDPウォッチドッグのポーリング間隔 (pdp_watchdog_poll_interval_ms) = 60000"
+expect_contains "CY: clean はPDPウォッチドッグの長時間ポーリング間隔が未設定" "$OUT_A" "PDPウォッチドッグの長時間ポーリング間隔 (pdp_watchdog_long_poll_interval_ms) は設定されていません"
+expect_contains "CY: rooted はPDPウォッチドッグの長時間ポーリング間隔を検出" "$OUT_B" "PDPウォッチドッグの長時間ポーリング間隔 (pdp_watchdog_long_poll_interval_ms) = 900000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
