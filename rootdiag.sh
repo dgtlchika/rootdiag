@@ -3178,6 +3178,26 @@ else
       ;;
   esac
 
+  _compatibilitymode=$("$SETTINGS" get global compatibility_mode 2>/dev/null)
+  case "$_compatibilitymode" in
+    ""|null)
+      r_clear "互換モード (compatibility_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "互換モード (compatibility_mode) = ${_compatibilitymode}（互換モードが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _emergencytone=$("$SETTINGS" get global emergency_tone 2>/dev/null)
+  case "$_emergencytone" in
+    ""|null)
+      r_clear "緊急トーン (emergency_tone) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "緊急トーン (emergency_tone) = ${_emergencytone}（緊急トーンが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

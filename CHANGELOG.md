@@ -439,6 +439,10 @@
   - IMEのアニメーション表示（`settings get global fancy_ime_animations`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、FANCY_IME_ANIMATIONS は16533行目）
   - HDRの変換タイプの強制（`settings get global hdr_force_conversion_type`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、HDR_FORCE_CONVERSION_TYPE は17537行目）
   - モックテストにシナリオDQを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - 互換モード（`settings get global compatibility_mode`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、COMPATIBILITY_MODE は16542行目）
+  - 緊急トーン（`settings get global emergency_tone`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、EMERGENCY_TONE は16552行目）
+  - モックテストにシナリオDRを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

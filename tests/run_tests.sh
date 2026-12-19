@@ -1134,6 +1134,13 @@ expect_contains "DQ: clean はHDRの変換タイプの強制が未設定" "$OUT_
 expect_contains "DQ: rooted はHDRの変換タイプの強制を検出" "$OUT_B" "HDRの変換タイプの強制 (hdr_force_conversion_type) = 2"
 
 echo ""
+echo "== シナリオDR: 互換モード／緊急トーン =="
+expect_contains "DR: clean は互換モードが未設定" "$OUT_A" "互換モード (compatibility_mode) は設定されていません"
+expect_contains "DR: rooted は互換モードを検出" "$OUT_B" "互換モード (compatibility_mode) = 1"
+expect_contains "DR: clean は緊急トーンが未設定" "$OUT_A" "緊急トーン (emergency_tone) は設定されていません"
+expect_contains "DR: rooted は緊急トーンを検出" "$OUT_B" "緊急トーン (emergency_tone) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
