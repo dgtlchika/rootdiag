@@ -2397,6 +2397,32 @@ else
       ;;
   esac
 
+  _pdnsmode=$("$SETTINGS" get global private_dns_mode 2>/dev/null)
+  case "$_pdnsmode" in
+    opportunistic)
+      r_clear "プライベートDNSのモード (private_dns_mode) = opportunistic（自動です）" "CAT_DEV"
+      ;;
+    off)
+      r_hit "プライベートDNSのモード (private_dns_mode) = off（プライベートDNSが無効化されている設定です）" "CAT_DEV"
+      ;;
+    hostname)
+      r_hit "プライベートDNSのモード (private_dns_mode) = hostname（特定のプロバイダーを指定する設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "プライベートDNSのモード (private_dns_mode): 値が取得できませんでした"
+      ;;
+  esac
+
+  _pdnsspec=$("$SETTINGS" get global private_dns_specifier 2>/dev/null)
+  case "$_pdnsspec" in
+    ""|null)
+      r_clear "プライベートDNSのプロバイダー (private_dns_specifier) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "プライベートDNSのプロバイダー (private_dns_specifier) = ${_pdnsspec}（プライベートDNSのプロバイダーが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

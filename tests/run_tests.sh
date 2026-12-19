@@ -854,6 +854,13 @@ expect_contains "CC: clean はキャプティブポータルのサーバーが�
 expect_contains "CC: rooted はキャプティブポータルのサーバーを検出" "$OUT_B" "キャプティブポータルのサーバー (captive_portal_server) = connectivitycheck.example.com"
 
 echo ""
+echo "== シナリオCD: プライベートDNSのモード／プライベートDNSのプロバイダー =="
+expect_contains "CD: clean はプライベートDNSが自動" "$OUT_A" "プライベートDNSのモード (private_dns_mode) = opportunistic"
+expect_contains "CD: rooted はプライベートDNSのプロバイダー指定を検出" "$OUT_B" "プライベートDNSのモード (private_dns_mode) = hostname"
+expect_contains "CD: clean はプライベートDNSのプロバイダーが未設定" "$OUT_A" "プライベートDNSのプロバイダー (private_dns_specifier) は設定されていません"
+expect_contains "CD: rooted はプライベートDNSのプロバイダーを検出" "$OUT_B" "プライベートDNSのプロバイダー (private_dns_specifier) = dns.example.com"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

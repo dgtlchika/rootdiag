@@ -124,6 +124,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         netpolicy_override_enabled) echo "1" ;;
         captive_portal_detection_enabled) echo "0" ;;
         captive_portal_server) echo "connectivitycheck.example.com" ;;
+        private_dns_mode) echo "hostname" ;;
+        private_dns_specifier) echo "dns.example.com" ;;
         netstats_sample_enabled) echo "1" ;;
         netstats_augment_enabled) echo "1" ;;
         netstats_combine_subtype_enabled) echo "1" ;;
@@ -260,6 +262,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         netpolicy_quota_limited) echo "0" ;;
         netpolicy_override_enabled) echo "0" ;;
         captive_portal_detection_enabled) echo "1" ;;
+        private_dns_mode) echo "opportunistic" ;;
         netstats_sample_enabled) echo "0" ;;
         netstats_augment_enabled) echo "0" ;;
         netstats_combine_subtype_enabled) echo "0" ;;
