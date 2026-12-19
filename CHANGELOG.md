@@ -347,6 +347,10 @@
   - 連絡先メタデータ同期（`settings get global contact_metadata_sync_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（Android Developers の Settings.Global API リファレンスでキー名と値を確認、CONTACT_METADATA_SYNC_ENABLED）
   - デバイスオーナーのWi-Fi設定ロックダウン（`settings get global wifi_device_owner_configs_lockdown`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、WIFI_DEVICE_OWNER_CONFIGS_LOCKDOWN）
   - モックテストにシナリオCTを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - SMS送信チェックの最大件数（`settings get global sms_outgoing_check_max_count`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14372行目）
+  - SMS送信チェックの間隔（`settings get global sms_outgoing_check_interval_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、14363行目）
+  - モックテストにシナリオCUを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

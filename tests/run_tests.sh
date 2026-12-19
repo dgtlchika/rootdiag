@@ -973,6 +973,13 @@ expect_contains "CT: clean はWi-Fi設定ロックダウンが無効" "$OUT_A" "
 expect_contains "CT: rooted はWi-Fi設定ロックダウンを検出" "$OUT_B" "デバイスオーナーのWi-Fi設定ロックダウン (wifi_device_owner_configs_lockdown) = 1"
 
 echo ""
+echo "== シナリオCU: SMS送信チェックの最大件数／SMS送信チェックの間隔 =="
+expect_contains "CU: clean はSMS送信チェック最大件数が未設定" "$OUT_A" "SMS送信チェックの最大件数 (sms_outgoing_check_max_count) は設定されていません"
+expect_contains "CU: rooted はSMS送信チェック最大件数を検出" "$OUT_B" "SMS送信チェックの最大件数 (sms_outgoing_check_max_count) = 10"
+expect_contains "CU: clean はSMS送信チェック間隔が未設定" "$OUT_A" "SMS送信チェックの間隔 (sms_outgoing_check_interval_ms) は設定されていません"
+expect_contains "CU: rooted はSMS送信チェック間隔を検出" "$OUT_B" "SMS送信チェックの間隔 (sms_outgoing_check_interval_ms) = 900000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -2758,6 +2758,26 @@ else
       ;;
   esac
 
+  _smsmaxcount=$("$SETTINGS" get global sms_outgoing_check_max_count 2>/dev/null)
+  case "$_smsmaxcount" in
+    ""|null)
+      r_clear "SMS送信チェックの最大件数 (sms_outgoing_check_max_count) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "SMS送信チェックの最大件数 (sms_outgoing_check_max_count) = ${_smsmaxcount}（SMS送信チェックの対象となる最大件数が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _smsinterval=$("$SETTINGS" get global sms_outgoing_check_interval_ms 2>/dev/null)
+  case "$_smsinterval" in
+    ""|null)
+      r_clear "SMS送信チェックの間隔 (sms_outgoing_check_interval_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "SMS送信チェックの間隔 (sms_outgoing_check_interval_ms) = ${_smsinterval}（SMS送信チェックの間隔（ミリ秒）が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)
