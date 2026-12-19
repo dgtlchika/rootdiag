@@ -415,6 +415,10 @@
   - 優先ネットワークモード（`settings get global preferred_network_mode`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、PREFERRED_NETWORK_MODE は16616行目）
   - プロセス表示（`settings get global show_processes`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、SHOW_PROCESSES は16804行目）
   - モックテストにシナリオDKを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - eUICCのプロビジョニング（`settings get global euicc_provisioned`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、EUICC_PROVISIONED は13617行目）
+  - バックグラウンドデータの既定制限（`settings get global default_restrict_background_data`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、DEFAULT_RESTRICT_BACKGROUND_DATA は13539行目）
+  - モックテストにシナリオDLを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

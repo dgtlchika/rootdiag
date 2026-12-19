@@ -3058,6 +3058,26 @@ else
       ;;
   esac
 
+  _euiccprov=$("$SETTINGS" get global euicc_provisioned 2>/dev/null)
+  case "$_euiccprov" in
+    ""|null)
+      r_clear "eUICCのプロビジョニング (euicc_provisioned) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "eUICCのプロビジョニング (euicc_provisioned) = ${_euiccprov}（eUICCのプロビジョニング状態が明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _defrestrictbg=$("$SETTINGS" get global default_restrict_background_data 2>/dev/null)
+  case "$_defrestrictbg" in
+    ""|null)
+      r_clear "バックグラウンドデータの既定制限 (default_restrict_background_data) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バックグラウンドデータの既定制限 (default_restrict_background_data) = ${_defrestrictbg}（バックグラウンドデータ制限の既定値が明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

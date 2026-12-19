@@ -1092,6 +1092,13 @@ expect_contains "DK: clean はプロセス表示が未設定" "$OUT_A" "プロ�
 expect_contains "DK: rooted はプロセス表示を検出" "$OUT_B" "プロセス表示 (show_processes) = 1"
 
 echo ""
+echo "== シナリオDL: eUICCプロビジョニング／バックグラウンドデータ既定制限 =="
+expect_contains "DL: clean はeUICCプロビジョニングが未設定" "$OUT_A" "eUICCのプロビジョニング (euicc_provisioned) は設定されていません"
+expect_contains "DL: rooted はeUICCプロビジョニングを検出" "$OUT_B" "eUICCのプロビジョニング (euicc_provisioned) = 1"
+expect_contains "DL: clean はバックグラウンドデータ既定制限が未設定" "$OUT_A" "バックグラウンドデータの既定制限 (default_restrict_background_data) は設定されていません"
+expect_contains "DL: rooted はバックグラウンドデータ既定制限を検出" "$OUT_B" "バックグラウンドデータの既定制限 (default_restrict_background_data) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

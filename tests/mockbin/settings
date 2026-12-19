@@ -170,6 +170,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "42" ;;
         network_preference) echo "1" ;;
         wifi_p2p_device_name) echo "TestP2PDevice" ;;
+        euicc_provisioned) echo "1" ;;
+        default_restrict_background_data) echo "1" ;;
         preferred_network_mode) echo "7" ;;
         show_processes) echo "1" ;;
         webview_provider) echo "com.example.webview" ;;
@@ -362,6 +364,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "null" ;;
         network_preference) echo "null" ;;
         wifi_p2p_device_name) echo "null" ;;
+        euicc_provisioned) echo "null" ;;
+        default_restrict_background_data) echo "null" ;;
         preferred_network_mode) echo "null" ;;
         show_processes) echo "null" ;;
         webview_provider) echo "null" ;;
