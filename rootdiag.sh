@@ -2328,6 +2328,29 @@ else
       ;;
   esac
 
+  _netpolicyquotalimited=$("$SETTINGS" get global netpolicy_quota_limited 2>/dev/null)
+  case "$_netpolicyquotalimited" in
+    1)
+      r_hit "ネットワークポリシーのクォータ制限 (netpolicy_quota_limited) = 1（有効です。ネットワークポリシーのクォータが制限されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ネットワークポリシーのクォータ制限 (netpolicy_quota_limited) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ネットワークポリシーのクォータ制限 (netpolicy_quota_limited): 値が取得できませんでした"
+      ;;
+  esac
+
+  _netpolicyquotafracjobs=$("$SETTINGS" get global netpolicy_quota_frac_jobs 2>/dev/null)
+  case "$_netpolicyquotafracjobs" in
+    ""|null)
+      r_unknown "ネットワークポリシーのクォータジョブ比率 (netpolicy_quota_frac_jobs): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワークポリシーのクォータジョブ比率 (netpolicy_quota_frac_jobs) = ${_netpolicyquotafracjobs}（ネットワークポリシーのクォータジョブ比率が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

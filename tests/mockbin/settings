@@ -118,6 +118,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         netstats_enabled) echo "1" ;;
         netpolicy_quota_enabled) echo "1" ;;
         netpolicy_quota_unlimited) echo "1" ;;
+        netpolicy_quota_limited) echo "1" ;;
+        netpolicy_quota_frac_jobs) echo "0.5" ;;
         netstats_sample_enabled) echo "1" ;;
         netstats_augment_enabled) echo "1" ;;
         netstats_combine_subtype_enabled) echo "1" ;;
@@ -251,6 +253,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         netstats_enabled) echo "0" ;;
         netpolicy_quota_enabled) echo "0" ;;
         netpolicy_quota_unlimited) echo "0" ;;
+        netpolicy_quota_limited) echo "0" ;;
         netstats_sample_enabled) echo "0" ;;
         netstats_augment_enabled) echo "0" ;;
         netstats_combine_subtype_enabled) echo "0" ;;

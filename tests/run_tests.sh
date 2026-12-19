@@ -833,6 +833,13 @@ expect_contains "BZ: clean はネットワークポリシーのクォータ無�
 expect_contains "BZ: rooted はネットワークポリシーのクォータ無制限を検出" "$OUT_B" "ネットワークポリシーのクォータ無制限 (netpolicy_quota_unlimited) = 1"
 
 echo ""
+echo "== シナリオCA: ネットワークポリシーのクォータ制限／ネットワークポリシーのクォータジョブ比率 =="
+expect_contains "CA: clean はネットワークポリシーのクォータ制限が無効" "$OUT_A" "ネットワークポリシーのクォータ制限 (netpolicy_quota_limited) = 0"
+expect_contains "CA: rooted はネットワークポリシーのクォータ制限を検出" "$OUT_B" "ネットワークポリシーのクォータ制限 (netpolicy_quota_limited) = 1"
+expect_contains "CA: clean はネットワークポリシーのクォータジョブ比率が未取得" "$OUT_A" "ネットワークポリシーのクォータジョブ比率 (netpolicy_quota_frac_jobs): 値が取得できませんでした"
+expect_contains "CA: rooted はネットワークポリシーのクォータジョブ比率を検出" "$OUT_B" "ネットワークポリシーのクォータジョブ比率 (netpolicy_quota_frac_jobs) = 0.5"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
