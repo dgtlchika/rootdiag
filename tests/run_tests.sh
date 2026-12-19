@@ -868,6 +868,13 @@ expect_contains "CE: clean はDNSリゾルバの最大サンプル数が未設�
 expect_contains "CE: rooted はDNSリゾルバの最大サンプル数を検出" "$OUT_B" "DNSリゾルバの最大サンプル数 (dns_resolver_max_samples) = 64"
 
 echo ""
+echo "== シナリオCF: DNSリゾルバのサンプル有効期間／DNSリゾルバの成功しきい値 =="
+expect_contains "CF: clean はDNSリゾルバのサンプル有効期間が未設定" "$OUT_A" "DNSリゾルバのサンプル有効期間 (dns_resolver_sample_validity_seconds) は設定されていません"
+expect_contains "CF: rooted はDNSリゾルバのサンプル有効期間を検出" "$OUT_B" "DNSリゾルバのサンプル有効期間 (dns_resolver_sample_validity_seconds) = 1800"
+expect_contains "CF: clean はDNSリゾルバの成功しきい値が未設定" "$OUT_A" "DNSリゾルバの成功しきい値 (dns_resolver_success_threshold_percent) は設定されていません"
+expect_contains "CF: rooted はDNSリゾルバの成功しきい値を検出" "$OUT_B" "DNSリゾルバの成功しきい値 (dns_resolver_success_threshold_percent) = 75"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

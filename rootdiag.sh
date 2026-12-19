@@ -2423,6 +2423,26 @@ else
       ;;
   esac
 
+  _dnsvalid=$("$SETTINGS" get global dns_resolver_sample_validity_seconds 2>/dev/null)
+  case "$_dnsvalid" in
+    ""|null)
+      r_clear "DNSリゾルバのサンプル有効期間 (dns_resolver_sample_validity_seconds) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "DNSリゾルバのサンプル有効期間 (dns_resolver_sample_validity_seconds) = ${_dnsvalid}（DNSリゾルバの統計サンプルの有効期間（秒）が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _dnsthresh=$("$SETTINGS" get global dns_resolver_success_threshold_percent 2>/dev/null)
+  case "$_dnsthresh" in
+    ""|null)
+      r_clear "DNSリゾルバの成功しきい値 (dns_resolver_success_threshold_percent) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "DNSリゾルバの成功しきい値 (dns_resolver_success_threshold_percent) = ${_dnsthresh}（DNSリゾルバの成功しきい値（パーセント）が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _dnsmin=$("$SETTINGS" get global dns_resolver_min_samples 2>/dev/null)
   case "$_dnsmin" in
     ""|null)
