@@ -847,6 +847,13 @@ expect_contains "CB: clean はネットワークポリシーのオーバーラ�
 expect_contains "CB: rooted はネットワークポリシーのオーバーライドを検出" "$OUT_B" "ネットワークポリシーのオーバーライド (netpolicy_override_enabled) = 1"
 
 echo ""
+echo "== シナリオCC: キャプティブポータルの検出有効／キャプティブポータルのサーバー =="
+expect_contains "CC: clean はキャプティブポータルの検出が有効" "$OUT_A" "キャプティブポータルの検出有効 (captive_portal_detection_enabled) = 1"
+expect_contains "CC: rooted はキャプティブポータルの検出無効を検出" "$OUT_B" "キャプティブポータルの検出有効 (captive_portal_detection_enabled) = 0"
+expect_contains "CC: clean はキャプティブポータルのサーバーが未設定" "$OUT_A" "キャプティブポータルのサーバー (captive_portal_server) は設定されていません"
+expect_contains "CC: rooted はキャプティブポータルのサーバーを検出" "$OUT_B" "キャプティブポータルのサーバー (captive_portal_server) = connectivitycheck.example.com"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

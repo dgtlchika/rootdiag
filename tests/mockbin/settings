@@ -122,6 +122,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         netpolicy_quota_frac_jobs) echo "0.5" ;;
         netpolicy_quota_frac_multipath) echo "0.5" ;;
         netpolicy_override_enabled) echo "1" ;;
+        captive_portal_detection_enabled) echo "0" ;;
+        captive_portal_server) echo "connectivitycheck.example.com" ;;
         netstats_sample_enabled) echo "1" ;;
         netstats_augment_enabled) echo "1" ;;
         netstats_combine_subtype_enabled) echo "1" ;;
@@ -257,6 +259,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         netpolicy_quota_unlimited) echo "0" ;;
         netpolicy_quota_limited) echo "0" ;;
         netpolicy_override_enabled) echo "0" ;;
+        captive_portal_detection_enabled) echo "1" ;;
         netstats_sample_enabled) echo "0" ;;
         netstats_augment_enabled) echo "0" ;;
         netstats_combine_subtype_enabled) echo "0" ;;

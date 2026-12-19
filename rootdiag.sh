@@ -2374,6 +2374,29 @@ else
       ;;
   esac
 
+  _cpdetect=$("$SETTINGS" get global captive_portal_detection_enabled 2>/dev/null)
+  case "$_cpdetect" in
+    1)
+      r_clear "キャプティブポータルの検出有効 (captive_portal_detection_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_hit "キャプティブポータルの検出有効 (captive_portal_detection_enabled) = 0（無効です。キャプティブポータルの検出が無効化されている設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "キャプティブポータルの検出有効 (captive_portal_detection_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _cpserver=$("$SETTINGS" get global captive_portal_server 2>/dev/null)
+  case "$_cpserver" in
+    ""|null)
+      r_clear "キャプティブポータルのサーバー (captive_portal_server) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャプティブポータルのサーバー (captive_portal_server) = ${_cpserver}（キャプティブポータルのサーバーが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

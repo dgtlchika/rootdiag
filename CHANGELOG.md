@@ -275,6 +275,10 @@
   - ネットワークポリシーのクォータマルチパス比率（`settings get global netpolicy_quota_frac_multipath`）：値が設定されていれば検出あり（AOSP の Settings.java で Settings.Global のキー名を確認、NETPOLICY_QUOTA_FRAC_MULTIPATH は14038行目）
   - ネットワークポリシーのオーバーライド（`settings get global netpolicy_override_enabled`）：1=検出あり／0=検出なし（同上、NETPOLICY_OVERRIDE_ENABLED は14043行目）
   - モックテストにシナリオCBを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - キャプティブポータルの検出有効（`settings get global captive_portal_detection_enabled`）：0=検出あり（検出が無効化されている）／1=検出なし（AOSP の Settings.java で Settings.Global のキー名を確認、CAPTIVE_PORTAL_DETECTION_ENABLED は15470行目）
+  - キャプティブポータルのサーバー（`settings get global captive_portal_server`）：値が設定されていれば検出あり（同上、CAPTIVE_PORTAL_SERVER は15480行目）
+  - モックテストにシナリオCCを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
