@@ -1064,6 +1064,13 @@ expect_contains "DG: clean はプライベートDNSのデフォルトモード�
 expect_contains "DG: rooted はプライベートDNSのデフォルトモードを検出" "$OUT_B" "プライベートDNSのデフォルトモード (private_dns_default_mode) = opportunistic"
 
 echo ""
+echo "== シナリオDH: 起動回数／端末名 =="
+expect_contains "DH: clean は起動回数が未設定" "$OUT_A" "起動回数 (boot_count) は設定されていません"
+expect_contains "DH: rooted は起動回数を検出" "$OUT_B" "起動回数 (boot_count) = 42"
+expect_contains "DH: clean は端末名が未設定" "$OUT_A" "端末名 (device_name) は設定されていません"
+expect_contains "DH: rooted は端末名を検出" "$OUT_B" "端末名 (device_name) = TestDevice"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

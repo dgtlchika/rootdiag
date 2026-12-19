@@ -3018,6 +3018,26 @@ else
       ;;
   esac
 
+  _bootcount=$("$SETTINGS" get global boot_count 2>/dev/null)
+  case "$_bootcount" in
+    ""|null)
+      r_clear "起動回数 (boot_count) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "起動回数 (boot_count) = ${_bootcount}（端末の起動回数が記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _devicename=$("$SETTINGS" get global device_name 2>/dev/null)
+  case "$_devicename" in
+    ""|null)
+      r_clear "端末名 (device_name) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "端末名 (device_name) = ${_devicename}（端末名が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)
