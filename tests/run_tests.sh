@@ -1127,6 +1127,13 @@ expect_contains "DP: clean はADB接続の許可時間が未設定" "$OUT_A" "AD
 expect_contains "DP: rooted はADB接続の許可時間を検出" "$OUT_B" "ADB接続の許可時間 (adb_allowed_connection_time) = 604800000"
 
 echo ""
+echo "== シナリオDQ: IMEのアニメーション表示／HDRの変換タイプの強制 =="
+expect_contains "DQ: clean はIMEのアニメーション表示が未設定" "$OUT_A" "IMEのアニメーション表示 (fancy_ime_animations) は設定されていません"
+expect_contains "DQ: rooted はIMEのアニメーション表示を検出" "$OUT_B" "IMEのアニメーション表示 (fancy_ime_animations) = 1"
+expect_contains "DQ: clean はHDRの変換タイプの強制が未設定" "$OUT_A" "HDRの変換タイプの強制 (hdr_force_conversion_type) は設定されていません"
+expect_contains "DQ: rooted はHDRの変換タイプの強制を検出" "$OUT_B" "HDRの変換タイプの強制 (hdr_force_conversion_type) = 2"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

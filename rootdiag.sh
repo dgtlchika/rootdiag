@@ -3158,6 +3158,26 @@ else
       ;;
   esac
 
+  _fancyimeanimations=$("$SETTINGS" get global fancy_ime_animations 2>/dev/null)
+  case "$_fancyimeanimations" in
+    ""|null)
+      r_clear "IMEのアニメーション表示 (fancy_ime_animations) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "IMEのアニメーション表示 (fancy_ime_animations) = ${_fancyimeanimations}（IMEのアニメーション表示が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _hdrforceconversiontype=$("$SETTINGS" get global hdr_force_conversion_type 2>/dev/null)
+  case "$_hdrforceconversiontype" in
+    ""|null)
+      r_clear "HDRの変換タイプの強制 (hdr_force_conversion_type) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "HDRの変換タイプの強制 (hdr_force_conversion_type) = ${_hdrforceconversiontype}（HDRコンテンツの変換タイプの強制が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
