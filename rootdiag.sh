@@ -2958,6 +2958,26 @@ else
       ;;
   esac
 
+  _globalproxyport=$("$SETTINGS" get global global_http_proxy_port 2>/dev/null)
+  case "$_globalproxyport" in
+    ""|null)
+      r_clear "グローバルHTTPプロキシのポート (global_http_proxy_port) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバルHTTPプロキシのポート (global_http_proxy_port) = ${_globalproxyport}（端末全体で使うHTTPプロキシのポートが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _globalproxyexcl=$("$SETTINGS" get global global_http_proxy_exclusion_list 2>/dev/null)
+  case "$_globalproxyexcl" in
+    ""|null)
+      r_clear "グローバルHTTPプロキシの除外リスト (global_http_proxy_exclusion_list) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバルHTTPプロキシの除外リスト (global_http_proxy_exclusion_list) = ${_globalproxyexcl}（HTTPプロキシを経由しないホストの除外リストが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

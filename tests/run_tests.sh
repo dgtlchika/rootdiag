@@ -1043,6 +1043,13 @@ expect_contains "DD: clean はグローバルHTTPプロキシのホストが未�
 expect_contains "DD: rooted はグローバルHTTPプロキシのホストを検出" "$OUT_B" "グローバルHTTPプロキシのホスト (global_http_proxy_host) = proxy.example.com"
 
 echo ""
+echo "== シナリオDE: グローバルHTTPプロキシのポート／グローバルHTTPプロキシの除外リスト =="
+expect_contains "DE: clean はグローバルHTTPプロキシのポートが未設定" "$OUT_A" "グローバルHTTPプロキシのポート (global_http_proxy_port) は設定されていません"
+expect_contains "DE: rooted はグローバルHTTPプロキシのポートを検出" "$OUT_B" "グローバルHTTPプロキシのポート (global_http_proxy_port) = 8080"
+expect_contains "DE: clean はグローバルHTTPプロキシの除外リストが未設定" "$OUT_A" "グローバルHTTPプロキシの除外リスト (global_http_proxy_exclusion_list) は設定されていません"
+expect_contains "DE: rooted はグローバルHTTPプロキシの除外リストを検出" "$OUT_B" "グローバルHTTPプロキシの除外リスト (global_http_proxy_exclusion_list) = localhost,example.com"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
