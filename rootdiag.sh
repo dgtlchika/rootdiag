@@ -1917,6 +1917,32 @@ else
       ;;
   esac
 
+  _callretry=$("$SETTINGS" get global call_auto_retry 2>/dev/null)
+  case "$_callretry" in
+    1)
+      r_hit "通話の自動リトライ (call_auto_retry) = 1（有効です。CDMA系の通話で自動リトライが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "通話の自動リトライ (call_auto_retry) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通話の自動リトライ (call_auto_retry): 値が取得できませんでした"
+      ;;
+  esac
+
+  _emergaff=$("$SETTINGS" get global emergency_affordance_needed 2>/dev/null)
+  case "$_emergaff" in
+    1)
+      r_hit "緊急アフォーダンスの必要状態 (emergency_affordance_needed) = 1（緊急アフォーダンスが必要と判定されている状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "緊急アフォーダンスの必要状態 (emergency_affordance_needed) = 0（不要な状態です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "緊急アフォーダンスの必要状態 (emergency_affordance_needed): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

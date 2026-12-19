@@ -707,6 +707,13 @@ expect_contains "BH: clean はMHL接続時充電が無効" "$OUT_A" "MHL接続�
 expect_contains "BH: rooted はMHL接続時充電の有効を検出" "$OUT_B" "MHL接続時の充電 (mhl_power_charge_enabled) = 1"
 
 echo ""
+echo "== シナリオBI: 通話の自動リトライ／緊急アフォーダンス =="
+expect_contains "BI: clean は通話の自動リトライが無効" "$OUT_A" "通話の自動リトライ (call_auto_retry) = 0"
+expect_contains "BI: rooted は通話の自動リトライの有効を検出" "$OUT_B" "通話の自動リトライ (call_auto_retry) = 1"
+expect_contains "BI: clean は緊急アフォーダンスが不要" "$OUT_A" "緊急アフォーダンスの必要状態 (emergency_affordance_needed) = 0"
+expect_contains "BI: rooted は緊急アフォーダンスの必要状態を検出" "$OUT_B" "緊急アフォーダンスの必要状態 (emergency_affordance_needed) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

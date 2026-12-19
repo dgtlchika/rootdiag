@@ -195,6 +195,10 @@
   - MHL入力の自動切替（`settings get global mhl_input_switching_enabled`）：有効（1）の場合はモバイル端末を接続した時にTVがMHLポートへ切り替える設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13884行目。「Whether TV will switch to MHL port when a mobile device is plugged in. (0 = false, 1 = true)」と記載されている）
   - MHL接続時の充電（`settings get global mhl_power_charge_enabled`）：有効（1）の場合はMHLポートに接続したモバイル端末をTVが充電する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13891行目。「Whether TV will charge the mobile device connected at MHL port. (0 = false, 1 = true)」と記載されている）
   - モックテストにシナリオBHを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - 通話の自動リトライ（`settings get global call_auto_retry`）：有効（1）の場合はCDMA系の通話で自動リトライが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、16561行目。「CDMA only settings Whether the auto retry is enabled. The value is boolean (1 or 0).」と記載されている）
+  - 緊急アフォーダンスの必要状態（`settings get global emergency_affordance_needed`）：1の場合は緊急アフォーダンスが必要と判定されている状態として「検出あり」に分類し、0の場合は「検出なし」（同上、16569行目。「A setting that can be read whether the emergency affordance is currently needed. The value is a boolean (1 or 0).」と記載されている）
+  - モックテストにシナリオBIを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
