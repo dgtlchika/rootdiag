@@ -187,6 +187,10 @@
   - Wi-Fiウォッチドッグ（`settings get global wifi_watchdog_on`）：有効（1）の場合はWi-Fiウォッチドッグが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14977行目。「Whether the Wi-Fi watchdog is enabled」と記載されている）
   - Wi-Fi不良ネットワークテスト（`settings get global wifi_watchdog_poor_network_test_enabled`）：無効（0）の場合は不良ネットワーク回避テストが無効化されている設定として「検出あり」に分類し、有効（1）の場合は「検出なし」（同上、14986行目。機能は既定で有効で、設定を0にすると無効になると記載されている）
   - モックテストにシナリオBFを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - ネットワークスコアのUI表示（`settings get global network_scoring_ui_enabled`）：有効（1）の場合はネットワーク品質スコアとバッジをUIに表示する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14775行目。「Value to specify whether network quality scores and badging should be shown in the UI. Type: int (0 for false, 1 for true)」と記載されている）
+  - テザリングの旧DHCPサーバー（`settings get global tether_enable_legacy_dhcp_server`）：有効（1）の場合は旧dnsmasq DHCPサーバーを使う設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、14449行目。「Use the old dnsmasq DHCP server for tethering instead of the framework implementation」と記載されている）
+  - モックテストにシナリオBGを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

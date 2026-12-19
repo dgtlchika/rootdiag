@@ -693,6 +693,13 @@ expect_contains "BF: clean はWi-Fi不良ネットワークテストが有効" "
 expect_contains "BF: rooted はWi-Fi不良ネットワークテストの無効化を検出" "$OUT_B" "Wi-Fi不良ネットワークテスト (wifi_watchdog_poor_network_test_enabled) = 0"
 
 echo ""
+echo "== シナリオBG: ネットワークスコアUI／テザリング旧DHCPサーバー =="
+expect_contains "BG: clean はネットワークスコアUIが無効" "$OUT_A" "ネットワークスコアのUI表示 (network_scoring_ui_enabled) = 0"
+expect_contains "BG: rooted はネットワークスコアUIの有効を検出" "$OUT_B" "ネットワークスコアのUI表示 (network_scoring_ui_enabled) = 1"
+expect_contains "BG: clean はテザリング旧DHCPサーバーが無効" "$OUT_A" "テザリングの旧DHCPサーバー (tether_enable_legacy_dhcp_server) = 0"
+expect_contains "BG: rooted はテザリング旧DHCPサーバーの有効を検出" "$OUT_B" "テザリングの旧DHCPサーバー (tether_enable_legacy_dhcp_server) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

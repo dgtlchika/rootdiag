@@ -1865,6 +1865,32 @@ else
       ;;
   esac
 
+  _netscore=$("$SETTINGS" get global network_scoring_ui_enabled 2>/dev/null)
+  case "$_netscore" in
+    1)
+      r_hit "ネットワークスコアのUI表示 (network_scoring_ui_enabled) = 1（有効です。ネットワーク品質スコアとバッジをUIに表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ネットワークスコアのUI表示 (network_scoring_ui_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ネットワークスコアのUI表示 (network_scoring_ui_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _legacydhcp=$("$SETTINGS" get global tether_enable_legacy_dhcp_server 2>/dev/null)
+  case "$_legacydhcp" in
+    1)
+      r_hit "テザリングの旧DHCPサーバー (tether_enable_legacy_dhcp_server) = 1（有効です。旧dnsmasq DHCPサーバーを使う設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "テザリングの旧DHCPサーバー (tether_enable_legacy_dhcp_server) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "テザリングの旧DHCPサーバー (tether_enable_legacy_dhcp_server): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
