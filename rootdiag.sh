@@ -3038,6 +3038,26 @@ else
       ;;
   esac
 
+  _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
+  case "$_wifip2pname" in
+    ""|null)
+      r_clear "Wi-Fi P2P端末名 (wifi_p2p_device_name) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi P2P端末名 (wifi_p2p_device_name) = ${_wifip2pname}（Wi-Fi Directで表示される端末名が明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _webviewprovider=$("$SETTINGS" get global webview_provider 2>/dev/null)
+  case "$_webviewprovider" in
+    ""|null)
+      r_clear "WebViewプロバイダ (webview_provider) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "WebViewプロバイダ (webview_provider) = ${_webviewprovider}（WebViewの実装プロバイダが明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _netpref=$("$SETTINGS" get global network_preference 2>/dev/null)
   case "$_netpref" in
     ""|null)

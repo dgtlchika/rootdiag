@@ -169,6 +169,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         private_dns_default_mode) echo "opportunistic" ;;
         boot_count) echo "42" ;;
         network_preference) echo "1" ;;
+        wifi_p2p_device_name) echo "TestP2PDevice" ;;
+        webview_provider) echo "com.example.webview" ;;
         tether_dun_apn) echo "TestDUN,dun.example.com" ;;
         device_name) echo "TestDevice" ;;
         data_stall_recovery_on_bad_network) echo "1" ;;
@@ -357,6 +359,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         private_dns_default_mode) echo "null" ;;
         boot_count) echo "null" ;;
         network_preference) echo "null" ;;
+        wifi_p2p_device_name) echo "null" ;;
+        webview_provider) echo "null" ;;
         tether_dun_apn) echo "null" ;;
         device_name) echo "null" ;;
         data_stall_recovery_on_bad_network) echo "null" ;;

@@ -1078,6 +1078,13 @@ expect_contains "DI: clean はテザリングDUN APNが未設定" "$OUT_A" "テ�
 expect_contains "DI: rooted はテザリングDUN APNを検出" "$OUT_B" "テザリングDUN APN (tether_dun_apn) = TestDUN,dun.example.com"
 
 echo ""
+echo "== シナリオDJ: Wi-Fi P2P端末名／WebViewプロバイダ =="
+expect_contains "DJ: clean はWi-Fi P2P端末名が未設定" "$OUT_A" "Wi-Fi P2P端末名 (wifi_p2p_device_name) は設定されていません"
+expect_contains "DJ: rooted はWi-Fi P2P端末名を検出" "$OUT_B" "Wi-Fi P2P端末名 (wifi_p2p_device_name) = TestP2PDevice"
+expect_contains "DJ: clean はWebViewプロバイダが未設定" "$OUT_A" "WebViewプロバイダ (webview_provider) は設定されていません"
+expect_contains "DJ: rooted はWebViewプロバイダを検出" "$OUT_B" "WebViewプロバイダ (webview_provider) = com.example.webview"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
