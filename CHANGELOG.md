@@ -291,6 +291,10 @@
   - DNSリゾルバのサンプル有効期間（`settings get global dns_resolver_sample_validity_seconds`）：値が設定されていれば検出あり（AOSP の Settings.java で Settings.Global のキー名を確認、DNS_RESOLVER_SAMPLE_VALIDITY_SECONDS は14165行目）
   - DNSリゾルバの成功しきい値（`settings get global dns_resolver_success_threshold_percent`）：値が設定されていれば検出あり（同上、DNS_RESOLVER_SUCCESS_THRESHOLD_PERCENT は14173行目）
   - モックテストにシナリオCFを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - NTPサーバー（`settings get global ntp_server`）：値が設定されていれば検出あり（AOSP の Settings.java で Settings.Global のキー名を確認、NTP_SERVER は14128行目）
+  - NTPタイムアウト（`settings get global ntp_timeout`）：値が設定されていれば検出あり（同上、NTP_TIMEOUT は14139行目）
+  - モックテストにシナリオCGを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

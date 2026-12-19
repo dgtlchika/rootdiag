@@ -875,6 +875,13 @@ expect_contains "CF: clean はDNSリゾルバの成功しきい値が未設定" 
 expect_contains "CF: rooted はDNSリゾルバの成功しきい値を検出" "$OUT_B" "DNSリゾルバの成功しきい値 (dns_resolver_success_threshold_percent) = 75"
 
 echo ""
+echo "== シナリオCG: NTPサーバー／NTPタイムアウト =="
+expect_contains "CG: clean はNTPサーバーが未設定" "$OUT_A" "NTPサーバー (ntp_server) は設定されていません"
+expect_contains "CG: rooted はNTPサーバーを検出" "$OUT_B" "NTPサーバー (ntp_server) = time.example.com"
+expect_contains "CG: clean はNTPタイムアウトが未設定" "$OUT_A" "NTPタイムアウト (ntp_timeout) は設定されていません"
+expect_contains "CG: rooted はNTPタイムアウトを検出" "$OUT_B" "NTPタイムアウト (ntp_timeout) = 5000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

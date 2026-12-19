@@ -2423,6 +2423,26 @@ else
       ;;
   esac
 
+  _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
+  case "$_ntpserver" in
+    ""|null)
+      r_clear "NTPサーバー (ntp_server) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "NTPサーバー (ntp_server) = ${_ntpserver}（時刻同期に使うNTPサーバーが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _ntptimeout=$("$SETTINGS" get global ntp_timeout 2>/dev/null)
+  case "$_ntptimeout" in
+    ""|null)
+      r_clear "NTPタイムアウト (ntp_timeout) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "NTPタイムアウト (ntp_timeout) = ${_ntptimeout}（NTPサーバーの応答待ちタイムアウト（ミリ秒）が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _dnsvalid=$("$SETTINGS" get global dns_resolver_sample_validity_seconds 2>/dev/null)
   case "$_dnsvalid" in
     ""|null)

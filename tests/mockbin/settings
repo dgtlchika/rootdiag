@@ -130,6 +130,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         dns_resolver_max_samples) echo "64" ;;
         dns_resolver_sample_validity_seconds) echo "1800" ;;
         dns_resolver_success_threshold_percent) echo "75" ;;
+        ntp_server) echo "time.example.com" ;;
+        ntp_timeout) echo "5000" ;;
         netstats_sample_enabled) echo "1" ;;
         netstats_augment_enabled) echo "1" ;;
         netstats_combine_subtype_enabled) echo "1" ;;
