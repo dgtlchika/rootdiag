@@ -2978,6 +2978,26 @@ else
       ;;
   esac
 
+  _proxypac=$("$SETTINGS" get global global_proxy_pac_url 2>/dev/null)
+  case "$_proxypac" in
+    ""|null)
+      r_clear "グローバルプロキシのPAC URL (global_proxy_pac_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバルプロキシのPAC URL (global_proxy_pac_url) = ${_proxypac}（端末全体で使うプロキシのPACファイルの場所が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _cpotherfallback=$("$SETTINGS" get global captive_portal_other_fallback_urls 2>/dev/null)
+  case "$_cpotherfallback" in
+    ""|null)
+      r_clear "キャプティブポータルのその他のフォールバックURL (captive_portal_other_fallback_urls) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャプティブポータルのその他のフォールバックURL (captive_portal_other_fallback_urls) = ${_cpotherfallback}（キャプティブポータル検出で使う追加のフォールバックURLが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

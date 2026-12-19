@@ -1050,6 +1050,13 @@ expect_contains "DE: clean はグローバルHTTPプロキシの除外リスト�
 expect_contains "DE: rooted はグローバルHTTPプロキシの除外リストを検出" "$OUT_B" "グローバルHTTPプロキシの除外リスト (global_http_proxy_exclusion_list) = localhost,example.com"
 
 echo ""
+echo "== シナリオDF: グローバルプロキシのPAC URL／キャプティブポータルのその他のフォールバックURL =="
+expect_contains "DF: clean はグローバルプロキシのPAC URLが未設定" "$OUT_A" "グローバルプロキシのPAC URL (global_proxy_pac_url) は設定されていません"
+expect_contains "DF: rooted はグローバルプロキシのPAC URLを検出" "$OUT_B" "グローバルプロキシのPAC URL (global_proxy_pac_url) = http://example.com/proxy.pac"
+expect_contains "DF: clean はキャプティブポータルのその他のフォールバックURLが未設定" "$OUT_A" "キャプティブポータルのその他のフォールバックURL (captive_portal_other_fallback_urls) は設定されていません"
+expect_contains "DF: rooted はキャプティブポータルのその他のフォールバックURLを検出" "$OUT_B" "キャプティブポータルのその他のフォールバックURL (captive_portal_other_fallback_urls) = http://example.com/fallback1,http://example.com/fallback2"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
