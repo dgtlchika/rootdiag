@@ -861,6 +861,13 @@ expect_contains "CD: clean はプライベートDNSのプロバイダーが未�
 expect_contains "CD: rooted はプライベートDNSのプロバイダーを検出" "$OUT_B" "プライベートDNSのプロバイダー (private_dns_specifier) = dns.example.com"
 
 echo ""
+echo "== シナリオCE: DNSリゾルバの最小サンプル数／DNSリゾルバの最大サンプル数 =="
+expect_contains "CE: clean はDNSリゾルバの最小サンプル数が未設定" "$OUT_A" "DNSリゾルバの最小サンプル数 (dns_resolver_min_samples) は設定されていません"
+expect_contains "CE: rooted はDNSリゾルバの最小サンプル数を検出" "$OUT_B" "DNSリゾルバの最小サンプル数 (dns_resolver_min_samples) = 8"
+expect_contains "CE: clean はDNSリゾルバの最大サンプル数が未設定" "$OUT_A" "DNSリゾルバの最大サンプル数 (dns_resolver_max_samples) は設定されていません"
+expect_contains "CE: rooted はDNSリゾルバの最大サンプル数を検出" "$OUT_B" "DNSリゾルバの最大サンプル数 (dns_resolver_max_samples) = 64"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

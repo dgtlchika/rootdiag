@@ -2423,6 +2423,26 @@ else
       ;;
   esac
 
+  _dnsmin=$("$SETTINGS" get global dns_resolver_min_samples 2>/dev/null)
+  case "$_dnsmin" in
+    ""|null)
+      r_clear "DNSリゾルバの最小サンプル数 (dns_resolver_min_samples) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "DNSリゾルバの最小サンプル数 (dns_resolver_min_samples) = ${_dnsmin}（DNSリゾルバの統計サンプルの最小数が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _dnsmax=$("$SETTINGS" get global dns_resolver_max_samples 2>/dev/null)
+  case "$_dnsmax" in
+    ""|null)
+      r_clear "DNSリゾルバの最大サンプル数 (dns_resolver_max_samples) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "DNSリゾルバの最大サンプル数 (dns_resolver_max_samples) = ${_dnsmax}（DNSリゾルバの統計サンプルの最大数が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

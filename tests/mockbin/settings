@@ -126,6 +126,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         captive_portal_server) echo "connectivitycheck.example.com" ;;
         private_dns_mode) echo "hostname" ;;
         private_dns_specifier) echo "dns.example.com" ;;
+        dns_resolver_min_samples) echo "8" ;;
+        dns_resolver_max_samples) echo "64" ;;
         netstats_sample_enabled) echo "1" ;;
         netstats_augment_enabled) echo "1" ;;
         netstats_combine_subtype_enabled) echo "1" ;;
