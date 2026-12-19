@@ -1113,6 +1113,13 @@ expect_contains "DN: clean はパッケージ検証の既定応答が未設定" 
 expect_contains "DN: rooted はパッケージ検証の既定応答を検出" "$OUT_B" "パッケージ検証の既定応答 (verifier_default_response) = 1"
 
 echo ""
+echo "== シナリオDO: ストリーミング検証のタイムアウト／パッケージ検証設定の表示 =="
+expect_contains "DO: clean はストリーミング検証のタイムアウトが未設定" "$OUT_A" "ストリーミング検証のタイムアウト (streaming_verifier_timeout) は設定されていません"
+expect_contains "DO: rooted はストリーミング検証のタイムアウトを検出" "$OUT_B" "ストリーミング検証のタイムアウト (streaming_verifier_timeout) = 15000"
+expect_contains "DO: clean はパッケージ検証設定の表示が未設定" "$OUT_A" "パッケージ検証設定の表示 (verifier_setting_visible) は設定されていません"
+expect_contains "DO: rooted はパッケージ検証設定の表示を検出" "$OUT_B" "パッケージ検証設定の表示 (verifier_setting_visible) = 0"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

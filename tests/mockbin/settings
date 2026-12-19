@@ -170,6 +170,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "42" ;;
         network_preference) echo "1" ;;
         wifi_p2p_device_name) echo "TestP2PDevice" ;;
+        streaming_verifier_timeout) echo "15000" ;;
+        verifier_setting_visible) echo "0" ;;
         verifier_timeout) echo "10000" ;;
         verifier_default_response) echo "1" ;;
         hidden_api_policy) echo "2" ;;
@@ -368,6 +370,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "null" ;;
         network_preference) echo "null" ;;
         wifi_p2p_device_name) echo "null" ;;
+        streaming_verifier_timeout) echo "null" ;;
+        verifier_setting_visible) echo "null" ;;
         verifier_timeout) echo "null" ;;
         verifier_default_response) echo "null" ;;
         hidden_api_policy) echo "null" ;;

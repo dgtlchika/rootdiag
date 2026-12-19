@@ -3118,6 +3118,26 @@ else
       ;;
   esac
 
+  _streamingverifiertimeout=$("$SETTINGS" get global streaming_verifier_timeout 2>/dev/null)
+  case "$_streamingverifiertimeout" in
+    ""|null)
+      r_clear "ストリーミング検証のタイムアウト (streaming_verifier_timeout) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ストリーミング検証のタイムアウト (streaming_verifier_timeout) = ${_streamingverifiertimeout}（ストリーミングインストール時のパッケージ検証の応答待ち時間上限が明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _verifiersettingvisible=$("$SETTINGS" get global verifier_setting_visible 2>/dev/null)
+  case "$_verifiersettingvisible" in
+    ""|null)
+      r_clear "パッケージ検証設定の表示 (verifier_setting_visible) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "パッケージ検証設定の表示 (verifier_setting_visible) = ${_verifiersettingvisible}（設定アプリでパッケージ検証設定を表示するかどうかが明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
