@@ -132,6 +132,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         dns_resolver_success_threshold_percent) echo "75" ;;
         ntp_server) echo "time.example.com" ;;
         ntp_timeout) echo "5000" ;;
+        ota_disable_automatic_update) echo "1" ;;
+        enable_16k_pages) echo "1" ;;
         netstats_sample_enabled) echo "1" ;;
         netstats_augment_enabled) echo "1" ;;
         netstats_combine_subtype_enabled) echo "1" ;;
@@ -264,6 +266,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         charging_vibration_enabled) echo "0" ;;
         netstats_enabled) echo "0" ;;
         netpolicy_quota_enabled) echo "0" ;;
+        ota_disable_automatic_update) echo "0" ;;
+        enable_16k_pages) echo "0" ;;
         netpolicy_quota_unlimited) echo "0" ;;
         netpolicy_quota_limited) echo "0" ;;
         netpolicy_override_enabled) echo "0" ;;

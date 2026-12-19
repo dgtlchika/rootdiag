@@ -2423,6 +2423,32 @@ else
       ;;
   esac
 
+  _otadisable=$("$SETTINGS" get global ota_disable_automatic_update 2>/dev/null)
+  case "$_otadisable" in
+    1)
+      r_hit "OTA自動更新の無効化 (ota_disable_automatic_update) = 1（有効です。システム更新の自動適用が無効化されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "OTA自動更新の無効化 (ota_disable_automatic_update) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "OTA自動更新の無効化 (ota_disable_automatic_update): 値が取得できませんでした"
+      ;;
+  esac
+
+  _enable16k=$("$SETTINGS" get global enable_16k_pages 2>/dev/null)
+  case "$_enable16k" in
+    1)
+      r_hit "16Kページサイズカーネル (enable_16k_pages) = 1（有効です。16Kページサイズ対応カーネルで起動する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "16Kページサイズカーネル (enable_16k_pages) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "16Kページサイズカーネル (enable_16k_pages): 値が取得できませんでした"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

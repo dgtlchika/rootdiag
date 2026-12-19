@@ -882,6 +882,13 @@ expect_contains "CG: clean はNTPタイムアウトが未設定" "$OUT_A" "NTP�
 expect_contains "CG: rooted はNTPタイムアウトを検出" "$OUT_B" "NTPタイムアウト (ntp_timeout) = 5000"
 
 echo ""
+echo "== シナリオCH: OTA自動更新の無効化／16Kページサイズカーネル =="
+expect_contains "CH: clean はOTA自動更新の無効化が無効" "$OUT_A" "OTA自動更新の無効化 (ota_disable_automatic_update) = 0"
+expect_contains "CH: rooted はOTA自動更新の無効化を検出" "$OUT_B" "OTA自動更新の無効化 (ota_disable_automatic_update) = 1"
+expect_contains "CH: clean は16Kページサイズカーネルが無効" "$OUT_A" "16Kページサイズカーネル (enable_16k_pages) = 0"
+expect_contains "CH: rooted は16Kページサイズカーネルを検出" "$OUT_B" "16Kページサイズカーネル (enable_16k_pages) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
