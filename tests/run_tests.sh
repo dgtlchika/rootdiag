@@ -777,6 +777,13 @@ expect_contains "BR: clean はネットワーク統計のポーリング間隔�
 expect_contains "BR: rooted はネットワーク統計のポーリング間隔を検出" "$OUT_B" "ネットワーク統計のポーリング間隔 (netstats_poll_interval) = 3600000"
 
 echo ""
+echo "== シナリオBS: ネットワーク統計の時刻キャッシュ最大保持期間／ネットワーク統計のグローバルアラートバイト数 =="
+expect_contains "BS: clean はネットワーク統計の時刻キャッシュ最大保持期間が未取得" "$OUT_A" "ネットワーク統計の時刻キャッシュ最大保持期間 (netstats_time_cache_max_age): 値が取得できませんでした"
+expect_contains "BS: rooted はネットワーク統計の時刻キャッシュ最大保持期間を検出" "$OUT_B" "ネットワーク統計の時刻キャッシュ最大保持期間 (netstats_time_cache_max_age) = 43200000"
+expect_contains "BS: clean はネットワーク統計のグローバルアラートバイト数が未取得" "$OUT_A" "ネットワーク統計のグローバルアラートバイト数 (netstats_global_alert_bytes): 値が取得できませんでした"
+expect_contains "BS: rooted はネットワーク統計のグローバルアラートバイト数を検出" "$OUT_B" "ネットワーク統計のグローバルアラートバイト数 (netstats_global_alert_bytes) = 2097152"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

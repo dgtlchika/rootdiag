@@ -2162,6 +2162,26 @@ else
       ;;
   esac
 
+  _netstatstimecache=$("$SETTINGS" get global netstats_time_cache_max_age 2>/dev/null)
+  case "$_netstatstimecache" in
+    ""|null)
+      r_unknown "ネットワーク統計の時刻キャッシュ最大保持期間 (netstats_time_cache_max_age): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワーク統計の時刻キャッシュ最大保持期間 (netstats_time_cache_max_age) = ${_netstatstimecache}（ネットワーク統計の時刻キャッシュ最大保持期間が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _netstatsalert=$("$SETTINGS" get global netstats_global_alert_bytes 2>/dev/null)
+  case "$_netstatsalert" in
+    ""|null)
+      r_unknown "ネットワーク統計のグローバルアラートバイト数 (netstats_global_alert_bytes): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワーク統計のグローバルアラートバイト数 (netstats_global_alert_bytes) = ${_netstatsalert}（ネットワーク統計のグローバルアラートバイト数が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
