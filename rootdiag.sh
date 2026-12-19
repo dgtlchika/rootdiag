@@ -2475,6 +2475,32 @@ else
       ;;
   esac
 
+  _softaptimeout=$("$SETTINGS" get global soft_ap_timeout_enabled 2>/dev/null)
+  case "$_softaptimeout" in
+    1)
+      r_hit "ソフトAPのタイムアウト (soft_ap_timeout_enabled) = 1（有効です。接続デバイスがない状態が続くとソフトウェアアクセスポイントが自動で停止する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ソフトAPのタイムアウト (soft_ap_timeout_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ソフトAPのタイムアウト (soft_ap_timeout_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _uwbenabled=$("$SETTINGS" get global uwb_enabled 2>/dev/null)
+  case "$_uwbenabled" in
+    1)
+      r_hit "UWB (uwb_enabled) = 1（有効です。超広帯域無線が有効化されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "UWB (uwb_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "UWB (uwb_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

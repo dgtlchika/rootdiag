@@ -896,6 +896,13 @@ expect_contains "CI: clean はデバイスのプロビジョニングが完了" 
 expect_contains "CI: rooted はデバイスのプロビジョニング未完了を検出" "$OUT_B" "デバイスのプロビジョニング (device_provisioned) = 0"
 
 echo ""
+echo "== シナリオCJ: ソフトAPのタイムアウト／UWB =="
+expect_contains "CJ: clean はソフトAPのタイムアウトが無効" "$OUT_A" "ソフトAPのタイムアウト (soft_ap_timeout_enabled) = 0"
+expect_contains "CJ: rooted はソフトAPのタイムアウトを検出" "$OUT_B" "ソフトAPのタイムアウト (soft_ap_timeout_enabled) = 1"
+expect_contains "CJ: clean はUWBが無効" "$OUT_A" "UWB (uwb_enabled) = 0"
+expect_contains "CJ: rooted はUWBの有効を検出" "$OUT_B" "UWB (uwb_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
