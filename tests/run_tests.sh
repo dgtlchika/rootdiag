@@ -1071,6 +1071,13 @@ expect_contains "DH: clean は端末名が未設定" "$OUT_A" "端末名 (device
 expect_contains "DH: rooted は端末名を検出" "$OUT_B" "端末名 (device_name) = TestDevice"
 
 echo ""
+echo "== シナリオDI: ネットワーク優先設定／テザリングDUN APN =="
+expect_contains "DI: clean はネットワーク優先設定が未設定" "$OUT_A" "ネットワーク優先設定 (network_preference) は設定されていません"
+expect_contains "DI: rooted はネットワーク優先設定を検出" "$OUT_B" "ネットワーク優先設定 (network_preference) = 1"
+expect_contains "DI: clean はテザリングDUN APNが未設定" "$OUT_A" "テザリングDUN APN (tether_dun_apn) は設定されていません"
+expect_contains "DI: rooted はテザリングDUN APNを検出" "$OUT_B" "テザリングDUN APN (tether_dun_apn) = TestDUN,dun.example.com"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -3038,6 +3038,26 @@ else
       ;;
   esac
 
+  _netpref=$("$SETTINGS" get global network_preference 2>/dev/null)
+  case "$_netpref" in
+    ""|null)
+      r_clear "ネットワーク優先設定 (network_preference) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ネットワーク優先設定 (network_preference) = ${_netpref}（使用するネットワークの優先設定が明示的に記録されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _tetherdunapn=$("$SETTINGS" get global tether_dun_apn 2>/dev/null)
+  case "$_tetherdunapn" in
+    ""|null)
+      r_clear "テザリングDUN APN (tether_dun_apn) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "テザリングDUN APN (tether_dun_apn) = ${_tetherdunapn}（テザリング用DUN APNがAPNデータベースの値を上書きする設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

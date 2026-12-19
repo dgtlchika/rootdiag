@@ -168,6 +168,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         captive_portal_fallback_probe_specs) echo "http://example.com/fallback-probe" ;;
         private_dns_default_mode) echo "opportunistic" ;;
         boot_count) echo "42" ;;
+        network_preference) echo "1" ;;
+        tether_dun_apn) echo "TestDUN,dun.example.com" ;;
         device_name) echo "TestDevice" ;;
         data_stall_recovery_on_bad_network) echo "1" ;;
         sms_outgoing_check_interval_ms) echo "900000" ;;
@@ -354,6 +356,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         captive_portal_fallback_probe_specs) echo "null" ;;
         private_dns_default_mode) echo "null" ;;
         boot_count) echo "null" ;;
+        network_preference) echo "null" ;;
+        tether_dun_apn) echo "null" ;;
         device_name) echo "null" ;;
         data_stall_recovery_on_bad_network) echo "null" ;;
         sms_outgoing_check_interval_ms) echo "null" ;;
