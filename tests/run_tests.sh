@@ -770,6 +770,13 @@ expect_contains "BQ: clean はネットワーク統計の拡張が無効" "$OUT_
 expect_contains "BQ: rooted はネットワーク統計の拡張を検出" "$OUT_B" "ネットワーク統計の拡張 (netstats_augment_enabled) = 1"
 
 echo ""
+echo "== シナリオBR: ネットワーク統計のサブタイプ統合／ネットワーク統計のポーリング間隔 =="
+expect_contains "BR: clean はネットワーク統計のサブタイプ統合が無効" "$OUT_A" "ネットワーク統計のサブタイプ統合 (netstats_combine_subtype_enabled) = 0"
+expect_contains "BR: rooted はネットワーク統計のサブタイプ統合を検出" "$OUT_B" "ネットワーク統計のサブタイプ統合 (netstats_combine_subtype_enabled) = 1"
+expect_contains "BR: clean はネットワーク統計のポーリング間隔が未取得" "$OUT_A" "ネットワーク統計のポーリング間隔 (netstats_poll_interval): 値が取得できませんでした"
+expect_contains "BR: rooted はネットワーク統計のポーリング間隔を検出" "$OUT_B" "ネットワーク統計のポーリング間隔 (netstats_poll_interval) = 3600000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -2139,6 +2139,29 @@ else
       ;;
   esac
 
+  _netstatscombine=$("$SETTINGS" get global netstats_combine_subtype_enabled 2>/dev/null)
+  case "$_netstatscombine" in
+    1)
+      r_hit "ネットワーク統計のサブタイプ統合 (netstats_combine_subtype_enabled) = 1（有効です。ネットワーク統計のサブタイプ統合が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ネットワーク統計のサブタイプ統合 (netstats_combine_subtype_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ネットワーク統計のサブタイプ統合 (netstats_combine_subtype_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _netstatspoll=$("$SETTINGS" get global netstats_poll_interval 2>/dev/null)
+  case "$_netstatspoll" in
+    ""|null)
+      r_unknown "ネットワーク統計のポーリング間隔 (netstats_poll_interval): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワーク統計のポーリング間隔 (netstats_poll_interval) = ${_netstatspoll}（ネットワーク統計のポーリング間隔が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
