@@ -2654,6 +2654,32 @@ else
       ;;
   esac
 
+  _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
+  case "$_appstandby" in
+    1)
+      r_hit "アプリスタンバイ (app_standby_enabled) = 1（有効です。使用頻度の低いアプリを制限する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アプリスタンバイ (app_standby_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アプリスタンバイ (app_standby_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _adaptbatt=$("$SETTINGS" get global adaptive_battery_management_enabled 2>/dev/null)
+  case "$_adaptbatt" in
+    1)
+      r_hit "アダプティブバッテリー (adaptive_battery_management_enabled) = 1（有効です。バッテリー管理を自動で最適化する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アダプティブバッテリー (adaptive_battery_management_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アダプティブバッテリー (adaptive_battery_management_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

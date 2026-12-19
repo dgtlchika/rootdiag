@@ -945,6 +945,13 @@ expect_contains "CP: clean は高度な保護モードが無効" "$OUT_A" "高�
 expect_contains "CP: rooted は高度な保護モードを検出" "$OUT_B" "高度な保護モード (advanced_protection_mode) = 1"
 
 echo ""
+echo "== シナリオCQ: アプリスタンバイ／アダプティブバッテリー =="
+expect_contains "CQ: clean はアプリスタンバイが無効" "$OUT_A" "アプリスタンバイ (app_standby_enabled) = 0"
+expect_contains "CQ: rooted はアプリスタンバイを検出" "$OUT_B" "アプリスタンバイ (app_standby_enabled) = 1"
+expect_contains "CQ: clean はアダプティブバッテリーが無効" "$OUT_A" "アダプティブバッテリー (adaptive_battery_management_enabled) = 0"
+expect_contains "CQ: rooted はアダプティブバッテリーを検出" "$OUT_B" "アダプティブバッテリー (adaptive_battery_management_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

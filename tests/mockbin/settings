@@ -137,6 +137,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_network_show_rssi) echo "1" ;;
         adaptive_charging_enabled) echo "1" ;;
         advanced_protection_mode) echo "1" ;;
+        app_standby_enabled) echo "1" ;;
+        adaptive_battery_management_enabled) echo "1" ;;
         fstrim_mandatory_interval) echo "259200000" ;;
         enable_diskstats_logging) echo "1" ;;
         dynamic_power_savings_enabled) echo "1" ;;
@@ -287,6 +289,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_network_show_rssi) echo "0" ;;
         adaptive_charging_enabled) echo "0" ;;
         advanced_protection_mode) echo "0" ;;
+        app_standby_enabled) echo "0" ;;
+        adaptive_battery_management_enabled) echo "0" ;;
         fstrim_mandatory_interval) echo "null" ;;
         enable_diskstats_logging) echo "0" ;;
         dynamic_power_savings_enabled) echo "0" ;;
