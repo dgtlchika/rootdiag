@@ -2182,6 +2182,26 @@ else
       ;;
   esac
 
+  _netstatsdevbucket=$("$SETTINGS" get global netstats_dev_bucket_duration 2>/dev/null)
+  case "$_netstatsdevbucket" in
+    ""|null)
+      r_unknown "ネットワーク統計のデバイス別バケット期間 (netstats_dev_bucket_duration): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワーク統計のデバイス別バケット期間 (netstats_dev_bucket_duration) = ${_netstatsdevbucket}（ネットワーク統計のデバイス別バケット期間が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _netstatsdevpersist=$("$SETTINGS" get global netstats_dev_persist_bytes 2>/dev/null)
+  case "$_netstatsdevpersist" in
+    ""|null)
+      r_unknown "ネットワーク統計のデバイス別永続化バイト数 (netstats_dev_persist_bytes): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワーク統計のデバイス別永続化バイト数 (netstats_dev_persist_bytes) = ${_netstatsdevpersist}（ネットワーク統計のデバイス別永続化バイト数が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

@@ -784,6 +784,13 @@ expect_contains "BS: clean はネットワーク統計のグローバルアラ�
 expect_contains "BS: rooted はネットワーク統計のグローバルアラートバイト数を検出" "$OUT_B" "ネットワーク統計のグローバルアラートバイト数 (netstats_global_alert_bytes) = 2097152"
 
 echo ""
+echo "== シナリオBT: ネットワーク統計のデバイス別バケット期間／ネットワーク統計のデバイス別永続化バイト数 =="
+expect_contains "BT: clean はネットワーク統計のデバイス別バケット期間が未取得" "$OUT_A" "ネットワーク統計のデバイス別バケット期間 (netstats_dev_bucket_duration): 値が取得できませんでした"
+expect_contains "BT: rooted はネットワーク統計のデバイス別バケット期間を検出" "$OUT_B" "ネットワーク統計のデバイス別バケット期間 (netstats_dev_bucket_duration) = 7200000"
+expect_contains "BT: clean はネットワーク統計のデバイス別永続化バイト数が未取得" "$OUT_A" "ネットワーク統計のデバイス別永続化バイト数 (netstats_dev_persist_bytes): 値が取得できませんでした"
+expect_contains "BT: rooted はネットワーク統計のデバイス別永続化バイト数を検出" "$OUT_B" "ネットワーク統計のデバイス別永続化バイト数 (netstats_dev_persist_bytes) = 4194304"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
