@@ -98,6 +98,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_max_dhcp_retry_count) echo "9" ;;
         wifi_country_code) echo "JP" ;;
         wifi_frequency_band) echo "1" ;;
+        wifi_watchdog_on) echo "1" ;;
+        wifi_watchdog_poor_network_test_enabled) echo "0" ;;
         network_recommendations_enabled) echo "1" ;;
         wifi_sleep_policy) echo "2" ;;
         mobile_data_always_on) echo "1" ;;
@@ -189,6 +191,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         captive_portal_use_https) echo "1" ;;
         wifi_sleep_policy) echo "0" ;;
         network_recommendations_enabled) echo "0" ;;
+        wifi_watchdog_on) echo "0" ;;
+        wifi_watchdog_poor_network_test_enabled) echo "1" ;;
         mobile_data_always_on) echo "0" ;;
         wifi_verbose_logging_enabled) echo "0" ;;
         force_allow_on_external) echo "0" ;;

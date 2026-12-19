@@ -183,6 +183,10 @@
   - Wi-Fiの国コード（`settings get global wifi_country_code`）：値が設定されている場合は802.11の国コードが明示的に設定されている設定として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14665行目。「802.11 country code in ISO 3166 format」と記載されている）
   - Wi-Fiの周波数帯（`settings get global wifi_frequency_band`）：値が明示的に設定されている場合は「検出あり」に分類し、取得できない（空／null）場合は「未確認」（同上、15067行目。「The operational wifi frequency band」と記載され、値は自動／5GHz／2.4GHzのいずれか）
   - モックテストにシナリオBEを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - Wi-Fiウォッチドッグ（`settings get global wifi_watchdog_on`）：有効（1）の場合はWi-Fiウォッチドッグが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14977行目。「Whether the Wi-Fi watchdog is enabled」と記載されている）
+  - Wi-Fi不良ネットワークテスト（`settings get global wifi_watchdog_poor_network_test_enabled`）：無効（0）の場合は不良ネットワーク回避テストが無効化されている設定として「検出あり」に分類し、有効（1）の場合は「検出なし」（同上、14986行目。機能は既定で有効で、設定を0にすると無効になると記載されている）
+  - モックテストにシナリオBFを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

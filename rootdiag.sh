@@ -1839,6 +1839,32 @@ else
       ;;
   esac
 
+  _watchdog=$("$SETTINGS" get global wifi_watchdog_on 2>/dev/null)
+  case "$_watchdog" in
+    1)
+      r_hit "Wi-Fiウォッチドッグ (wifi_watchdog_on) = 1（有効です。Wi-Fiウォッチドッグが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-Fiウォッチドッグ (wifi_watchdog_on) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fiウォッチドッグ (wifi_watchdog_on): 値が取得できませんでした"
+      ;;
+  esac
+
+  _poortest=$("$SETTINGS" get global wifi_watchdog_poor_network_test_enabled 2>/dev/null)
+  case "$_poortest" in
+    0)
+      r_hit "Wi-Fi不良ネットワークテスト (wifi_watchdog_poor_network_test_enabled) = 0（無効です。不良ネットワーク回避テストが無効化されている設定です）" "CAT_DEV"
+      ;;
+    1)
+      r_clear "Wi-Fi不良ネットワークテスト (wifi_watchdog_poor_network_test_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fi不良ネットワークテスト (wifi_watchdog_poor_network_test_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

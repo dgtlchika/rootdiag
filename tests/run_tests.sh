@@ -686,6 +686,13 @@ expect_contains "BE: clean はWi-Fiの周波数帯が未取得" "$OUT_A" "Wi-Fi�
 expect_contains "BE: rooted はWi-Fiの周波数帯の明示設定を検出" "$OUT_B" "Wi-Fiの周波数帯 (wifi_frequency_band) = 1"
 
 echo ""
+echo "== シナリオBF: Wi-Fiウォッチドッグ／Wi-Fi不良ネットワークテスト =="
+expect_contains "BF: clean はWi-Fiウォッチドッグが無効" "$OUT_A" "Wi-Fiウォッチドッグ (wifi_watchdog_on) = 0"
+expect_contains "BF: rooted はWi-Fiウォッチドッグの有効を検出" "$OUT_B" "Wi-Fiウォッチドッグ (wifi_watchdog_on) = 1"
+expect_contains "BF: clean はWi-Fi不良ネットワークテストが有効" "$OUT_A" "Wi-Fi不良ネットワークテスト (wifi_watchdog_poor_network_test_enabled) = 1"
+expect_contains "BF: rooted はWi-Fi不良ネットワークテストの無効化を検出" "$OUT_B" "Wi-Fi不良ネットワークテスト (wifi_watchdog_poor_network_test_enabled) = 0"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
