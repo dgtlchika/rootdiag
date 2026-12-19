@@ -132,6 +132,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         dns_resolver_success_threshold_percent) echo "75" ;;
         ntp_server) echo "time.example.com" ;;
         ntp_timeout) echo "5000" ;;
+        wifi_always_requested) echo "1" ;;
+        fstrim_mandatory_interval) echo "259200000" ;;
         enable_diskstats_logging) echo "1" ;;
         dynamic_power_savings_enabled) echo "1" ;;
         auto_time_zone_explicit) echo "1" ;;
@@ -276,6 +278,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         charging_vibration_enabled) echo "0" ;;
         netstats_enabled) echo "0" ;;
         netpolicy_quota_enabled) echo "0" ;;
+        wifi_always_requested) echo "0" ;;
+        fstrim_mandatory_interval) echo "null" ;;
         enable_diskstats_logging) echo "0" ;;
         dynamic_power_savings_enabled) echo "0" ;;
         auto_time_zone_explicit) echo "0" ;;

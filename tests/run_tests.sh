@@ -924,6 +924,13 @@ expect_contains "CM: clean は動的省電力が無効" "$OUT_A" "動的省電�
 expect_contains "CM: rooted は動的省電力を検出" "$OUT_B" "動的省電力 (dynamic_power_savings_enabled) = 1"
 
 echo ""
+echo "== シナリオCN: Wi-Fiの常時要求／fstrimの強制間隔 =="
+expect_contains "CN: clean はWi-Fiの常時要求が無効" "$OUT_A" "Wi-Fiの常時要求 (wifi_always_requested) = 0"
+expect_contains "CN: rooted はWi-Fiの常時要求を検出" "$OUT_B" "Wi-Fiの常時要求 (wifi_always_requested) = 1"
+expect_contains "CN: clean はfstrimの強制間隔が未設定" "$OUT_A" "fstrimの強制間隔 (fstrim_mandatory_interval) は設定されていません"
+expect_contains "CN: rooted はfstrimの強制間隔を検出" "$OUT_B" "fstrimの強制間隔 (fstrim_mandatory_interval) = 259200000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

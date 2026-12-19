@@ -2579,6 +2579,29 @@ else
       ;;
   esac
 
+  _wifialways=$("$SETTINGS" get global wifi_always_requested 2>/dev/null)
+  case "$_wifialways" in
+    1)
+      r_hit "Wi-Fiの常時要求 (wifi_always_requested) = 1（有効です。高優先度ネットワーク接続時もWi-Fiデータ接続を維持する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-Fiの常時要求 (wifi_always_requested) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fiの常時要求 (wifi_always_requested): 値が取得できませんでした"
+      ;;
+  esac
+
+  _fstrim=$("$SETTINGS" get global fstrim_mandatory_interval 2>/dev/null)
+  case "$_fstrim" in
+    ""|null)
+      r_clear "fstrimの強制間隔 (fstrim_mandatory_interval) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "fstrimの強制間隔 (fstrim_mandatory_interval) = ${_fstrim}（前回fstrimからの経過時間（ミリ秒）で、起動時に強制実行する間隔が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)
