@@ -335,6 +335,10 @@
   - アプリスタンバイ（`settings get global app_standby_enabled`）：有効（1）の場合は使用頻度の低いアプリを制限する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、APP_STANDBY_ENABLED は16326行目）
   - アダプティブバッテリー（`settings get global adaptive_battery_management_enabled`）：有効（1）の場合はバッテリー管理を自動で最適化する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、ADAPTIVE_BATTERY_MANAGEMENT_ENABLED は16337行目）
   - モックテストにシナリオCQを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - アプリの自動制限（`settings get global app_auto_restriction_enabled`）：有効（1）の場合は問題のある動作をしたアプリを自動で制限する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、APP_AUTO_RESTRICTION_ENABLED は16350行目）
+  - 小容量バッテリー向け強制アプリスタンバイ（`settings get global forced_app_standby_for_small_battery_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、FORCED_APP_STANDBY_FOR_SMALL_BATTERY_ENABLED は16360行目）
+  - モックテストにシナリオCRを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

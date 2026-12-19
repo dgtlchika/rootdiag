@@ -2680,6 +2680,32 @@ else
       ;;
   esac
 
+  _appautorestrict=$("$SETTINGS" get global app_auto_restriction_enabled 2>/dev/null)
+  case "$_appautorestrict" in
+    1)
+      r_hit "アプリの自動制限 (app_auto_restriction_enabled) = 1（有効です。問題のある動作をしたアプリを自動で制限する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アプリの自動制限 (app_auto_restriction_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アプリの自動制限 (app_auto_restriction_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _forcedstandby=$("$SETTINGS" get global forced_app_standby_for_small_battery_enabled 2>/dev/null)
+  case "$_forcedstandby" in
+    1)
+      r_hit "小容量バッテリー向け強制アプリスタンバイ (forced_app_standby_for_small_battery_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "小容量バッテリー向け強制アプリスタンバイ (forced_app_standby_for_small_battery_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "小容量バッテリー向け強制アプリスタンバイ (forced_app_standby_for_small_battery_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

@@ -952,6 +952,13 @@ expect_contains "CQ: clean はアダプティブバッテリーが無効" "$OUT_
 expect_contains "CQ: rooted はアダプティブバッテリーを検出" "$OUT_B" "アダプティブバッテリー (adaptive_battery_management_enabled) = 1"
 
 echo ""
+echo "== シナリオCR: アプリの自動制限／小容量バッテリー向け強制アプリスタンバイ =="
+expect_contains "CR: clean はアプリの自動制限が無効" "$OUT_A" "アプリの自動制限 (app_auto_restriction_enabled) = 0"
+expect_contains "CR: rooted はアプリの自動制限を検出" "$OUT_B" "アプリの自動制限 (app_auto_restriction_enabled) = 1"
+expect_contains "CR: clean は小容量バッテリー向け強制アプリスタンバイが無効" "$OUT_A" "小容量バッテリー向け強制アプリスタンバイ (forced_app_standby_for_small_battery_enabled) = 0"
+expect_contains "CR: rooted は小容量バッテリー向け強制アプリスタンバイを検出" "$OUT_B" "小容量バッテリー向け強制アプリスタンバイ (forced_app_standby_for_small_battery_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
