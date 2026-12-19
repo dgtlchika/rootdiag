@@ -1036,6 +1036,13 @@ expect_contains "DC: clean はTCPの初期受信ウィンドウが未設定" "$O
 expect_contains "DC: rooted はTCPの初期受信ウィンドウを検出" "$OUT_B" "TCPの初期受信ウィンドウ (tcp_default_init_rwnd) = 10"
 
 echo ""
+echo "== シナリオDD: キャプティブポータルのユーザーエージェント／グローバルHTTPプロキシのホスト =="
+expect_contains "DD: clean はキャプティブポータルのユーザーエージェントが未設定" "$OUT_A" "キャプティブポータルのユーザーエージェント (captive_portal_user_agent) は設定されていません"
+expect_contains "DD: rooted はキャプティブポータルのユーザーエージェントを検出" "$OUT_B" "キャプティブポータルのユーザーエージェント (captive_portal_user_agent) = CustomUA/1.0"
+expect_contains "DD: clean はグローバルHTTPプロキシのホストが未設定" "$OUT_A" "グローバルHTTPプロキシのホスト (global_http_proxy_host) は設定されていません"
+expect_contains "DD: rooted はグローバルHTTPプロキシのホストを検出" "$OUT_B" "グローバルHTTPプロキシのホスト (global_http_proxy_host) = proxy.example.com"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

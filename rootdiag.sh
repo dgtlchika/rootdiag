@@ -2938,6 +2938,26 @@ else
       ;;
   esac
 
+  _captiveua=$("$SETTINGS" get global captive_portal_user_agent 2>/dev/null)
+  case "$_captiveua" in
+    ""|null)
+      r_clear "キャプティブポータルのユーザーエージェント (captive_portal_user_agent) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャプティブポータルのユーザーエージェント (captive_portal_user_agent) = ${_captiveua}（キャプティブポータル検出時のHTTPリクエストで使うユーザーエージェントが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _globalproxyhost=$("$SETTINGS" get global global_http_proxy_host 2>/dev/null)
+  case "$_globalproxyhost" in
+    ""|null)
+      r_clear "グローバルHTTPプロキシのホスト (global_http_proxy_host) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバルHTTPプロキシのホスト (global_http_proxy_host) = ${_globalproxyhost}（端末全体で使うHTTPプロキシのホストが明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

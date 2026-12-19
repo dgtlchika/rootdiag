@@ -159,6 +159,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         setup_prepaid_detection_target_url) echo "https://example.com/detect" ;;
         setup_prepaid_detection_redir_host) echo "prepaid.example.com" ;;
         tcp_default_init_rwnd) echo "10" ;;
+        captive_portal_user_agent) echo "CustomUA/1.0" ;;
+        global_http_proxy_host) echo "proxy.example.com" ;;
         data_stall_recovery_on_bad_network) echo "1" ;;
         sms_outgoing_check_interval_ms) echo "900000" ;;
         wifi_device_owner_configs_lockdown) echo "1" ;;
@@ -335,6 +337,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         setup_prepaid_detection_target_url) echo "null" ;;
         setup_prepaid_detection_redir_host) echo "null" ;;
         tcp_default_init_rwnd) echo "null" ;;
+        captive_portal_user_agent) echo "null" ;;
+        global_http_proxy_host) echo "null" ;;
         data_stall_recovery_on_bad_network) echo "null" ;;
         sms_outgoing_check_interval_ms) echo "null" ;;
         wifi_device_owner_configs_lockdown) echo "0" ;;
