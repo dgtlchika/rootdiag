@@ -2262,6 +2262,26 @@ else
       ;;
   esac
 
+  _netstatsuidrotate=$("$SETTINGS" get global netstats_uid_rotate_age 2>/dev/null)
+  case "$_netstatsuidrotate" in
+    ""|null)
+      r_unknown "ネットワーク統計のUID別ローテーション期間 (netstats_uid_rotate_age): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワーク統計のUID別ローテーション期間 (netstats_uid_rotate_age) = ${_netstatsuidrotate}（ネットワーク統計のUID別ローテーション期間が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _netstatsuiddelete=$("$SETTINGS" get global netstats_uid_delete_age 2>/dev/null)
+  case "$_netstatsuiddelete" in
+    ""|null)
+      r_unknown "ネットワーク統計のUID別削除期間 (netstats_uid_delete_age): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワーク統計のUID別削除期間 (netstats_uid_delete_age) = ${_netstatsuiddelete}（ネットワーク統計のUID別削除期間が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

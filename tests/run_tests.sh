@@ -812,6 +812,13 @@ expect_contains "BW: clean はネットワーク統計のデバイス別削除�
 expect_contains "BW: rooted はネットワーク統計のデバイス別削除期間を検出" "$OUT_B" "ネットワーク統計のデバイス別削除期間 (netstats_dev_delete_age) = 7776000000"
 
 echo ""
+echo "== シナリオBX: ネットワーク統計のUID別ローテーション期間／ネットワーク統計のUID別削除期間 =="
+expect_contains "BX: clean はネットワーク統計のUID別ローテーション期間が未取得" "$OUT_A" "ネットワーク統計のUID別ローテーション期間 (netstats_uid_rotate_age): 値が取得できませんでした"
+expect_contains "BX: rooted はネットワーク統計のUID別ローテーション期間を検出" "$OUT_B" "ネットワーク統計のUID別ローテーション期間 (netstats_uid_rotate_age) = 1296000000"
+expect_contains "BX: clean はネットワーク統計のUID別削除期間が未取得" "$OUT_A" "ネットワーク統計のUID別削除期間 (netstats_uid_delete_age): 値が取得できませんでした"
+expect_contains "BX: rooted はネットワーク統計のUID別削除期間を検出" "$OUT_B" "ネットワーク統計のUID別削除期間 (netstats_uid_delete_age) = 3888000000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
