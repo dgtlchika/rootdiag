@@ -917,6 +917,13 @@ expect_contains "CL: clean はモーションの削減が無効" "$OUT_A" "モ�
 expect_contains "CL: rooted はモーションの削減を検出" "$OUT_B" "モーションの削減 (reduce_motion) = 1"
 
 echo ""
+echo "== シナリオCM: ディスク統計ログ／動的省電力 =="
+expect_contains "CM: clean はディスク統計ログが無効" "$OUT_A" "ディスク統計ログ (enable_diskstats_logging) = 0"
+expect_contains "CM: rooted はディスク統計ログを検出" "$OUT_B" "ディスク統計ログ (enable_diskstats_logging) = 1"
+expect_contains "CM: clean は動的省電力が無効" "$OUT_A" "動的省電力 (dynamic_power_savings_enabled) = 0"
+expect_contains "CM: rooted は動的省電力を検出" "$OUT_B" "動的省電力 (dynamic_power_savings_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

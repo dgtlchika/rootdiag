@@ -2553,6 +2553,32 @@ else
       ;;
   esac
 
+  _diskstats=$("$SETTINGS" get global enable_diskstats_logging 2>/dev/null)
+  case "$_diskstats" in
+    1)
+      r_hit "ディスク統計ログ (enable_diskstats_logging) = 1（有効です。ディスク統計のログ記録タスクが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ディスク統計ログ (enable_diskstats_logging) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ディスク統計ログ (enable_diskstats_logging): 値が取得できませんでした"
+      ;;
+  esac
+
+  _dynpower=$("$SETTINGS" get global dynamic_power_savings_enabled 2>/dev/null)
+  case "$_dynpower" in
+    1)
+      r_hit "動的省電力 (dynamic_power_savings_enabled) = 1（有効です。動的な省電力ヒントが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "動的省電力 (dynamic_power_savings_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "動的省電力 (dynamic_power_savings_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)
