@@ -910,6 +910,13 @@ expect_contains "CK: clean は起動時のセルラー有効化が無効" "$OUT_
 expect_contains "CK: rooted は起動時のセルラー有効化を検出" "$OUT_B" "起動時のセルラー有効化 (enable_cellular_on_boot) = 1"
 
 echo ""
+echo "== シナリオCL: タイムゾーンの明示設定／モーションの削減 =="
+expect_contains "CL: clean はタイムゾーンの明示設定が無効" "$OUT_A" "タイムゾーンの明示設定 (auto_time_zone_explicit) = 0"
+expect_contains "CL: rooted はタイムゾーンの明示設定を検出" "$OUT_B" "タイムゾーンの明示設定 (auto_time_zone_explicit) = 1"
+expect_contains "CL: clean はモーションの削減が無効" "$OUT_A" "モーションの削減 (reduce_motion) = 0"
+expect_contains "CL: rooted はモーションの削減を検出" "$OUT_B" "モーションの削減 (reduce_motion) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

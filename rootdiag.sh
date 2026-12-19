@@ -2527,6 +2527,32 @@ else
       ;;
   esac
 
+  _autotzexplicit=$("$SETTINGS" get global auto_time_zone_explicit 2>/dev/null)
+  case "$_autotzexplicit" in
+    1)
+      r_hit "タイムゾーンの明示設定 (auto_time_zone_explicit) = 1（有効です。タイムゾーンが明示的に設定された状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "タイムゾーンの明示設定 (auto_time_zone_explicit) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "タイムゾーンの明示設定 (auto_time_zone_explicit): 値が取得できませんでした"
+      ;;
+  esac
+
+  _reducemotion=$("$SETTINGS" get global reduce_motion 2>/dev/null)
+  case "$_reducemotion" in
+    1)
+      r_hit "モーションの削減 (reduce_motion) = 1（有効です。モーションとアニメーションを減らす機能が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "モーションの削減 (reduce_motion) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "モーションの削減 (reduce_motion): 値が取得できませんでした"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)

@@ -311,6 +311,10 @@
   - テザリング対応（`settings get global tether_supported`）：有効（1）の場合はテザリングが利用可能な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、TETHER_SUPPORTED は14408行目。「Used to disable Tethering on a device - defaults to true」の説明を確認）
   - 起動時のセルラー有効化（`settings get global enable_cellular_on_boot`）：有効（1）の場合は起動時にセルラーが有効化される設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、ENABLE_CELLULAR_ON_BOOT は18795行目。「The value 1 - enable, 0 - disable」の説明を確認）
   - モックテストにシナリオCKを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - タイムゾーンの明示設定（`settings get global auto_time_zone_explicit`）：有効（1）の場合はタイムゾーンが明示的に設定された状態として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、AUTO_TIME_ZONE_EXPLICIT は13289行目。「1="has been set explicitly"」の説明を確認）
+  - モーションの削減（`settings get global reduce_motion`）：有効（1）の場合はモーションとアニメーションを減らす機能が有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、REDUCE_MOTION は20433行目。「Whether the device has enabled the feature to reduce motion and animation (0 = false, 1 = true)」の説明を確認）
+  - モックテストにシナリオCLを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
