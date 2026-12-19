@@ -1963,6 +1963,26 @@ else
       ;;
   esac
 
+  _satradios=$("$SETTINGS" get global satellite_mode_radios 2>/dev/null)
+  case "$_satradios" in
+    ""|null)
+      r_clear "衛星モードで無効化する無線 (satellite_mode_radios) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "衛星モードで無効化する無線 (satellite_mode_radios) = ${_satradios}（衛星モード時に無効化される無線の一覧が指定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _btinterop=$("$SETTINGS" get global bluetooth_interoperability_list 2>/dev/null)
+  case "$_btinterop" in
+    ""|null)
+      r_clear "Bluetooth相互運用回避リスト (bluetooth_interoperability_list) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetooth相互運用回避リスト (bluetooth_interoperability_list) = ${_btinterop}（Bluetoothの相互運用のための回避策一覧が指定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

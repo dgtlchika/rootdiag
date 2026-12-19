@@ -108,6 +108,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         emergency_affordance_needed) echo "1" ;;
         airplane_mode_radios) echo "cell,bluetooth,wifi" ;;
         airplane_mode_toggleable_radios) echo "wifi,bluetooth" ;;
+        satellite_mode_radios) echo "bluetooth,wifi,cell,nfc" ;;
+        bluetooth_interoperability_list) echo "00:11:22,0" ;;
         network_recommendations_enabled) echo "1" ;;
         wifi_sleep_policy) echo "2" ;;
         mobile_data_always_on) echo "1" ;;
@@ -209,6 +211,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         emergency_affordance_needed) echo "0" ;;
         airplane_mode_radios) echo "null" ;;
         airplane_mode_toggleable_radios) echo "null" ;;
+        satellite_mode_radios) echo "null" ;;
+        bluetooth_interoperability_list) echo "null" ;;
         mobile_data_always_on) echo "0" ;;
         wifi_verbose_logging_enabled) echo "0" ;;
         force_allow_on_external) echo "0" ;;

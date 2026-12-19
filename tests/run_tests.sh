@@ -721,6 +721,13 @@ expect_contains "BJ: clean は機内モードで再有効化できる無線が�
 expect_contains "BJ: rooted は機内モードで再有効化できる無線を検出" "$OUT_B" "機内モードで再有効化できる無線 (airplane_mode_toggleable_radios) = wifi,bluetooth"
 
 echo ""
+echo "== シナリオBK: 衛星モードで無効化する無線／Bluetooth相互運用回避リスト =="
+expect_contains "BK: clean は衛星モードで無効化する無線が未設定" "$OUT_A" "衛星モードで無効化する無線 (satellite_mode_radios) は設定されていません"
+expect_contains "BK: rooted は衛星モードで無効化する無線を検出" "$OUT_B" "衛星モードで無効化する無線 (satellite_mode_radios) = bluetooth,wifi,cell,nfc"
+expect_contains "BK: clean はBluetooth相互運用回避リストが未設定" "$OUT_A" "Bluetooth相互運用回避リスト (bluetooth_interoperability_list) は設定されていません"
+expect_contains "BK: rooted はBluetooth相互運用回避リストを検出" "$OUT_B" "Bluetooth相互運用回避リスト (bluetooth_interoperability_list) = 00:11:22,0"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

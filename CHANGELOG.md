@@ -203,6 +203,10 @@
   - 機内モードで無効化する無線（`settings get global airplane_mode_radios`）：一覧が設定されている場合は機内モード時に無効化される無線が指定されている状態として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13162行目。「A comma separated list of radios that need to be disabled when airplane mode is on.」と記載されている）
   - 機内モードで再有効化できる無線（`settings get global airplane_mode_toggleable_radios`）：一覧が設定されている場合は機内モード時でも手動で再有効化できる無線が指定されている状態として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、13174行目。「A comma separated list of radios that should to be disabled when airplane mode is on, but can be manually reenabled by the user.」と記載されている）
   - モックテストにシナリオBJを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - 衛星モードで無効化する無線（`settings get global satellite_mode_radios`）：一覧が設定されている場合は衛星モード時に無効化される無線が指定されている状態として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13140行目。「A comma separated list of radios that need to be disabled when satellite mode is on.」と記載されている）
+  - Bluetooth相互運用回避リスト（`settings get global bluetooth_interoperability_list`）：一覧が設定されている場合はBluetoothの相互運用のための回避策が指定されている状態として「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、13207行目。「A semi-colon separated list of Bluetooth interoperability workarounds.」と記載されている）
+  - モックテストにシナリオBKを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
