@@ -994,6 +994,13 @@ expect_contains "CW: clean は不良ネットワーク時のデータ回復が�
 expect_contains "CW: rooted は不良ネットワーク時のデータ回復を検出" "$OUT_B" "不良ネットワーク時のデータ回復 (data_stall_recovery_on_bad_network) = 1"
 
 echo ""
+echo "== シナリオCX: モバイル／Wi-Fiデータアクティビティタイムアウト =="
+expect_contains "CX: clean はモバイルデータアクティビティタイムアウトが未設定" "$OUT_A" "モバイルデータアクティビティタイムアウト (data_activity_timeout_mobile) は設定されていません"
+expect_contains "CX: rooted はモバイルデータアクティビティタイムアウトを検出" "$OUT_B" "モバイルデータアクティビティタイムアウト (data_activity_timeout_mobile) = 30000"
+expect_contains "CX: clean はWi-Fiデータアクティビティタイムアウトが未設定" "$OUT_A" "Wi-Fiデータアクティビティタイムアウト (data_activity_timeout_wifi) は設定されていません"
+expect_contains "CX: rooted はWi-Fiデータアクティビティタイムアウトを検出" "$OUT_B" "Wi-Fiデータアクティビティタイムアウト (data_activity_timeout_wifi) = 15000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

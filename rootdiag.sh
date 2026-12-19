@@ -2818,6 +2818,26 @@ else
       ;;
   esac
 
+  _dataactmobile=$("$SETTINGS" get global data_activity_timeout_mobile 2>/dev/null)
+  case "$_dataactmobile" in
+    ""|null)
+      r_clear "モバイルデータアクティビティタイムアウト (data_activity_timeout_mobile) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "モバイルデータアクティビティタイムアウト (data_activity_timeout_mobile) = ${_dataactmobile}（モバイルデータのアクティビティを追跡するタイムアウト（ミリ秒）が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _dataactwifi=$("$SETTINGS" get global data_activity_timeout_wifi 2>/dev/null)
+  case "$_dataactwifi" in
+    ""|null)
+      r_clear "Wi-Fiデータアクティビティタイムアウト (data_activity_timeout_wifi) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiデータアクティビティタイムアウト (data_activity_timeout_wifi) = ${_dataactwifi}（Wi-Fiデータのアクティビティを追跡するタイムアウト（ミリ秒）が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)
