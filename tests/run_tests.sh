@@ -1015,6 +1015,13 @@ expect_contains "CZ: clean はPDPウォッチドッグのトリガーパケッ�
 expect_contains "CZ: rooted はPDPウォッチドッグのトリガーパケット数を検出" "$OUT_B" "PDPウォッチドッグのトリガーパケット数 (pdp_watchdog_trigger_packet_count) = 10"
 
 echo ""
+echo "== シナリオDA: PDPウォッチドッグのエラーポーリング回数／最大PDPリセット失敗回数 =="
+expect_contains "DA: clean はPDPウォッチドッグのエラーポーリング回数が未設定" "$OUT_A" "PDPウォッチドッグのエラーポーリング回数 (pdp_watchdog_error_poll_count) は設定されていません"
+expect_contains "DA: rooted はPDPウォッチドッグのエラーポーリング回数を検出" "$OUT_B" "PDPウォッチドッグのエラーポーリング回数 (pdp_watchdog_error_poll_count) = 3"
+expect_contains "DA: clean はPDPウォッチドッグの最大PDPリセット失敗回数が未設定" "$OUT_A" "PDPウォッチドッグの最大PDPリセット失敗回数 (pdp_watchdog_max_pdp_reset_fail_count) は設定されていません"
+expect_contains "DA: rooted はPDPウォッチドッグの最大PDPリセット失敗回数を検出" "$OUT_B" "PDPウォッチドッグの最大PDPリセット失敗回数 (pdp_watchdog_max_pdp_reset_fail_count) = 5"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

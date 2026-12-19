@@ -2878,6 +2878,26 @@ else
       ;;
   esac
 
+  _pdperrorcount=$("$SETTINGS" get global pdp_watchdog_error_poll_count 2>/dev/null)
+  case "$_pdperrorcount" in
+    ""|null)
+      r_clear "PDPウォッチドッグのエラーポーリング回数 (pdp_watchdog_error_poll_count) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "PDPウォッチドッグのエラーポーリング回数 (pdp_watchdog_error_poll_count) = ${_pdperrorcount}（エラー状態でポーリングする回数が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _pdpmaxresetfail=$("$SETTINGS" get global pdp_watchdog_max_pdp_reset_fail_count 2>/dev/null)
+  case "$_pdpmaxresetfail" in
+    ""|null)
+      r_clear "PDPウォッチドッグの最大PDPリセット失敗回数 (pdp_watchdog_max_pdp_reset_fail_count) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "PDPウォッチドッグの最大PDPリセット失敗回数 (pdp_watchdog_max_pdp_reset_fail_count) = ${_pdpmaxresetfail}（PDPリセットの最大失敗回数が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)
