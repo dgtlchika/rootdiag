@@ -749,6 +749,13 @@ expect_contains "BN: clean は充電音が無効" "$OUT_A" "充電音 (charging_
 expect_contains "BN: rooted は充電音を検出" "$OUT_B" "充電音 (charging_sounds_enabled) = 1"
 
 echo ""
+echo "== シナリオBO: 充電バイブレーション／ドック音声メディア出力 =="
+expect_contains "BO: clean は充電バイブレーションが無効" "$OUT_A" "充電バイブレーション (charging_vibration_enabled) = 0"
+expect_contains "BO: rooted は充電バイブレーションを検出" "$OUT_B" "充電バイブレーション (charging_vibration_enabled) = 1"
+expect_contains "BO: clean はドック音声メディア出力が無効" "$OUT_A" "ドック音声メディア出力 (dock_audio_media_enabled) = 0"
+expect_contains "BO: rooted はドック音声メディア出力を検出" "$OUT_B" "ドック音声メディア出力 (dock_audio_media_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

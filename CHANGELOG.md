@@ -219,6 +219,10 @@
   - ドック音（アクセシビリティ時）（`settings get global dock_sounds_enabled_when_accessbility`）：有効（1）の場合はアクセシビリティサービス利用時にドック接続時の音を鳴らす設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13331行目。「Whether to play a sound for dock events, only when an accessibility service is on.」と記載されている。キー値の綴りは AOSP 側の表記どおり "accessbility"）
   - 充電音（`settings get global charging_sounds_enabled`）：有効（1）の場合は充電イベントで音を鳴らす設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13397行目。「Whether to play a sound for charging events.」と記載されている）
   - モックテストにシナリオBNを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - 充電バイブレーション（`settings get global charging_vibration_enabled`）：有効（1）の場合はワイヤレス充電イベントでバイブレーションする設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13405行目。「Whether to vibrate for wireless charging events.」と記載されている）
+  - ドック音声メディア出力（`settings get global dock_audio_media_enabled`）：有効（1）の場合はメディア再生にドックの音声出力を使う設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、16999行目。「Use Dock audio output for media: 0 = disabled / 1 = enabled」と記載されている）
+  - モックテストにシナリオBOを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

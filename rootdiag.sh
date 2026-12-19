@@ -2061,6 +2061,32 @@ else
       ;;
   esac
 
+  _chgvib=$("$SETTINGS" get global charging_vibration_enabled 2>/dev/null)
+  case "$_chgvib" in
+    1)
+      r_hit "充電バイブレーション (charging_vibration_enabled) = 1（有効です。ワイヤレス充電イベントでバイブレーションする設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "充電バイブレーション (charging_vibration_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "充電バイブレーション (charging_vibration_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _dockmedia=$("$SETTINGS" get global dock_audio_media_enabled 2>/dev/null)
+  case "$_dockmedia" in
+    1)
+      r_hit "ドック音声メディア出力 (dock_audio_media_enabled) = 1（有効です。メディア再生にドックの音声出力を使う設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ドック音声メディア出力 (dock_audio_media_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ドック音声メディア出力 (dock_audio_media_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)

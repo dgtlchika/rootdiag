@@ -114,6 +114,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         network_watchlist_enabled) echo "1" ;;
         dock_sounds_enabled_when_accessbility) echo "1" ;;
         charging_sounds_enabled) echo "1" ;;
+        charging_vibration_enabled) echo "1" ;;
+        dock_audio_media_enabled) echo "1" ;;
         dock_sounds_enabled) echo "1" ;;
         power_sounds_enabled) echo "1" ;;
         network_recommendations_enabled) echo "1" ;;
@@ -223,6 +225,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         network_watchlist_enabled) echo "0" ;;
         dock_sounds_enabled_when_accessbility) echo "0" ;;
         charging_sounds_enabled) echo "0" ;;
+        charging_vibration_enabled) echo "0" ;;
+        dock_audio_media_enabled) echo "0" ;;
         dock_sounds_enabled) echo "0" ;;
         power_sounds_enabled) echo "0" ;;
         mobile_data_always_on) echo "0" ;;
