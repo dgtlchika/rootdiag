@@ -959,6 +959,13 @@ expect_contains "CR: clean は小容量バッテリー向け強制アプリス�
 expect_contains "CR: rooted は小容量バッテリー向け強制アプリスタンバイを検出" "$OUT_B" "小容量バッテリー向け強制アプリスタンバイ (forced_app_standby_for_small_battery_enabled) = 1"
 
 echo ""
+echo "== シナリオCS: 小容量バッテリー向け不在時無線オフ／不在時タッチオフ =="
+expect_contains "CS: clean は不在時無線オフが無効" "$OUT_A" "小容量バッテリー向け不在時無線オフ (user_absent_radios_off_for_small_battery_enabled) = 0"
+expect_contains "CS: rooted は不在時無線オフを検出" "$OUT_B" "小容量バッテリー向け不在時無線オフ (user_absent_radios_off_for_small_battery_enabled) = 1"
+expect_contains "CS: clean は不在時タッチオフが無効" "$OUT_A" "小容量バッテリー向け不在時タッチオフ (user_absent_touch_off_for_small_battery_enabled) = 0"
+expect_contains "CS: rooted は不在時タッチオフを検出" "$OUT_B" "小容量バッテリー向け不在時タッチオフ (user_absent_touch_off_for_small_battery_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -2706,6 +2706,32 @@ else
       ;;
   esac
 
+  _absentradios=$("$SETTINGS" get global user_absent_radios_off_for_small_battery_enabled 2>/dev/null)
+  case "$_absentradios" in
+    1)
+      r_hit "小容量バッテリー向け不在時無線オフ (user_absent_radios_off_for_small_battery_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "小容量バッテリー向け不在時無線オフ (user_absent_radios_off_for_small_battery_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "小容量バッテリー向け不在時無線オフ (user_absent_radios_off_for_small_battery_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _absenttouch=$("$SETTINGS" get global user_absent_touch_off_for_small_battery_enabled 2>/dev/null)
+  case "$_absenttouch" in
+    1)
+      r_hit "小容量バッテリー向け不在時タッチオフ (user_absent_touch_off_for_small_battery_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "小容量バッテリー向け不在時タッチオフ (user_absent_touch_off_for_small_battery_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "小容量バッテリー向け不在時タッチオフ (user_absent_touch_off_for_small_battery_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _ntpserver=$("$SETTINGS" get global ntp_server 2>/dev/null)
   case "$_ntpserver" in
     ""|null)
