@@ -840,6 +840,13 @@ expect_contains "CA: clean はネットワークポリシーのクォータジ�
 expect_contains "CA: rooted はネットワークポリシーのクォータジョブ比率を検出" "$OUT_B" "ネットワークポリシーのクォータジョブ比率 (netpolicy_quota_frac_jobs) = 0.5"
 
 echo ""
+echo "== シナリオCB: ネットワークポリシーのクォータマルチパス比率／ネットワークポリシーのオーバーライド =="
+expect_contains "CB: clean はネットワークポリシーのクォータマルチパス比率が未取得" "$OUT_A" "ネットワークポリシーのクォータマルチパス比率 (netpolicy_quota_frac_multipath): 値が取得できませんでした"
+expect_contains "CB: rooted はネットワークポリシーのクォータマルチパス比率を検出" "$OUT_B" "ネットワークポリシーのクォータマルチパス比率 (netpolicy_quota_frac_multipath) = 0.5"
+expect_contains "CB: clean はネットワークポリシーのオーバーライドが無効" "$OUT_A" "ネットワークポリシーのオーバーライド (netpolicy_override_enabled) = 0"
+expect_contains "CB: rooted はネットワークポリシーのオーバーライドを検出" "$OUT_B" "ネットワークポリシーのオーバーライド (netpolicy_override_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

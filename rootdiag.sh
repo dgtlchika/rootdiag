@@ -2351,6 +2351,29 @@ else
       ;;
   esac
 
+  _netpolicyquotafracmultipath=$("$SETTINGS" get global netpolicy_quota_frac_multipath 2>/dev/null)
+  case "$_netpolicyquotafracmultipath" in
+    ""|null)
+      r_unknown "ネットワークポリシーのクォータマルチパス比率 (netpolicy_quota_frac_multipath): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "ネットワークポリシーのクォータマルチパス比率 (netpolicy_quota_frac_multipath) = ${_netpolicyquotafracmultipath}（ネットワークポリシーのクォータマルチパス比率が明示的に設定されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _netpolicyoverride=$("$SETTINGS" get global netpolicy_override_enabled 2>/dev/null)
+  case "$_netpolicyoverride" in
+    1)
+      r_hit "ネットワークポリシーのオーバーライド (netpolicy_override_enabled) = 1（有効です。ネットワークポリシーのオーバーライドが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ネットワークポリシーのオーバーライド (netpolicy_override_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ネットワークポリシーのオーバーライド (netpolicy_override_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
