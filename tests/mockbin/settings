@@ -132,6 +132,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         netstats_dev_delete_age) echo "7776000000" ;;
         netstats_uid_rotate_age) echo "1296000000" ;;
         netstats_uid_delete_age) echo "3888000000" ;;
+        netstats_uid_tag_rotate_age) echo "604800000" ;;
+        netstats_uid_tag_delete_age) echo "1814400000" ;;
         user_switcher_enabled) echo "1" ;;
         dock_audio_media_enabled) echo "1" ;;
         dock_sounds_enabled) echo "1" ;;
