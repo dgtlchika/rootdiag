@@ -102,6 +102,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_watchdog_poor_network_test_enabled) echo "0" ;;
         network_scoring_ui_enabled) echo "1" ;;
         tether_enable_legacy_dhcp_server) echo "1" ;;
+        mhl_input_switching_enabled) echo "1" ;;
+        mhl_power_charge_enabled) echo "1" ;;
         network_recommendations_enabled) echo "1" ;;
         wifi_sleep_policy) echo "2" ;;
         mobile_data_always_on) echo "1" ;;
@@ -197,6 +199,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_watchdog_poor_network_test_enabled) echo "1" ;;
         network_scoring_ui_enabled) echo "0" ;;
         tether_enable_legacy_dhcp_server) echo "0" ;;
+        mhl_input_switching_enabled) echo "0" ;;
+        mhl_power_charge_enabled) echo "0" ;;
         mobile_data_always_on) echo "0" ;;
         wifi_verbose_logging_enabled) echo "0" ;;
         force_allow_on_external) echo "0" ;;

@@ -191,6 +191,10 @@
   - ネットワークスコアのUI表示（`settings get global network_scoring_ui_enabled`）：有効（1）の場合はネットワーク品質スコアとバッジをUIに表示する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14775行目。「Value to specify whether network quality scores and badging should be shown in the UI. Type: int (0 for false, 1 for true)」と記載されている）
   - テザリングの旧DHCPサーバー（`settings get global tether_enable_legacy_dhcp_server`）：有効（1）の場合は旧dnsmasq DHCPサーバーを使う設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、14449行目。「Use the old dnsmasq DHCP server for tethering instead of the framework implementation」と記載されている）
   - モックテストにシナリオBGを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - MHL入力の自動切替（`settings get global mhl_input_switching_enabled`）：有効（1）の場合はモバイル端末を接続した時にTVがMHLポートへ切り替える設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13884行目。「Whether TV will switch to MHL port when a mobile device is plugged in. (0 = false, 1 = true)」と記載されている）
+  - MHL接続時の充電（`settings get global mhl_power_charge_enabled`）：有効（1）の場合はMHLポートに接続したモバイル端末をTVが充電する設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13891行目。「Whether TV will charge the mobile device connected at MHL port. (0 = false, 1 = true)」と記載されている）
+  - モックテストにシナリオBHを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

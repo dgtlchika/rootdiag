@@ -700,6 +700,13 @@ expect_contains "BG: clean はテザリング旧DHCPサーバーが無効" "$OUT
 expect_contains "BG: rooted はテザリング旧DHCPサーバーの有効を検出" "$OUT_B" "テザリングの旧DHCPサーバー (tether_enable_legacy_dhcp_server) = 1"
 
 echo ""
+echo "== シナリオBH: MHL入力切替／MHL接続時充電 =="
+expect_contains "BH: clean はMHL入力切替が無効" "$OUT_A" "MHL入力の自動切替 (mhl_input_switching_enabled) = 0"
+expect_contains "BH: rooted はMHL入力切替の有効を検出" "$OUT_B" "MHL入力の自動切替 (mhl_input_switching_enabled) = 1"
+expect_contains "BH: clean はMHL接続時充電が無効" "$OUT_A" "MHL接続時の充電 (mhl_power_charge_enabled) = 0"
+expect_contains "BH: rooted はMHL接続時充電の有効を検出" "$OUT_B" "MHL接続時の充電 (mhl_power_charge_enabled) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

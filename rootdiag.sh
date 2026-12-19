@@ -1891,6 +1891,32 @@ else
       ;;
   esac
 
+  _mhlswitch=$("$SETTINGS" get global mhl_input_switching_enabled 2>/dev/null)
+  case "$_mhlswitch" in
+    1)
+      r_hit "MHL入力の自動切替 (mhl_input_switching_enabled) = 1（有効です。モバイル端末を接続した時にTVがMHLポートへ切り替える設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "MHL入力の自動切替 (mhl_input_switching_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "MHL入力の自動切替 (mhl_input_switching_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _mhlcharge=$("$SETTINGS" get global mhl_power_charge_enabled 2>/dev/null)
+  case "$_mhlcharge" in
+    1)
+      r_hit "MHL接続時の充電 (mhl_power_charge_enabled) = 1（有効です。MHLポートに接続したモバイル端末をTVが充電する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "MHL接続時の充電 (mhl_power_charge_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "MHL接続時の充電 (mhl_power_charge_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _mobdata=$("$SETTINGS" get global mobile_data_always_on 2>/dev/null)
   case "$_mobdata" in
     1)
