@@ -3218,6 +3218,29 @@ else
       ;;
   esac
 
+  _autoheapdump=$("$SETTINGS" get global enable_automatic_system_server_heap_dumps 2>/dev/null)
+  case "$_autoheapdump" in
+    1)
+      r_hit "システムサーバーの自動ヒープダンプ (enable_automatic_system_server_heap_dumps) = 1（有効です。システムサーバーのヒープダンプが自動で有効化される開発者向け設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "システムサーバーの自動ヒープダンプ (enable_automatic_system_server_heap_dumps) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "システムサーバーの自動ヒープダンプ (enable_automatic_system_server_heap_dumps): 値が取得できませんでした"
+      ;;
+  esac
+
+  _lowpowertrigger=$("$SETTINGS" get global low_power_trigger_level 2>/dev/null)
+  case "$_lowpowertrigger" in
+    ""|null)
+      r_clear "バッテリーセーバーの発動レベル (low_power_trigger_level) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バッテリーセーバーの発動レベル (low_power_trigger_level) = ${_lowpowertrigger}（バッテリーセーバーが自動で発動する残量レベルが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

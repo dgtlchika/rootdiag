@@ -1148,6 +1148,13 @@ expect_contains "DS: clean はタップ検出最小時間が未設定" "$OUT_A" 
 expect_contains "DS: rooted はタップ検出最小時間を検出" "$OUT_B" "緊急ジェスチャーのタップ検出最小時間 (emergency_gesture_tap_detection_min_time_ms) = 300"
 
 echo ""
+echo "== シナリオDT: システムサーバーの自動ヒープダンプ／バッテリーセーバーの発動レベル =="
+expect_contains "DT: clean は自動ヒープダンプが無効" "$OUT_A" "システムサーバーの自動ヒープダンプ (enable_automatic_system_server_heap_dumps) = 0"
+expect_contains "DT: rooted は自動ヒープダンプの有効を検出" "$OUT_B" "システムサーバーの自動ヒープダンプ (enable_automatic_system_server_heap_dumps) = 1"
+expect_contains "DT: clean は発動レベルが未設定" "$OUT_A" "バッテリーセーバーの発動レベル (low_power_trigger_level) は設定されていません"
+expect_contains "DT: rooted は発動レベルを検出" "$OUT_B" "バッテリーセーバーの発動レベル (low_power_trigger_level) = 20"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

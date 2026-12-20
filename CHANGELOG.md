@@ -447,6 +447,10 @@
   - 緊急ジェスチャーの電源ボタンクールダウン期間（`settings get global emergency_gesture_power_button_cooldown_period_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、EMERGENCY_GESTURE_POWER_BUTTON_COOLDOWN_PERIOD_MS は16578行目）
   - 緊急ジェスチャーのタップ検出最小時間（`settings get global emergency_gesture_tap_detection_min_time_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、EMERGENCY_GESTURE_TAP_DETECTION_MIN_TIME_MS は16586行目）
   - モックテストにシナリオDSを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - システムサーバーの自動ヒープダンプ（`settings get global enable_automatic_system_server_heap_dumps`）：有効（1）の場合はシステムサーバーのヒープダンプが自動で有効化される開発者向け設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認。ENABLE_AUTOMATIC_SYSTEM_SERVER_HEAP_DUMPS、「Whether to enable automatic system server heap dumps. 1 means enable, 0 means disable.」と記載されている）
+  - バッテリーセーバーの発動レベル（`settings get global low_power_trigger_level`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、LOW_POWER_MODE_TRIGGER_LEVEL。キー文字列は low_power_trigger_level）
+  - モックテストにシナリオDTを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
