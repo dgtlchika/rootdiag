@@ -1332,6 +1332,12 @@ expect_contains "EW: clean は蓋の動作が未設定" "$OUT_A" "蓋の動作 (
 expect_contains "EW: rooted は蓋の動作を検出" "$OUT_B" "蓋の動作 (lid_behavior) = 1"
 expect_contains "EW: clean は一時アプリのクッキー上限が未設定" "$OUT_A" "一時アプリのクッキー上限 (ephemeral_cookie_max_size_bytes) は設定されていません"
 expect_contains "EW: rooted は一時アプリのクッキー上限を検出" "$OUT_B" "一時アプリのクッキー上限 (ephemeral_cookie_max_size_bytes) = 4096"
+echo "== シナリオEX: 一時アプリ機能／一時アプリのdexopt =="
+expect_contains "EX: clean は一時アプリ機能が未設定" "$OUT_A" "一時アプリ機能 (enable_ephemeral_feature) は設定されていません"
+expect_contains "EX: rooted は一時アプリ機能を検出" "$OUT_B" "一時アプリ機能 (enable_ephemeral_feature) = 1"
+expect_contains "EX: clean は一時アプリのdexoptが未設定" "$OUT_A" "一時アプリのdexopt (instant_app_dexopt_enabled) は設定されていません"
+expect_contains "EX: rooted は一時アプリのdexoptを検出" "$OUT_B" "一時アプリのdexopt (instant_app_dexopt_enabled) = 1"
+
 
 
 

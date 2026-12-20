@@ -3821,6 +3821,26 @@ else
       ;;
   esac
 
+  _ephemeralfeature=$("$SETTINGS" get global enable_ephemeral_feature 2>/dev/null)
+  case "$_ephemeralfeature" in
+    ""|null)
+      r_clear "一時アプリ機能 (enable_ephemeral_feature) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "一時アプリ機能 (enable_ephemeral_feature) = ${_ephemeralfeature}（一時アプリ（Instant Apps）機能の有効化を制御する設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _instantdexopt=$("$SETTINGS" get global instant_app_dexopt_enabled 2>/dev/null)
+  case "$_instantdexopt" in
+    ""|null)
+      r_clear "一時アプリのdexopt (instant_app_dexopt_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "一時アプリのdexopt (instant_app_dexopt_enabled) = ${_instantdexopt}（一時アプリのdex最適化を制御する設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
