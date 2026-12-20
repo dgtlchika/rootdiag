@@ -1317,6 +1317,12 @@ expect_contains "ET: clean はDeviceConfig同期の無効化が未設定" "$OUT_
 expect_contains "ET: rooted はDeviceConfig同期の無効化を検出" "$OUT_B" "DeviceConfig同期の無効化 (device_config_sync_disabled) = 1"
 expect_contains "ET: clean はキャッシュ済みアプリのフリーザーが未設定" "$OUT_A" "キャッシュ済みアプリのフリーザー (cached_apps_freezer) は設定されていません"
 expect_contains "ET: rooted はキャッシュ済みアプリのフリーザーを検出" "$OUT_B" "キャッシュ済みアプリのフリーザー (cached_apps_freezer) = enabled"
+echo "== シナリオEU: ADB増分インストールの既定／連鎖バッテリー帰属 =="
+expect_contains "EU: clean はADB増分インストールの既定が未設定" "$OUT_A" "ADB増分インストールの既定 (enable_adb_incremental_install_default) は設定されていません"
+expect_contains "EU: rooted はADB増分インストールの既定を検出" "$OUT_B" "ADB増分インストールの既定 (enable_adb_incremental_install_default) = 0"
+expect_contains "EU: clean は連鎖バッテリー帰属が未設定" "$OUT_A" "連鎖バッテリー帰属 (chained_battery_attribution_enabled) は設定されていません"
+expect_contains "EU: rooted は連鎖バッテリー帰属を検出" "$OUT_B" "連鎖バッテリー帰属 (chained_battery_attribution_enabled) = 1"
+
 
 
 

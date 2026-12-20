@@ -188,6 +188,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         enable_gnss_raw_meas_full_tracking) echo "1" ;;
         location_enable_stationary_throttle) echo "1" ;;
         device_config_sync_disabled) echo "1" ;;
+        enable_adb_incremental_install_default) echo "0" ;;
+        chained_battery_attribution_enabled) echo "1" ;;
         cached_apps_freezer) echo "enabled" ;;
         wm_display_settings_path) echo "/data/system/display_settings.xml" ;;
         wifi_suspend_optimizations_enabled) echo "1" ;;
@@ -450,6 +452,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         enable_gnss_raw_meas_full_tracking) echo "null" ;;
         location_enable_stationary_throttle) echo "null" ;;
         device_config_sync_disabled) echo "null" ;;
+        enable_adb_incremental_install_default) echo "null" ;;
+        chained_battery_attribution_enabled) echo "null" ;;
         cached_apps_freezer) echo "null" ;;
         wm_display_settings_path) echo "null" ;;
         wifi_suspend_optimizations_enabled) echo "null" ;;

@@ -3761,6 +3761,26 @@ else
       ;;
   esac
 
+  _adbincremental=$("$SETTINGS" get global enable_adb_incremental_install_default 2>/dev/null)
+  case "$_adbincremental" in
+    ""|null)
+      r_clear "ADB増分インストールの既定 (enable_adb_incremental_install_default) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ADB増分インストールの既定 (enable_adb_incremental_install_default) = ${_adbincremental}（ADB増分インストールを既定にするかどうかが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _chainedbattery=$("$SETTINGS" get global chained_battery_attribution_enabled 2>/dev/null)
+  case "$_chainedbattery" in
+    ""|null)
+      r_clear "連鎖バッテリー帰属 (chained_battery_attribution_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "連鎖バッテリー帰属 (chained_battery_attribution_enabled) = ${_chainedbattery}（バッテリー使用の帰属チェーン報告を制御する設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
