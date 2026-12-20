@@ -4001,6 +4001,26 @@ else
       ;;
   esac
 
+  _trustedsound=$("$SETTINGS" get global trusted_sound 2>/dev/null)
+  case "$_trustedsound" in
+    ""|null)
+      r_clear "信頼音 (trusted_sound) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "信頼音 (trusted_sound) = ${_trustedsound}（端末が信頼状態に入る時の効果音ファイルが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wirelesschargingstartedsound=$("$SETTINGS" get global wireless_charging_started_sound 2>/dev/null)
+  case "$_wirelesschargingstartedsound" in
+    ""|null)
+      r_clear "ワイヤレス充電開始音 (wireless_charging_started_sound) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ワイヤレス充電開始音 (wireless_charging_started_sound) = ${_wirelesschargingstartedsound}（ワイヤレス充電開始時の効果音ファイルが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _lowbatterysound=$("$SETTINGS" get global low_battery_sound 2>/dev/null)
   case "$_lowbatterysound" in
     ""|null)

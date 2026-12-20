@@ -1452,6 +1452,13 @@ expect_contains "FV: rooted はロック音を検出" "$OUT_B" "ロック音 (lo
 expect_contains "FV: clean はロック解除音が未設定" "$OUT_A" "ロック解除音 (unlock_sound) は設定されていません"
 expect_contains "FV: rooted はロック解除音を検出" "$OUT_B" "ロック解除音 (unlock_sound) = /system/media/audio/ui/Unlock.ogg"
 
+echo "== シナリオFW: 信頼音／ワイヤレス充電開始音 =="
+expect_contains "FW: clean は信頼音が未設定" "$OUT_A" "信頼音 (trusted_sound) は設定されていません"
+expect_contains "FW: rooted は信頼音を検出" "$OUT_B" "信頼音 (trusted_sound) = /system/media/audio/ui/Trusted.ogg"
+expect_contains "FW: clean はワイヤレス充電開始音が未設定" "$OUT_A" "ワイヤレス充電開始音 (wireless_charging_started_sound) は設定されていません"
+expect_contains "FW: rooted はワイヤレス充電開始音を検出" "$OUT_B" "ワイヤレス充電開始音 (wireless_charging_started_sound) = /system/media/audio/ui/WirelessChargingStarted.ogg"
+
+
 
 
 expect_contains "FS: rooted は動的省電力の無効化しきい値を検出" "$OUT_B" "動的省電力の無効化しきい値 (dynamic_power_savings_disable_threshold) = 80"

@@ -213,6 +213,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         battery_tip_constants) echo "battery_tip_enabled=true" ;;
         lock_sound) echo "/system/media/audio/ui/Lock.ogg" ;;
         unlock_sound) echo "/system/media/audio/ui/Unlock.ogg" ;;
+        trusted_sound) echo "/system/media/audio/ui/Trusted.ogg" ;;
+        wireless_charging_started_sound) echo "/system/media/audio/ui/WirelessChargingStarted.ogg" ;;
         low_battery_sound) echo "/system/media/audio/ui/LowBattery.ogg" ;;
         low_battery_sound_timeout) echo "30000" ;;
         dynamic_power_savings_disable_threshold) echo "80" ;;
@@ -531,6 +533,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         battery_tip_constants) echo "null" ;;
         lock_sound) echo "null" ;;
         unlock_sound) echo "null" ;;
+        trusted_sound) echo "null" ;;
+        wireless_charging_started_sound) echo "null" ;;
         low_battery_sound) echo "null" ;;
         low_battery_sound_timeout) echo "null" ;;
         dynamic_power_savings_disable_threshold) echo "null" ;;
