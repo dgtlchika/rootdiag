@@ -1419,6 +1419,13 @@ expect_contains "FN: rooted は低電力モード起動レベルの上限を検�
 expect_contains "FN: clean は低電力スタンバイが未設定" "$OUT_A" "低電力スタンバイ (low_power_standby_enabled) は設定されていません"
 expect_contains "FN: rooted は低電力スタンバイを検出" "$OUT_B" "低電力スタンバイ (low_power_standby_enabled) = 1"
 
+echo "== シナリオFP: ネットワークスコアリングのプロビジョニング状態／電源ボタン長押しの動作上書き =="
+expect_contains "FP: clean はネットワークスコアリングのプロビジョニング状態が未設定" "$OUT_A" "ネットワークスコアリングのプロビジョニング状態 (network_scoring_provisioned) は設定されていません"
+expect_contains "FP: rooted はネットワークスコアリングのプロビジョニング状態を検出" "$OUT_B" "ネットワークスコアリングのプロビジョニング状態 (network_scoring_provisioned) = 1"
+expect_contains "FP: clean は電源ボタン長押しの動作上書きが未設定" "$OUT_A" "電源ボタン長押しの動作上書き (power_button_very_long_press) は設定されていません"
+expect_contains "FP: rooted は電源ボタン長押しの動作上書きを検出" "$OUT_B" "電源ボタン長押しの動作上書き (power_button_very_long_press) = 5"
+
+
 echo "== シナリオFO: メンテナンス中の低電力スタンバイ／バッテリーセーバー定数 =="
 expect_contains "FO: clean はメンテナンス中の低電力スタンバイが未設定" "$OUT_A" "メンテナンス中の低電力スタンバイ (low_power_standby_active_during_maintenance) は設定されていません"
 expect_contains "FO: rooted はメンテナンス中の低電力スタンバイを検出" "$OUT_B" "メンテナンス中の低電力スタンバイ (low_power_standby_active_during_maintenance) = 1"

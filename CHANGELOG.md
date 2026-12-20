@@ -639,6 +639,10 @@
   - メンテナンス中の低電力スタンバイ（`settings get global low_power_standby_active_during_maintenance`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、17945行目）
   - バッテリーセーバー定数（`settings get global battery_saver_constants`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、14545行目）
   - モックテストにシナリオFOを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - ネットワークスコアリングのプロビジョニング状態（`settings get global network_scoring_provisioned`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、16152行目）
+  - 電源ボタン長押しの動作上書き（`settings get global power_button_very_long_press`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、16683行目）
+  - モックテストにシナリオFPを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

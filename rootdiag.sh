@@ -3941,6 +3941,26 @@ else
       ;;
   esac
 
+  _networkscoringprovisioned=$("$SETTINGS" get global network_scoring_provisioned 2>/dev/null)
+  case "$_networkscoringprovisioned" in
+    ""|null)
+      r_clear "ネットワークスコアリングのプロビジョニング状態 (network_scoring_provisioned) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ネットワークスコアリングのプロビジョニング状態 (network_scoring_provisioned) = ${_networkscoringprovisioned}（ネットワークスコアリングサービスが初期化済みである状態が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _powerbuttonverylongpress=$("$SETTINGS" get global power_button_very_long_press 2>/dev/null)
+  case "$_powerbuttonverylongpress" in
+    ""|null)
+      r_clear "電源ボタン長押しの動作上書き (power_button_very_long_press) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電源ボタン長押しの動作上書き (power_button_very_long_press) = ${_powerbuttonverylongpress}（電源ボタンの長押し動作の上書きが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _lowpowertriggermax=$("$SETTINGS" get global low_power_trigger_level_max 2>/dev/null)
   case "$_lowpowertriggermax" in
     ""|null)
