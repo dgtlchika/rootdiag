@@ -3281,6 +3281,26 @@ else
       ;;
   esac
 
+  _blescanbalancedwindow=$("$SETTINGS" get global ble_scan_balanced_window_ms 2>/dev/null)
+  case "$_blescanbalancedwindow" in
+    ""|null)
+      r_clear "BLEスキャンのバランスウィンドウ (ble_scan_balanced_window_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "BLEスキャンのバランスウィンドウ (ble_scan_balanced_window_ms) = ${_blescanbalancedwindow}（BLEスキャンのバランスモードのウィンドウ長が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _blescanlowlatencywindow=$("$SETTINGS" get global ble_scan_low_latency_window_ms 2>/dev/null)
+  case "$_blescanlowlatencywindow" in
+    ""|null)
+      r_clear "BLEスキャンの低遅延ウィンドウ (ble_scan_low_latency_window_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "BLEスキャンの低遅延ウィンドウ (ble_scan_low_latency_window_ms) = ${_blescanlowlatencywindow}（BLEスキャンの低遅延モードのウィンドウ長が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

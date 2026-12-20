@@ -1169,6 +1169,13 @@ expect_contains "DV: clean はBLE低電力ウィンドウが未設定" "$OUT_A" 
 expect_contains "DV: rooted はBLE低電力ウィンドウを検出" "$OUT_B" "BLEスキャンの低電力ウィンドウ (ble_scan_low_power_window_ms) = 500"
 
 echo ""
+echo "== シナリオDW: BLEスキャンのバランスウィンドウ／低遅延ウィンドウ =="
+expect_contains "DW: clean はBLEバランスウィンドウが未設定" "$OUT_A" "BLEスキャンのバランスウィンドウ (ble_scan_balanced_window_ms) は設定されていません"
+expect_contains "DW: rooted はBLEバランスウィンドウを検出" "$OUT_B" "BLEスキャンのバランスウィンドウ (ble_scan_balanced_window_ms) = 1000"
+expect_contains "DW: clean はBLE低遅延ウィンドウが未設定" "$OUT_A" "BLEスキャンの低遅延ウィンドウ (ble_scan_low_latency_window_ms) は設定されていません"
+expect_contains "DW: rooted はBLE低遅延ウィンドウを検出" "$OUT_B" "BLEスキャンの低遅延ウィンドウ (ble_scan_low_latency_window_ms) = 300"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
