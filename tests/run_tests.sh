@@ -1190,6 +1190,13 @@ expect_contains "DY: clean は圏外タイムアウトが未設定" "$OUT_A" "�
 expect_contains "DY: rooted は圏外タイムアウトを検出" "$OUT_B" "一時ネットワークの圏外タイムアウト (wifi_ephemeral_out_of_range_timeout_ms) = 60000"
 
 echo ""
+echo "== シナリオDZ: Wi-Fiからモバイルへの遷移ウェークロック／データストールの非積極検出遅延 =="
+expect_contains "DZ: clean は遷移ウェークロックが未設定" "$OUT_A" "Wi-Fiからモバイルへの遷移ウェークロックタイムアウト (wifi_mobile_data_transition_wakelock_timeout_ms) は設定されていません"
+expect_contains "DZ: rooted は遷移ウェークロックを検出" "$OUT_B" "Wi-Fiからモバイルへの遷移ウェークロックタイムアウト (wifi_mobile_data_transition_wakelock_timeout_ms) = 30000"
+expect_contains "DZ: clean は非積極検出遅延が未設定" "$OUT_A" "データストールの非積極検出遅延 (data_stall_alarm_non_aggressive_delay_in_ms) は設定されていません"
+expect_contains "DZ: rooted は非積極検出遅延を検出" "$OUT_B" "データストールの非積極検出遅延 (data_stall_alarm_non_aggressive_delay_in_ms) = 10000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

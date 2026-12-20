@@ -3341,6 +3341,26 @@ else
       ;;
   esac
 
+  _wifimobilewakelock=$("$SETTINGS" get global wifi_mobile_data_transition_wakelock_timeout_ms 2>/dev/null)
+  case "$_wifimobilewakelock" in
+    ""|null)
+      r_clear "Wi-Fiからモバイルへの遷移ウェークロックタイムアウト (wifi_mobile_data_transition_wakelock_timeout_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiからモバイルへの遷移ウェークロックタイムアウト (wifi_mobile_data_transition_wakelock_timeout_ms) = ${_wifimobilewakelock}（Wi-Fi切断後にモバイルデータ接続が確立するまで保持するウェークロックの上限時間が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _datastallnonagg=$("$SETTINGS" get global data_stall_alarm_non_aggressive_delay_in_ms 2>/dev/null)
+  case "$_datastallnonagg" in
+    ""|null)
+      r_clear "データストールの非積極検出遅延 (data_stall_alarm_non_aggressive_delay_in_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "データストールの非積極検出遅延 (data_stall_alarm_non_aggressive_delay_in_ms) = ${_datastallnonagg}（画面オフ時の非積極的なデータストール検出の遅延時間が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
