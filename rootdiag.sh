@@ -3681,6 +3681,26 @@ else
       ;;
   esac
 
+  _dlmaxmobile=$("$SETTINGS" get global download_manager_max_bytes_over_mobile 2>/dev/null)
+  case "$_dlmaxmobile" in
+    ""|null)
+      r_clear "モバイル回線でのダウンロード上限 (download_manager_max_bytes_over_mobile) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "モバイル回線でのダウンロード上限 (download_manager_max_bytes_over_mobile) = ${_dlmaxmobile}（モバイル回線で転送できるダウンロードの最大サイズが明示的に設定されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _dlrecmobile=$("$SETTINGS" get global download_manager_recommended_max_bytes_over_mobile 2>/dev/null)
+  case "$_dlrecmobile" in
+    ""|null)
+      r_clear "モバイル回線でのダウンロード推奨上限 (download_manager_recommended_max_bytes_over_mobile) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "モバイル回線でのダウンロード推奨上限 (download_manager_recommended_max_bytes_over_mobile) = ${_dlrecmobile}（このサイズを超えると警告が出る推奨上限が明示的に設定されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

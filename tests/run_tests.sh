@@ -1297,6 +1297,12 @@ expect_contains "EP: clean はデスクトップモード機能の上書きが�
 expect_contains "EP: rooted はデスクトップモード機能の上書きを検出" "$OUT_B" "デスクトップモード機能の上書き (override_desktop_mode_features) = 1"
 expect_contains "EP: clean はWindowManager表示設定ファイルのパスが未設定" "$OUT_A" "WindowManager表示設定ファイルのパス (wm_display_settings_path) は設定されていません"
 expect_contains "EP: rooted はWindowManager表示設定ファイルのパスを検出" "$OUT_B" "WindowManager表示設定ファイルのパス (wm_display_settings_path) = /data/system/display_settings.xml"
+echo "== シナリオEQ: モバイル回線でのダウンロード上限／ダウンロード推奨上限 =="
+expect_contains "EQ: clean はモバイル回線でのダウンロード上限が未設定" "$OUT_A" "モバイル回線でのダウンロード上限 (download_manager_max_bytes_over_mobile) は設定されていません"
+expect_contains "EQ: rooted はモバイル回線でのダウンロード上限を検出" "$OUT_B" "モバイル回線でのダウンロード上限 (download_manager_max_bytes_over_mobile) = 104857600"
+expect_contains "EQ: clean はモバイル回線でのダウンロード推奨上限が未設定" "$OUT_A" "モバイル回線でのダウンロード推奨上限 (download_manager_recommended_max_bytes_over_mobile) は設定されていません"
+expect_contains "EQ: rooted はモバイル回線でのダウンロード推奨上限を検出" "$OUT_B" "モバイル回線でのダウンロード推奨上限 (download_manager_recommended_max_bytes_over_mobile) = 52428800"
+
 
 
 

@@ -539,6 +539,10 @@
   - デスクトップモード機能の上書き（`settings get global override_desktop_mode_features`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、DEVELOPMENT_OVERRIDE_DESKTOP_MODE_FEATURES は13676行目）
   - WindowManager表示設定ファイルのパス（`settings get global wm_display_settings_path`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、DEVELOPMENT_WM_DISPLAY_SETTINGS_PATH は13718行目）
   - モックテストにシナリオEPを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - モバイル回線でのダウンロード上限（`settings get global download_manager_max_bytes_over_mobile`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、DOWNLOAD_MAX_BYTES_OVER_MOBILE は13805行目）
+  - モバイル回線でのダウンロード推奨上限（`settings get global download_manager_recommended_max_bytes_over_mobile`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、DOWNLOAD_RECOMMENDED_MAX_BYTES_OVER_MOBILE は13815行目）
+  - モックテストにシナリオEQを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
