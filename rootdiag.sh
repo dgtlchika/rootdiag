@@ -3801,6 +3801,26 @@ else
       ;;
   esac
 
+  _lidbehavior=$("$SETTINGS" get global lid_behavior 2>/dev/null)
+  case "$_lidbehavior" in
+    ""|null)
+      r_clear "蓋の動作 (lid_behavior) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "蓋の動作 (lid_behavior) = ${_lidbehavior}（蓋を閉じた時の動作を制御する設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _ephemeralcookie=$("$SETTINGS" get global ephemeral_cookie_max_size_bytes 2>/dev/null)
+  case "$_ephemeralcookie" in
+    ""|null)
+      r_clear "一時アプリのクッキー上限 (ephemeral_cookie_max_size_bytes) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "一時アプリのクッキー上限 (ephemeral_cookie_max_size_bytes) = ${_ephemeralcookie}（一時アプリのクッキー最大サイズを制御する設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

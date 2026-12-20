@@ -1327,6 +1327,12 @@ expect_contains "EV: clean はアクティビティ開始ログが未設定" "$O
 expect_contains "EV: rooted はアクティビティ開始ログを検出" "$OUT_B" "アクティビティ開始ログ (activity_starts_logging_enabled) = 1"
 expect_contains "EV: clean はフォアグラウンドサービス開始ログが未設定" "$OUT_A" "フォアグラウンドサービス開始ログ (foreground_service_starts_logging_enabled) は設定されていません"
 expect_contains "EV: rooted はフォアグラウンドサービス開始ログを検出" "$OUT_B" "フォアグラウンドサービス開始ログ (foreground_service_starts_logging_enabled) = 1"
+echo "== シナリオEW: 蓋の動作／一時アプリのクッキー上限 =="
+expect_contains "EW: clean は蓋の動作が未設定" "$OUT_A" "蓋の動作 (lid_behavior) は設定されていません"
+expect_contains "EW: rooted は蓋の動作を検出" "$OUT_B" "蓋の動作 (lid_behavior) = 1"
+expect_contains "EW: clean は一時アプリのクッキー上限が未設定" "$OUT_A" "一時アプリのクッキー上限 (ephemeral_cookie_max_size_bytes) は設定されていません"
+expect_contains "EW: rooted は一時アプリのクッキー上限を検出" "$OUT_B" "一時アプリのクッキー上限 (ephemeral_cookie_max_size_bytes) = 4096"
+
 
 
 

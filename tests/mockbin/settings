@@ -189,6 +189,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         location_enable_stationary_throttle) echo "1" ;;
         device_config_sync_disabled) echo "1" ;;
         enable_adb_incremental_install_default) echo "0" ;;
+        lid_behavior) echo "1" ;;
+        ephemeral_cookie_max_size_bytes) echo "4096" ;;
         activity_starts_logging_enabled) echo "1" ;;
         foreground_service_starts_logging_enabled) echo "1" ;;
         chained_battery_attribution_enabled) echo "1" ;;
@@ -455,6 +457,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         location_enable_stationary_throttle) echo "null" ;;
         device_config_sync_disabled) echo "null" ;;
         enable_adb_incremental_install_default) echo "null" ;;
+        lid_behavior) echo "null" ;;
+        ephemeral_cookie_max_size_bytes) echo "null" ;;
         activity_starts_logging_enabled) echo "null" ;;
         foreground_service_starts_logging_enabled) echo "null" ;;
         chained_battery_attribution_enabled) echo "null" ;;

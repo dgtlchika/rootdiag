@@ -563,6 +563,10 @@
   - アクティビティ開始ログ（`settings get global activity_starts_logging_enabled`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android14-release）で Settings.Global のキー名を確認、ACTIVITY_STARTS_LOGGING_ENABLED は14468行目）
   - フォアグラウンドサービス開始ログ（`settings get global foreground_service_starts_logging_enabled`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、FOREGROUND_SERVICE_STARTS_LOGGING_ENABLED は14478行目）
   - モックテストにシナリオEVを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - 蓋の動作（`settings get global lid_behavior`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、LID_BEHAVIOR）
+  - 一時アプリのクッキー上限（`settings get global ephemeral_cookie_max_size_bytes`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、EPHEMERAL_COOKIE_MAX_SIZE_BYTES）
+  - モックテストにシナリオEWを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
