@@ -1275,6 +1275,12 @@ expect_contains "EL: rooted はWi-Fiバウンス遅延の上書きを検出" "$O
 expect_contains "EL: clean はGNSS衛星ブロックリストが未設定" "$OUT_A" "GNSS衛星ブロックリスト (gnss_satellite_blocklist) は設定されていません"
 expect_contains "EL: rooted はGNSS衛星ブロックリストを検出" "$OUT_B" "GNSS衛星ブロックリスト (gnss_satellite_blocklist) = 3,0,5,24"
 
+echo "== シナリオEM: Bluetooth無効化プロファイル／ストレージベンチマーク間隔 =="
+expect_contains "EM: clean はBluetooth無効化プロファイルが未設定" "$OUT_A" "Bluetooth無効化プロファイル (bluetooth_disabled_profiles) は設定されていません"
+expect_contains "EM: rooted はBluetooth無効化プロファイルを検出" "$OUT_B" "Bluetooth無効化プロファイル (bluetooth_disabled_profiles) = 1,2"
+expect_contains "EM: clean はストレージベンチマーク間隔が未設定" "$OUT_A" "ストレージベンチマーク間隔 (storage_benchmark_interval) は設定されていません"
+expect_contains "EM: rooted はストレージベンチマーク間隔を検出" "$OUT_B" "ストレージベンチマーク間隔 (storage_benchmark_interval) = 86400000"
+
 
 echo ""
 echo "=================================="

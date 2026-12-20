@@ -3601,6 +3601,26 @@ else
       ;;
   esac
 
+  _btdisabledprofiles=$("$SETTINGS" get global bluetooth_disabled_profiles 2>/dev/null)
+  case "$_btdisabledprofiles" in
+    ""|null)
+      r_clear "Bluetooth無効化プロファイル (bluetooth_disabled_profiles) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetooth無効化プロファイル (bluetooth_disabled_profiles) = ${_btdisabledprofiles}（無効化するBluetoothプロファイルのリストが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _storagebenchmark=$("$SETTINGS" get global storage_benchmark_interval 2>/dev/null)
+  case "$_storagebenchmark" in
+    ""|null)
+      r_clear "ストレージベンチマーク間隔 (storage_benchmark_interval) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ストレージベンチマーク間隔 (storage_benchmark_interval) = ${_storagebenchmark}（ストレージベンチマークを実行する間隔（ミリ秒）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
