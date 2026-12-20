@@ -3981,6 +3981,26 @@ else
       ;;
   esac
 
+  _locksound=$("$SETTINGS" get global lock_sound 2>/dev/null)
+  case "$_locksound" in
+    ""|null)
+      r_clear "ロック音 (lock_sound) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロック音 (lock_sound) = ${_locksound}（画面ロック時の効果音ファイルが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _unlocksound=$("$SETTINGS" get global unlock_sound 2>/dev/null)
+  case "$_unlocksound" in
+    ""|null)
+      r_clear "ロック解除音 (unlock_sound) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロック解除音 (unlock_sound) = ${_unlocksound}（画面ロック解除時の効果音ファイルが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _lowbatterysound=$("$SETTINGS" get global low_battery_sound 2>/dev/null)
   case "$_lowbatterysound" in
     ""|null)

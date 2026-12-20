@@ -1446,6 +1446,13 @@ expect_contains "FU: rooted は低バッテリー音を検出" "$OUT_B" "低バ�
 expect_contains "FU: clean は低バッテリー音のタイムアウトが未設定" "$OUT_A" "低バッテリー音のタイムアウト (low_battery_sound_timeout) は設定されていません"
 expect_contains "FU: rooted は低バッテリー音のタイムアウトを検出" "$OUT_B" "低バッテリー音のタイムアウト (low_battery_sound_timeout) = 30000"
 
+echo "== シナリオFV: ロック音／ロック解除音 =="
+expect_contains "FV: clean はロック音が未設定" "$OUT_A" "ロック音 (lock_sound) は設定されていません"
+expect_contains "FV: rooted はロック音を検出" "$OUT_B" "ロック音 (lock_sound) = /system/media/audio/ui/Lock.ogg"
+expect_contains "FV: clean はロック解除音が未設定" "$OUT_A" "ロック解除音 (unlock_sound) は設定されていません"
+expect_contains "FV: rooted はロック解除音を検出" "$OUT_B" "ロック解除音 (unlock_sound) = /system/media/audio/ui/Unlock.ogg"
+
+
 
 expect_contains "FS: rooted は動的省電力の無効化しきい値を検出" "$OUT_B" "動的省電力の無効化しきい値 (dynamic_power_savings_disable_threshold) = 80"
 expect_contains "FS: clean は低電力モードのリマインダーが未設定" "$OUT_A" "低電力モードのリマインダー (low_power_mode_reminder_enabled) は設定されていません"
