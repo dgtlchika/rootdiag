@@ -3961,6 +3961,26 @@ else
       ;;
   esac
 
+  _batterysaverdevicespecificconstants=$("$SETTINGS" get global battery_saver_device_specific_constants 2>/dev/null)
+  case "$_batterysaverdevicespecificconstants" in
+    ""|null)
+      r_clear "バッテリーセーバーの端末固有定数 (battery_saver_device_specific_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バッテリーセーバーの端末固有定数 (battery_saver_device_specific_constants) = ${_batterysaverdevicespecificconstants}（端末固有のバッテリーセーバー定数が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _batterytipconstants=$("$SETTINGS" get global battery_tip_constants 2>/dev/null)
+  case "$_batterytipconstants" in
+    ""|null)
+      r_clear "バッテリーのヒント定数 (battery_tip_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バッテリーのヒント定数 (battery_tip_constants) = ${_batterytipconstants}（バッテリーのヒント表示に関する定数が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _dynpowersavdisablethreshold=$("$SETTINGS" get global dynamic_power_savings_disable_threshold 2>/dev/null)
   case "$_dynpowersavdisablethreshold" in
     ""|null)

@@ -1433,6 +1433,13 @@ expect_contains "FR: clean は低電力スティッキーの自動無効化レ�
 
 echo "== シナリオFS: 動的省電力の無効化しきい値／低電力モードのリマインダー =="
 expect_contains "FS: clean は動的省電力の無効化しきい値が未設定" "$OUT_A" "動的省電力の無効化しきい値 (dynamic_power_savings_disable_threshold) は設定されていません"
+
+echo "== シナリオFT: バッテリーセーバーの端末固有定数／バッテリーのヒント定数 =="
+expect_contains "FT: clean はバッテリーセーバーの端末固有定数が未設定" "$OUT_A" "バッテリーセーバーの端末固有定数 (battery_saver_device_specific_constants) は設定されていません"
+expect_contains "FT: rooted はバッテリーセーバーの端末固有定数を検出" "$OUT_B" "バッテリーセーバーの端末固有定数 (battery_saver_device_specific_constants) = advertise_is_enabled=true"
+expect_contains "FT: clean はバッテリーのヒント定数が未設定" "$OUT_A" "バッテリーのヒント定数 (battery_tip_constants) は設定されていません"
+expect_contains "FT: rooted はバッテリーのヒント定数を検出" "$OUT_B" "バッテリーのヒント定数 (battery_tip_constants) = battery_tip_enabled=true"
+
 expect_contains "FS: rooted は動的省電力の無効化しきい値を検出" "$OUT_B" "動的省電力の無効化しきい値 (dynamic_power_savings_disable_threshold) = 80"
 expect_contains "FS: clean は低電力モードのリマインダーが未設定" "$OUT_A" "低電力モードのリマインダー (low_power_mode_reminder_enabled) は設定されていません"
 expect_contains "FS: rooted は低電力モードのリマインダーを検出" "$OUT_B" "低電力モードのリマインダー (low_power_mode_reminder_enabled) = 1"

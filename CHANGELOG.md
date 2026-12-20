@@ -655,6 +655,10 @@
   - 動的省電力の無効化しきい値（`settings get global dynamic_power_savings_disable_threshold`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、15505行目）
   - 低電力モードのリマインダー（`settings get global low_power_mode_reminder_enabled`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、15593行目）
   - モックテストにシナリオFSを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - バッテリーセーバーの端末固有定数（`settings get global battery_saver_device_specific_constants`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、14563行目）
+  - バッテリーのヒント定数（`settings get global battery_tip_constants`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、14593行目）
+  - モックテストにシナリオFTを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
