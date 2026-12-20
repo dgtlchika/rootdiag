@@ -3961,6 +3961,26 @@ else
       ;;
   esac
 
+  _lowpowerstickyautodisablelevel=$("$SETTINGS" get global low_power_sticky_auto_disable_level 2>/dev/null)
+  case "$_lowpowerstickyautodisablelevel" in
+    ""|null)
+      r_clear "低電力スティッキーの自動無効化レベル (low_power_sticky_auto_disable_level) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "低電力スティッキーの自動無効化レベル (low_power_sticky_auto_disable_level) = ${_lowpowerstickyautodisablelevel}（スティッキーなバッテリーセーバーを自動で無効化する電池レベルのしきい値が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _lowpowerstickyautodisableenabled=$("$SETTINGS" get global low_power_sticky_auto_disable_enabled 2>/dev/null)
+  case "$_lowpowerstickyautodisableenabled" in
+    ""|null)
+      r_clear "低電力スティッキーの自動無効化 (low_power_sticky_auto_disable_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "低電力スティッキーの自動無効化 (low_power_sticky_auto_disable_enabled) = ${_lowpowerstickyautodisableenabled}（電池レベル到達時にスティッキーなバッテリーセーバーを無効化する状態が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _requirepasswordtodecrypt=$("$SETTINGS" get global require_password_to_decrypt 2>/dev/null)
   case "$_requirepasswordtodecrypt" in
     ""|null)

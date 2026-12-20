@@ -1427,6 +1427,13 @@ expect_contains "FP: rooted は電源ボタン長押しの動作上書きを検�
 
 echo "== シナリオFQ: 復号時のパスワード要求／セーフブートの禁止 =="
 expect_contains "FQ: clean は復号時のパスワード要求が未設定" "$OUT_A" "復号時のパスワード要求 (require_password_to_decrypt) は設定されていません"
+
+echo "== シナリオFR: 低電力スティッキーの自動無効化レベル／自動無効化 =="
+expect_contains "FR: clean は低電力スティッキーの自動無効化レベルが未設定" "$OUT_A" "低電力スティッキーの自動無効化レベル (low_power_sticky_auto_disable_level) は設定されていません"
+expect_contains "FR: rooted は低電力スティッキーの自動無効化レベルを検出" "$OUT_B" "低電力スティッキーの自動無効化レベル (low_power_sticky_auto_disable_level) = 90"
+expect_contains "FR: clean は低電力スティッキーの自動無効化が未設定" "$OUT_A" "低電力スティッキーの自動無効化 (low_power_sticky_auto_disable_enabled) は設定されていません"
+expect_contains "FR: rooted は低電力スティッキーの自動無効化を検出" "$OUT_B" "低電力スティッキーの自動無効化 (low_power_sticky_auto_disable_enabled) = 1"
+
 expect_contains "FQ: rooted は復号時のパスワード要求を検出" "$OUT_B" "復号時のパスワード要求 (require_password_to_decrypt) = 1"
 expect_contains "FQ: clean はセーフブートの禁止が未設定" "$OUT_A" "セーフブートの禁止 (safe_boot_disallowed) は設定されていません"
 expect_contains "FQ: rooted はセーフブートの禁止を検出" "$OUT_B" "セーフブートの禁止 (safe_boot_disallowed) = 1"
