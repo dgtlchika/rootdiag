@@ -1425,6 +1425,13 @@ expect_contains "FP: rooted はネットワークスコアリングのプロビ�
 expect_contains "FP: clean は電源ボタン長押しの動作上書きが未設定" "$OUT_A" "電源ボタン長押しの動作上書き (power_button_very_long_press) は設定されていません"
 expect_contains "FP: rooted は電源ボタン長押しの動作上書きを検出" "$OUT_B" "電源ボタン長押しの動作上書き (power_button_very_long_press) = 5"
 
+echo "== シナリオFQ: 復号時のパスワード要求／セーフブートの禁止 =="
+expect_contains "FQ: clean は復号時のパスワード要求が未設定" "$OUT_A" "復号時のパスワード要求 (require_password_to_decrypt) は設定されていません"
+expect_contains "FQ: rooted は復号時のパスワード要求を検出" "$OUT_B" "復号時のパスワード要求 (require_password_to_decrypt) = 1"
+expect_contains "FQ: clean はセーフブートの禁止が未設定" "$OUT_A" "セーフブートの禁止 (safe_boot_disallowed) は設定されていません"
+expect_contains "FQ: rooted はセーフブートの禁止を検出" "$OUT_B" "セーフブートの禁止 (safe_boot_disallowed) = 1"
+
+
 
 echo "== シナリオFO: メンテナンス中の低電力スタンバイ／バッテリーセーバー定数 =="
 expect_contains "FO: clean はメンテナンス中の低電力スタンバイが未設定" "$OUT_A" "メンテナンス中の低電力スタンバイ (low_power_standby_active_during_maintenance) は設定されていません"

@@ -3961,6 +3961,26 @@ else
       ;;
   esac
 
+  _requirepasswordtodecrypt=$("$SETTINGS" get global require_password_to_decrypt 2>/dev/null)
+  case "$_requirepasswordtodecrypt" in
+    ""|null)
+      r_clear "復号時のパスワード要求 (require_password_to_decrypt) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "復号時のパスワード要求 (require_password_to_decrypt) = ${_requirepasswordtodecrypt}（起動時の復号にパスワードを要求する状態が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _safebootdisallowed=$("$SETTINGS" get global safe_boot_disallowed 2>/dev/null)
+  case "$_safebootdisallowed" in
+    ""|null)
+      r_clear "セーフブートの禁止 (safe_boot_disallowed) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "セーフブートの禁止 (safe_boot_disallowed) = ${_safebootdisallowed}（セーフブートが禁止されている状態が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _lowpowertriggermax=$("$SETTINGS" get global low_power_trigger_level_max 2>/dev/null)
   case "$_lowpowertriggermax" in
     ""|null)
