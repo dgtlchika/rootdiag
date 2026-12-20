@@ -170,6 +170,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "42" ;;
         network_preference) echo "1" ;;
         wifi_p2p_device_name) echo "TestP2PDevice" ;;
+        wifi_scan_interval_p2p_connected_ms) echo "8000" ;;
+        wifi_ephemeral_out_of_range_timeout_ms) echo "60000" ;;
         ble_scan_low_latency_interval_ms) echo "4000" ;;
         ble_scan_background_mode) echo "2" ;;
         ble_scan_balanced_window_ms) echo "1000" ;;
@@ -388,6 +390,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "null" ;;
         network_preference) echo "null" ;;
         wifi_p2p_device_name) echo "null" ;;
+        wifi_scan_interval_p2p_connected_ms) echo "null" ;;
+        wifi_ephemeral_out_of_range_timeout_ms) echo "null" ;;
         ble_scan_low_latency_interval_ms) echo "null" ;;
         ble_scan_background_mode) echo "null" ;;
         ble_scan_balanced_window_ms) echo "null" ;;

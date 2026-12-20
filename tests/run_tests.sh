@@ -1183,6 +1183,13 @@ expect_contains "DX: clean はBLEバックグラウンドモードが未設定" 
 expect_contains "DX: rooted はBLEバックグラウンドモードを検出" "$OUT_B" "BLEスキャンのバックグラウンドモード (ble_scan_background_mode) = 2"
 
 echo ""
+echo "== シナリオDY: P2P接続時のWi-Fiスキャン間隔／一時ネットワークの圏外タイムアウト =="
+expect_contains "DY: clean はP2Pスキャン間隔が未設定" "$OUT_A" "P2P接続時のWi-Fiスキャン間隔 (wifi_scan_interval_p2p_connected_ms) は設定されていません"
+expect_contains "DY: rooted はP2Pスキャン間隔を検出" "$OUT_B" "P2P接続時のWi-Fiスキャン間隔 (wifi_scan_interval_p2p_connected_ms) = 8000"
+expect_contains "DY: clean は圏外タイムアウトが未設定" "$OUT_A" "一時ネットワークの圏外タイムアウト (wifi_ephemeral_out_of_range_timeout_ms) は設定されていません"
+expect_contains "DY: rooted は圏外タイムアウトを検出" "$OUT_B" "一時ネットワークの圏外タイムアウト (wifi_ephemeral_out_of_range_timeout_ms) = 60000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

@@ -3321,6 +3321,26 @@ else
       ;;
   esac
 
+  _wifiscanp2pinterval=$("$SETTINGS" get global wifi_scan_interval_p2p_connected_ms 2>/dev/null)
+  case "$_wifiscanp2pinterval" in
+    ""|null)
+      r_clear "P2P接続時のWi-Fiスキャン間隔 (wifi_scan_interval_p2p_connected_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "P2P接続時のWi-Fiスキャン間隔 (wifi_scan_interval_p2p_connected_ms) = ${_wifiscanp2pinterval}（Wi-Fi P2P接続中にsupplicantが使うスキャン間隔が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _wifiephemeraloot=$("$SETTINGS" get global wifi_ephemeral_out_of_range_timeout_ms 2>/dev/null)
+  case "$_wifiephemeraloot" in
+    ""|null)
+      r_clear "一時ネットワークの圏外タイムアウト (wifi_ephemeral_out_of_range_timeout_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "一時ネットワークの圏外タイムアウト (wifi_ephemeral_out_of_range_timeout_ms) = ${_wifiephemeraloot}（一時ネットワークの既知BSSIDが全て圏外になった際の切断までの猶予が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

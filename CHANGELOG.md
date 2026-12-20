@@ -467,6 +467,10 @@
   - BLEスキャンの低遅延間隔（`settings get global ble_scan_low_latency_interval_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認。BLE_SCAN_LOW_LATENCY_INTERVAL_MS は14929〜14930行目）
   - BLEスキャンのバックグラウンドモード（`settings get global ble_scan_background_mode`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、BLE_SCAN_BACKGROUND_MODE は14939行目）
   - モックテストにシナリオDXを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - P2P接続時のWi-Fiスキャン間隔（`settings get global wifi_scan_interval_p2p_connected_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認。WIFI_SCAN_INTERVAL_WHEN_P2P_CONNECTED_MS は14970〜14971行目、実際のキー文字列は wifi_scan_interval_p2p_connected_ms）
+  - 一時ネットワークの圏外タイムアウト（`settings get global wifi_ephemeral_out_of_range_timeout_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、WIFI_EPHEMERAL_OUT_OF_RANGE_TIMEOUT_MS は15090〜15091行目）
+  - モックテストにシナリオDYを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
