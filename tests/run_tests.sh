@@ -1337,6 +1337,12 @@ expect_contains "EX: clean は一時アプリ機能が未設定" "$OUT_A" "一�
 expect_contains "EX: rooted は一時アプリ機能を検出" "$OUT_B" "一時アプリ機能 (enable_ephemeral_feature) = 1"
 expect_contains "EX: clean は一時アプリのdexoptが未設定" "$OUT_A" "一時アプリのdexopt (instant_app_dexopt_enabled) は設定されていません"
 expect_contains "EX: rooted は一時アプリのdexoptを検出" "$OUT_B" "一時アプリのdexopt (instant_app_dexopt_enabled) = 1"
+echo "== シナリオEY: 通知バブル／Bluetoothデバイス種別 =="
+expect_contains "EY: clean は通知バブルが未設定" "$OUT_A" "通知バブル (notification_bubbles) は設定されていません"
+expect_contains "EY: rooted は通知バブルを検出" "$OUT_B" "通知バブル (notification_bubbles) = 1"
+expect_contains "EY: clean はBluetoothデバイス種別が未設定" "$OUT_A" "Bluetoothデバイス種別 (bluetooth_class_of_device) は設定されていません"
+expect_contains "EY: rooted はBluetoothデバイス種別を検出" "$OUT_B" "Bluetoothデバイス種別 (bluetooth_class_of_device) = 524288"
+
 
 
 

@@ -3841,6 +3841,26 @@ else
       ;;
   esac
 
+  _notifbubbles=$("$SETTINGS" get global notification_bubbles 2>/dev/null)
+  case "$_notifbubbles" in
+    ""|null)
+      r_clear "通知バブル (notification_bubbles) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知バブル (notification_bubbles) = ${_notifbubbles}（通知をバブル表示するか制御する設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _btclass=$("$SETTINGS" get global bluetooth_class_of_device 2>/dev/null)
+  case "$_btclass" in
+    ""|null)
+      r_clear "Bluetoothデバイス種別 (bluetooth_class_of_device) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetoothデバイス種別 (bluetooth_class_of_device) = ${_btclass}（BluetoothのClass of Device値が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

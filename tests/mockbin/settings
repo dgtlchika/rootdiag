@@ -192,6 +192,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         lid_behavior) echo "1" ;;
         enable_ephemeral_feature) echo "1" ;;
         instant_app_dexopt_enabled) echo "1" ;;
+        notification_bubbles) echo "1" ;;
+        bluetooth_class_of_device) echo "524288" ;;
         ephemeral_cookie_max_size_bytes) echo "4096" ;;
         activity_starts_logging_enabled) echo "1" ;;
         foreground_service_starts_logging_enabled) echo "1" ;;
@@ -462,6 +464,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         lid_behavior) echo "null" ;;
         enable_ephemeral_feature) echo "null" ;;
         instant_app_dexopt_enabled) echo "null" ;;
+        notification_bubbles) echo "null" ;;
+        bluetooth_class_of_device) echo "null" ;;
         ephemeral_cookie_max_size_bytes) echo "null" ;;
         activity_starts_logging_enabled) echo "null" ;;
         foreground_service_starts_logging_enabled) echo "null" ;;
