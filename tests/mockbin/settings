@@ -187,6 +187,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         gnss_hal_location_request_duration_millis) echo "30000" ;;
         enable_gnss_raw_meas_full_tracking) echo "1" ;;
         location_enable_stationary_throttle) echo "1" ;;
+        device_config_sync_disabled) echo "1" ;;
+        cached_apps_freezer) echo "enabled" ;;
         wm_display_settings_path) echo "/data/system/display_settings.xml" ;;
         wifi_suspend_optimizations_enabled) echo "1" ;;
         network_recommendation_request_timeout_ms) echo "3000" ;;
@@ -447,6 +449,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         gnss_hal_location_request_duration_millis) echo "null" ;;
         enable_gnss_raw_meas_full_tracking) echo "null" ;;
         location_enable_stationary_throttle) echo "null" ;;
+        device_config_sync_disabled) echo "null" ;;
+        cached_apps_freezer) echo "null" ;;
         wm_display_settings_path) echo "null" ;;
         wifi_suspend_optimizations_enabled) echo "null" ;;
         network_recommendation_request_timeout_ms) echo "null" ;;

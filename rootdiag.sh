@@ -3741,6 +3741,26 @@ else
       ;;
   esac
 
+  _devcfgsync=$("$SETTINGS" get global device_config_sync_disabled 2>/dev/null)
+  case "$_devcfgsync" in
+    ""|null)
+      r_clear "DeviceConfig同期の無効化 (device_config_sync_disabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "DeviceConfig同期の無効化 (device_config_sync_disabled) = ${_devcfgsync}（DeviceConfigの同期を無効化する設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _cachedfreezer=$("$SETTINGS" get global cached_apps_freezer 2>/dev/null)
+  case "$_cachedfreezer" in
+    ""|null)
+      r_clear "キャッシュ済みアプリのフリーザー (cached_apps_freezer) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャッシュ済みアプリのフリーザー (cached_apps_freezer) = ${_cachedfreezer}（キャッシュ済みアプリのフリーザーを制御する設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

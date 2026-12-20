@@ -1312,6 +1312,12 @@ expect_contains "ES: clean はGNSS生測定のフルトラッキングが未設�
 expect_contains "ES: rooted はGNSS生測定のフルトラッキングを検出" "$OUT_B" "GNSS生測定のフルトラッキング (enable_gnss_raw_meas_full_tracking) = 1"
 expect_contains "ES: clean は静止時の位置情報スロットルが未設定" "$OUT_A" "静止時の位置情報スロットル (location_enable_stationary_throttle) は設定されていません"
 expect_contains "ES: rooted は静止時の位置情報スロットルを検出" "$OUT_B" "静止時の位置情報スロットル (location_enable_stationary_throttle) = 1"
+echo "== シナリオET: DeviceConfig同期の無効化／キャッシュ済みアプリのフリーザー =="
+expect_contains "ET: clean はDeviceConfig同期の無効化が未設定" "$OUT_A" "DeviceConfig同期の無効化 (device_config_sync_disabled) は設定されていません"
+expect_contains "ET: rooted はDeviceConfig同期の無効化を検出" "$OUT_B" "DeviceConfig同期の無効化 (device_config_sync_disabled) = 1"
+expect_contains "ET: clean はキャッシュ済みアプリのフリーザーが未設定" "$OUT_A" "キャッシュ済みアプリのフリーザー (cached_apps_freezer) は設定されていません"
+expect_contains "ET: rooted はキャッシュ済みアプリのフリーザーを検出" "$OUT_B" "キャッシュ済みアプリのフリーザー (cached_apps_freezer) = enabled"
+
 
 
 
