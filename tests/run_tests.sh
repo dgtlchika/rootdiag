@@ -1307,6 +1307,12 @@ expect_contains "ER: clean はネットワーク推奨パッケージが未設�
 expect_contains "ER: rooted はネットワーク推奨パッケージを検出" "$OUT_B" "ネットワーク推奨パッケージ (network_recommendations_package) = com.example.networkrec"
 expect_contains "ER: clean はGNSS HAL位置リクエスト期間が未設定" "$OUT_A" "GNSS HAL位置リクエスト期間 (gnss_hal_location_request_duration_millis) は設定されていません"
 expect_contains "ER: rooted はGNSS HAL位置リクエスト期間を検出" "$OUT_B" "GNSS HAL位置リクエスト期間 (gnss_hal_location_request_duration_millis) = 30000"
+echo "== シナリオES: GNSS生測定のフルトラッキング／静止時の位置情報スロットル =="
+expect_contains "ES: clean はGNSS生測定のフルトラッキングが未設定" "$OUT_A" "GNSS生測定のフルトラッキング (enable_gnss_raw_meas_full_tracking) は設定されていません"
+expect_contains "ES: rooted はGNSS生測定のフルトラッキングを検出" "$OUT_B" "GNSS生測定のフルトラッキング (enable_gnss_raw_meas_full_tracking) = 1"
+expect_contains "ES: clean は静止時の位置情報スロットルが未設定" "$OUT_A" "静止時の位置情報スロットル (location_enable_stationary_throttle) は設定されていません"
+expect_contains "ES: rooted は静止時の位置情報スロットルを検出" "$OUT_B" "静止時の位置情報スロットル (location_enable_stationary_throttle) = 1"
+
 
 
 

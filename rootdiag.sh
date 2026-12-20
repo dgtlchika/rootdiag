@@ -3721,6 +3721,26 @@ else
       ;;
   esac
 
+  _gnssraw=$("$SETTINGS" get global enable_gnss_raw_meas_full_tracking 2>/dev/null)
+  case "$_gnssraw" in
+    ""|null)
+      r_clear "GNSS生測定のフルトラッキング (enable_gnss_raw_meas_full_tracking) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "GNSS生測定のフルトラッキング (enable_gnss_raw_meas_full_tracking) = ${_gnssraw}（GNSSの生測定をフルトラッキングで取得する設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _locstatthr=$("$SETTINGS" get global location_enable_stationary_throttle 2>/dev/null)
+  case "$_locstatthr" in
+    ""|null)
+      r_clear "静止時の位置情報スロットル (location_enable_stationary_throttle) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "静止時の位置情報スロットル (location_enable_stationary_throttle) = ${_locstatthr}（端末が静止している間の位置情報をスロットルする設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
