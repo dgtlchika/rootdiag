@@ -203,6 +203,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         peak_refresh_rate) echo "90" ;;
         show_temperature_warning) echo "1" ;;
         use_blast_adapter_vr) echo "1" ;;
+        location_background_throttle_package_whitelist) echo "com.example.location" ;;
+        location_ignore_settings_package_whitelist) echo "com.example.emergency" ;;
         show_tare_developer_options) echo "1" ;;
         show_usb_temperature_alarm) echo "1" ;;
         min_refresh_rate) echo "60" ;;
@@ -495,6 +497,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         peak_refresh_rate) echo "null" ;;
         show_temperature_warning) echo "null" ;;
         use_blast_adapter_vr) echo "null" ;;
+        location_background_throttle_package_whitelist) echo "null" ;;
+        location_ignore_settings_package_whitelist) echo "null" ;;
         show_tare_developer_options) echo "null" ;;
         show_usb_temperature_alarm) echo "null" ;;
         min_refresh_rate) echo "null" ;;

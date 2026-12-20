@@ -1392,6 +1392,12 @@ expect_contains "FI: clean はVR用BLASTアダプターの使用が未設定" "$
 expect_contains "FI: rooted はVR用BLASTアダプターの使用を検出" "$OUT_B" "VR用BLASTアダプターの使用 (use_blast_adapter_vr) = 1"
 expect_contains "FI: clean はTARE開発者オプションの表示が未設定" "$OUT_A" "TARE開発者オプションの表示 (show_tare_developer_options) は設定されていません"
 expect_contains "FI: rooted はTARE開発者オプションの表示を検出" "$OUT_B" "TARE開発者オプションの表示 (show_tare_developer_options) = 1"
+echo "== シナリオFJ: 位置情報バックグラウンドスロットルの許可リスト／位置情報設定を無視できる許可リスト =="
+expect_contains "FJ: clean は位置情報バックグラウンドスロットルの許可リストが未設定" "$OUT_A" "位置情報バックグラウンドスロットルの許可リスト (location_background_throttle_package_whitelist) は設定されていません"
+expect_contains "FJ: rooted は位置情報バックグラウンドスロットルの許可リストを検出" "$OUT_B" "位置情報バックグラウンドスロットルの許可リスト (location_background_throttle_package_whitelist) = com.example.location"
+expect_contains "FJ: clean は位置情報設定を無視できる許可リストが未設定" "$OUT_A" "位置情報設定を無視できる許可リスト (location_ignore_settings_package_whitelist) は設定されていません"
+expect_contains "FJ: rooted は位置情報設定を無視できる許可リストを検出" "$OUT_B" "位置情報設定を無視できる許可リスト (location_ignore_settings_package_whitelist) = com.example.emergency"
+
 
 
 

@@ -615,6 +615,10 @@
   - VR用BLASTアダプターの使用（`settings get global use_blast_adapter_vr`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、12402行目）
   - TARE開発者オプションの表示（`settings get global show_tare_developer_options`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、14965行目）
   - モックテストにシナリオFIを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - 位置情報バックグラウンドスロットルの許可リスト（`settings get global location_background_throttle_package_whitelist`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、12549行目）
+  - 位置情報設定を無視できる許可リスト（`settings get global location_ignore_settings_package_whitelist`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、12561行目）
+  - モックテストにシナリオFJを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

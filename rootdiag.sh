@@ -3901,6 +3901,26 @@ else
       ;;
   esac
 
+  _locbgwhite=$("$SETTINGS" get global location_background_throttle_package_whitelist 2>/dev/null)
+  case "$_locbgwhite" in
+    ""|null)
+      r_clear "位置情報バックグラウンドスロットルの許可リスト (location_background_throttle_package_whitelist) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "位置情報バックグラウンドスロットルの許可リスト (location_background_throttle_package_whitelist) = ${_locbgwhite}（位置情報のバックグラウンドスロットルが適用されないパッケージが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _locignorewhite=$("$SETTINGS" get global location_ignore_settings_package_whitelist 2>/dev/null)
+  case "$_locignorewhite" in
+    ""|null)
+      r_clear "位置情報設定を無視できる許可リスト (location_ignore_settings_package_whitelist) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "位置情報設定を無視できる許可リスト (location_ignore_settings_package_whitelist) = ${_locignorewhite}（位置情報設定がオフでも位置情報を取得できるパッケージが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _useblastvr=$("$SETTINGS" get global use_blast_adapter_vr 2>/dev/null)
   case "$_useblastvr" in
     ""|null)
