@@ -3901,6 +3901,26 @@ else
       ;;
   esac
 
+  _peakrefreshrate=$("$SETTINGS" get global peak_refresh_rate 2>/dev/null)
+  case "$_peakrefreshrate" in
+    ""|null)
+      r_clear "ピークリフレッシュレート (peak_refresh_rate) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ピークリフレッシュレート (peak_refresh_rate) = ${_peakrefreshrate}（ユーザーが選択したピークリフレッシュレートが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _minrefreshrate=$("$SETTINGS" get global min_refresh_rate 2>/dev/null)
+  case "$_minrefreshrate" in
+    ""|null)
+      r_clear "最小リフレッシュレート (min_refresh_rate) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "最小リフレッシュレート (min_refresh_rate) = ${_minrefreshrate}（ユーザーが選択した最小リフレッシュレートが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _fpsdivisor=$("$SETTINGS" get global fps_divisor 2>/dev/null)
   case "$_fpsdivisor" in
     ""|null)

@@ -1377,6 +1377,12 @@ expect_contains "FF: clean はFPS低減係数が未設定" "$OUT_A" "FPS低減�
 expect_contains "FF: rooted はFPS低減係数を検出" "$OUT_B" "FPS低減係数 (fps_divisor) = 2"
 expect_contains "FF: clean はディスプレイパネル低電力モードが未設定" "$OUT_A" "ディスプレイパネル低電力モード (display_panel_lpm) は設定されていません"
 expect_contains "FF: rooted はディスプレイパネル低電力モードを検出" "$OUT_B" "ディスプレイパネル低電力モード (display_panel_lpm) = true"
+echo "== シナリオFG: ピークリフレッシュレート／最小リフレッシュレート =="
+expect_contains "FG: clean はピークリフレッシュレートが未設定" "$OUT_A" "ピークリフレッシュレート (peak_refresh_rate) は設定されていません"
+expect_contains "FG: rooted はピークリフレッシュレートを検出" "$OUT_B" "ピークリフレッシュレート (peak_refresh_rate) = 90"
+expect_contains "FG: clean は最小リフレッシュレートが未設定" "$OUT_A" "最小リフレッシュレート (min_refresh_rate) は設定されていません"
+expect_contains "FG: rooted は最小リフレッシュレートを検出" "$OUT_B" "最小リフレッシュレート (min_refresh_rate) = 60"
+
 
 
 

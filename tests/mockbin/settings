@@ -200,6 +200,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         sys_uidcpupower) echo "1" ;;
         sys_traced) echo "1" ;;
         fps_divisor) echo "2" ;;
+        peak_refresh_rate) echo "90" ;;
+        min_refresh_rate) echo "60" ;;
         display_panel_lpm) echo "true" ;;
         sys_storage_threshold_percentage) echo "10" ;;
         dropbox_reserve_percent) echo "5" ;;
@@ -486,6 +488,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         sys_uidcpupower) echo "null" ;;
         sys_traced) echo "null" ;;
         fps_divisor) echo "null" ;;
+        peak_refresh_rate) echo "null" ;;
+        min_refresh_rate) echo "null" ;;
         display_panel_lpm) echo "null" ;;
         sys_storage_threshold_percentage) echo "null" ;;
         dropbox_reserve_percent) echo "null" ;;
