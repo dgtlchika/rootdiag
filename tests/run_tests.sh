@@ -1322,6 +1322,12 @@ expect_contains "EU: clean はADB増分インストールの既定が未設定" 
 expect_contains "EU: rooted はADB増分インストールの既定を検出" "$OUT_B" "ADB増分インストールの既定 (enable_adb_incremental_install_default) = 0"
 expect_contains "EU: clean は連鎖バッテリー帰属が未設定" "$OUT_A" "連鎖バッテリー帰属 (chained_battery_attribution_enabled) は設定されていません"
 expect_contains "EU: rooted は連鎖バッテリー帰属を検出" "$OUT_B" "連鎖バッテリー帰属 (chained_battery_attribution_enabled) = 1"
+echo "== シナリオEV: アクティビティ開始ログ／フォアグラウンドサービス開始ログ =="
+expect_contains "EV: clean はアクティビティ開始ログが未設定" "$OUT_A" "アクティビティ開始ログ (activity_starts_logging_enabled) は設定されていません"
+expect_contains "EV: rooted はアクティビティ開始ログを検出" "$OUT_B" "アクティビティ開始ログ (activity_starts_logging_enabled) = 1"
+expect_contains "EV: clean はフォアグラウンドサービス開始ログが未設定" "$OUT_A" "フォアグラウンドサービス開始ログ (foreground_service_starts_logging_enabled) は設定されていません"
+expect_contains "EV: rooted はフォアグラウンドサービス開始ログを検出" "$OUT_B" "フォアグラウンドサービス開始ログ (foreground_service_starts_logging_enabled) = 1"
+
 
 
 

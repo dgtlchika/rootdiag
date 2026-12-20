@@ -3781,6 +3781,26 @@ else
       ;;
   esac
 
+  _activitystartslog=$("$SETTINGS" get global activity_starts_logging_enabled 2>/dev/null)
+  case "$_activitystartslog" in
+    ""|null)
+      r_clear "アクティビティ開始ログ (activity_starts_logging_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アクティビティ開始ログ (activity_starts_logging_enabled) = ${_activitystartslog}（アクティビティ開始のログ記録を制御する設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _fgstartslog=$("$SETTINGS" get global foreground_service_starts_logging_enabled 2>/dev/null)
+  case "$_fgstartslog" in
+    ""|null)
+      r_clear "フォアグラウンドサービス開始ログ (foreground_service_starts_logging_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "フォアグラウンドサービス開始ログ (foreground_service_starts_logging_enabled) = ${_fgstartslog}（フォアグラウンドサービス開始のログ記録を制御する設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
