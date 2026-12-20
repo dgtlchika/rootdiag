@@ -3381,6 +3381,26 @@ else
       ;;
   esac
 
+  _wififwscan=$("$SETTINGS" get global wifi_framework_scan_interval_ms 2>/dev/null)
+  case "$_wififwscan" in
+    ""|null)
+      r_clear "Wi-Fiフレームワークスキャン間隔 (wifi_framework_scan_interval_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiフレームワークスキャン間隔 (wifi_framework_scan_interval_ms) = ${_wififwscan}（Wi-Fi接続が必要な時に発行するウェイクアップスキャンの間隔が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _wifiidle=$("$SETTINGS" get global wifi_idle_ms 2>/dev/null)
+  case "$_wifiidle" in
+    ""|null)
+      r_clear "Wi-Fiアイドル時間 (wifi_idle_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiアイドル時間 (wifi_idle_ms) = ${_wifiidle}（Wi-Fiがアイドルと見なされモバイルデータへ切り替え可能になるまでの時間が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

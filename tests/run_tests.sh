@@ -1204,6 +1204,13 @@ expect_contains "EA: clean はプロビジョニングAPNアラーム遅延が�
 expect_contains "EA: rooted はプロビジョニングAPNアラーム遅延を検出" "$OUT_B" "プロビジョニングAPNアラーム遅延 (provisioning_apn_alarm_delay_in_ms) = 60000"
 
 echo ""
+echo "== シナリオEB: Wi-Fiフレームワークスキャン間隔／Wi-Fiアイドル時間 =="
+expect_contains "EB: clean はフレームワークスキャン間隔が未設定" "$OUT_A" "Wi-Fiフレームワークスキャン間隔 (wifi_framework_scan_interval_ms) は設定されていません"
+expect_contains "EB: rooted はフレームワークスキャン間隔を検出" "$OUT_B" "Wi-Fiフレームワークスキャン間隔 (wifi_framework_scan_interval_ms) = 20000"
+expect_contains "EB: clean はWi-Fiアイドル時間が未設定" "$OUT_A" "Wi-Fiアイドル時間 (wifi_idle_ms) は設定されていません"
+expect_contains "EB: rooted はWi-Fiアイドル時間を検出" "$OUT_B" "Wi-Fiアイドル時間 (wifi_idle_ms) = 300000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
