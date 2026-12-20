@@ -1367,6 +1367,12 @@ expect_contains "FD: clean はストレージ不足判定の上限バイト数�
 expect_contains "FD: rooted はストレージ不足判定の上限バイト数を検出" "$OUT_B" "ストレージ不足判定の上限バイト数 (sys_storage_threshold_max_bytes) = 104857600"
 expect_contains "FD: clean はストレージ満杯判定のバイト数が未設定" "$OUT_A" "ストレージ満杯判定のバイト数 (sys_storage_full_threshold_bytes) は設定されていません"
 expect_contains "FD: rooted はストレージ満杯判定のバイト数を検出" "$OUT_B" "ストレージ満杯判定のバイト数 (sys_storage_full_threshold_bytes) = 1048576"
+echo "== シナリオFE: UID別CPU電力計測／システムトレースデーモン =="
+expect_contains "FE: clean はUID別CPU電力計測が未設定" "$OUT_A" "UID別CPU電力計測 (sys_uidcpupower) は設定されていません"
+expect_contains "FE: rooted はUID別CPU電力計測を検出" "$OUT_B" "UID別CPU電力計測 (sys_uidcpupower) = 1"
+expect_contains "FE: clean はシステムトレースデーモンが未設定" "$OUT_A" "システムトレースデーモン (sys_traced) は設定されていません"
+expect_contains "FE: rooted はシステムトレースデーモンを検出" "$OUT_B" "システムトレースデーモン (sys_traced) = 1"
+
 
 
 

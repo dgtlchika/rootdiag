@@ -3881,6 +3881,26 @@ else
       ;;
   esac
 
+  _sysuidcpupower=$("$SETTINGS" get global sys_uidcpupower 2>/dev/null)
+  case "$_sysuidcpupower" in
+    ""|null)
+      r_clear "UID別CPU電力計測 (sys_uidcpupower) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "UID別CPU電力計測 (sys_uidcpupower) = ${_sysuidcpupower}（UID別のCPU電力計測（/proc/uid_cpupower）の有効状態が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _systraced=$("$SETTINGS" get global sys_traced 2>/dev/null)
+  case "$_systraced" in
+    ""|null)
+      r_clear "システムトレースデーモン (sys_traced) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "システムトレースデーモン (sys_traced) = ${_systraced}（システムトレースデーモン（traced／traced_probes）の有効状態が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _sysstoragemaxbytes=$("$SETTINGS" get global sys_storage_threshold_max_bytes 2>/dev/null)
   case "$_sysstoragemaxbytes" in
     ""|null)
