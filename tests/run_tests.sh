@@ -1155,6 +1155,13 @@ expect_contains "DT: clean は発動レベルが未設定" "$OUT_A" "バッテ�
 expect_contains "DT: rooted は発動レベルを検出" "$OUT_B" "バッテリーセーバーの発動レベル (low_power_trigger_level) = 20"
 
 echo ""
+echo "== シナリオDU: BLEスキャンのバランス間隔／Wi-Fi supplicantのスキャン間隔 =="
+expect_contains "DU: clean はBLEバランス間隔が未設定" "$OUT_A" "BLEスキャンのバランス間隔 (ble_scan_balanced_interval_ms) は設定されていません"
+expect_contains "DU: rooted はBLEバランス間隔を検出" "$OUT_B" "BLEスキャンのバランス間隔 (ble_scan_balanced_interval_ms) = 5000"
+expect_contains "DU: clean はsupplicantスキャン間隔が未設定" "$OUT_A" "Wi-Fi supplicantのスキャン間隔 (wifi_supplicant_scan_interval_ms) は設定されていません"
+expect_contains "DU: rooted はsupplicantスキャン間隔を検出" "$OUT_B" "Wi-Fi supplicantのスキャン間隔 (wifi_supplicant_scan_interval_ms) = 15000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

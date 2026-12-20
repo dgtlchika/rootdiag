@@ -3241,6 +3241,26 @@ else
       ;;
   esac
 
+  _blescanbalanced=$("$SETTINGS" get global ble_scan_balanced_interval_ms 2>/dev/null)
+  case "$_blescanbalanced" in
+    ""|null)
+      r_clear "BLEスキャンのバランス間隔 (ble_scan_balanced_interval_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "BLEスキャンのバランス間隔 (ble_scan_balanced_interval_ms) = ${_blescanbalanced}（BLEスキャンのバランスモード間隔が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _wifisuppscan=$("$SETTINGS" get global wifi_supplicant_scan_interval_ms 2>/dev/null)
+  case "$_wifisuppscan" in
+    ""|null)
+      r_clear "Wi-Fi supplicantのスキャン間隔 (wifi_supplicant_scan_interval_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi supplicantのスキャン間隔 (wifi_supplicant_scan_interval_ms) = ${_wifisuppscan}（Wi-Fi supplicantのスキャン間隔が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
