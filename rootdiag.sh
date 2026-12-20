@@ -3261,6 +3261,26 @@ else
       ;;
   esac
 
+  _blescanlowinterval=$("$SETTINGS" get global ble_scan_low_power_interval_ms 2>/dev/null)
+  case "$_blescanlowinterval" in
+    ""|null)
+      r_clear "BLEスキャンの低電力間隔 (ble_scan_low_power_interval_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "BLEスキャンの低電力間隔 (ble_scan_low_power_interval_ms) = ${_blescanlowinterval}（BLEスキャンの低電力モード間隔が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _blescanlowwindow=$("$SETTINGS" get global ble_scan_low_power_window_ms 2>/dev/null)
+  case "$_blescanlowwindow" in
+    ""|null)
+      r_clear "BLEスキャンの低電力ウィンドウ (ble_scan_low_power_window_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "BLEスキャンの低電力ウィンドウ (ble_scan_low_power_window_ms) = ${_blescanlowwindow}（BLEスキャンの低電力モードのウィンドウ長が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

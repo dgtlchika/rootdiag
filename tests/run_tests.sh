@@ -1162,6 +1162,13 @@ expect_contains "DU: clean はsupplicantスキャン間隔が未設定" "$OUT_A"
 expect_contains "DU: rooted はsupplicantスキャン間隔を検出" "$OUT_B" "Wi-Fi supplicantのスキャン間隔 (wifi_supplicant_scan_interval_ms) = 15000"
 
 echo ""
+echo "== シナリオDV: BLEスキャンの低電力間隔／低電力ウィンドウ =="
+expect_contains "DV: clean はBLE低電力間隔が未設定" "$OUT_A" "BLEスキャンの低電力間隔 (ble_scan_low_power_interval_ms) は設定されていません"
+expect_contains "DV: rooted はBLE低電力間隔を検出" "$OUT_B" "BLEスキャンの低電力間隔 (ble_scan_low_power_interval_ms) = 2000"
+expect_contains "DV: clean はBLE低電力ウィンドウが未設定" "$OUT_A" "BLEスキャンの低電力ウィンドウ (ble_scan_low_power_window_ms) は設定されていません"
+expect_contains "DV: rooted はBLE低電力ウィンドウを検出" "$OUT_B" "BLEスキャンの低電力ウィンドウ (ble_scan_low_power_window_ms) = 500"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
