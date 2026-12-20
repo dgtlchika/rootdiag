@@ -1458,6 +1458,13 @@ expect_contains "FW: rooted は信頼音を検出" "$OUT_B" "信頼音 (trusted_
 expect_contains "FW: clean はワイヤレス充電開始音が未設定" "$OUT_A" "ワイヤレス充電開始音 (wireless_charging_started_sound) は設定されていません"
 expect_contains "FW: rooted はワイヤレス充電開始音を検出" "$OUT_B" "ワイヤレス充電開始音 (wireless_charging_started_sound) = /system/media/audio/ui/WirelessChargingStarted.ogg"
 
+echo "== シナリオFX: 充電開始音／カードック音 =="
+expect_contains "FX: clean は充電開始音が未設定" "$OUT_A" "充電開始音 (charging_started_sound) は設定されていません"
+expect_contains "FX: rooted は充電開始音を検出" "$OUT_B" "充電開始音 (charging_started_sound) = /system/media/audio/ui/ChargingStarted.ogg"
+expect_contains "FX: clean はカードック音が未設定" "$OUT_A" "カードック音 (car_dock_sound) は設定されていません"
+expect_contains "FX: rooted はカードック音を検出" "$OUT_B" "カードック音 (car_dock_sound) = /system/media/audio/ui/CarDock.ogg"
+
+
 
 
 

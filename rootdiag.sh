@@ -4021,6 +4021,26 @@ else
       ;;
   esac
 
+  _chargingstartedsound=$("$SETTINGS" get global charging_started_sound 2>/dev/null)
+  case "$_chargingstartedsound" in
+    ""|null)
+      r_clear "充電開始音 (charging_started_sound) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "充電開始音 (charging_started_sound) = ${_chargingstartedsound}（充電開始時の効果音ファイルが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _cardocksound=$("$SETTINGS" get global car_dock_sound 2>/dev/null)
+  case "$_cardocksound" in
+    ""|null)
+      r_clear "カードック音 (car_dock_sound) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "カードック音 (car_dock_sound) = ${_cardocksound}（車載ドック接続時の効果音ファイルが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _lowbatterysound=$("$SETTINGS" get global low_battery_sound 2>/dev/null)
   case "$_lowbatterysound" in
     ""|null)
