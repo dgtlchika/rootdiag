@@ -1211,6 +1211,13 @@ expect_contains "EB: clean はWi-Fiアイドル時間が未設定" "$OUT_A" "Wi-
 expect_contains "EB: rooted はWi-Fiアイドル時間を検出" "$OUT_B" "Wi-Fiアイドル時間 (wifi_idle_ms) = 300000"
 
 echo ""
+echo "== シナリオEC: Wi-Fiネットワーク利用可能通知の繰り返し遅延／保持するオープンネットワーク数 =="
+expect_contains "EC: clean は繰り返し遅延が未設定" "$OUT_A" "Wi-Fiネットワーク利用可能通知の繰り返し遅延 (wifi_networks_available_repeat_delay) は設定されていません"
+expect_contains "EC: rooted は繰り返し遅延を検出" "$OUT_B" "Wi-Fiネットワーク利用可能通知の繰り返し遅延 (wifi_networks_available_repeat_delay) = 3600"
+expect_contains "EC: clean は保持数が未設定" "$OUT_A" "保持するオープンネットワーク数 (wifi_num_open_networks_kept) は設定されていません"
+expect_contains "EC: rooted は保持数を検出" "$OUT_B" "保持するオープンネットワーク数 (wifi_num_open_networks_kept) = 10"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

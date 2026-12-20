@@ -3401,6 +3401,26 @@ else
       ;;
   esac
 
+  _wifinetrepeat=$("$SETTINGS" get global wifi_networks_available_repeat_delay 2>/dev/null)
+  case "$_wifinetrepeat" in
+    ""|null)
+      r_clear "Wi-Fiネットワーク利用可能通知の繰り返し遅延 (wifi_networks_available_repeat_delay) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiネットワーク利用可能通知の繰り返し遅延 (wifi_networks_available_repeat_delay) = ${_wifinetrepeat}（オープンネットワークの利用可能通知を繰り返すまでの遅延秒数が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _wifinumopen=$("$SETTINGS" get global wifi_num_open_networks_kept 2>/dev/null)
+  case "$_wifinumopen" in
+    ""|null)
+      r_clear "保持するオープンネットワーク数 (wifi_num_open_networks_kept) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "保持するオープンネットワーク数 (wifi_num_open_networks_kept) = ${_wifinumopen}（保持するオープンネットワークの上限数が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
