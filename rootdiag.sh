@@ -3901,6 +3901,26 @@ else
       ;;
   esac
 
+  _fpsdivisor=$("$SETTINGS" get global fps_divisor 2>/dev/null)
+  case "$_fpsdivisor" in
+    ""|null)
+      r_clear "FPS低減係数 (fps_divisor) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "FPS低減係数 (fps_divisor) = ${_fpsdivisor}（実験用のFPS低減係数が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _displaypanellpm=$("$SETTINGS" get global display_panel_lpm 2>/dev/null)
+  case "$_displaypanellpm" in
+    ""|null)
+      r_clear "ディスプレイパネル低電力モード (display_panel_lpm) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ディスプレイパネル低電力モード (display_panel_lpm) = ${_displaypanellpm}（ディスプレイパネルの低電力モードの有効状態が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _sysstoragemaxbytes=$("$SETTINGS" get global sys_storage_threshold_max_bytes 2>/dev/null)
   case "$_sysstoragemaxbytes" in
     ""|null)

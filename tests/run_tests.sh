@@ -1372,6 +1372,12 @@ expect_contains "FE: clean はUID別CPU電力計測が未設定" "$OUT_A" "UID�
 expect_contains "FE: rooted はUID別CPU電力計測を検出" "$OUT_B" "UID別CPU電力計測 (sys_uidcpupower) = 1"
 expect_contains "FE: clean はシステムトレースデーモンが未設定" "$OUT_A" "システムトレースデーモン (sys_traced) は設定されていません"
 expect_contains "FE: rooted はシステムトレースデーモンを検出" "$OUT_B" "システムトレースデーモン (sys_traced) = 1"
+echo "== シナリオFF: FPS低減係数／ディスプレイパネル低電力モード =="
+expect_contains "FF: clean はFPS低減係数が未設定" "$OUT_A" "FPS低減係数 (fps_divisor) は設定されていません"
+expect_contains "FF: rooted はFPS低減係数を検出" "$OUT_B" "FPS低減係数 (fps_divisor) = 2"
+expect_contains "FF: clean はディスプレイパネル低電力モードが未設定" "$OUT_A" "ディスプレイパネル低電力モード (display_panel_lpm) は設定されていません"
+expect_contains "FF: rooted はディスプレイパネル低電力モードを検出" "$OUT_B" "ディスプレイパネル低電力モード (display_panel_lpm) = true"
+
 
 
 

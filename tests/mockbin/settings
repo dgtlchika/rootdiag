@@ -199,6 +199,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         sys_storage_full_threshold_bytes) echo "1048576" ;;
         sys_uidcpupower) echo "1" ;;
         sys_traced) echo "1" ;;
+        fps_divisor) echo "2" ;;
+        display_panel_lpm) echo "true" ;;
         sys_storage_threshold_percentage) echo "10" ;;
         dropbox_reserve_percent) echo "5" ;;
         sys_free_storage_log_interval) echo "60" ;;
@@ -483,6 +485,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         sys_storage_full_threshold_bytes) echo "null" ;;
         sys_uidcpupower) echo "null" ;;
         sys_traced) echo "null" ;;
+        fps_divisor) echo "null" ;;
+        display_panel_lpm) echo "null" ;;
         sys_storage_threshold_percentage) echo "null" ;;
         dropbox_reserve_percent) echo "null" ;;
         sys_free_storage_log_interval) echo "null" ;;
