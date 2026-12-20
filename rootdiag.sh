@@ -3461,6 +3461,26 @@ else
       ;;
   esac
 
+  _nitzdiff=$("$SETTINGS" get global nitz_update_diff 2>/dev/null)
+  case "$_nitzdiff" in
+    ""|null)
+      r_clear "NITZ更新の差分しきい値 (nitz_update_diff) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "NITZ更新の差分しきい値 (nitz_update_diff) = ${_nitzdiff}（NITZ信号による時刻更新を無視できる差分のしきい値が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _nitzspacing=$("$SETTINGS" get global nitz_update_spacing 2>/dev/null)
+  case "$_nitzspacing" in
+    ""|null)
+      r_clear "NITZ更新の間隔しきい値 (nitz_update_spacing) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "NITZ更新の間隔しきい値 (nitz_update_spacing) = ${_nitzspacing}（NITZ信号の間隔しきい値が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

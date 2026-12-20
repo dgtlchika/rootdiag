@@ -1232,6 +1232,13 @@ expect_contains "EE: clean は1日クォータが未設定" "$OUT_A" "マルチ�
 expect_contains "EE: rooted は1日クォータを検出" "$OUT_B" "マルチパスの1日既定クォータ (network_default_daily_multipath_quota_bytes) = 104857600"
 
 echo ""
+echo "== シナリオEF: NITZ更新の差分／間隔しきい値 =="
+expect_contains "EF: clean はNITZ差分が未設定" "$OUT_A" "NITZ更新の差分しきい値 (nitz_update_diff) は設定されていません"
+expect_contains "EF: rooted はNITZ差分を検出" "$OUT_B" "NITZ更新の差分しきい値 (nitz_update_diff) = 86400000"
+expect_contains "EF: clean はNITZ間隔が未設定" "$OUT_A" "NITZ更新の間隔しきい値 (nitz_update_spacing) は設定されていません"
+expect_contains "EF: rooted はNITZ間隔を検出" "$OUT_B" "NITZ更新の間隔しきい値 (nitz_update_spacing) = 3600000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

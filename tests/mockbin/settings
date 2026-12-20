@@ -170,6 +170,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "42" ;;
         network_preference) echo "1" ;;
         wifi_p2p_device_name) echo "TestP2PDevice" ;;
+        nitz_update_diff) echo "86400000" ;;
+        nitz_update_spacing) echo "3600000" ;;
         network_metered_multipath_preference) echo "1" ;;
         network_default_daily_multipath_quota_bytes) echo "104857600" ;;
         network_switch_notification_daily_limit) echo "3" ;;
@@ -402,6 +404,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "null" ;;
         network_preference) echo "null" ;;
         wifi_p2p_device_name) echo "null" ;;
+        nitz_update_diff) echo "null" ;;
+        nitz_update_spacing) echo "null" ;;
         network_metered_multipath_preference) echo "null" ;;
         network_default_daily_multipath_quota_bytes) echo "null" ;;
         network_switch_notification_daily_limit) echo "null" ;;
