@@ -3701,6 +3701,26 @@ else
       ;;
   esac
 
+  _netrecpkg=$("$SETTINGS" get global network_recommendations_package 2>/dev/null)
+  case "$_netrecpkg" in
+    ""|null)
+      r_clear "ネットワーク推奨パッケージ (network_recommendations_package) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ネットワーク推奨パッケージ (network_recommendations_package) = ${_netrecpkg}（ネットワークの推奨を担うパッケージが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _gnsshaldur=$("$SETTINGS" get global gnss_hal_location_request_duration_millis 2>/dev/null)
+  case "$_gnsshaldur" in
+    ""|null)
+      r_clear "GNSS HAL位置リクエスト期間 (gnss_hal_location_request_duration_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "GNSS HAL位置リクエスト期間 (gnss_hal_location_request_duration_millis) = ${_gnsshaldur}（GNSS HALへの位置リクエストを継続する期間（ミリ秒）が明示的に設定されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

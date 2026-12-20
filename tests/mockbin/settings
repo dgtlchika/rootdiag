@@ -183,6 +183,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         override_desktop_mode_features) echo "1" ;;
         download_manager_max_bytes_over_mobile) echo "104857600" ;;
         download_manager_recommended_max_bytes_over_mobile) echo "52428800" ;;
+        network_recommendations_package) echo "com.example.networkrec" ;;
+        gnss_hal_location_request_duration_millis) echo "30000" ;;
         wm_display_settings_path) echo "/data/system/display_settings.xml" ;;
         wifi_suspend_optimizations_enabled) echo "1" ;;
         network_recommendation_request_timeout_ms) echo "3000" ;;
@@ -439,6 +441,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         override_desktop_mode_features) echo "null" ;;
         download_manager_max_bytes_over_mobile) echo "null" ;;
         download_manager_recommended_max_bytes_over_mobile) echo "null" ;;
+        network_recommendations_package) echo "null" ;;
+        gnss_hal_location_request_duration_millis) echo "null" ;;
         wm_display_settings_path) echo "null" ;;
         wifi_suspend_optimizations_enabled) echo "null" ;;
         network_recommendation_request_timeout_ms) echo "null" ;;

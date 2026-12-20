@@ -543,6 +543,10 @@
   - モバイル回線でのダウンロード上限（`settings get global download_manager_max_bytes_over_mobile`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、DOWNLOAD_MAX_BYTES_OVER_MOBILE は13805行目）
   - モバイル回線でのダウンロード推奨上限（`settings get global download_manager_recommended_max_bytes_over_mobile`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、DOWNLOAD_RECOMMENDED_MAX_BYTES_OVER_MOBILE は13815行目）
   - モックテストにシナリオEQを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - ネットワーク推奨パッケージ（`settings get global network_recommendations_package`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、NETWORK_RECOMMENDATIONS_PACKAGE は14823行目）
+  - GNSS HAL位置リクエスト期間（`settings get global gnss_hal_location_request_duration_millis`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、GNSS_HAL_LOCATION_REQUEST_DURATION_MILLIS は19148行目）
+  - モックテストにシナリオERを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

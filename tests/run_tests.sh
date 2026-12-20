@@ -1302,6 +1302,12 @@ expect_contains "EQ: clean はモバイル回線でのダウンロード上限�
 expect_contains "EQ: rooted はモバイル回線でのダウンロード上限を検出" "$OUT_B" "モバイル回線でのダウンロード上限 (download_manager_max_bytes_over_mobile) = 104857600"
 expect_contains "EQ: clean はモバイル回線でのダウンロード推奨上限が未設定" "$OUT_A" "モバイル回線でのダウンロード推奨上限 (download_manager_recommended_max_bytes_over_mobile) は設定されていません"
 expect_contains "EQ: rooted はモバイル回線でのダウンロード推奨上限を検出" "$OUT_B" "モバイル回線でのダウンロード推奨上限 (download_manager_recommended_max_bytes_over_mobile) = 52428800"
+echo "== シナリオER: ネットワーク推奨パッケージ／GNSS HAL位置リクエスト期間 =="
+expect_contains "ER: clean はネットワーク推奨パッケージが未設定" "$OUT_A" "ネットワーク推奨パッケージ (network_recommendations_package) は設定されていません"
+expect_contains "ER: rooted はネットワーク推奨パッケージを検出" "$OUT_B" "ネットワーク推奨パッケージ (network_recommendations_package) = com.example.networkrec"
+expect_contains "ER: clean はGNSS HAL位置リクエスト期間が未設定" "$OUT_A" "GNSS HAL位置リクエスト期間 (gnss_hal_location_request_duration_millis) は設定されていません"
+expect_contains "ER: rooted はGNSS HAL位置リクエスト期間を検出" "$OUT_B" "GNSS HAL位置リクエスト期間 (gnss_hal_location_request_duration_millis) = 30000"
+
 
 
 
