@@ -3361,6 +3361,26 @@ else
       ;;
   esac
 
+  _datastallagg=$("$SETTINGS" get global data_stall_alarm_aggressive_delay_in_ms 2>/dev/null)
+  case "$_datastallagg" in
+    ""|null)
+      r_clear "データストールの積極検出遅延 (data_stall_alarm_aggressive_delay_in_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "データストールの積極検出遅延 (data_stall_alarm_aggressive_delay_in_ms) = ${_datastallagg}（画面オン時やデータストール疑い時の積極的なデータストール検出の遅延時間が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _provapnalarm=$("$SETTINGS" get global provisioning_apn_alarm_delay_in_ms 2>/dev/null)
+  case "$_provapnalarm" in
+    ""|null)
+      r_clear "プロビジョニングAPNアラーム遅延 (provisioning_apn_alarm_delay_in_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "プロビジョニングAPNアラーム遅延 (provisioning_apn_alarm_delay_in_ms) = ${_provapnalarm}（プロビジョニングAPNをアクティブに保てる上限時間が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

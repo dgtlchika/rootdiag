@@ -1197,6 +1197,13 @@ expect_contains "DZ: clean は非積極検出遅延が未設定" "$OUT_A" "デ�
 expect_contains "DZ: rooted は非積極検出遅延を検出" "$OUT_B" "データストールの非積極検出遅延 (data_stall_alarm_non_aggressive_delay_in_ms) = 10000"
 
 echo ""
+echo "== シナリオEA: データストールの積極検出遅延／プロビジョニングAPNアラーム遅延 =="
+expect_contains "EA: clean は積極検出遅延が未設定" "$OUT_A" "データストールの積極検出遅延 (data_stall_alarm_aggressive_delay_in_ms) は設定されていません"
+expect_contains "EA: rooted は積極検出遅延を検出" "$OUT_B" "データストールの積極検出遅延 (data_stall_alarm_aggressive_delay_in_ms) = 5000"
+expect_contains "EA: clean はプロビジョニングAPNアラーム遅延が未設定" "$OUT_A" "プロビジョニングAPNアラーム遅延 (provisioning_apn_alarm_delay_in_ms) は設定されていません"
+expect_contains "EA: rooted はプロビジョニングAPNアラーム遅延を検出" "$OUT_B" "プロビジョニングAPNアラーム遅延 (provisioning_apn_alarm_delay_in_ms) = 60000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

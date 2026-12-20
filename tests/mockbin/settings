@@ -170,6 +170,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "42" ;;
         network_preference) echo "1" ;;
         wifi_p2p_device_name) echo "TestP2PDevice" ;;
+        data_stall_alarm_aggressive_delay_in_ms) echo "5000" ;;
+        provisioning_apn_alarm_delay_in_ms) echo "60000" ;;
         wifi_mobile_data_transition_wakelock_timeout_ms) echo "30000" ;;
         data_stall_alarm_non_aggressive_delay_in_ms) echo "10000" ;;
         wifi_scan_interval_p2p_connected_ms) echo "8000" ;;
@@ -392,6 +394,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "null" ;;
         network_preference) echo "null" ;;
         wifi_p2p_device_name) echo "null" ;;
+        data_stall_alarm_aggressive_delay_in_ms) echo "null" ;;
+        provisioning_apn_alarm_delay_in_ms) echo "null" ;;
         wifi_mobile_data_transition_wakelock_timeout_ms) echo "null" ;;
         data_stall_alarm_non_aggressive_delay_in_ms) echo "null" ;;
         wifi_scan_interval_p2p_connected_ms) echo "null" ;;

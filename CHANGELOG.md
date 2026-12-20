@@ -475,6 +475,10 @@
   - Wi-Fiからモバイルへの遷移ウェークロックタイムアウト（`settings get global wifi_mobile_data_transition_wakelock_timeout_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認。WIFI_MOBILE_DATA_TRANSITION_WAKELOCK_TIMEOUT_MS は15043〜15044行目）
   - データストールの非積極検出遅延（`settings get global data_stall_alarm_non_aggressive_delay_in_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、DATA_STALL_ALARM_NON_AGGRESSIVE_DELAY_IN_MS は15099〜15100行目）
   - モックテストにシナリオDZを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - データストールの積極検出遅延（`settings get global data_stall_alarm_aggressive_delay_in_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認。DATA_STALL_ALARM_AGGRESSIVE_DELAY_IN_MS は15108〜15109行目）
+  - プロビジョニングAPNアラーム遅延（`settings get global provisioning_apn_alarm_delay_in_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、PROVISIONING_APN_ALARM_DELAY_IN_MS は15116〜15117行目）
+  - モックテストにシナリオEAを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
