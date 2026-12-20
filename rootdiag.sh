@@ -3561,6 +3561,26 @@ else
       ;;
   esac
 
+  _wifisuspopt=$("$SETTINGS" get global wifi_suspend_optimizations_enabled 2>/dev/null)
+  case "$_wifisuspopt" in
+    ""|null)
+      r_clear "Wi-Fiサスペンド最適化 (wifi_suspend_optimizations_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiサスペンド最適化 (wifi_suspend_optimizations_enabled) = ${_wifisuspopt}（画面オフ時のWi-Fiサスペンド最適化の有効・無効が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _netrectimeout=$("$SETTINGS" get global network_recommendation_request_timeout_ms 2>/dev/null)
+  case "$_netrectimeout" in
+    ""|null)
+      r_clear "ネットワーク推奨リクエストタイムアウト (network_recommendation_request_timeout_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ネットワーク推奨リクエストタイムアウト (network_recommendation_request_timeout_ms) = ${_netrectimeout}（ネットワークスコアサービスが推奨リクエストの完了を待つ時間（ミリ秒）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

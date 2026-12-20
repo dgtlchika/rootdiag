@@ -1263,6 +1263,12 @@ expect_contains "EJ: rooted は接続変更遅延を検出" "$OUT_B" "接続変�
 expect_contains "EJ: clean はPAC変更遅延が未設定" "$OUT_A" "PAC変更遅延 (pac_change_delay) は設定されていません"
 expect_contains "EJ: rooted はPAC変更遅延を検出" "$OUT_B" "PAC変更遅延 (pac_change_delay) = 1000"
 
+echo "== シナリオEK: Wi-Fiサスペンド最適化／ネットワーク推奨リクエストタイムアウト =="
+expect_contains "EK: clean はWi-Fiサスペンド最適化が未設定" "$OUT_A" "Wi-Fiサスペンド最適化 (wifi_suspend_optimizations_enabled) は設定されていません"
+expect_contains "EK: rooted はWi-Fiサスペンド最適化を検出" "$OUT_B" "Wi-Fiサスペンド最適化 (wifi_suspend_optimizations_enabled) = 1"
+expect_contains "EK: clean はネットワーク推奨リクエストタイムアウトが未設定" "$OUT_A" "ネットワーク推奨リクエストタイムアウト (network_recommendation_request_timeout_ms) は設定されていません"
+expect_contains "EK: rooted はネットワーク推奨リクエストタイムアウトを検出" "$OUT_B" "ネットワーク推奨リクエストタイムアウト (network_recommendation_request_timeout_ms) = 3000"
+
 
 echo ""
 echo "=================================="
