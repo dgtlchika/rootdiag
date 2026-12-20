@@ -4041,6 +4041,26 @@ else
       ;;
   esac
 
+  _deskdocksound=$("$SETTINGS" get global desk_dock_sound 2>/dev/null)
+  case "$_deskdocksound" in
+    ""|null)
+      r_clear "デスクドック音 (desk_dock_sound) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "デスクドック音 (desk_dock_sound) = ${_deskdocksound}（デスクドック接続時の効果音ファイルが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _deskundocksound=$("$SETTINGS" get global desk_undock_sound 2>/dev/null)
+  case "$_deskundocksound" in
+    ""|null)
+      r_clear "デスクドック解除音 (desk_undock_sound) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "デスクドック解除音 (desk_undock_sound) = ${_deskundocksound}（デスクドック解除時の効果音ファイルが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _lowbatterysound=$("$SETTINGS" get global low_battery_sound 2>/dev/null)
   case "$_lowbatterysound" in
     ""|null)

@@ -1464,6 +1464,13 @@ expect_contains "FX: rooted は充電開始音を検出" "$OUT_B" "充電開始�
 expect_contains "FX: clean はカードック音が未設定" "$OUT_A" "カードック音 (car_dock_sound) は設定されていません"
 expect_contains "FX: rooted はカードック音を検出" "$OUT_B" "カードック音 (car_dock_sound) = /system/media/audio/ui/CarDock.ogg"
 
+echo "== シナリオFY: デスクドック音／デスクドック解除音 =="
+expect_contains "FY: clean はデスクドック音が未設定" "$OUT_A" "デスクドック音 (desk_dock_sound) は設定されていません"
+expect_contains "FY: rooted はデスクドック音を検出" "$OUT_B" "デスクドック音 (desk_dock_sound) = /system/media/audio/ui/DeskDock.ogg"
+expect_contains "FY: clean はデスクドック解除音が未設定" "$OUT_A" "デスクドック解除音 (desk_undock_sound) は設定されていません"
+expect_contains "FY: rooted はデスクドック解除音を検出" "$OUT_B" "デスクドック解除音 (desk_undock_sound) = /system/media/audio/ui/DeskUndock.ogg"
+
+
 
 
 
