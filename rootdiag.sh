@@ -3441,6 +3441,26 @@ else
       ;;
   esac
 
+  _netmeteredmulti=$("$SETTINGS" get global network_metered_multipath_preference 2>/dev/null)
+  case "$_netmeteredmulti" in
+    ""|null)
+      r_clear "従量制ネットワークのマルチパス設定 (network_metered_multipath_preference) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "従量制ネットワークのマルチパス設定 (network_metered_multipath_preference) = ${_netmeteredmulti}（従量制ネットワークでのマルチパス利用の可否が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _netmultiquota=$("$SETTINGS" get global network_default_daily_multipath_quota_bytes 2>/dev/null)
+  case "$_netmultiquota" in
+    ""|null)
+      r_clear "マルチパスの1日既定クォータ (network_default_daily_multipath_quota_bytes) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マルチパスの1日既定クォータ (network_default_daily_multipath_quota_bytes) = ${_netmultiquota}（マルチパスの1日あたり既定クォータバイト数が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

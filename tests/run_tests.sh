@@ -1225,6 +1225,13 @@ expect_contains "ED: clean は間隔制限が未設定" "$OUT_A" "ネットワ�
 expect_contains "ED: rooted は間隔制限を検出" "$OUT_B" "ネットワーク切替通知の間隔制限 (network_switch_notification_rate_limit_millis) = 900000"
 
 echo ""
+echo "== シナリオEE: 従量制マルチパス設定／マルチパス1日クォータ =="
+expect_contains "EE: clean はマルチパス設定が未設定" "$OUT_A" "従量制ネットワークのマルチパス設定 (network_metered_multipath_preference) は設定されていません"
+expect_contains "EE: rooted はマルチパス設定を検出" "$OUT_B" "従量制ネットワークのマルチパス設定 (network_metered_multipath_preference) = 1"
+expect_contains "EE: clean は1日クォータが未設定" "$OUT_A" "マルチパスの1日既定クォータ (network_default_daily_multipath_quota_bytes) は設定されていません"
+expect_contains "EE: rooted は1日クォータを検出" "$OUT_B" "マルチパスの1日既定クォータ (network_default_daily_multipath_quota_bytes) = 104857600"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
