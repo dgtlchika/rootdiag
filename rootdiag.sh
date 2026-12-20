@@ -3861,6 +3861,26 @@ else
       ;;
   esac
 
+  _dropboxreserve=$("$SETTINGS" get global dropbox_reserve_percent 2>/dev/null)
+  case "$_dropboxreserve" in
+    ""|null)
+      r_clear "Dropboxの予約割合 (dropbox_reserve_percent) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Dropboxの予約割合 (dropbox_reserve_percent) = ${_dropboxreserve}（システムのDropboxが侵食しない総容量の割合（%）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _sysfreestoragelog=$("$SETTINGS" get global sys_free_storage_log_interval 2>/dev/null)
+  case "$_sysfreestoragelog" in
+    ""|null)
+      r_clear "空き容量ログ間隔 (sys_free_storage_log_interval) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "空き容量ログ間隔 (sys_free_storage_log_interval) = ${_sysfreestoragelog}（端末の空き容量をイベントログへ記録する間隔（分）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _dropboxquota=$("$SETTINGS" get global dropbox_quota_kb 2>/dev/null)
   case "$_dropboxquota" in
     ""|null)

@@ -583,6 +583,10 @@
   - Dropboxのクォータ容量（`settings get global dropbox_quota_kb`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、DROPBOX_QUOTA_KB は15258行目）
   - Dropboxのクォータ割合（`settings get global dropbox_quota_percent`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、DROPBOX_QUOTA_PERCENT は15267行目）
   - モックテストにシナリオFAを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - Dropboxの予約割合（`settings get global dropbox_reserve_percent`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、DROPBOX_RESERVE_PERCENT は15276行目）
+  - 空き容量ログ間隔（`settings get global sys_free_storage_log_interval`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、SYS_FREE_STORAGE_LOG_INTERVAL は15329行目）
+  - モックテストにシナリオFBを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

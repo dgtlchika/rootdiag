@@ -1352,6 +1352,12 @@ expect_contains "FA: clean はDropboxのクォータ容量が未設定" "$OUT_A"
 expect_contains "FA: rooted はDropboxのクォータ容量を検出" "$OUT_B" "Dropboxのクォータ容量 (dropbox_quota_kb) = 10240"
 expect_contains "FA: clean はDropboxのクォータ割合が未設定" "$OUT_A" "Dropboxのクォータ割合 (dropbox_quota_percent) は設定されていません"
 expect_contains "FA: rooted はDropboxのクォータ割合を検出" "$OUT_B" "Dropboxのクォータ割合 (dropbox_quota_percent) = 10"
+echo "== シナリオFB: Dropboxの予約割合／空き容量ログ間隔 =="
+expect_contains "FB: clean はDropboxの予約割合が未設定" "$OUT_A" "Dropboxの予約割合 (dropbox_reserve_percent) は設定されていません"
+expect_contains "FB: rooted はDropboxの予約割合を検出" "$OUT_B" "Dropboxの予約割合 (dropbox_reserve_percent) = 5"
+expect_contains "FB: clean は空き容量ログ間隔が未設定" "$OUT_A" "空き容量ログ間隔 (sys_free_storage_log_interval) は設定されていません"
+expect_contains "FB: rooted は空き容量ログ間隔を検出" "$OUT_B" "空き容量ログ間隔 (sys_free_storage_log_interval) = 60"
+
 
 
 
