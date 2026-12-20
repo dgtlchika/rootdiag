@@ -3421,6 +3421,26 @@ else
       ;;
   esac
 
+  _netswitchdaily=$("$SETTINGS" get global network_switch_notification_daily_limit 2>/dev/null)
+  case "$_netswitchdaily" in
+    ""|null)
+      r_clear "ネットワーク切替通知の1日上限 (network_switch_notification_daily_limit) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ネットワーク切替通知の1日上限 (network_switch_notification_daily_limit) = ${_netswitchdaily}（ネットワーク切替通知の1日あたり上限回数が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _netswitchrate=$("$SETTINGS" get global network_switch_notification_rate_limit_millis 2>/dev/null)
+  case "$_netswitchrate" in
+    ""|null)
+      r_clear "ネットワーク切替通知の間隔制限 (network_switch_notification_rate_limit_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ネットワーク切替通知の間隔制限 (network_switch_notification_rate_limit_millis) = ${_netswitchrate}（ネットワーク切替通知の最小間隔ミリ秒が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

@@ -487,6 +487,10 @@
   - Wi-Fiネットワーク利用可能通知の繰り返し遅延（`settings get global wifi_networks_available_repeat_delay`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認。WIFI_NETWORKS_AVAILABLE_REPEAT_DELAY は14657行目）
   - 保持するオープンネットワーク数（`settings get global wifi_num_open_networks_kept`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、WIFI_NUM_OPEN_NETWORKS_KEPT は14693行目）
   - モックテストにシナリオECを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - ネットワーク切替通知の1日上限（`settings get global network_switch_notification_daily_limit`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認。NETWORK_SWITCH_NOTIFICATION_DAILY_LIMIT は14527行目）
+  - ネットワーク切替通知の間隔制限（`settings get global network_switch_notification_rate_limit_millis`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、NETWORK_SWITCH_NOTIFICATION_RATE_LIMIT_MILLIS は14535行目）
+  - モックテストにシナリオEDを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

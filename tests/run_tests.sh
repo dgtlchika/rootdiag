@@ -1218,6 +1218,13 @@ expect_contains "EC: clean は保持数が未設定" "$OUT_A" "保持するオ�
 expect_contains "EC: rooted は保持数を検出" "$OUT_B" "保持するオープンネットワーク数 (wifi_num_open_networks_kept) = 10"
 
 echo ""
+echo "== シナリオED: ネットワーク切替通知の1日上限／間隔制限 =="
+expect_contains "ED: clean は1日上限が未設定" "$OUT_A" "ネットワーク切替通知の1日上限 (network_switch_notification_daily_limit) は設定されていません"
+expect_contains "ED: rooted は1日上限を検出" "$OUT_B" "ネットワーク切替通知の1日上限 (network_switch_notification_daily_limit) = 3"
+expect_contains "ED: clean は間隔制限が未設定" "$OUT_A" "ネットワーク切替通知の間隔制限 (network_switch_notification_rate_limit_millis) は設定されていません"
+expect_contains "ED: rooted は間隔制限を検出" "$OUT_B" "ネットワーク切替通知の間隔制限 (network_switch_notification_rate_limit_millis) = 900000"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
