@@ -3481,6 +3481,26 @@ else
       ;;
   esac
 
+  _gprscheck=$("$SETTINGS" get global gprs_register_check_period_ms 2>/dev/null)
+  case "$_gprscheck" in
+    ""|null)
+      r_clear "GPRS登録チェック間隔 (gprs_register_check_period_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "GPRS登録チェック間隔 (gprs_register_check_period_ms) = ${_gprscheck}（GPRSと音声サービスの登録不一致後にデータネットワーク登録を確認する間隔が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _wtffatal=$("$SETTINGS" get global wtf_is_fatal 2>/dev/null)
+  case "$_wtffatal" in
+    ""|null)
+      r_clear "WTF致命的扱い (wtf_is_fatal) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "WTF致命的扱い (wtf_is_fatal) = ${_wtffatal}（Log.wtf() をクラッシュとして扱う設定が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

@@ -499,6 +499,10 @@
   - NITZ更新の差分しきい値（`settings get global nitz_update_diff`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認。NITZ_UPDATE_DIFF は14079行目）
   - NITZ更新の間隔しきい値（`settings get global nitz_update_spacing`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、NITZ_UPDATE_SPACING は14090行目）
   - モックテストにシナリオEFを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - GPRS登録チェック間隔（`settings get global gprs_register_check_period_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認。GPRS_REGISTER_CHECK_PERIOD_MS は28809行目）
+  - WTF致命的扱い（`settings get global wtf_is_fatal`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、WTF_IS_FATAL は28824行目）
+  - モックテストにシナリオEGを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

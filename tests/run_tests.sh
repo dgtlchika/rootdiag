@@ -1239,6 +1239,13 @@ expect_contains "EF: clean はNITZ間隔が未設定" "$OUT_A" "NITZ更新の間
 expect_contains "EF: rooted はNITZ間隔を検出" "$OUT_B" "NITZ更新の間隔しきい値 (nitz_update_spacing) = 3600000"
 
 echo ""
+echo "== シナリオEG: GPRS登録チェック間隔／WTF致命的扱い =="
+expect_contains "EG: clean はGPRS登録チェック間隔が未設定" "$OUT_A" "GPRS登録チェック間隔 (gprs_register_check_period_ms) は設定されていません"
+expect_contains "EG: rooted はGPRS登録チェック間隔を検出" "$OUT_B" "GPRS登録チェック間隔 (gprs_register_check_period_ms) = 30000"
+expect_contains "EG: clean はWTF致命的扱いが未設定" "$OUT_A" "WTF致命的扱い (wtf_is_fatal) は設定されていません"
+expect_contains "EG: rooted はWTF致命的扱いを検出" "$OUT_B" "WTF致命的扱い (wtf_is_fatal) = 1"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then
