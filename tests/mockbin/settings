@@ -172,6 +172,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_p2p_device_name) echo "TestP2PDevice" ;;
         connectivity_change_delay) echo "500" ;;
         pac_change_delay) echo "1000" ;;
+        wifi_bounce_delay_override_ms) echo "2000" ;;
+        gnss_satellite_blocklist) echo "3,0,5,24" ;;
         wifi_suspend_optimizations_enabled) echo "1" ;;
         network_recommendation_request_timeout_ms) echo "3000" ;;
         location_background_throttle_interval_ms) echo "1800000" ;;
@@ -416,6 +418,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_p2p_device_name) echo "null" ;;
         connectivity_change_delay) echo "null" ;;
         pac_change_delay) echo "null" ;;
+        wifi_bounce_delay_override_ms) echo "null" ;;
+        gnss_satellite_blocklist) echo "null" ;;
         wifi_suspend_optimizations_enabled) echo "null" ;;
         network_recommendation_request_timeout_ms) echo "null" ;;
         location_background_throttle_interval_ms) echo "null" ;;

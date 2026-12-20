@@ -1269,6 +1269,12 @@ expect_contains "EK: rooted はWi-Fiサスペンド最適化を検出" "$OUT_B" 
 expect_contains "EK: clean はネットワーク推奨リクエストタイムアウトが未設定" "$OUT_A" "ネットワーク推奨リクエストタイムアウト (network_recommendation_request_timeout_ms) は設定されていません"
 expect_contains "EK: rooted はネットワーク推奨リクエストタイムアウトを検出" "$OUT_B" "ネットワーク推奨リクエストタイムアウト (network_recommendation_request_timeout_ms) = 3000"
 
+echo "== シナリオEL: Wi-Fiバウンス遅延の上書き／GNSS衛星ブロックリスト =="
+expect_contains "EL: clean はWi-Fiバウンス遅延の上書きが未設定" "$OUT_A" "Wi-Fiバウンス遅延の上書き (wifi_bounce_delay_override_ms) は設定されていません"
+expect_contains "EL: rooted はWi-Fiバウンス遅延の上書きを検出" "$OUT_B" "Wi-Fiバウンス遅延の上書き (wifi_bounce_delay_override_ms) = 2000"
+expect_contains "EL: clean はGNSS衛星ブロックリストが未設定" "$OUT_A" "GNSS衛星ブロックリスト (gnss_satellite_blocklist) は設定されていません"
+expect_contains "EL: rooted はGNSS衛星ブロックリストを検出" "$OUT_B" "GNSS衛星ブロックリスト (gnss_satellite_blocklist) = 3,0,5,24"
+
 
 echo ""
 echo "=================================="

@@ -3581,6 +3581,26 @@ else
       ;;
   esac
 
+  _wifibouncedelay=$("$SETTINGS" get global wifi_bounce_delay_override_ms 2>/dev/null)
+  case "$_wifibouncedelay" in
+    ""|null)
+      r_clear "Wi-Fiバウンス遅延の上書き (wifi_bounce_delay_override_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiバウンス遅延の上書き (wifi_bounce_delay_override_ms) = ${_wifibouncedelay}（設定の復元後にWi-Fiを再接続（バウンス）するまでの待ち時間（ミリ秒）の上書きが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _gnssblocklist=$("$SETTINGS" get global gnss_satellite_blocklist 2>/dev/null)
+  case "$_gnssblocklist" in
+    ""|null)
+      r_clear "GNSS衛星ブロックリスト (gnss_satellite_blocklist) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "GNSS衛星ブロックリスト (gnss_satellite_blocklist) = ${_gnssblocklist}（GNSS衛星のブロックリスト（コンステレーションと衛星IDのペア）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
