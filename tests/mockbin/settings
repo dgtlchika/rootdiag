@@ -207,6 +207,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         show_mute_in_crash_dialog) echo "1" ;;
         mode_ringer) echo "2" ;;
         low_power_sticky) echo "1" ;;
+        low_power_trigger_level_max) echo "20" ;;
+        low_power_standby_enabled) echo "1" ;;
         automatic_power_save_mode) echo "1" ;;
         secure_frp_mode) echo "1" ;;
         show_hidden_icon_apps_enabled) echo "1" ;;
@@ -507,6 +509,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         show_mute_in_crash_dialog) echo "null" ;;
         mode_ringer) echo "null" ;;
         low_power_sticky) echo "null" ;;
+        low_power_trigger_level_max) echo "null" ;;
+        low_power_standby_enabled) echo "null" ;;
         automatic_power_save_mode) echo "null" ;;
         secure_frp_mode) echo "null" ;;
         show_hidden_icon_apps_enabled) echo "null" ;;

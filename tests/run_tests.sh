@@ -1413,6 +1413,13 @@ expect_contains "FM: rooted は低電力モードのスティッキーを検出"
 expect_contains "FM: clean は自動節電モードが未設定" "$OUT_A" "自動節電モード (automatic_power_save_mode) は設定されていません"
 expect_contains "FM: rooted は自動節電モードを検出" "$OUT_B" "自動節電モード (automatic_power_save_mode) = 1"
 
+echo "== シナリオFN: 低電力モード起動レベルの上限／低電力スタンバイ =="
+expect_contains "FN: clean は低電力モード起動レベルの上限が未設定" "$OUT_A" "低電力モード起動レベルの上限 (low_power_trigger_level_max) は設定されていません"
+expect_contains "FN: rooted は低電力モード起動レベルの上限を検出" "$OUT_B" "低電力モード起動レベルの上限 (low_power_trigger_level_max) = 20"
+expect_contains "FN: clean は低電力スタンバイが未設定" "$OUT_A" "低電力スタンバイ (low_power_standby_enabled) は設定されていません"
+expect_contains "FN: rooted は低電力スタンバイを検出" "$OUT_B" "低電力スタンバイ (low_power_standby_enabled) = 1"
+
+
 
 
 

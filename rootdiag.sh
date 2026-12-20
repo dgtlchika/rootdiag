@@ -3921,6 +3921,26 @@ else
       ;;
   esac
 
+  _lowpowertriggermax=$("$SETTINGS" get global low_power_trigger_level_max 2>/dev/null)
+  case "$_lowpowertriggermax" in
+    ""|null)
+      r_clear "低電力モード起動レベルの上限 (low_power_trigger_level_max) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "低電力モード起動レベルの上限 (low_power_trigger_level_max) = ${_lowpowertriggermax}（バッテリーセーバーが起動する残量レベルの上限が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _lowpowerstandby=$("$SETTINGS" get global low_power_standby_enabled 2>/dev/null)
+  case "$_lowpowerstandby" in
+    ""|null)
+      r_clear "低電力スタンバイ (low_power_standby_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "低電力スタンバイ (low_power_standby_enabled) = ${_lowpowerstandby}（低電力スタンバイの有効状態が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _lowpowersticky=$("$SETTINGS" get global low_power_sticky 2>/dev/null)
   case "$_lowpowersticky" in
     ""|null)
