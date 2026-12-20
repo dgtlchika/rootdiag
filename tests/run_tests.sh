@@ -1382,6 +1382,12 @@ expect_contains "FG: clean はピークリフレッシュレートが未設定" 
 expect_contains "FG: rooted はピークリフレッシュレートを検出" "$OUT_B" "ピークリフレッシュレート (peak_refresh_rate) = 90"
 expect_contains "FG: clean は最小リフレッシュレートが未設定" "$OUT_A" "最小リフレッシュレート (min_refresh_rate) は設定されていません"
 expect_contains "FG: rooted は最小リフレッシュレートを検出" "$OUT_B" "最小リフレッシュレート (min_refresh_rate) = 60"
+echo "== シナリオFH: 温度警告の表示／USB温度アラームの表示 =="
+expect_contains "FH: clean は温度警告の表示が未設定" "$OUT_A" "温度警告の表示 (show_temperature_warning) は設定されていません"
+expect_contains "FH: rooted は温度警告の表示を検出" "$OUT_B" "温度警告の表示 (show_temperature_warning) = 1"
+expect_contains "FH: clean はUSB温度アラームの表示が未設定" "$OUT_A" "USB温度アラームの表示 (show_usb_temperature_alarm) は設定されていません"
+expect_contains "FH: rooted はUSB温度アラームの表示を検出" "$OUT_B" "USB温度アラームの表示 (show_usb_temperature_alarm) = 1"
+
 
 
 

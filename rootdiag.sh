@@ -3901,6 +3901,26 @@ else
       ;;
   esac
 
+  _showtempwarning=$("$SETTINGS" get global show_temperature_warning 2>/dev/null)
+  case "$_showtempwarning" in
+    ""|null)
+      r_clear "温度警告の表示 (show_temperature_warning) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "温度警告の表示 (show_temperature_warning) = ${_showtempwarning}（端末の温度警告表示が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _showusbtempalarm=$("$SETTINGS" get global show_usb_temperature_alarm 2>/dev/null)
+  case "$_showusbtempalarm" in
+    ""|null)
+      r_clear "USB温度アラームの表示 (show_usb_temperature_alarm) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "USB温度アラームの表示 (show_usb_temperature_alarm) = ${_showusbtempalarm}（USB接続時の温度アラーム表示が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _peakrefreshrate=$("$SETTINGS" get global peak_refresh_rate 2>/dev/null)
   case "$_peakrefreshrate" in
     ""|null)
