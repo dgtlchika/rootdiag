@@ -1176,6 +1176,13 @@ expect_contains "DW: clean はBLE低遅延ウィンドウが未設定" "$OUT_A" 
 expect_contains "DW: rooted はBLE低遅延ウィンドウを検出" "$OUT_B" "BLEスキャンの低遅延ウィンドウ (ble_scan_low_latency_window_ms) = 300"
 
 echo ""
+echo "== シナリオDX: BLEスキャンの低遅延間隔／バックグラウンドモード =="
+expect_contains "DX: clean はBLE低遅延間隔が未設定" "$OUT_A" "BLEスキャンの低遅延間隔 (ble_scan_low_latency_interval_ms) は設定されていません"
+expect_contains "DX: rooted はBLE低遅延間隔を検出" "$OUT_B" "BLEスキャンの低遅延間隔 (ble_scan_low_latency_interval_ms) = 4000"
+expect_contains "DX: clean はBLEバックグラウンドモードが未設定" "$OUT_A" "BLEスキャンのバックグラウンドモード (ble_scan_background_mode) は設定されていません"
+expect_contains "DX: rooted はBLEバックグラウンドモードを検出" "$OUT_B" "BLEスキャンのバックグラウンドモード (ble_scan_background_mode) = 2"
+
+echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
 if [ "$FAIL" -gt 0 ]; then

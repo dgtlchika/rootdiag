@@ -463,6 +463,10 @@
   - BLEスキャンのバランスウィンドウ（`settings get global ble_scan_balanced_window_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認。BLE_SCAN_BALANCED_WINDOW_MS は14890行目）
   - BLEスキャンの低遅延ウィンドウ（`settings get global ble_scan_low_latency_window_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、BLE_SCAN_LOW_LATENCY_WINDOW_MS は14899〜14900行目）
   - モックテストにシナリオDWを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - BLEスキャンの低遅延間隔（`settings get global ble_scan_low_latency_interval_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認。BLE_SCAN_LOW_LATENCY_INTERVAL_MS は14929〜14930行目）
+  - BLEスキャンのバックグラウンドモード（`settings get global ble_scan_background_mode`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、BLE_SCAN_BACKGROUND_MODE は14939行目）
+  - モックテストにシナリオDXを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

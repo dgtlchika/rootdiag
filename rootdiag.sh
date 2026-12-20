@@ -3301,6 +3301,26 @@ else
       ;;
   esac
 
+  _blescanlowlatencyinterval=$("$SETTINGS" get global ble_scan_low_latency_interval_ms 2>/dev/null)
+  case "$_blescanlowlatencyinterval" in
+    ""|null)
+      r_clear "BLEスキャンの低遅延間隔 (ble_scan_low_latency_interval_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "BLEスキャンの低遅延間隔 (ble_scan_low_latency_interval_ms) = ${_blescanlowlatencyinterval}（BLEスキャンの低遅延モードの間隔が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _blescanbackgroundmode=$("$SETTINGS" get global ble_scan_background_mode 2>/dev/null)
+  case "$_blescanbackgroundmode" in
+    ""|null)
+      r_clear "BLEスキャンのバックグラウンドモード (ble_scan_background_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "BLEスキャンのバックグラウンドモード (ble_scan_background_mode) = ${_blescanbackgroundmode}（BLEスキャンのクライアントがバックグラウンド時に移行するモードが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
