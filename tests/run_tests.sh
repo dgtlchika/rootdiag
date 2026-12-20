@@ -1387,6 +1387,12 @@ expect_contains "FH: clean は温度警告の表示が未設定" "$OUT_A" "温�
 expect_contains "FH: rooted は温度警告の表示を検出" "$OUT_B" "温度警告の表示 (show_temperature_warning) = 1"
 expect_contains "FH: clean はUSB温度アラームの表示が未設定" "$OUT_A" "USB温度アラームの表示 (show_usb_temperature_alarm) は設定されていません"
 expect_contains "FH: rooted はUSB温度アラームの表示を検出" "$OUT_B" "USB温度アラームの表示 (show_usb_temperature_alarm) = 1"
+echo "== シナリオFI: VR用BLASTアダプターの使用／TARE開発者オプションの表示 =="
+expect_contains "FI: clean はVR用BLASTアダプターの使用が未設定" "$OUT_A" "VR用BLASTアダプターの使用 (use_blast_adapter_vr) は設定されていません"
+expect_contains "FI: rooted はVR用BLASTアダプターの使用を検出" "$OUT_B" "VR用BLASTアダプターの使用 (use_blast_adapter_vr) = 1"
+expect_contains "FI: clean はTARE開発者オプションの表示が未設定" "$OUT_A" "TARE開発者オプションの表示 (show_tare_developer_options) は設定されていません"
+expect_contains "FI: rooted はTARE開発者オプションの表示を検出" "$OUT_B" "TARE開発者オプションの表示 (show_tare_developer_options) = 1"
+
 
 
 

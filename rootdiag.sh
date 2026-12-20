@@ -3901,6 +3901,26 @@ else
       ;;
   esac
 
+  _useblastvr=$("$SETTINGS" get global use_blast_adapter_vr 2>/dev/null)
+  case "$_useblastvr" in
+    ""|null)
+      r_clear "VR用BLASTアダプターの使用 (use_blast_adapter_vr) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "VR用BLASTアダプターの使用 (use_blast_adapter_vr) = ${_useblastvr}（VR向けBLASTアダプターの使用が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _showtaredev=$("$SETTINGS" get global show_tare_developer_options 2>/dev/null)
+  case "$_showtaredev" in
+    ""|null)
+      r_clear "TARE開発者オプションの表示 (show_tare_developer_options) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TARE開発者オプションの表示 (show_tare_developer_options) = ${_showtaredev}（TARE開発者オプションの表示が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _showtempwarning=$("$SETTINGS" get global show_temperature_warning 2>/dev/null)
   case "$_showtempwarning" in
     ""|null)

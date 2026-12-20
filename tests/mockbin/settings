@@ -202,6 +202,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         fps_divisor) echo "2" ;;
         peak_refresh_rate) echo "90" ;;
         show_temperature_warning) echo "1" ;;
+        use_blast_adapter_vr) echo "1" ;;
+        show_tare_developer_options) echo "1" ;;
         show_usb_temperature_alarm) echo "1" ;;
         min_refresh_rate) echo "60" ;;
         display_panel_lpm) echo "true" ;;
@@ -492,6 +494,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         fps_divisor) echo "null" ;;
         peak_refresh_rate) echo "null" ;;
         show_temperature_warning) echo "null" ;;
+        use_blast_adapter_vr) echo "null" ;;
+        show_tare_developer_options) echo "null" ;;
         show_usb_temperature_alarm) echo "null" ;;
         min_refresh_rate) echo "null" ;;
         display_panel_lpm) echo "null" ;;
