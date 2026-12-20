@@ -1281,6 +1281,12 @@ expect_contains "EM: rooted はBluetooth無効化プロファイルを検出" "$
 expect_contains "EM: clean はストレージベンチマーク間隔が未設定" "$OUT_A" "ストレージベンチマーク間隔 (storage_benchmark_interval) は設定されていません"
 expect_contains "EM: rooted はストレージベンチマーク間隔を検出" "$OUT_B" "ストレージベンチマーク間隔 (storage_benchmark_interval) = 86400000"
 
+echo "== シナリオEN: ネットワークスコアラーアプリ／推奨ネットワーク評価キャッシュ有効期限 =="
+expect_contains "EN: clean はネットワークスコアラーアプリが未設定" "$OUT_A" "ネットワークスコアラーアプリ (network_scorer_app) は設定されていません"
+expect_contains "EN: rooted はネットワークスコアラーアプリを検出" "$OUT_B" "ネットワークスコアラーアプリ (network_scorer_app) = com.example.scorer"
+expect_contains "EN: clean は推奨ネットワーク評価キャッシュ有効期限が未設定" "$OUT_A" "推奨ネットワーク評価キャッシュ有効期限 (recommended_network_evaluator_cache_expiry_ms) は設定されていません"
+expect_contains "EN: rooted は推奨ネットワーク評価キャッシュ有効期限を検出" "$OUT_B" "推奨ネットワーク評価キャッシュ有効期限 (recommended_network_evaluator_cache_expiry_ms) = 3600000"
+
 
 echo ""
 echo "=================================="

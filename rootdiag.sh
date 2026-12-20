@@ -3621,6 +3621,26 @@ else
       ;;
   esac
 
+  _networkscorerapp=$("$SETTINGS" get global network_scorer_app 2>/dev/null)
+  case "$_networkscorerapp" in
+    ""|null)
+      r_clear "ネットワークスコアラーアプリ (network_scorer_app) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ネットワークスコアラーアプリ (network_scorer_app) = ${_networkscorerapp}（ネットワークのスコア付けを行うアプリが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _recevalcacheexpiry=$("$SETTINGS" get global recommended_network_evaluator_cache_expiry_ms 2>/dev/null)
+  case "$_recevalcacheexpiry" in
+    ""|null)
+      r_clear "推奨ネットワーク評価キャッシュ有効期限 (recommended_network_evaluator_cache_expiry_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "推奨ネットワーク評価キャッシュ有効期限 (recommended_network_evaluator_cache_expiry_ms) = ${_recevalcacheexpiry}（推奨ネットワーク評価のキャッシュが有効な期間（ミリ秒）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
