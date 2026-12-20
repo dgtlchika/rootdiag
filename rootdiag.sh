@@ -3921,6 +3921,26 @@ else
       ;;
   esac
 
+  _lowpowersticky=$("$SETTINGS" get global low_power_sticky 2>/dev/null)
+  case "$_lowpowersticky" in
+    ""|null)
+      r_clear "低電力モードのスティッキー (low_power_sticky) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "低電力モードのスティッキー (low_power_sticky) = ${_lowpowersticky}（充電後もバッテリーセーバーを維持する設定が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _autopowersave=$("$SETTINGS" get global automatic_power_save_mode 2>/dev/null)
+  case "$_autopowersave" in
+    ""|null)
+      r_clear "自動節電モード (automatic_power_save_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動節電モード (automatic_power_save_mode) = ${_autopowersave}（バッテリー残量に応じて節電モードへ自動で切り替える設定が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _moderinger=$("$SETTINGS" get global mode_ringer 2>/dev/null)
   case "$_moderinger" in
     ""|null)

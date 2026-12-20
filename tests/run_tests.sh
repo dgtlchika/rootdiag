@@ -1407,6 +1407,12 @@ expect_contains "FL: clean は着信音モードが未設定" "$OUT_A" "着信�
 expect_contains "FL: rooted は着信音モードを検出" "$OUT_B" "着信音モード (mode_ringer) = 2"
 expect_contains "FL: clean はセキュアFRPモードが未設定" "$OUT_A" "セキュアFRPモード (secure_frp_mode) は設定されていません"
 expect_contains "FL: rooted はセキュアFRPモードを検出" "$OUT_B" "セキュアFRPモード (secure_frp_mode) = 1"
+echo "== シナリオFM: 低電力モードのスティッキー／自動節電モード =="
+expect_contains "FM: clean は低電力モードのスティッキーが未設定" "$OUT_A" "低電力モードのスティッキー (low_power_sticky) は設定されていません"
+expect_contains "FM: rooted は低電力モードのスティッキーを検出" "$OUT_B" "低電力モードのスティッキー (low_power_sticky) = 1"
+expect_contains "FM: clean は自動節電モードが未設定" "$OUT_A" "自動節電モード (automatic_power_save_mode) は設定されていません"
+expect_contains "FM: rooted は自動節電モードを検出" "$OUT_B" "自動節電モード (automatic_power_save_mode) = 1"
+
 
 
 

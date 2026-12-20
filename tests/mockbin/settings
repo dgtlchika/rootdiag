@@ -206,6 +206,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         location_background_throttle_package_whitelist) echo "com.example.location" ;;
         show_mute_in_crash_dialog) echo "1" ;;
         mode_ringer) echo "2" ;;
+        low_power_sticky) echo "1" ;;
+        automatic_power_save_mode) echo "1" ;;
         secure_frp_mode) echo "1" ;;
         show_hidden_icon_apps_enabled) echo "1" ;;
         location_ignore_settings_package_whitelist) echo "com.example.emergency" ;;
@@ -504,6 +506,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         location_background_throttle_package_whitelist) echo "null" ;;
         show_mute_in_crash_dialog) echo "null" ;;
         mode_ringer) echo "null" ;;
+        low_power_sticky) echo "null" ;;
+        automatic_power_save_mode) echo "null" ;;
         secure_frp_mode) echo "null" ;;
         show_hidden_icon_apps_enabled) echo "null" ;;
         location_ignore_settings_package_whitelist) echo "null" ;;
