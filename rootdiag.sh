@@ -3981,6 +3981,26 @@ else
       ;;
   esac
 
+  _lowbatterysound=$("$SETTINGS" get global low_battery_sound 2>/dev/null)
+  case "$_lowbatterysound" in
+    ""|null)
+      r_clear "低バッテリー音 (low_battery_sound) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "低バッテリー音 (low_battery_sound) = ${_lowbatterysound}（低バッテリー警告音のファイルが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _lowbatterysoundtimeout=$("$SETTINGS" get global low_battery_sound_timeout 2>/dev/null)
+  case "$_lowbatterysoundtimeout" in
+    ""|null)
+      r_clear "低バッテリー音のタイムアウト (low_battery_sound_timeout) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "低バッテリー音のタイムアウト (low_battery_sound_timeout) = ${_lowbatterysoundtimeout}（画面オフ後に低バッテリー音を消音するまでの時間が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _dynpowersavdisablethreshold=$("$SETTINGS" get global dynamic_power_savings_disable_threshold 2>/dev/null)
   case "$_dynpowersavdisablethreshold" in
     ""|null)

@@ -1440,6 +1440,13 @@ expect_contains "FT: rooted はバッテリーセーバーの端末固有定数�
 expect_contains "FT: clean はバッテリーのヒント定数が未設定" "$OUT_A" "バッテリーのヒント定数 (battery_tip_constants) は設定されていません"
 expect_contains "FT: rooted はバッテリーのヒント定数を検出" "$OUT_B" "バッテリーのヒント定数 (battery_tip_constants) = battery_tip_enabled=true"
 
+echo "== シナリオFU: 低バッテリー音／低バッテリー音のタイムアウト =="
+expect_contains "FU: clean は低バッテリー音が未設定" "$OUT_A" "低バッテリー音 (low_battery_sound) は設定されていません"
+expect_contains "FU: rooted は低バッテリー音を検出" "$OUT_B" "低バッテリー音 (low_battery_sound) = /system/media/audio/ui/LowBattery.ogg"
+expect_contains "FU: clean は低バッテリー音のタイムアウトが未設定" "$OUT_A" "低バッテリー音のタイムアウト (low_battery_sound_timeout) は設定されていません"
+expect_contains "FU: rooted は低バッテリー音のタイムアウトを検出" "$OUT_B" "低バッテリー音のタイムアウト (low_battery_sound_timeout) = 30000"
+
+
 expect_contains "FS: rooted は動的省電力の無効化しきい値を検出" "$OUT_B" "動的省電力の無効化しきい値 (dynamic_power_savings_disable_threshold) = 80"
 expect_contains "FS: clean は低電力モードのリマインダーが未設定" "$OUT_A" "低電力モードのリマインダー (low_power_mode_reminder_enabled) は設定されていません"
 expect_contains "FS: rooted は低電力モードのリマインダーを検出" "$OUT_B" "低電力モードのリマインダー (low_power_mode_reminder_enabled) = 1"
