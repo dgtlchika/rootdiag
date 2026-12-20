@@ -1257,6 +1257,12 @@ expect_contains "EI: rooted は位置情報のバックグラウンドスロッ�
 expect_contains "EI: clean は位置情報の近接アラートスロットル間隔が未設定" "$OUT_A" "位置情報の近接アラートスロットル間隔 (location_background_throttle_proximity_alert_interval_ms) は設定されていません"
 expect_contains "EI: rooted は位置情報の近接アラートスロットル間隔を検出" "$OUT_B" "位置情報の近接アラートスロットル間隔 (location_background_throttle_proximity_alert_interval_ms) = 60000"
 
+echo "== シナリオEJ: 接続変更遅延／PAC変更遅延 =="
+expect_contains "EJ: clean は接続変更遅延が未設定" "$OUT_A" "接続変更遅延 (connectivity_change_delay) は設定されていません"
+expect_contains "EJ: rooted は接続変更遅延を検出" "$OUT_B" "接続変更遅延 (connectivity_change_delay) = 500"
+expect_contains "EJ: clean はPAC変更遅延が未設定" "$OUT_A" "PAC変更遅延 (pac_change_delay) は設定されていません"
+expect_contains "EJ: rooted はPAC変更遅延を検出" "$OUT_B" "PAC変更遅延 (pac_change_delay) = 1000"
+
 
 echo ""
 echo "=================================="

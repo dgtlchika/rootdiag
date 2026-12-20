@@ -3541,6 +3541,26 @@ else
       ;;
   esac
 
+  _connchgdelay=$("$SETTINGS" get global connectivity_change_delay 2>/dev/null)
+  case "$_connchgdelay" in
+    ""|null)
+      r_clear "接続変更遅延 (connectivity_change_delay) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "接続変更遅延 (connectivity_change_delay) = ${_connchgdelay}（接続状態の変更ブロードキャストを送る前に遅らせる時間（ミリ秒）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _pacchgdelay=$("$SETTINGS" get global pac_change_delay 2>/dev/null)
+  case "$_pacchgdelay" in
+    ""|null)
+      r_clear "PAC変更遅延 (pac_change_delay) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "PAC変更遅延 (pac_change_delay) = ${_pacchgdelay}（PACファイルのダウンロード再試行に使う段階的な遅延が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
