@@ -204,6 +204,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         show_temperature_warning) echo "1" ;;
         use_blast_adapter_vr) echo "1" ;;
         location_background_throttle_package_whitelist) echo "com.example.location" ;;
+        show_mute_in_crash_dialog) echo "1" ;;
+        show_hidden_icon_apps_enabled) echo "1" ;;
         location_ignore_settings_package_whitelist) echo "com.example.emergency" ;;
         show_tare_developer_options) echo "1" ;;
         show_usb_temperature_alarm) echo "1" ;;
@@ -498,6 +500,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         show_temperature_warning) echo "null" ;;
         use_blast_adapter_vr) echo "null" ;;
         location_background_throttle_package_whitelist) echo "null" ;;
+        show_mute_in_crash_dialog) echo "null" ;;
+        show_hidden_icon_apps_enabled) echo "null" ;;
         location_ignore_settings_package_whitelist) echo "null" ;;
         show_tare_developer_options) echo "null" ;;
         show_usb_temperature_alarm) echo "null" ;;

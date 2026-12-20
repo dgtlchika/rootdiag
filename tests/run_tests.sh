@@ -1397,6 +1397,12 @@ expect_contains "FJ: clean は位置情報バックグラウンドスロット�
 expect_contains "FJ: rooted は位置情報バックグラウンドスロットルの許可リストを検出" "$OUT_B" "位置情報バックグラウンドスロットルの許可リスト (location_background_throttle_package_whitelist) = com.example.location"
 expect_contains "FJ: clean は位置情報設定を無視できる許可リストが未設定" "$OUT_A" "位置情報設定を無視できる許可リスト (location_ignore_settings_package_whitelist) は設定されていません"
 expect_contains "FJ: rooted は位置情報設定を無視できる許可リストを検出" "$OUT_B" "位置情報設定を無視できる許可リスト (location_ignore_settings_package_whitelist) = com.example.emergency"
+echo "== シナリオFK: クラッシュダイアログのミュートオプション表示／非表示ランチャーアイコンアプリの表示 =="
+expect_contains "FK: clean はクラッシュダイアログのミュートオプション表示が未設定" "$OUT_A" "クラッシュダイアログのミュートオプション表示 (show_mute_in_crash_dialog) は設定されていません"
+expect_contains "FK: rooted はクラッシュダイアログのミュートオプション表示を検出" "$OUT_B" "クラッシュダイアログのミュートオプション表示 (show_mute_in_crash_dialog) = 1"
+expect_contains "FK: clean は非表示ランチャーアイコンアプリの表示が未設定" "$OUT_A" "非表示ランチャーアイコンアプリの表示 (show_hidden_icon_apps_enabled) は設定されていません"
+expect_contains "FK: rooted は非表示ランチャーアイコンアプリの表示を検出" "$OUT_B" "非表示ランチャーアイコンアプリの表示 (show_hidden_icon_apps_enabled) = 1"
+
 
 
 

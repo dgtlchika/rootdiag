@@ -3901,6 +3901,26 @@ else
       ;;
   esac
 
+  _mutecrash=$("$SETTINGS" get global show_mute_in_crash_dialog 2>/dev/null)
+  case "$_mutecrash" in
+    ""|null)
+      r_clear "クラッシュダイアログのミュートオプション表示 (show_mute_in_crash_dialog) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "クラッシュダイアログのミュートオプション表示 (show_mute_in_crash_dialog) = ${_mutecrash}（クラッシュダイアログに今後のミュート選択肢を表示する開発者向け設定が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _hiddeniconapps=$("$SETTINGS" get global show_hidden_icon_apps_enabled 2>/dev/null)
+  case "$_hiddeniconapps" in
+    ""|null)
+      r_clear "非表示ランチャーアイコンアプリの表示 (show_hidden_icon_apps_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "非表示ランチャーアイコンアプリの表示 (show_hidden_icon_apps_enabled) = ${_hiddeniconapps}（ランチャーで非表示にしたアプリアイコンを表示する設定が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _locbgwhite=$("$SETTINGS" get global location_background_throttle_package_whitelist 2>/dev/null)
   case "$_locbgwhite" in
     ""|null)
