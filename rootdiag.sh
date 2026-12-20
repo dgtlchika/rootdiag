@@ -3198,6 +3198,26 @@ else
       ;;
   esac
 
+  _emerggesturecooldown=$("$SETTINGS" get global emergency_gesture_power_button_cooldown_period_ms 2>/dev/null)
+  case "$_emerggesturecooldown" in
+    ""|null)
+      r_clear "緊急ジェスチャーの電源ボタンクールダウン期間 (emergency_gesture_power_button_cooldown_period_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "緊急ジェスチャーの電源ボタンクールダウン期間 (emergency_gesture_power_button_cooldown_period_ms) = ${_emerggesturecooldown}（緊急ジェスチャー後の電源ボタン単押し抑制期間が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _emerggesturetapmin=$("$SETTINGS" get global emergency_gesture_tap_detection_min_time_ms 2>/dev/null)
+  case "$_emerggesturetapmin" in
+    ""|null)
+      r_clear "緊急ジェスチャーのタップ検出最小時間 (emergency_gesture_tap_detection_min_time_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "緊急ジェスチャーのタップ検出最小時間 (emergency_gesture_tap_detection_min_time_ms) = ${_emerggesturetapmin}（緊急ジェスチャーの実行に必要な最小時間が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

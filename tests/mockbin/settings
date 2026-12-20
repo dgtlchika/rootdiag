@@ -170,6 +170,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "42" ;;
         network_preference) echo "1" ;;
         wifi_p2p_device_name) echo "TestP2PDevice" ;;
+        emergency_gesture_power_button_cooldown_period_ms) echo "5000" ;;
+        emergency_gesture_tap_detection_min_time_ms) echo "300" ;;
         compatibility_mode) echo "1" ;;
         emergency_tone) echo "1" ;;
         fancy_ime_animations) echo "1" ;;
@@ -376,6 +378,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "null" ;;
         network_preference) echo "null" ;;
         wifi_p2p_device_name) echo "null" ;;
+        emergency_gesture_power_button_cooldown_period_ms) echo "null" ;;
+        emergency_gesture_tap_detection_min_time_ms) echo "null" ;;
         compatibility_mode) echo "null" ;;
         emergency_tone) echo "null" ;;
         fancy_ime_animations) echo "null" ;;

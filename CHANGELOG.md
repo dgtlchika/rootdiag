@@ -443,6 +443,10 @@
   - 互換モード（`settings get global compatibility_mode`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、COMPATIBILITY_MODE は16542行目）
   - 緊急トーン（`settings get global emergency_tone`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、EMERGENCY_TONE は16552行目）
   - モックテストにシナリオDRを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - 緊急ジェスチャーの電源ボタンクールダウン期間（`settings get global emergency_gesture_power_button_cooldown_period_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、EMERGENCY_GESTURE_POWER_BUTTON_COOLDOWN_PERIOD_MS は16578行目）
+  - 緊急ジェスチャーのタップ検出最小時間（`settings get global emergency_gesture_tap_detection_min_time_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、EMERGENCY_GESTURE_TAP_DETECTION_MIN_TIME_MS は16586行目）
+  - モックテストにシナリオDSを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

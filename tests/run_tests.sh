@@ -61,7 +61,8 @@ mkdir -p "$TMPD/clean_modules" "$TMPD/tricky_store"
 ROOTDIAG_FRIDA_PATHS="$TMPD/frida-server $TMPD/frida-agent"
 ROOTDIAG_TCP_FILE="$TMPD/tcp"
 export ROOTDIAG_FRIDA_PATHS ROOTDIAG_TCP_FILE
-printf 'sl local_address rem_address st\n' > "$ROOTDIAG_TCP_FILE"
+printf 'sl local_address rem_address st
+' > "$ROOTDIAG_TCP_FILE"
 
 echo "== 構文チェック =="
 if sh -n "$SCRIPT"; then
@@ -149,7 +150,8 @@ expect_contains "C: サマリまで到達する" "$OUT_C" "切り分けサマリ
 expect_contains "C: pm 不在は未確認" "$OUT_C" "pm コマンドが使えないため確認できませんでした"
 expect_contains "C: getprop 不在でも su は判定できる" "$OUT_C" "su バイナリ: 主要な配置場所には見つかりませんでした"
 expect_contains "C: カスタムROMは未確認" "$OUT_C" "カスタムROMの痕跡: getprop または pm が使えず確認できませんでした"
-N_UNK_C=$(printf '%s\n' "$OUT_C" | grep -c "未確認")
+N_UNK_C=$(printf '%s
+' "$OUT_C" | grep -c "未確認")
 if [ "$N_UNK_C" -ge 5 ]; then
   ok "C: 未確認が複数出る (${N_UNK_C}行)"
 else
@@ -300,7 +302,8 @@ sl local_address rem_address st
 EOF
 OUT_H_OTHER=$(PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
 expect_contains "H: 接続中・リモートポートはリスナーではない" "$OUT_H_OTHER" "[なし]     Frida 既定 TCP ポート 27042:"
-printf '2: 00000000:69A2 00000000:0000 0A\n' >> "$ROOTDIAG_TCP_FILE"
+printf '2: 00000000:69A2 00000000:0000 0A
+' >> "$ROOTDIAG_TCP_FILE"
 OUT_H_TCP=$(MOCK_SCENARIO=clean MOCK_PS=error PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" --json "$TMPD/instr_hit.json" 2>&1)
 expect_contains "H: ポート検出" "$OUT_H_TCP" "[検出あり] Frida 既定 TCP ポート 27042:"
 expect_contains "H: 未確認より検出を優先" "$OUT_H_TCP" "- 動的インストルメンテーション系: 【検出あり】"
@@ -319,11 +322,13 @@ exec /bin/ls "$@"
 EOF
 chmod +x "$TMPD/instrbin/ls"
 rm "$TMPD/instrbin/objection"
-printf 'sl local_address rem_address st\n' > "$ROOTDIAG_TCP_FILE"
+printf 'sl local_address rem_address st
+' > "$ROOTDIAG_TCP_FILE"
 OUT_H_DENIED=$(PATH="$TMPD/instrbin:$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
 expect_contains "H: ファイル権限不足は未確認" "$OUT_H_DENIED" "[未確認]   Frida ファイル:"
 expect_contains "H: ファイル権限不足をサマリに反映" "$OUT_H_DENIED" "- 動的インストルメンテーション系: 【未確認】"
-printf 'invalid\n' > "$ROOTDIAG_TCP_FILE"
+printf 'invalid
+' > "$ROOTDIAG_TCP_FILE"
 OUT_H_BAD=$(PATH="$ROOT/tests/mockbin:$TMPD/minbin" "$SHBIN" "$SCRIPT" 2>&1)
 expect_contains "H: 不正な TCP 情報は未確認" "$OUT_H_BAD" "[未確認]   Frida 既定 TCP ポート 27042:"
 
@@ -1139,6 +1144,13 @@ expect_contains "DR: clean は互換モードが未設定" "$OUT_A" "互換モ�
 expect_contains "DR: rooted は互換モードを検出" "$OUT_B" "互換モード (compatibility_mode) = 1"
 expect_contains "DR: clean は緊急トーンが未設定" "$OUT_A" "緊急トーン (emergency_tone) は設定されていません"
 expect_contains "DR: rooted は緊急トーンを検出" "$OUT_B" "緊急トーン (emergency_tone) = 1"
+
+echo ""
+echo "== シナリオDS: 緊急ジェスチャーのクールダウン期間／タップ検出最小時間 =="
+expect_contains "DS: clean はクールダウン期間が未設定" "$OUT_A" "緊急ジェスチャーの電源ボタンクールダウン期間 (emergency_gesture_power_button_cooldown_period_ms) は設定されていません"
+expect_contains "DS: rooted はクールダウン期間を検出" "$OUT_B" "緊急ジェスチャーの電源ボタンクールダウン期間 (emergency_gesture_power_button_cooldown_period_ms) = 5000"
+expect_contains "DS: clean はタップ検出最小時間が未設定" "$OUT_A" "緊急ジェスチャーのタップ検出最小時間 (emergency_gesture_tap_detection_min_time_ms) は設定されていません"
+expect_contains "DS: rooted はタップ検出最小時間を検出" "$OUT_B" "緊急ジェスチャーのタップ検出最小時間 (emergency_gesture_tap_detection_min_time_ms) = 300"
 
 echo ""
 echo "=================================="
