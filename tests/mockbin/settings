@@ -193,6 +193,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         enable_ephemeral_feature) echo "1" ;;
         instant_app_dexopt_enabled) echo "1" ;;
         dropbox_age_seconds) echo "86400" ;;
+        dropbox_quota_kb) echo "10240" ;;
+        dropbox_quota_percent) echo "10" ;;
         dropbox_max_files) echo "1000" ;;
         notification_bubbles) echo "1" ;;
         bluetooth_class_of_device) echo "524288" ;;
@@ -467,6 +469,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         enable_ephemeral_feature) echo "null" ;;
         instant_app_dexopt_enabled) echo "null" ;;
         dropbox_age_seconds) echo "null" ;;
+        dropbox_quota_kb) echo "null" ;;
+        dropbox_quota_percent) echo "null" ;;
         dropbox_max_files) echo "null" ;;
         notification_bubbles) echo "null" ;;
         bluetooth_class_of_device) echo "null" ;;

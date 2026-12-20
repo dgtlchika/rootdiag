@@ -1347,6 +1347,12 @@ expect_contains "EZ: clean はDropboxの保持期間が未設定" "$OUT_A" "Drop
 expect_contains "EZ: rooted はDropboxの保持期間を検出" "$OUT_B" "Dropboxの保持期間 (dropbox_age_seconds) = 86400"
 expect_contains "EZ: clean はDropboxの最大ファイル数が未設定" "$OUT_A" "Dropboxの最大ファイル数 (dropbox_max_files) は設定されていません"
 expect_contains "EZ: rooted はDropboxの最大ファイル数を検出" "$OUT_B" "Dropboxの最大ファイル数 (dropbox_max_files) = 1000"
+echo "== シナリオFA: Dropboxのクォータ容量／クォータ割合 =="
+expect_contains "FA: clean はDropboxのクォータ容量が未設定" "$OUT_A" "Dropboxのクォータ容量 (dropbox_quota_kb) は設定されていません"
+expect_contains "FA: rooted はDropboxのクォータ容量を検出" "$OUT_B" "Dropboxのクォータ容量 (dropbox_quota_kb) = 10240"
+expect_contains "FA: clean はDropboxのクォータ割合が未設定" "$OUT_A" "Dropboxのクォータ割合 (dropbox_quota_percent) は設定されていません"
+expect_contains "FA: rooted はDropboxのクォータ割合を検出" "$OUT_B" "Dropboxのクォータ割合 (dropbox_quota_percent) = 10"
+
 
 
 

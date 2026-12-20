@@ -3861,6 +3861,26 @@ else
       ;;
   esac
 
+  _dropboxquota=$("$SETTINGS" get global dropbox_quota_kb 2>/dev/null)
+  case "$_dropboxquota" in
+    ""|null)
+      r_clear "Dropboxのクォータ容量 (dropbox_quota_kb) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Dropboxのクォータ容量 (dropbox_quota_kb) = ${_dropboxquota}（システムのDropboxが使用できる容量上限（KB）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _dropboxquotapct=$("$SETTINGS" get global dropbox_quota_percent 2>/dev/null)
+  case "$_dropboxquotapct" in
+    ""|null)
+      r_clear "Dropboxのクォータ割合 (dropbox_quota_percent) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Dropboxのクォータ割合 (dropbox_quota_percent) = ${_dropboxquotapct}（システムのDropboxが使用できる容量割合（%）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _dropboxage=$("$SETTINGS" get global dropbox_age_seconds 2>/dev/null)
   case "$_dropboxage" in
     ""|null)
