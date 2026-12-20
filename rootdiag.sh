@@ -3641,6 +3641,26 @@ else
       ;;
   esac
 
+  _custombugreportapp=$("$SETTINGS" get global custom_bugreport_handler_app 2>/dev/null)
+  case "$_custombugreportapp" in
+    ""|null)
+      r_clear "カスタムバグレポートハンドラアプリ (custom_bugreport_handler_app) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "カスタムバグレポートハンドラアプリ (custom_bugreport_handler_app) = ${_custombugreportapp}（バグレポートの処理を担うアプリが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _custombugreportuser=$("$SETTINGS" get global custom_bugreport_handler_user 2>/dev/null)
+  case "$_custombugreportuser" in
+    ""|null)
+      r_clear "カスタムバグレポートハンドラユーザー (custom_bugreport_handler_user) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "カスタムバグレポートハンドラユーザー (custom_bugreport_handler_user) = ${_custombugreportuser}（バグレポートの処理を担うユーザーが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

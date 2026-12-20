@@ -1287,6 +1287,12 @@ expect_contains "EN: rooted はネットワークスコアラーアプリを検�
 expect_contains "EN: clean は推奨ネットワーク評価キャッシュ有効期限が未設定" "$OUT_A" "推奨ネットワーク評価キャッシュ有効期限 (recommended_network_evaluator_cache_expiry_ms) は設定されていません"
 expect_contains "EN: rooted は推奨ネットワーク評価キャッシュ有効期限を検出" "$OUT_B" "推奨ネットワーク評価キャッシュ有効期限 (recommended_network_evaluator_cache_expiry_ms) = 3600000"
 
+echo "== シナリオEO: カスタムバグレポートハンドラアプリ／カスタムバグレポートハンドラユーザー =="
+expect_contains "EO: clean はカスタムバグレポートハンドラアプリが未設定" "$OUT_A" "カスタムバグレポートハンドラアプリ (custom_bugreport_handler_app) は設定されていません"
+expect_contains "EO: rooted はカスタムバグレポートハンドラアプリを検出" "$OUT_B" "カスタムバグレポートハンドラアプリ (custom_bugreport_handler_app) = com.example.bugreport"
+expect_contains "EO: clean はカスタムバグレポートハンドラユーザーが未設定" "$OUT_A" "カスタムバグレポートハンドラユーザー (custom_bugreport_handler_user) は設定されていません"
+expect_contains "EO: rooted はカスタムバグレポートハンドラユーザーを検出" "$OUT_B" "カスタムバグレポートハンドラユーザー (custom_bugreport_handler_user) = 10"
+
 
 echo ""
 echo "=================================="

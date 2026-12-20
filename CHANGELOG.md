@@ -531,6 +531,10 @@
   - ネットワークスコアラーアプリ（`settings get global network_scorer_app`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、NETWORK_SCORER_APP は14059行目）
   - 推奨ネットワーク評価キャッシュ有効期限（`settings get global recommended_network_evaluator_cache_expiry_ms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、RECOMMENDED_NETWORK_EVALUATOR_CACHE_EXPIRY_MS は14849行目）
   - モックテストにシナリオENを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - カスタムバグレポートハンドラアプリ（`settings get global custom_bugreport_handler_app`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、CUSTOM_BUGREPORT_HANDLER_APP は13441行目）
+  - カスタムバグレポートハンドラユーザー（`settings get global custom_bugreport_handler_user`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、CUSTOM_BUGREPORT_HANDLER_USER は13452行目）
+  - モックテストにシナリオEOを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
