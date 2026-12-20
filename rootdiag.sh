@@ -3661,6 +3661,26 @@ else
       ;;
   esac
 
+  _desktopmodeoverride=$("$SETTINGS" get global override_desktop_mode_features 2>/dev/null)
+  case "$_desktopmodeoverride" in
+    ""|null)
+      r_clear "デスクトップモード機能の上書き (override_desktop_mode_features) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "デスクトップモード機能の上書き (override_desktop_mode_features) = ${_desktopmodeoverride}（デスクトップモードの利用可否が明示的に上書きされている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _wmdisplaypath=$("$SETTINGS" get global wm_display_settings_path 2>/dev/null)
+  case "$_wmdisplaypath" in
+    ""|null)
+      r_clear "WindowManager表示設定ファイルのパス (wm_display_settings_path) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "WindowManager表示設定ファイルのパス (wm_display_settings_path) = ${_wmdisplaypath}（表示設定ファイルの場所が既定から変更されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

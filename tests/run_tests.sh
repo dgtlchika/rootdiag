@@ -1292,6 +1292,12 @@ expect_contains "EO: clean はカスタムバグレポートハンドラアプ�
 expect_contains "EO: rooted はカスタムバグレポートハンドラアプリを検出" "$OUT_B" "カスタムバグレポートハンドラアプリ (custom_bugreport_handler_app) = com.example.bugreport"
 expect_contains "EO: clean はカスタムバグレポートハンドラユーザーが未設定" "$OUT_A" "カスタムバグレポートハンドラユーザー (custom_bugreport_handler_user) は設定されていません"
 expect_contains "EO: rooted はカスタムバグレポートハンドラユーザーを検出" "$OUT_B" "カスタムバグレポートハンドラユーザー (custom_bugreport_handler_user) = 10"
+echo "== シナリオEP: デスクトップモード機能の上書き／WindowManager表示設定ファイルのパス =="
+expect_contains "EP: clean はデスクトップモード機能の上書きが未設定" "$OUT_A" "デスクトップモード機能の上書き (override_desktop_mode_features) は設定されていません"
+expect_contains "EP: rooted はデスクトップモード機能の上書きを検出" "$OUT_B" "デスクトップモード機能の上書き (override_desktop_mode_features) = 1"
+expect_contains "EP: clean はWindowManager表示設定ファイルのパスが未設定" "$OUT_A" "WindowManager表示設定ファイルのパス (wm_display_settings_path) は設定されていません"
+expect_contains "EP: rooted はWindowManager表示設定ファイルのパスを検出" "$OUT_B" "WindowManager表示設定ファイルのパス (wm_display_settings_path) = /data/system/display_settings.xml"
+
 
 
 echo ""

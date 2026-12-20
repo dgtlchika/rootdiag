@@ -180,6 +180,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         recommended_network_evaluator_cache_expiry_ms) echo "3600000" ;;
         custom_bugreport_handler_app) echo "com.example.bugreport" ;;
         custom_bugreport_handler_user) echo "10" ;;
+        override_desktop_mode_features) echo "1" ;;
+        wm_display_settings_path) echo "/data/system/display_settings.xml" ;;
         wifi_suspend_optimizations_enabled) echo "1" ;;
         network_recommendation_request_timeout_ms) echo "3000" ;;
         location_background_throttle_interval_ms) echo "1800000" ;;
@@ -432,6 +434,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         recommended_network_evaluator_cache_expiry_ms) echo "null" ;;
         custom_bugreport_handler_app) echo "null" ;;
         custom_bugreport_handler_user) echo "null" ;;
+        override_desktop_mode_features) echo "null" ;;
+        wm_display_settings_path) echo "null" ;;
         wifi_suspend_optimizations_enabled) echo "null" ;;
         network_recommendation_request_timeout_ms) echo "null" ;;
         location_background_throttle_interval_ms) echo "null" ;;
