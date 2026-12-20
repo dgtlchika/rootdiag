@@ -195,6 +195,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         dropbox_age_seconds) echo "86400" ;;
         dropbox_quota_kb) echo "10240" ;;
         disk_free_change_reporting_threshold) echo "2097152" ;;
+        sys_storage_threshold_max_bytes) echo "104857600" ;;
+        sys_storage_full_threshold_bytes) echo "1048576" ;;
         sys_storage_threshold_percentage) echo "10" ;;
         dropbox_reserve_percent) echo "5" ;;
         sys_free_storage_log_interval) echo "60" ;;
@@ -475,6 +477,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         dropbox_age_seconds) echo "null" ;;
         dropbox_quota_kb) echo "null" ;;
         disk_free_change_reporting_threshold) echo "null" ;;
+        sys_storage_threshold_max_bytes) echo "null" ;;
+        sys_storage_full_threshold_bytes) echo "null" ;;
         sys_storage_threshold_percentage) echo "null" ;;
         dropbox_reserve_percent) echo "null" ;;
         sys_free_storage_log_interval) echo "null" ;;

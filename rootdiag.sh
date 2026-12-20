@@ -3881,6 +3881,26 @@ else
       ;;
   esac
 
+  _sysstoragemaxbytes=$("$SETTINGS" get global sys_storage_threshold_max_bytes 2>/dev/null)
+  case "$_sysstoragemaxbytes" in
+    ""|null)
+      r_clear "ストレージ不足判定の上限バイト数 (sys_storage_threshold_max_bytes) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ストレージ不足判定の上限バイト数 (sys_storage_threshold_max_bytes) = ${_sysstoragemaxbytes}（ストレージ不足判定のしきい値の上限（バイト）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _sysstoragefullbytes=$("$SETTINGS" get global sys_storage_full_threshold_bytes 2>/dev/null)
+  case "$_sysstoragefullbytes" in
+    ""|null)
+      r_clear "ストレージ満杯判定のバイト数 (sys_storage_full_threshold_bytes) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ストレージ満杯判定のバイト数 (sys_storage_full_threshold_bytes) = ${_sysstoragefullbytes}（ストレージ満杯を判定する空き容量（バイト）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _diskfreechange=$("$SETTINGS" get global disk_free_change_reporting_threshold 2>/dev/null)
   case "$_diskfreechange" in
     ""|null)

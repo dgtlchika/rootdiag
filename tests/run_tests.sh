@@ -1362,6 +1362,12 @@ expect_contains "FC: clean は空き容量変化の報告しきい値が未設�
 expect_contains "FC: rooted は空き容量変化の報告しきい値を検出" "$OUT_B" "空き容量変化の報告しきい値 (disk_free_change_reporting_threshold) = 2097152"
 expect_contains "FC: clean はストレージ不足判定の割合が未設定" "$OUT_A" "ストレージ不足判定の割合 (sys_storage_threshold_percentage) は設定されていません"
 expect_contains "FC: rooted はストレージ不足判定の割合を検出" "$OUT_B" "ストレージ不足判定の割合 (sys_storage_threshold_percentage) = 10"
+echo "== シナリオFD: ストレージ不足判定の上限バイト数／ストレージ満杯判定のバイト数 =="
+expect_contains "FD: clean はストレージ不足判定の上限バイト数が未設定" "$OUT_A" "ストレージ不足判定の上限バイト数 (sys_storage_threshold_max_bytes) は設定されていません"
+expect_contains "FD: rooted はストレージ不足判定の上限バイト数を検出" "$OUT_B" "ストレージ不足判定の上限バイト数 (sys_storage_threshold_max_bytes) = 104857600"
+expect_contains "FD: clean はストレージ満杯判定のバイト数が未設定" "$OUT_A" "ストレージ満杯判定のバイト数 (sys_storage_full_threshold_bytes) は設定されていません"
+expect_contains "FD: rooted はストレージ満杯判定のバイト数を検出" "$OUT_B" "ストレージ満杯判定のバイト数 (sys_storage_full_threshold_bytes) = 1048576"
+
 
 
 
