@@ -3921,6 +3921,26 @@ else
       ;;
   esac
 
+  _lowpowerstandbymaint=$("$SETTINGS" get global low_power_standby_active_during_maintenance 2>/dev/null)
+  case "$_lowpowerstandbymaint" in
+    ""|null)
+      r_clear "メンテナンス中の低電力スタンバイ (low_power_standby_active_during_maintenance) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "メンテナンス中の低電力スタンバイ (low_power_standby_active_during_maintenance) = ${_lowpowerstandbymaint}（メンテナンス中も低電力スタンバイを有効にする状態が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _batterysaverconstants=$("$SETTINGS" get global battery_saver_constants 2>/dev/null)
+  case "$_batterysaverconstants" in
+    ""|null)
+      r_clear "バッテリーセーバー定数 (battery_saver_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バッテリーセーバー定数 (battery_saver_constants) = ${_batterysaverconstants}（バッテリーセーバーの動作定数が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _lowpowertriggermax=$("$SETTINGS" get global low_power_trigger_level_max 2>/dev/null)
   case "$_lowpowertriggermax" in
     ""|null)

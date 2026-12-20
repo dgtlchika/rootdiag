@@ -1419,6 +1419,13 @@ expect_contains "FN: rooted は低電力モード起動レベルの上限を検�
 expect_contains "FN: clean は低電力スタンバイが未設定" "$OUT_A" "低電力スタンバイ (low_power_standby_enabled) は設定されていません"
 expect_contains "FN: rooted は低電力スタンバイを検出" "$OUT_B" "低電力スタンバイ (low_power_standby_enabled) = 1"
 
+echo "== シナリオFO: メンテナンス中の低電力スタンバイ／バッテリーセーバー定数 =="
+expect_contains "FO: clean はメンテナンス中の低電力スタンバイが未設定" "$OUT_A" "メンテナンス中の低電力スタンバイ (low_power_standby_active_during_maintenance) は設定されていません"
+expect_contains "FO: rooted はメンテナンス中の低電力スタンバイを検出" "$OUT_B" "メンテナンス中の低電力スタンバイ (low_power_standby_active_during_maintenance) = 1"
+expect_contains "FO: clean はバッテリーセーバー定数が未設定" "$OUT_A" "バッテリーセーバー定数 (battery_saver_constants) は設定されていません"
+expect_contains "FO: rooted はバッテリーセーバー定数を検出" "$OUT_B" "バッテリーセーバー定数 (battery_saver_constants) = advertise_is_enabled=true"
+
+
 
 
 
