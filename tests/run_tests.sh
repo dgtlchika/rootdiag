@@ -1402,6 +1402,12 @@ expect_contains "FK: clean はクラッシュダイアログのミュートオ�
 expect_contains "FK: rooted はクラッシュダイアログのミュートオプション表示を検出" "$OUT_B" "クラッシュダイアログのミュートオプション表示 (show_mute_in_crash_dialog) = 1"
 expect_contains "FK: clean は非表示ランチャーアイコンアプリの表示が未設定" "$OUT_A" "非表示ランチャーアイコンアプリの表示 (show_hidden_icon_apps_enabled) は設定されていません"
 expect_contains "FK: rooted は非表示ランチャーアイコンアプリの表示を検出" "$OUT_B" "非表示ランチャーアイコンアプリの表示 (show_hidden_icon_apps_enabled) = 1"
+echo "== シナリオFL: 着信音モード／セキュアFRPモード =="
+expect_contains "FL: clean は着信音モードが未設定" "$OUT_A" "着信音モード (mode_ringer) は設定されていません"
+expect_contains "FL: rooted は着信音モードを検出" "$OUT_B" "着信音モード (mode_ringer) = 2"
+expect_contains "FL: clean はセキュアFRPモードが未設定" "$OUT_A" "セキュアFRPモード (secure_frp_mode) は設定されていません"
+expect_contains "FL: rooted はセキュアFRPモードを検出" "$OUT_B" "セキュアFRPモード (secure_frp_mode) = 1"
+
 
 
 

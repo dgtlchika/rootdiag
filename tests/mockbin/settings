@@ -205,6 +205,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         use_blast_adapter_vr) echo "1" ;;
         location_background_throttle_package_whitelist) echo "com.example.location" ;;
         show_mute_in_crash_dialog) echo "1" ;;
+        mode_ringer) echo "2" ;;
+        secure_frp_mode) echo "1" ;;
         show_hidden_icon_apps_enabled) echo "1" ;;
         location_ignore_settings_package_whitelist) echo "com.example.emergency" ;;
         show_tare_developer_options) echo "1" ;;
@@ -501,6 +503,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         use_blast_adapter_vr) echo "null" ;;
         location_background_throttle_package_whitelist) echo "null" ;;
         show_mute_in_crash_dialog) echo "null" ;;
+        mode_ringer) echo "null" ;;
+        secure_frp_mode) echo "null" ;;
         show_hidden_icon_apps_enabled) echo "null" ;;
         location_ignore_settings_package_whitelist) echo "null" ;;
         show_tare_developer_options) echo "null" ;;

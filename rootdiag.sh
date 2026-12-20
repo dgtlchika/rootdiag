@@ -3921,6 +3921,26 @@ else
       ;;
   esac
 
+  _moderinger=$("$SETTINGS" get global mode_ringer 2>/dev/null)
+  case "$_moderinger" in
+    ""|null)
+      r_clear "着信音モード (mode_ringer) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "着信音モード (mode_ringer) = ${_moderinger}（着信音モードの内部状態が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _securefrp=$("$SETTINGS" get global secure_frp_mode 2>/dev/null)
+  case "$_securefrp" in
+    ""|null)
+      r_clear "セキュアFRPモード (secure_frp_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "セキュアFRPモード (secure_frp_mode) = ${_securefrp}（工場出荷時リセット保護（FRP）の制限モード状態が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _locbgwhite=$("$SETTINGS" get global location_background_throttle_package_whitelist 2>/dev/null)
   case "$_locbgwhite" in
     ""|null)
