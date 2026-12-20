@@ -170,6 +170,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "42" ;;
         network_preference) echo "1" ;;
         wifi_p2p_device_name) echo "TestP2PDevice" ;;
+        connectivity_metrics_buffer_size) echo "1000" ;;
+        connectivity_sampling_interval_in_seconds) echo "15" ;;
         gprs_register_check_period_ms) echo "30000" ;;
         wtf_is_fatal) echo "1" ;;
         nitz_update_diff) echo "86400000" ;;
@@ -406,6 +408,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "null" ;;
         network_preference) echo "null" ;;
         wifi_p2p_device_name) echo "null" ;;
+        connectivity_metrics_buffer_size) echo "null" ;;
+        connectivity_sampling_interval_in_seconds) echo "null" ;;
         gprs_register_check_period_ms) echo "null" ;;
         wtf_is_fatal) echo "null" ;;
         nitz_update_diff) echo "null" ;;

@@ -3501,6 +3501,26 @@ else
       ;;
   esac
 
+  _connbuf=$("$SETTINGS" get global connectivity_metrics_buffer_size 2>/dev/null)
+  case "$_connbuf" in
+    ""|null)
+      r_clear "接続メトリクスバッファサイズ (connectivity_metrics_buffer_size) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "接続メトリクスバッファサイズ (connectivity_metrics_buffer_size) = ${_connbuf}（IP接続メトリクスのイベントバッファサイズが明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _connsamp=$("$SETTINGS" get global connectivity_sampling_interval_in_seconds 2>/dev/null)
+  case "$_connsamp" in
+    ""|null)
+      r_clear "接続サンプリング間隔 (connectivity_sampling_interval_in_seconds) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "接続サンプリング間隔 (connectivity_sampling_interval_in_seconds) = ${_connsamp}（接続状態のサンプリング間隔（秒）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

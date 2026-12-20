@@ -1245,6 +1245,13 @@ expect_contains "EG: rooted はGPRS登録チェック間隔を検出" "$OUT_B" "
 expect_contains "EG: clean はWTF致命的扱いが未設定" "$OUT_A" "WTF致命的扱い (wtf_is_fatal) は設定されていません"
 expect_contains "EG: rooted はWTF致命的扱いを検出" "$OUT_B" "WTF致命的扱い (wtf_is_fatal) = 1"
 
+echo "== シナリオEH: 接続メトリクスバッファサイズ／接続サンプリング間隔 =="
+expect_contains "EH: clean は接続メトリクスバッファサイズが未設定" "$OUT_A" "接続メトリクスバッファサイズ (connectivity_metrics_buffer_size) は設定されていません"
+expect_contains "EH: rooted は接続メトリクスバッファサイズを検出" "$OUT_B" "接続メトリクスバッファサイズ (connectivity_metrics_buffer_size) = 1000"
+expect_contains "EH: clean は接続サンプリング間隔が未設定" "$OUT_A" "接続サンプリング間隔 (connectivity_sampling_interval_in_seconds) は設定されていません"
+expect_contains "EH: rooted は接続サンプリング間隔を検出" "$OUT_B" "接続サンプリング間隔 (connectivity_sampling_interval_in_seconds) = 15"
+
+
 echo ""
 echo "=================================="
 echo "結果: PASS ${PASS} / FAIL ${FAIL}"
