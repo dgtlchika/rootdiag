@@ -3521,6 +3521,26 @@ else
       ;;
   esac
 
+  _locbgthr=$("$SETTINGS" get global location_background_throttle_interval_ms 2>/dev/null)
+  case "$_locbgthr" in
+    ""|null)
+      r_clear "位置情報のバックグラウンドスロットル間隔 (location_background_throttle_interval_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "位置情報のバックグラウンドスロットル間隔 (location_background_throttle_interval_ms) = ${_locbgthr}（バックグラウンドからの位置情報リクエストのスロットル間隔（ミリ秒）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _locbgprox=$("$SETTINGS" get global location_background_throttle_proximity_alert_interval_ms 2>/dev/null)
+  case "$_locbgprox" in
+    ""|null)
+      r_clear "位置情報の近接アラートスロットル間隔 (location_background_throttle_proximity_alert_interval_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "位置情報の近接アラートスロットル間隔 (location_background_throttle_proximity_alert_interval_ms) = ${_locbgprox}（近接アラートが要求できる最短の位置情報更新間隔（ミリ秒）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)

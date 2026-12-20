@@ -170,6 +170,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "42" ;;
         network_preference) echo "1" ;;
         wifi_p2p_device_name) echo "TestP2PDevice" ;;
+        location_background_throttle_interval_ms) echo "1800000" ;;
+        location_background_throttle_proximity_alert_interval_ms) echo "60000" ;;
         connectivity_metrics_buffer_size) echo "1000" ;;
         connectivity_sampling_interval_in_seconds) echo "15" ;;
         gprs_register_check_period_ms) echo "30000" ;;
@@ -408,6 +410,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         boot_count) echo "null" ;;
         network_preference) echo "null" ;;
         wifi_p2p_device_name) echo "null" ;;
+        location_background_throttle_interval_ms) echo "null" ;;
+        location_background_throttle_proximity_alert_interval_ms) echo "null" ;;
         connectivity_metrics_buffer_size) echo "null" ;;
         connectivity_sampling_interval_in_seconds) echo "null" ;;
         gprs_register_check_period_ms) echo "null" ;;

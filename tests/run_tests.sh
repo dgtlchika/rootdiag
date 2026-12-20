@@ -1251,6 +1251,12 @@ expect_contains "EH: rooted は接続メトリクスバッファサイズを検�
 expect_contains "EH: clean は接続サンプリング間隔が未設定" "$OUT_A" "接続サンプリング間隔 (connectivity_sampling_interval_in_seconds) は設定されていません"
 expect_contains "EH: rooted は接続サンプリング間隔を検出" "$OUT_B" "接続サンプリング間隔 (connectivity_sampling_interval_in_seconds) = 15"
 
+echo "== シナリオEI: 位置情報のバックグラウンドスロットル間隔／近接アラートスロットル間隔 =="
+expect_contains "EI: clean は位置情報のバックグラウンドスロットル間隔が未設定" "$OUT_A" "位置情報のバックグラウンドスロットル間隔 (location_background_throttle_interval_ms) は設定されていません"
+expect_contains "EI: rooted は位置情報のバックグラウンドスロットル間隔を検出" "$OUT_B" "位置情報のバックグラウンドスロットル間隔 (location_background_throttle_interval_ms) = 1800000"
+expect_contains "EI: clean は位置情報の近接アラートスロットル間隔が未設定" "$OUT_A" "位置情報の近接アラートスロットル間隔 (location_background_throttle_proximity_alert_interval_ms) は設定されていません"
+expect_contains "EI: rooted は位置情報の近接アラートスロットル間隔を検出" "$OUT_B" "位置情報の近接アラートスロットル間隔 (location_background_throttle_proximity_alert_interval_ms) = 60000"
+
 
 echo ""
 echo "=================================="
