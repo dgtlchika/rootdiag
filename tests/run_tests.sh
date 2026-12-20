@@ -1357,6 +1357,12 @@ expect_contains "FB: clean はDropboxの予約割合が未設定" "$OUT_A" "Drop
 expect_contains "FB: rooted はDropboxの予約割合を検出" "$OUT_B" "Dropboxの予約割合 (dropbox_reserve_percent) = 5"
 expect_contains "FB: clean は空き容量ログ間隔が未設定" "$OUT_A" "空き容量ログ間隔 (sys_free_storage_log_interval) は設定されていません"
 expect_contains "FB: rooted は空き容量ログ間隔を検出" "$OUT_B" "空き容量ログ間隔 (sys_free_storage_log_interval) = 60"
+echo "== シナリオFC: 空き容量変化の報告しきい値／ストレージ不足判定の割合 =="
+expect_contains "FC: clean は空き容量変化の報告しきい値が未設定" "$OUT_A" "空き容量変化の報告しきい値 (disk_free_change_reporting_threshold) は設定されていません"
+expect_contains "FC: rooted は空き容量変化の報告しきい値を検出" "$OUT_B" "空き容量変化の報告しきい値 (disk_free_change_reporting_threshold) = 2097152"
+expect_contains "FC: clean はストレージ不足判定の割合が未設定" "$OUT_A" "ストレージ不足判定の割合 (sys_storage_threshold_percentage) は設定されていません"
+expect_contains "FC: rooted はストレージ不足判定の割合を検出" "$OUT_B" "ストレージ不足判定の割合 (sys_storage_threshold_percentage) = 10"
+
 
 
 

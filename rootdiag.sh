@@ -3881,6 +3881,26 @@ else
       ;;
   esac
 
+  _diskfreechange=$("$SETTINGS" get global disk_free_change_reporting_threshold 2>/dev/null)
+  case "$_diskfreechange" in
+    ""|null)
+      r_clear "空き容量変化の報告しきい値 (disk_free_change_reporting_threshold) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "空き容量変化の報告しきい値 (disk_free_change_reporting_threshold) = ${_diskfreechange}（空き容量の変化を報告するしきい値（バイト）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _sysstoragethreshpct=$("$SETTINGS" get global sys_storage_threshold_percentage 2>/dev/null)
+  case "$_sysstoragethreshpct" in
+    ""|null)
+      r_clear "ストレージ不足判定の割合 (sys_storage_threshold_percentage) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ストレージ不足判定の割合 (sys_storage_threshold_percentage) = ${_sysstoragethreshpct}（端末のストレージ不足を判定する空き容量の割合（%）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _dropboxquota=$("$SETTINGS" get global dropbox_quota_kb 2>/dev/null)
   case "$_dropboxquota" in
     ""|null)
