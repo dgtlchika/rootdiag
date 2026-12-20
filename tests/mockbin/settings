@@ -209,6 +209,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         low_power_sticky) echo "1" ;;
         low_power_trigger_level_max) echo "20" ;;
         require_password_to_decrypt) echo "1" ;;
+        dynamic_power_savings_disable_threshold) echo "80" ;;
+        low_power_mode_reminder_enabled) echo "1" ;;
         low_power_sticky_auto_disable_level) echo "90" ;;
         low_power_sticky_auto_disable_enabled) echo "1" ;;
         safe_boot_disallowed) echo "1" ;;
@@ -519,6 +521,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         low_power_sticky) echo "null" ;;
         low_power_trigger_level_max) echo "null" ;;
         require_password_to_decrypt) echo "null" ;;
+        dynamic_power_savings_disable_threshold) echo "null" ;;
+        low_power_mode_reminder_enabled) echo "null" ;;
         low_power_sticky_auto_disable_level) echo "null" ;;
         low_power_sticky_auto_disable_enabled) echo "null" ;;
         safe_boot_disallowed) echo "null" ;;

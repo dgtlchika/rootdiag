@@ -3961,6 +3961,26 @@ else
       ;;
   esac
 
+  _dynpowersavdisablethreshold=$("$SETTINGS" get global dynamic_power_savings_disable_threshold 2>/dev/null)
+  case "$_dynpowersavdisablethreshold" in
+    ""|null)
+      r_clear "動的省電力の無効化しきい値 (dynamic_power_savings_disable_threshold) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "動的省電力の無効化しきい値 (dynamic_power_savings_disable_threshold) = ${_dynpowersavdisablethreshold}（動的省電力ヒントを無効化する電池レベルのしきい値が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _lowpowermodereminderenabled=$("$SETTINGS" get global low_power_mode_reminder_enabled 2>/dev/null)
+  case "$_lowpowermodereminderenabled" in
+    ""|null)
+      r_clear "低電力モードのリマインダー (low_power_mode_reminder_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "低電力モードのリマインダー (low_power_mode_reminder_enabled) = ${_lowpowermodereminderenabled}（低電力モードの提案リマインダーの状態が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _lowpowerstickyautodisablelevel=$("$SETTINGS" get global low_power_sticky_auto_disable_level 2>/dev/null)
   case "$_lowpowerstickyautodisablelevel" in
     ""|null)
