@@ -1342,6 +1342,12 @@ expect_contains "EY: clean は通知バブルが未設定" "$OUT_A" "通知バ�
 expect_contains "EY: rooted は通知バブルを検出" "$OUT_B" "通知バブル (notification_bubbles) = 1"
 expect_contains "EY: clean はBluetoothデバイス種別が未設定" "$OUT_A" "Bluetoothデバイス種別 (bluetooth_class_of_device) は設定されていません"
 expect_contains "EY: rooted はBluetoothデバイス種別を検出" "$OUT_B" "Bluetoothデバイス種別 (bluetooth_class_of_device) = 524288"
+echo "== シナリオEZ: Dropboxの保持期間／最大ファイル数 =="
+expect_contains "EZ: clean はDropboxの保持期間が未設定" "$OUT_A" "Dropboxの保持期間 (dropbox_age_seconds) は設定されていません"
+expect_contains "EZ: rooted はDropboxの保持期間を検出" "$OUT_B" "Dropboxの保持期間 (dropbox_age_seconds) = 86400"
+expect_contains "EZ: clean はDropboxの最大ファイル数が未設定" "$OUT_A" "Dropboxの最大ファイル数 (dropbox_max_files) は設定されていません"
+expect_contains "EZ: rooted はDropboxの最大ファイル数を検出" "$OUT_B" "Dropboxの最大ファイル数 (dropbox_max_files) = 1000"
+
 
 
 

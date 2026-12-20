@@ -3861,6 +3861,26 @@ else
       ;;
   esac
 
+  _dropboxage=$("$SETTINGS" get global dropbox_age_seconds 2>/dev/null)
+  case "$_dropboxage" in
+    ""|null)
+      r_clear "Dropboxの保持期間 (dropbox_age_seconds) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Dropboxの保持期間 (dropbox_age_seconds) = ${_dropboxage}（システムのDropboxへ記録したログを保持する期間（秒）が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _dropboxmax=$("$SETTINGS" get global dropbox_max_files 2>/dev/null)
+  case "$_dropboxmax" in
+    ""|null)
+      r_clear "Dropboxの最大ファイル数 (dropbox_max_files) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Dropboxの最大ファイル数 (dropbox_max_files) = ${_dropboxmax}（システムのDropboxへ記録するログファイルの最大数が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _wifip2pname=$("$SETTINGS" get global wifi_p2p_device_name 2>/dev/null)
   case "$_wifip2pname" in
     ""|null)
