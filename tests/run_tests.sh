@@ -1209,6 +1209,13 @@ expect_contains "HX: rooted は画面拡大の有効を検出" "$OUT_B" "画面�
 expect_contains "HX: clean は色反転が無効" "$OUT_A" "色反転の有効状態 (accessibility_display_inversion_enabled) = 0"
 expect_contains "HX: rooted は色反転の有効を検出" "$OUT_B" "色反転の有効状態 (accessibility_display_inversion_enabled) = 1"
 
+echo "== シナリオHY: 高コントラスト文字の有効状態／字幕表示の有効状態 =="
+expect_contains "HY: clean は高コントラスト文字が無効" "$OUT_A" "高コントラスト文字の有効状態 (high_text_contrast_enabled) = 0"
+expect_contains "HY: rooted は高コントラスト文字の有効を検出" "$OUT_B" "高コントラスト文字の有効状態 (high_text_contrast_enabled) = 1"
+expect_contains "HY: clean は字幕表示が無効" "$OUT_A" "字幕表示の有効状態 (accessibility_captioning_enabled) = 0"
+expect_contains "HY: rooted は字幕表示の有効を検出" "$OUT_B" "字幕表示の有効状態 (accessibility_captioning_enabled) = 1"
+
+
 
 
 

@@ -1322,6 +1322,32 @@ else
       ;;
   esac
 
+  _htc=$("$SETTINGS" get secure high_text_contrast_enabled 2>/dev/null)
+  case "$_htc" in
+    1)
+      r_hit "高コントラスト文字の有効状態 (high_text_contrast_enabled) = 1（有効です。文字の高コントラスト表示が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "高コントラスト文字の有効状態 (high_text_contrast_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "高コントラスト文字の有効状態 (high_text_contrast_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _cap=$("$SETTINGS" get secure accessibility_captioning_enabled 2>/dev/null)
+  case "$_cap" in
+    1)
+      r_hit "字幕表示の有効状態 (accessibility_captioning_enabled) = 1（有効です。字幕表示が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "字幕表示の有効状態 (accessibility_captioning_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "字幕表示の有効状態 (accessibility_captioning_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
