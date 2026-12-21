@@ -1161,6 +1161,13 @@ expect_contains "HP: rooted はアプリバインディング定数を検出" "$
 expect_contains "HP: clean は異常検出定数が未設定" "$OUT_A" "異常検出定数 (anomaly_detection_constants) は設定されていません"
 expect_contains "HP: rooted は異常検出定数を検出" "$OUT_B" "異常検出定数 (anomaly_detection_constants) = wakelock_threshold=1000"
 
+echo "== シナリオHQ: 常時表示定数／デバイスポリシー定数 =="
+expect_contains "HQ: clean は常時表示定数が未設定" "$OUT_A" "常時表示定数 (always_on_display_constants) は設定されていません"
+expect_contains "HQ: rooted は常時表示定数を検出" "$OUT_B" "常時表示定数 (always_on_display_constants) = prox_screen_off_delay=10000"
+expect_contains "HQ: clean はデバイスポリシー定数が未設定" "$OUT_A" "デバイスポリシー定数 (device_policy_constants) は設定されていません"
+expect_contains "HQ: rooted はデバイスポリシー定数を検出" "$OUT_B" "デバイスポリシー定数 (device_policy_constants) = das_died_service_reconnect_max_backoff_sec=3600"
+
+
 
 
 

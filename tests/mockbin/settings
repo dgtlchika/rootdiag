@@ -364,6 +364,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         tare_job_scheduler_constants) echo "min_job_count=2" ;;
         app_binding_constants) echo "service_reconnect_backoff_sec=10" ;;
         anomaly_detection_constants) echo "wakelock_threshold=1000" ;;
+        always_on_display_constants) echo "prox_screen_off_delay=10000" ;;
+        device_policy_constants) echo "das_died_service_reconnect_max_backoff_sec=3600" ;;
         power_manager_constants) echo "screen_off_timeout=60000" ;;
         shortcut_manager_constants) echo "reset_interval_sec=86400" ;;
         activity_manager_constants) echo "max_cached_processes=32" ;;
@@ -773,6 +775,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         tare_job_scheduler_constants) echo "null" ;;
         app_binding_constants) echo "null" ;;
         anomaly_detection_constants) echo "null" ;;
+        always_on_display_constants) echo "null" ;;
+        device_policy_constants) echo "null" ;;
         power_manager_constants) echo "null" ;;
         shortcut_manager_constants) echo "null" ;;
         activity_manager_constants) echo "null" ;;

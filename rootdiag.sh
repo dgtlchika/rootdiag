@@ -3198,6 +3198,26 @@ else
       ;;
   esac
 
+  _aod=$("$SETTINGS" get global always_on_display_constants 2>/dev/null)
+  case "$_aod" in
+    ""|null)
+      r_clear "常時表示定数 (always_on_display_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "常時表示定数 (always_on_display_constants) = ${_aod}（常時表示（Always On Display）の定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _devpol=$("$SETTINGS" get global device_policy_constants 2>/dev/null)
+  case "$_devpol" in
+    ""|null)
+      r_clear "デバイスポリシー定数 (device_policy_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "デバイスポリシー定数 (device_policy_constants) = ${_devpol}（デバイスポリシー管理（DevicePolicyManager）の定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _usepsd=$("$SETTINGS" get global settings_use_psd_api 2>/dev/null)
   case "$_usepsd" in
     ""|null)
