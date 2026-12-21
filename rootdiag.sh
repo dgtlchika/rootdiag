@@ -4131,6 +4131,26 @@ else
       ;;
   esac
 
+  _autofillcompatpackages=$("$SETTINGS" get global autofill_compat_mode_allowed_packages 2>/dev/null)
+  case "$_autofillcompatpackages" in
+    ""|null)
+      r_clear "自動入力の互換モード許可パッケージ (autofill_compat_mode_allowed_packages) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動入力の互換モード許可パッケージ (autofill_compat_mode_allowed_packages) = ${_autofillcompatpackages}（自動入力の互換モードが許可されたパッケージが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _signedconfigversion=$("$SETTINGS" get global signed_config_version 2>/dev/null)
+  case "$_signedconfigversion" in
+    ""|null)
+      r_clear "署名済み設定のバージョン (signed_config_version) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "署名済み設定のバージョン (signed_config_version) = ${_signedconfigversion}（署名済み設定の適用バージョンが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _deskdocksound=$("$SETTINGS" get global desk_dock_sound 2>/dev/null)
   case "$_deskdocksound" in
     ""|null)

@@ -1498,6 +1498,13 @@ expect_contains "GD: rooted はパーティション上限を検出" "$OUT_B" "�
 expect_contains "GD: clean は表示データセット上限が未設定" "$OUT_A" "自動入力の表示データセット上限 (autofill_max_visible_datasets) は設定されていません"
 expect_contains "GD: rooted は表示データセット上限を検出" "$OUT_B" "自動入力の表示データセット上限 (autofill_max_visible_datasets) = 20"
 
+echo "== シナリオGE: 自動入力の互換モード許可パッケージ／署名済み設定のバージョン =="
+expect_contains "GE: clean は互換モード許可パッケージが未設定" "$OUT_A" "自動入力の互換モード許可パッケージ (autofill_compat_mode_allowed_packages) は設定されていません"
+expect_contains "GE: rooted は互換モード許可パッケージを検出" "$OUT_B" "自動入力の互換モード許可パッケージ (autofill_compat_mode_allowed_packages) = com.example.autofill"
+expect_contains "GE: clean は署名済み設定のバージョンが未設定" "$OUT_A" "署名済み設定のバージョン (signed_config_version) は設定されていません"
+expect_contains "GE: rooted は署名済み設定のバージョンを検出" "$OUT_B" "署名済み設定のバージョン (signed_config_version) = 42"
+
+
 
 
 

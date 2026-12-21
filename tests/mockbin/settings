@@ -226,6 +226,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         autofill_logging_level) echo "1" ;;
         autofill_max_partitions_size) echo "10" ;;
         autofill_max_visible_datasets) echo "20" ;;
+        autofill_compat_mode_allowed_packages) echo "com.example.autofill" ;;
+        signed_config_version) echo "42" ;;
         desk_dock_sound) echo "/system/media/audio/ui/DeskDock.ogg" ;;
         desk_undock_sound) echo "/system/media/audio/ui/DeskUndock.ogg" ;;
         low_battery_sound) echo "/system/media/audio/ui/LowBattery.ogg" ;;
@@ -559,6 +561,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         autofill_logging_level) echo "null" ;;
         autofill_max_partitions_size) echo "null" ;;
         autofill_max_visible_datasets) echo "null" ;;
+        autofill_compat_mode_allowed_packages) echo "null" ;;
+        signed_config_version) echo "null" ;;
         desk_dock_sound) echo "null" ;;
         desk_undock_sound) echo "null" ;;
         low_battery_sound) echo "null" ;;
