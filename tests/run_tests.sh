@@ -1083,6 +1083,13 @@ expect_contains "HC: rooted は安全音量の状態を検出" "$OUT_B" "安全�
 expect_contains "HC: clean は現在CSD値が未設定" "$OUT_A" "安全聴取の現在CSD値 (audio_safe_csd_current_value) は設定されていません"
 expect_contains "HC: rooted は現在CSD値を検出" "$OUT_B" "安全聴取の現在CSD値 (audio_safe_csd_current_value) = 0.5"
 
+echo "== シナリオHD: 安全聴取の次回CSD警告／CSD線量記録 =="
+expect_contains "HD: clean は次回CSD警告が未設定" "$OUT_A" "安全聴取の次回CSD警告 (audio_safe_csd_next_warning) は設定されていません"
+expect_contains "HD: rooted は次回CSD警告を検出" "$OUT_B" "安全聴取の次回CSD警告 (audio_safe_csd_next_warning) = 1.0"
+expect_contains "HD: clean はCSD線量記録が未設定" "$OUT_A" "安全聴取のCSD線量記録 (audio_safe_csd_dose_records) は設定されていません"
+expect_contains "HD: rooted はCSD線量記録を検出" "$OUT_B" "安全聴取のCSD線量記録 (audio_safe_csd_dose_records) = record1"
+
+
 
 
 

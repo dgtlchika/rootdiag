@@ -2958,6 +2958,26 @@ else
       ;;
   esac
 
+  _safecsdnext=$("$SETTINGS" get global audio_safe_csd_next_warning 2>/dev/null)
+  case "$_safecsdnext" in
+    ""|null)
+      r_clear "安全聴取の次回CSD警告 (audio_safe_csd_next_warning) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "安全聴取の次回CSD警告 (audio_safe_csd_next_warning) = ${_safecsdnext}（次回の音響曝露量（CSD）警告の閾値が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _safecsddose=$("$SETTINGS" get global audio_safe_csd_dose_records 2>/dev/null)
+  case "$_safecsddose" in
+    ""|null)
+      r_clear "安全聴取のCSD線量記録 (audio_safe_csd_dose_records) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "安全聴取のCSD線量記録 (audio_safe_csd_dose_records) = ${_safecsddose}（音響曝露量（CSD）の線量記録が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _encsurround=$("$SETTINGS" get global encoded_surround_output 2>/dev/null)
   case "$_encsurround" in
     ""|null)
