@@ -1530,6 +1530,26 @@ else
       ;;
   esac
 
+  _a11yshortcut=$("$SETTINGS" get secure accessibility_shortcut_target_service 2>/dev/null)
+  case "$_a11yshortcut" in
+    ""|null)
+      r_clear "ユーザー補助ショートカットの対象サービス (accessibility_shortcut_target_service) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザー補助ショートカットの対象サービス (accessibility_shortcut_target_service) = ${_a11yshortcut}（ユーザー補助ショートカットで切り替えるサービスや機能のコンポーネント名です）" "CAT_DEV"
+      ;;
+  esac
+
+  _a11ybtn=$("$SETTINGS" get secure accessibility_button_targets 2>/dev/null)
+  case "$_a11ybtn" in
+    ""|null)
+      r_clear "ユーザー補助ボタンの対象 (accessibility_button_targets) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザー補助ボタンの対象 (accessibility_button_targets) = ${_a11ybtn}（ナビゲーションバーのユーザー補助ボタンで切り替えるサービスや機能のコンポーネント名です）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

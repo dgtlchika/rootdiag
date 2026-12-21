@@ -1257,6 +1257,13 @@ expect_contains "IF: rooted はユーザー補助ショートカットダイア�
 expect_contains "IF: clean は高コントラストテキストが無効" "$OUT_A" "高コントラストテキストの有効状態 (high_text_contrast_enabled) = 0"
 expect_contains "IF: rooted は高コントラストテキストの有効を検出" "$OUT_B" "高コントラストテキストの有効状態 (high_text_contrast_enabled) = 1"
 
+echo "== シナリオIG: ユーザー補助ショートカットの対象サービス／ユーザー補助ボタンの対象 =="
+expect_contains "IG: clean はユーザー補助ショートカットの対象サービスが未設定" "$OUT_A" "ユーザー補助ショートカットの対象サービス (accessibility_shortcut_target_service) は設定されていません"
+expect_contains "IG: rooted はユーザー補助ショートカットの対象サービスを検出" "$OUT_B" "ユーザー補助ショートカットの対象サービス (accessibility_shortcut_target_service) = com.example.a11y/.A11yService"
+expect_contains "IG: clean はユーザー補助ボタンの対象が未設定" "$OUT_A" "ユーザー補助ボタンの対象 (accessibility_button_targets) は設定されていません"
+expect_contains "IG: rooted はユーザー補助ボタンの対象を検出" "$OUT_B" "ユーザー補助ボタンの対象 (accessibility_button_targets) = com.example.a11y/.A11yService"
+
+
 
 
 

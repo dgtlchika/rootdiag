@@ -35,6 +35,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_shortcut_dialog_shown) echo "1" ;;
         skip_accessibility_shortcut_dialog_timeout_restriction) echo "1" ;;
         high_text_contrast_enabled) echo "1" ;;
+        accessibility_shortcut_target_service) echo "com.example.a11y/.A11yService" ;;
+        accessibility_button_targets) echo "com.example.a11y/.A11yService" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -71,6 +73,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_shortcut_dialog_shown) echo "0" ;;
         skip_accessibility_shortcut_dialog_timeout_restriction) echo "0" ;;
         high_text_contrast_enabled) echo "0" ;;
+        accessibility_shortcut_target_service) echo "" ;;
+        accessibility_button_targets) echo "" ;;
         *) echo "null" ;;
       esac
       ;;
