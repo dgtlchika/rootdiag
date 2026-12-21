@@ -2898,6 +2898,26 @@ else
       ;;
   esac
 
+  _policycontrol=$("$SETTINGS" get global policy_control 2>/dev/null)
+  case "$_policycontrol" in
+    ""|null)
+      r_clear "ウィンドウポリシー制御 (policy_control) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウィンドウポリシー制御 (policy_control) = ${_policycontrol}（ウィンドウポリシーの実行時上書きが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _areuserdisabledhdrformatsallowed=$("$SETTINGS" get global are_user_disabled_hdr_formats_allowed 2>/dev/null)
+  case "$_areuserdisabledhdrformatsallowed" in
+    ""|null)
+      r_clear "ユーザーが無効化したHDRフォーマットの許可 (are_user_disabled_hdr_formats_allowed) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザーが無効化したHDRフォーマットの許可 (are_user_disabled_hdr_formats_allowed) = ${_areuserdisabledhdrformatsallowed}（ユーザーが無効化したHDRフォーマットをアプリへ報告するかの設定が明示的に記録されています。1=無効化したフォーマットも報告／0=報告しない）" "CAT_DEV"
+      ;;
+  esac
+
   _conversationactionscontent=$("$SETTINGS" get global conversation_actions_content_url 2>/dev/null)
   case "$_conversationactionscontent" in
     ""|null)

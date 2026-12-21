@@ -1053,6 +1053,13 @@ expect_contains "GX: rooted はSELinux強制状態を検出" "$OUT_B" "SELinux�
 expect_contains "GX: clean はHDRフォーマットが未設定" "$OUT_A" "ユーザーが無効化したHDRフォーマット (user_disabled_hdr_formats) は設定されていません"
 expect_contains "GX: rooted はHDRフォーマットを検出" "$OUT_B" "ユーザーが無効化したHDRフォーマット (user_disabled_hdr_formats) = 1,3"
 
+echo "== シナリオGY: ウィンドウポリシー制御／ユーザーが無効化したHDRフォーマットの許可 =="
+expect_contains "GY: clean はポリシー制御が未設定" "$OUT_A" "ウィンドウポリシー制御 (policy_control) は設定されていません"
+expect_contains "GY: rooted はポリシー制御を検出" "$OUT_B" "ウィンドウポリシー制御 (policy_control) = immersive.full=*"
+expect_contains "GY: clean はHDRフォーマット許可が未設定" "$OUT_A" "ユーザーが無効化したHDRフォーマットの許可 (are_user_disabled_hdr_formats_allowed) は設定されていません"
+expect_contains "GY: rooted はHDRフォーマット許可を検出" "$OUT_B" "ユーザーが無効化したHDRフォーマットの許可 (are_user_disabled_hdr_formats_allowed) = 1"
+
+
 
 
 
