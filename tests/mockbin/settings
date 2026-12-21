@@ -229,6 +229,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         autofill_compat_mode_allowed_packages) echo "com.example.autofill" ;;
         network_watchlist_last_report_time) echo "1735689600000" ;;
         wifi_badging_thresholds) echo "10:3000,20:5000,30:25000" ;;
+        wifi_display_wps_config) echo "1" ;;
+        wifi_migration_completed) echo "1" ;;
         roaming_settings) echo "1" ;;
         mdc_initial_max_retry) echo "3" ;;
         cdma_cell_broadcast_sms) echo "1" ;;
@@ -570,6 +572,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         autofill_compat_mode_allowed_packages) echo "null" ;;
         network_watchlist_last_report_time) echo "null" ;;
         wifi_badging_thresholds) echo "null" ;;
+        wifi_display_wps_config) echo "null" ;;
+        wifi_migration_completed) echo "null" ;;
         roaming_settings) echo "null" ;;
         mdc_initial_max_retry) echo "null" ;;
         cdma_cell_broadcast_sms) echo "null" ;;

@@ -4171,6 +4171,26 @@ else
       ;;
   esac
 
+  _wifidisplaywpsconfig=$("$SETTINGS" get global wifi_display_wps_config 2>/dev/null)
+  case "$_wifidisplaywpsconfig" in
+    ""|null)
+      r_clear "Wi-FiディスプレイのWPS設定 (wifi_display_wps_config) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-FiディスプレイのWPS設定 (wifi_display_wps_config) = ${_wifidisplaywpsconfig}（Wi-FiディスプレイのWPS設定方式が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wifimigrationcompleted=$("$SETTINGS" get global wifi_migration_completed 2>/dev/null)
+  case "$_wifimigrationcompleted" in
+    ""|null)
+      r_clear "Wi-Fi移行の完了状態 (wifi_migration_completed) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi移行の完了状態 (wifi_migration_completed) = ${_wifimigrationcompleted}（Wi-Fi設定の移行完了状態が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _cdmaroamingmode=$("$SETTINGS" get global roaming_settings 2>/dev/null)
   case "$_cdmaroamingmode" in
     ""|null)

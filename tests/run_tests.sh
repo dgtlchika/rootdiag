@@ -1522,6 +1522,13 @@ expect_contains "GH: rooted は最終レポート時刻を検出" "$OUT_B" "ネ�
 expect_contains "GH: clean はバッジしきい値が未設定" "$OUT_A" "Wi-Fiスループットのバッジしきい値 (wifi_badging_thresholds) は設定されていません"
 expect_contains "GH: rooted はバッジしきい値を検出" "$OUT_B" "Wi-Fiスループットのバッジしきい値 (wifi_badging_thresholds) = 10:3000,20:5000,30:25000"
 
+echo "== シナリオGI: Wi-FiディスプレイのWPS設定／Wi-Fi移行の完了状態 =="
+expect_contains "GI: clean はWPS設定が未設定" "$OUT_A" "Wi-FiディスプレイのWPS設定 (wifi_display_wps_config) は設定されていません"
+expect_contains "GI: rooted はWPS設定を検出" "$OUT_B" "Wi-FiディスプレイのWPS設定 (wifi_display_wps_config) = 1"
+expect_contains "GI: clean は移行完了状態が未設定" "$OUT_A" "Wi-Fi移行の完了状態 (wifi_migration_completed) は設定されていません"
+expect_contains "GI: rooted は移行完了状態を検出" "$OUT_B" "Wi-Fi移行の完了状態 (wifi_migration_completed) = 1"
+
+
 
 
 
