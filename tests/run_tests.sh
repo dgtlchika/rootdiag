@@ -1155,6 +1155,13 @@ expect_contains "HO: rooted はTAREアラーム管理定数を検出" "$OUT_B" "
 expect_contains "HO: clean はTAREジョブスケジューラ定数が未設定" "$OUT_A" "TAREジョブスケジューラ定数 (tare_job_scheduler_constants) は設定されていません"
 expect_contains "HO: rooted はTAREジョブスケジューラ定数を検出" "$OUT_B" "TAREジョブスケジューラ定数 (tare_job_scheduler_constants) = min_job_count=2"
 
+echo "== シナリオHP: アプリバインディング定数／異常検出定数 =="
+expect_contains "HP: clean はアプリバインディング定数が未設定" "$OUT_A" "アプリバインディング定数 (app_binding_constants) は設定されていません"
+expect_contains "HP: rooted はアプリバインディング定数を検出" "$OUT_B" "アプリバインディング定数 (app_binding_constants) = service_reconnect_backoff_sec=10"
+expect_contains "HP: clean は異常検出定数が未設定" "$OUT_A" "異常検出定数 (anomaly_detection_constants) は設定されていません"
+expect_contains "HP: rooted は異常検出定数を検出" "$OUT_B" "異常検出定数 (anomaly_detection_constants) = wakelock_threshold=1000"
+
+
 
 
 

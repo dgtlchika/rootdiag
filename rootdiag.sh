@@ -3178,6 +3178,26 @@ else
       ;;
   esac
 
+  _appbind=$("$SETTINGS" get global app_binding_constants 2>/dev/null)
+  case "$_appbind" in
+    ""|null)
+      r_clear "アプリバインディング定数 (app_binding_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アプリバインディング定数 (app_binding_constants) = ${_appbind}（アプリバインディング（SMS等の既定サービス接続）の定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _anomdet=$("$SETTINGS" get global anomaly_detection_constants 2>/dev/null)
+  case "$_anomdet" in
+    ""|null)
+      r_clear "異常検出定数 (anomaly_detection_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "異常検出定数 (anomaly_detection_constants) = ${_anomdet}（バッテリー異常検出（wakelock／アラーム等）の定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _usepsd=$("$SETTINGS" get global settings_use_psd_api 2>/dev/null)
   case "$_usepsd" in
     ""|null)
