@@ -999,6 +999,13 @@ expect_contains "GO: rooted はコンテンツURLを検出" "$OUT_B" "証明書�
 expect_contains "GO: clean はメタデータURLが未設定" "$OUT_A" "証明書ピニング更新メタデータURL (cert_pin_metadata_url) は設定されていません"
 expect_contains "GO: rooted はメタデータURLを検出" "$OUT_B" "証明書ピニング更新メタデータURL (cert_pin_metadata_url) = https://example.com/certpin/metadata"
 
+echo "== シナリオGP: タイムゾーン情報更新コンテンツ／メタデータURL =="
+expect_contains "GP: clean はコンテンツURLが未設定" "$OUT_A" "タイムゾーン情報更新コンテンツURL (tzinfo_content_url) は設定されていません"
+expect_contains "GP: rooted はコンテンツURLを検出" "$OUT_B" "タイムゾーン情報更新コンテンツURL (tzinfo_content_url) = https://example.com/tzinfo/content"
+expect_contains "GP: clean はメタデータURLが未設定" "$OUT_A" "タイムゾーン情報更新メタデータURL (tzinfo_metadata_url) は設定されていません"
+expect_contains "GP: rooted はメタデータURLを検出" "$OUT_B" "タイムゾーン情報更新メタデータURL (tzinfo_metadata_url) = https://example.com/tzinfo/metadata"
+
+
 
 echo "== シナリオGN: 完全接続／部分接続への遷移後の接続イベント消費時間 =="
 expect_contains "GN: clean は完全接続側が未設定" "$OUT_A" "完全接続への遷移後の接続イベント消費時間 (inet_condition_debounce_up_delay) は設定されていません"

@@ -2838,6 +2838,26 @@ else
       ;;
   esac
 
+  _tzinfocontent=$("$SETTINGS" get global tzinfo_content_url 2>/dev/null)
+  case "$_tzinfocontent" in
+    ""|null)
+      r_clear "タイムゾーン情報更新コンテンツURL (tzinfo_content_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タイムゾーン情報更新コンテンツURL (tzinfo_content_url) = ${_tzinfocontent}（タイムゾーン情報の更新コンテンツを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _tzinfometadata=$("$SETTINGS" get global tzinfo_metadata_url 2>/dev/null)
+  case "$_tzinfometadata" in
+    ""|null)
+      r_clear "タイムゾーン情報更新メタデータURL (tzinfo_metadata_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タイムゾーン情報更新メタデータURL (tzinfo_metadata_url) = ${_tzinfometadata}（タイムゾーン情報の更新メタデータを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _certpincontent=$("$SETTINGS" get global cert_pin_content_url 2>/dev/null)
   case "$_certpincontent" in
     ""|null)

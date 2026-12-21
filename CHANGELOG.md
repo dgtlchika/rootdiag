@@ -742,6 +742,10 @@
   - 証明書ピニング更新コンテンツURL（`settings get global cert_pin_content_url`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）の Settings.Global のキー名 CERT_PIN_UPDATE_CONTENT_URL を実ファイルで確認、15791行目）
   - 証明書ピニング更新メタデータURL（`settings get global cert_pin_metadata_url`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、CERT_PIN_UPDATE_METADATA_URL、15798行目）
   - モックテストにシナリオGOを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - タイムゾーン情報更新コンテンツURL（`settings get global tzinfo_content_url`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）の Settings.Global のキー名 TZINFO_UPDATE_CONTENT_URL を実ファイルで確認、15733行目）
+  - タイムゾーン情報更新メタデータURL（`settings get global tzinfo_metadata_url`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、TZINFO_UPDATE_METADATA_URL、15740行目）
+  - モックテストにシナリオGPを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

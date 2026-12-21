@@ -336,6 +336,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         device_name) echo "TestDevice" ;;
         data_stall_recovery_on_bad_network) echo "1" ;;
         cert_pin_content_url) echo "https://example.com/certpin/content" ;;
+        tzinfo_content_url) echo "https://example.com/tzinfo/content" ;;
+        tzinfo_metadata_url) echo "https://example.com/tzinfo/metadata" ;;
         cert_pin_metadata_url) echo "https://example.com/certpin/metadata" ;;
         inet_condition_debounce_up_delay) echo "5000" ;;
         inet_condition_debounce_down_delay) echo "10000" ;;
@@ -691,6 +693,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         device_name) echo "null" ;;
         data_stall_recovery_on_bad_network) echo "null" ;;
         cert_pin_content_url) echo "null" ;;
+        tzinfo_content_url) echo "null" ;;
+        tzinfo_metadata_url) echo "null" ;;
         cert_pin_metadata_url) echo "null" ;;
         inet_condition_debounce_up_delay) echo "null" ;;
         inet_condition_debounce_down_delay) echo "null" ;;
