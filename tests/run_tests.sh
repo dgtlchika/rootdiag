@@ -1131,6 +1131,13 @@ expect_contains "HK: rooted は電源管理定数を検出" "$OUT_B" "電源管�
 expect_contains "HK: clean はショートカット管理定数が未設定" "$OUT_A" "ショートカット管理定数 (shortcut_manager_constants) は設定されていません"
 expect_contains "HK: rooted はショートカット管理定数を検出" "$OUT_B" "ショートカット管理定数 (shortcut_manager_constants) = reset_interval_sec=86400"
 
+echo "== シナリオHL: テキスト分類定数／バッテリー統計定数 =="
+expect_contains "HL: clean はテキスト分類定数が未設定" "$OUT_A" "テキスト分類定数 (text_classifier_constants) は設定されていません"
+expect_contains "HL: rooted はテキスト分類定数を検出" "$OUT_B" "テキスト分類定数 (text_classifier_constants) = smart_selection_enabled=true"
+expect_contains "HL: clean はバッテリー統計定数が未設定" "$OUT_A" "バッテリー統計定数 (battery_stats_constants) は設定されていません"
+expect_contains "HL: rooted はバッテリー統計定数を検出" "$OUT_B" "バッテリー統計定数 (battery_stats_constants) = max_history_files=100"
+
+
 
 
 

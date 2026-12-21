@@ -3098,6 +3098,26 @@ else
       ;;
   esac
 
+  _tcconst=$("$SETTINGS" get global text_classifier_constants 2>/dev/null)
+  case "$_tcconst" in
+    ""|null)
+      r_clear "テキスト分類定数 (text_classifier_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "テキスト分類定数 (text_classifier_constants) = ${_tcconst}（テキスト分類（TextClassifier）の定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _bsconst=$("$SETTINGS" get global battery_stats_constants 2>/dev/null)
+  case "$_bsconst" in
+    ""|null)
+      r_clear "バッテリー統計定数 (battery_stats_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バッテリー統計定数 (battery_stats_constants) = ${_bsconst}（バッテリー統計（BatteryStats）の定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _usepsd=$("$SETTINGS" get global settings_use_psd_api 2>/dev/null)
   case "$_usepsd" in
     ""|null)
