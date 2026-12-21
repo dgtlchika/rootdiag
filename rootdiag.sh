@@ -3018,6 +3018,26 @@ else
       ;;
   esac
 
+  _devprovdata=$("$SETTINGS" get global device_provisioning_mobile_data 2>/dev/null)
+  case "$_devprovdata" in
+    ""|null)
+      r_clear "デバイスプロビジョニング時のモバイルデータ (device_provisioning_mobile_data) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "デバイスプロビジョニング時のモバイルデータ (device_provisioning_mobile_data) = ${_devprovdata}（デバイスのプロビジョニング中にモバイルデータを許可するかどうかが明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _qsmedia=$("$SETTINGS" get global qs_media_controls 2>/dev/null)
+  case "$_qsmedia" in
+    ""|null)
+      r_clear "クイック設定のメディア表示 (qs_media_controls) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "クイック設定のメディア表示 (qs_media_controls) = ${_qsmedia}（クイック設定にメディアコントロールを表示するかどうかが明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _usepsd=$("$SETTINGS" get global settings_use_psd_api 2>/dev/null)
   case "$_usepsd" in
     ""|null)

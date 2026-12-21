@@ -1107,6 +1107,13 @@ expect_contains "HG: rooted はアプリ整合性検証のタイムアウトを�
 expect_contains "HG: clean はルールプロバイダの整合性検証が未設定" "$OUT_A" "ルールプロバイダの整合性検証 (verify_integrity_for_rule_provider) は設定されていません"
 expect_contains "HG: rooted はルールプロバイダの整合性検証を検出" "$OUT_B" "ルールプロバイダの整合性検証 (verify_integrity_for_rule_provider) = 1"
 
+echo "== シナリオHH: デバイスプロビジョニング時のモバイルデータ／クイック設定のメディア表示 =="
+expect_contains "HH: clean はデバイスプロビジョニング時のモバイルデータが未設定" "$OUT_A" "デバイスプロビジョニング時のモバイルデータ (device_provisioning_mobile_data) は設定されていません"
+expect_contains "HH: rooted はデバイスプロビジョニング時のモバイルデータを検出" "$OUT_B" "デバイスプロビジョニング時のモバイルデータ (device_provisioning_mobile_data) = 1"
+expect_contains "HH: clean はクイック設定のメディア表示が未設定" "$OUT_A" "クイック設定のメディア表示 (qs_media_controls) は設定されていません"
+expect_contains "HH: rooted はクイック設定のメディア表示を検出" "$OUT_B" "クイック設定のメディア表示 (qs_media_controls) = 1"
+
+
 
 
 
