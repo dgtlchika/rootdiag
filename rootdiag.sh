@@ -2878,6 +2878,26 @@ else
       ;;
   esac
 
+  _conversationactionscontent=$("$SETTINGS" get global conversation_actions_content_url 2>/dev/null)
+  case "$_conversationactionscontent" in
+    ""|null)
+      r_clear "会話アクション更新コンテンツURL (conversation_actions_content_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "会話アクション更新コンテンツURL (conversation_actions_content_url) = ${_conversationactionscontent}（会話アクションモデルの更新コンテンツを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _conversationactionsmetadata=$("$SETTINGS" get global conversation_actions_metadata_url 2>/dev/null)
+  case "$_conversationactionsmetadata" in
+    ""|null)
+      r_clear "会話アクション更新メタデータURL (conversation_actions_metadata_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "会話アクション更新メタデータURL (conversation_actions_metadata_url) = ${_conversationactionsmetadata}（会話アクションモデルの更新メタデータを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _smartselectioncontent=$("$SETTINGS" get global smart_selection_content_url 2>/dev/null)
   case "$_smartselectioncontent" in
     ""|null)

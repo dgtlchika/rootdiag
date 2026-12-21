@@ -1041,6 +1041,13 @@ expect_contains "GV: rooted はコンテンツURLを検出" "$OUT_B" "スマー�
 expect_contains "GV: clean はメタデータURLが未設定" "$OUT_A" "スマート選択更新メタデータURL (smart_selection_metadata_url) は設定されていません"
 expect_contains "GV: rooted はメタデータURLを検出" "$OUT_B" "スマート選択更新メタデータURL (smart_selection_metadata_url) = https://example.com/smartselection/metadata"
 
+echo "== シナリオGW: 会話アクション更新コンテンツ／メタデータURL =="
+expect_contains "GW: clean はコンテンツURLが未設定" "$OUT_A" "会話アクション更新コンテンツURL (conversation_actions_content_url) は設定されていません"
+expect_contains "GW: rooted はコンテンツURLを検出" "$OUT_B" "会話アクション更新コンテンツURL (conversation_actions_content_url) = https://example.com/conversationactions/content"
+expect_contains "GW: clean はメタデータURLが未設定" "$OUT_A" "会話アクション更新メタデータURL (conversation_actions_metadata_url) は設定されていません"
+expect_contains "GW: rooted はメタデータURLを検出" "$OUT_B" "会話アクション更新メタデータURL (conversation_actions_metadata_url) = https://example.com/conversationactions/metadata"
+
+
 
 
 
