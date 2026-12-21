@@ -227,6 +227,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         autofill_max_partitions_size) echo "10" ;;
         autofill_max_visible_datasets) echo "20" ;;
         autofill_compat_mode_allowed_packages) echo "com.example.autofill" ;;
+        cdma_cell_broadcast_sms) echo "1" ;;
+        subscription_mode) echo "1" ;;
         signed_config_version) echo "42" ;;
         desk_dock_sound) echo "/system/media/audio/ui/DeskDock.ogg" ;;
         desk_undock_sound) echo "/system/media/audio/ui/DeskUndock.ogg" ;;
@@ -562,6 +564,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         autofill_max_partitions_size) echo "null" ;;
         autofill_max_visible_datasets) echo "null" ;;
         autofill_compat_mode_allowed_packages) echo "null" ;;
+        cdma_cell_broadcast_sms) echo "null" ;;
+        subscription_mode) echo "null" ;;
         signed_config_version) echo "null" ;;
         desk_dock_sound) echo "null" ;;
         desk_undock_sound) echo "null" ;;

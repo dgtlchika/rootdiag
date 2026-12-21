@@ -1504,6 +1504,13 @@ expect_contains "GE: rooted は互換モード許可パッケージを検出" "$
 expect_contains "GE: clean は署名済み設定のバージョンが未設定" "$OUT_A" "署名済み設定のバージョン (signed_config_version) は設定されていません"
 expect_contains "GE: rooted は署名済み設定のバージョンを検出" "$OUT_B" "署名済み設定のバージョン (signed_config_version) = 42"
 
+echo "== シナリオGF: CDMAセルブロードキャストSMS／CDMA加入モード =="
+expect_contains "GF: clean はセルブロードキャストSMSが未設定" "$OUT_A" "CDMAセルブロードキャストSMS (cdma_cell_broadcast_sms) は設定されていません"
+expect_contains "GF: rooted はセルブロードキャストSMSを検出" "$OUT_B" "CDMAセルブロードキャストSMS (cdma_cell_broadcast_sms) = 1"
+expect_contains "GF: clean は加入モードが未設定" "$OUT_A" "CDMA加入モード (subscription_mode) は設定されていません"
+expect_contains "GF: rooted は加入モードを検出" "$OUT_B" "CDMA加入モード (subscription_mode) = 1"
+
+
 
 
 

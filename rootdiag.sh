@@ -4151,6 +4151,26 @@ else
       ;;
   esac
 
+  _cdmacellbroadcastsms=$("$SETTINGS" get global cdma_cell_broadcast_sms 2>/dev/null)
+  case "$_cdmacellbroadcastsms" in
+    ""|null)
+      r_clear "CDMAセルブロードキャストSMS (cdma_cell_broadcast_sms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "CDMAセルブロードキャストSMS (cdma_cell_broadcast_sms) = ${_cdmacellbroadcastsms}（CDMAのセルブロードキャストSMS設定が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _subscriptionmode=$("$SETTINGS" get global subscription_mode 2>/dev/null)
+  case "$_subscriptionmode" in
+    ""|null)
+      r_clear "CDMA加入モード (subscription_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "CDMA加入モード (subscription_mode) = ${_subscriptionmode}（CDMAの加入モードが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _deskdocksound=$("$SETTINGS" get global desk_dock_sound 2>/dev/null)
   case "$_deskdocksound" in
     ""|null)
