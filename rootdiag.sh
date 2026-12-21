@@ -4111,6 +4111,26 @@ else
       ;;
   esac
 
+  _autofillmaxpartitions=$("$SETTINGS" get global autofill_max_partitions_size 2>/dev/null)
+  case "$_autofillmaxpartitions" in
+    ""|null)
+      r_clear "自動入力のパーティション上限 (autofill_max_partitions_size) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動入力のパーティション上限 (autofill_max_partitions_size) = ${_autofillmaxpartitions}（自動入力のパーティション上限が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _autofillmaxdatasets=$("$SETTINGS" get global autofill_max_visible_datasets 2>/dev/null)
+  case "$_autofillmaxdatasets" in
+    ""|null)
+      r_clear "自動入力の表示データセット上限 (autofill_max_visible_datasets) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動入力の表示データセット上限 (autofill_max_visible_datasets) = ${_autofillmaxdatasets}（自動入力の表示データセット上限が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _deskdocksound=$("$SETTINGS" get global desk_dock_sound 2>/dev/null)
   case "$_deskdocksound" in
     ""|null)

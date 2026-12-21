@@ -1492,6 +1492,13 @@ expect_contains "GC: rooted はスタイラス使用履歴を検出" "$OUT_B" "�
 expect_contains "GC: clean は自動入力ログレベルが未設定" "$OUT_A" "自動入力のログレベル (autofill_logging_level) は設定されていません"
 expect_contains "GC: rooted は自動入力ログレベルを検出" "$OUT_B" "自動入力のログレベル (autofill_logging_level) = 1"
 
+echo "== シナリオGD: 自動入力のパーティション上限／表示データセット上限 =="
+expect_contains "GD: clean はパーティション上限が未設定" "$OUT_A" "自動入力のパーティション上限 (autofill_max_partitions_size) は設定されていません"
+expect_contains "GD: rooted はパーティション上限を検出" "$OUT_B" "自動入力のパーティション上限 (autofill_max_partitions_size) = 10"
+expect_contains "GD: clean は表示データセット上限が未設定" "$OUT_A" "自動入力の表示データセット上限 (autofill_max_visible_datasets) は設定されていません"
+expect_contains "GD: rooted は表示データセット上限を検出" "$OUT_B" "自動入力の表示データセット上限 (autofill_max_visible_datasets) = 20"
+
+
 
 
 

@@ -224,6 +224,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         user_preferred_refresh_rate) echo "120" ;;
         stylus_ever_used) echo "1" ;;
         autofill_logging_level) echo "1" ;;
+        autofill_max_partitions_size) echo "10" ;;
+        autofill_max_visible_datasets) echo "20" ;;
         desk_dock_sound) echo "/system/media/audio/ui/DeskDock.ogg" ;;
         desk_undock_sound) echo "/system/media/audio/ui/DeskUndock.ogg" ;;
         low_battery_sound) echo "/system/media/audio/ui/LowBattery.ogg" ;;
@@ -555,6 +557,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         user_preferred_refresh_rate) echo "null" ;;
         stylus_ever_used) echo "null" ;;
         autofill_logging_level) echo "null" ;;
+        autofill_max_partitions_size) echo "null" ;;
+        autofill_max_visible_datasets) echo "null" ;;
         desk_dock_sound) echo "null" ;;
         desk_undock_sound) echo "null" ;;
         low_battery_sound) echo "null" ;;
