@@ -886,6 +886,10 @@
   - 高コントラスト文字の有効状態（`settings get secure high_text_contrast_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）8159行目で Settings.Secure のキー ACCESSIBILITY_HIGH_TEXT_CONTRAST_ENABLED = "high_text_contrast_enabled" を確認）
   - 字幕表示の有効状態（`settings get secure accessibility_captioning_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同8275行目、ACCESSIBILITY_CAPTIONING_ENABLED = "accessibility_captioning_enabled"）
   - モックテストにシナリオHYを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 色覚補正の有効状態（`settings get secure accessibility_display_daltonizer_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）8414行目で Settings.Secure のキー ACCESSIBILITY_DISPLAY_DALTONIZER_ENABLED = "accessibility_display_daltonizer_enabled" を確認）
+  - 自動クリックの有効状態（`settings get secure accessibility_autoclick_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同8442行目、ACCESSIBILITY_AUTOCLICK_ENABLED = "accessibility_autoclick_enabled"）
+  - モックテストにシナリオHZを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

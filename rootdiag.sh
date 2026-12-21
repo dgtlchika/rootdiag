@@ -1348,6 +1348,32 @@ else
       ;;
   esac
 
+  _dalt=$("$SETTINGS" get secure accessibility_display_daltonizer_enabled 2>/dev/null)
+  case "$_dalt" in
+    1)
+      r_hit "色覚補正の有効状態 (accessibility_display_daltonizer_enabled) = 1（有効です。色覚補正が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "色覚補正の有効状態 (accessibility_display_daltonizer_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "色覚補正の有効状態 (accessibility_display_daltonizer_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _aclick=$("$SETTINGS" get secure accessibility_autoclick_enabled 2>/dev/null)
+  case "$_aclick" in
+    1)
+      r_hit "自動クリックの有効状態 (accessibility_autoclick_enabled) = 1（有効です。ポインタ停止時の自動クリックが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "自動クリックの有効状態 (accessibility_autoclick_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "自動クリックの有効状態 (accessibility_autoclick_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

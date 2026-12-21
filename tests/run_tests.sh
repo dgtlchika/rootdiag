@@ -1215,6 +1215,13 @@ expect_contains "HY: rooted は高コントラスト文字の有効を検出" "$
 expect_contains "HY: clean は字幕表示が無効" "$OUT_A" "字幕表示の有効状態 (accessibility_captioning_enabled) = 0"
 expect_contains "HY: rooted は字幕表示の有効を検出" "$OUT_B" "字幕表示の有効状態 (accessibility_captioning_enabled) = 1"
 
+echo "== シナリオHZ: 色覚補正の有効状態／自動クリックの有効状態 =="
+expect_contains "HZ: clean は色覚補正が無効" "$OUT_A" "色覚補正の有効状態 (accessibility_display_daltonizer_enabled) = 0"
+expect_contains "HZ: rooted は色覚補正の有効を検出" "$OUT_B" "色覚補正の有効状態 (accessibility_display_daltonizer_enabled) = 1"
+expect_contains "HZ: clean は自動クリックが無効" "$OUT_A" "自動クリックの有効状態 (accessibility_autoclick_enabled) = 0"
+expect_contains "HZ: rooted は自動クリックの有効を検出" "$OUT_B" "自動クリックの有効状態 (accessibility_autoclick_enabled) = 1"
+
+
 
 
 
