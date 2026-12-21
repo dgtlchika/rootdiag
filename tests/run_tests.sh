@@ -1269,6 +1269,13 @@ expect_contains "IH: rooted はウィンドウ画面拡大の斜めスクロー�
 expect_contains "IH: clean はフォントスケーリングが未変更" "$OUT_A" "フォントスケーリングの変更済み状態 (accessibility_font_scaling_has_been_changed) = 0"
 expect_contains "IH: rooted はフォントスケーリングの変更済みを検出" "$OUT_B" "フォントスケーリングの変更済み状態 (accessibility_font_scaling_has_been_changed) = 1"
 
+echo "== シナリオII: 物理キーボード接続時のIME表示状態／スタイラスボタンの有効状態 =="
+expect_contains "II: clean は物理キーボード接続時にIMEを表示しない" "$OUT_A" "物理キーボード接続時のIME表示状態 (show_ime_with_hard_keyboard) = 0"
+expect_contains "II: rooted は物理キーボード接続時のIME表示を検出" "$OUT_B" "物理キーボード接続時のIME表示状態 (show_ime_with_hard_keyboard) = 1"
+expect_contains "II: clean はスタイラスボタンが設定なし" "$OUT_A" "スタイラスボタンの有効状態 (stylus_buttons_enabled) = 0"
+expect_contains "II: rooted はスタイラスボタンの設定ありを検出" "$OUT_B" "スタイラスボタンの有効状態 (stylus_buttons_enabled) = 1"
+
+
 
 
 

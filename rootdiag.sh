@@ -1576,6 +1576,32 @@ else
       ;;
   esac
 
+  _imehard=$("$SETTINGS" get secure show_ime_with_hard_keyboard 2>/dev/null)
+  case "$_imehard" in
+    1)
+      r_hit "物理キーボード接続時のIME表示状態 (show_ime_with_hard_keyboard) = 1（表示します。物理キーボード接続時にもソフトウェアキーボードを表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "物理キーボード接続時のIME表示状態 (show_ime_with_hard_keyboard) = 0（表示しません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "物理キーボード接続時のIME表示状態 (show_ime_with_hard_keyboard): 値が取得できませんでした"
+      ;;
+  esac
+
+  _stylusbtn=$("$SETTINGS" get secure stylus_buttons_enabled 2>/dev/null)
+  case "$_stylusbtn" in
+    1)
+      r_hit "スタイラスボタンの有効状態 (stylus_buttons_enabled) = 1（設定ありです。スタイラスボタンの扱いに関する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "スタイラスボタンの有効状態 (stylus_buttons_enabled) = 0（設定なしです）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "スタイラスボタンの有効状態 (stylus_buttons_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

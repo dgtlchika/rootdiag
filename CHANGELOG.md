@@ -922,6 +922,10 @@
   - ウィンドウ画面拡大の斜めスクロール許可状態（`settings get secure accessibility_allow_diagonal_scrolling`）：許可（1）の場合は「検出あり」に分類し、許可しない（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）8230行目で Settings.Secure のキー ACCESSIBILITY_ALLOW_DIAGONAL_SCROLLING = "accessibility_allow_diagonal_scrolling" を確認）
   - フォントスケーリングの変更済み状態（`settings get secure accessibility_font_scaling_has_been_changed`）：変更済み（1）の場合は「検出あり」に分類し、未変更（0）の場合は「検出なし」（同8403行目、ACCESSIBILITY_FONT_SCALING_HAS_BEEN_CHANGED = "accessibility_font_scaling_has_been_changed"）
   - モックテストにシナリオIHを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 物理キーボード接続時のIME表示状態（`settings get secure show_ime_with_hard_keyboard`）：表示（1）の場合は「検出あり」に分類し、表示しない（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）7475行目で Settings.Secure のキー SHOW_IME_WITH_HARD_KEYBOARD = "show_ime_with_hard_keyboard" を確認）
+  - スタイラスボタンの有効状態（`settings get secure stylus_buttons_enabled`）：設定あり（1）の場合は「検出あり」に分類し、設定なし（0）の場合は「検出なし」（同7486行目、STYLUS_BUTTONS_ENABLED = "stylus_buttons_enabled"）
+  - モックテストにシナリオIIを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
