@@ -1275,6 +1275,13 @@ expect_contains "II: rooted は物理キーボード接続時のIME表示を検�
 expect_contains "II: clean はスタイラスボタンが設定なし" "$OUT_A" "スタイラスボタンの有効状態 (stylus_buttons_enabled) = 0"
 expect_contains "II: rooted はスタイラスボタンの設定ありを検出" "$OUT_B" "スタイラスボタンの有効状態 (stylus_buttons_enabled) = 1"
 
+echo "== シナリオIJ: スタイラス手書き入力の有効状態／ダブルタップで画面を起こす設定 =="
+expect_contains "IJ: clean はスタイラス手書き入力が無効" "$OUT_A" "スタイラス手書き入力の有効状態 (stylus_handwriting_enabled) = 0"
+expect_contains "IJ: rooted はスタイラス手書き入力の有効を検出" "$OUT_B" "スタイラス手書き入力の有効状態 (stylus_handwriting_enabled) = 1"
+expect_contains "IJ: clean はダブルタップで画面を起こす設定が無効" "$OUT_A" "ダブルタップで画面を起こす設定 (double_tap_to_wake) = 0"
+expect_contains "IJ: rooted はダブルタップで画面を起こす設定の有効を検出" "$OUT_B" "ダブルタップで画面を起こす設定 (double_tap_to_wake) = 1"
+
+
 
 
 

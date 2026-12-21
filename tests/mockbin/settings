@@ -41,6 +41,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_font_scaling_has_been_changed) echo "1" ;;
         show_ime_with_hard_keyboard) echo "1" ;;
         stylus_buttons_enabled) echo "1" ;;
+        stylus_handwriting_enabled) echo "1" ;;
+        double_tap_to_wake) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -83,6 +85,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_font_scaling_has_been_changed) echo "0" ;;
         show_ime_with_hard_keyboard) echo "0" ;;
         stylus_buttons_enabled) echo "0" ;;
+        stylus_handwriting_enabled) echo "0" ;;
+        double_tap_to_wake) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

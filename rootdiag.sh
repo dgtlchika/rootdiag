@@ -1602,6 +1602,32 @@ else
       ;;
   esac
 
+  _stylushw=$("$SETTINGS" get secure stylus_handwriting_enabled 2>/dev/null)
+  case "$_stylushw" in
+    1)
+      r_hit "スタイラス手書き入力の有効状態 (stylus_handwriting_enabled) = 1（有効です。スタイラスによる手書き入力が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "スタイラス手書き入力の有効状態 (stylus_handwriting_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "スタイラス手書き入力の有効状態 (stylus_handwriting_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _dttw=$("$SETTINGS" get secure double_tap_to_wake 2>/dev/null)
+  case "$_dttw" in
+    1)
+      r_hit "ダブルタップで画面を起こす設定 (double_tap_to_wake) = 1（有効です。画面をダブルタップしてスリープから復帰できる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ダブルタップで画面を起こす設定 (double_tap_to_wake) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ダブルタップで画面を起こす設定 (double_tap_to_wake): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
