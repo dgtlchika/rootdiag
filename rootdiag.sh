@@ -1164,6 +1164,32 @@ else
       ;;
   esac
 
+  _mockloc=$("$SETTINGS" get secure mock_location 2>/dev/null)
+  case "$_mockloc" in
+    1)
+      r_hit "モックロケーションの許可 (mock_location) = 1（有効です。位置情報の偽装（モックロケーション）が許可されている設定です。現行Androidではこの設定自体は使われなくなっていますが、残っている場合は痕跡として表示します）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "モックロケーションの許可 (mock_location) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "モックロケーションの許可 (mock_location): 値が取得できませんでした"
+      ;;
+  esac
+
+  _nonmarket=$("$SETTINGS" get secure install_non_market_apps 2>/dev/null)
+  case "$_nonmarket" in
+    1)
+      r_hit "提供元不明アプリのインストール許可 (install_non_market_apps) = 1（許可されています。システムのパッケージインストーラー経由で提供元不明アプリをインストールできる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "提供元不明アプリのインストール許可 (install_non_market_apps) = 0（許可されていません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "提供元不明アプリのインストール許可 (install_non_market_apps): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

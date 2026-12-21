@@ -1167,6 +1167,13 @@ expect_contains "HQ: rooted は常時表示定数を検出" "$OUT_B" "常時表�
 expect_contains "HQ: clean はデバイスポリシー定数が未設定" "$OUT_A" "デバイスポリシー定数 (device_policy_constants) は設定されていません"
 expect_contains "HQ: rooted はデバイスポリシー定数を検出" "$OUT_B" "デバイスポリシー定数 (device_policy_constants) = das_died_service_reconnect_max_backoff_sec=3600"
 
+echo "== シナリオHR: モックロケーション／提供元不明アプリのインストール許可 =="
+expect_contains "HR: clean はモックロケーションが無効" "$OUT_A" "モックロケーションの許可 (mock_location) = 0"
+expect_contains "HR: rooted はモックロケーションの有効を検出" "$OUT_B" "モックロケーションの許可 (mock_location) = 1"
+expect_contains "HR: clean は提供元不明アプリのインストールが不許可" "$OUT_A" "提供元不明アプリのインストール許可 (install_non_market_apps) = 0"
+expect_contains "HR: rooted は提供元不明アプリのインストール許可を検出" "$OUT_B" "提供元不明アプリのインストール許可 (install_non_market_apps) = 1"
+
+
 
 
 

@@ -5,12 +5,16 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
     rooted)
       case "$3" in
         anr_show_background) echo "1" ;;
+        mock_location) echo "1" ;;
+        install_non_market_apps) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
     *)
       case "$3" in
         anr_show_background) echo "0" ;;
+        mock_location) echo "0" ;;
+        install_non_market_apps) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;
