@@ -2878,6 +2878,26 @@ else
       ;;
   esac
 
+  _selinuxstatus=$("$SETTINGS" get global selinux_status 2>/dev/null)
+  case "$_selinuxstatus" in
+    ""|null)
+      r_clear "SELinux強制状態 (selinux_status) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "SELinux強制状態 (selinux_status) = ${_selinuxstatus}（SELinuxの強制状態が明示的に記録されています。1=enforcing／0=permissive）" "CAT_DEV"
+      ;;
+  esac
+
+  _userdisabledhdrformats=$("$SETTINGS" get global user_disabled_hdr_formats 2>/dev/null)
+  case "$_userdisabledhdrformats" in
+    ""|null)
+      r_clear "ユーザーが無効化したHDRフォーマット (user_disabled_hdr_formats) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザーが無効化したHDRフォーマット (user_disabled_hdr_formats) = ${_userdisabledhdrformats}（ユーザーが無効化したHDRフォーマットの一覧が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _conversationactionscontent=$("$SETTINGS" get global conversation_actions_content_url 2>/dev/null)
   case "$_conversationactionscontent" in
     ""|null)

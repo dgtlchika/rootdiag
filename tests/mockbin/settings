@@ -343,6 +343,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         lang_id_content_url) echo "https://example.com/langid/content" ;;
         smart_selection_content_url) echo "https://example.com/smartselection/content" ;;
         conversation_actions_content_url) echo "https://example.com/conversationactions/content" ;;
+        selinux_status) echo "1" ;;
+        user_disabled_hdr_formats) echo "1,3" ;;
         conversation_actions_metadata_url) echo "https://example.com/conversationactions/metadata" ;;
         smart_selection_metadata_url) echo "https://example.com/smartselection/metadata" ;;
         intent_firewall_content_url) echo "https://example.com/intentfw/content" ;;
@@ -714,6 +716,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         lang_id_content_url) echo "null" ;;
         smart_selection_content_url) echo "null" ;;
         conversation_actions_content_url) echo "null" ;;
+        selinux_status) echo "null" ;;
+        user_disabled_hdr_formats) echo "null" ;;
         conversation_actions_metadata_url) echo "null" ;;
         smart_selection_metadata_url) echo "null" ;;
         intent_firewall_content_url) echo "null" ;;

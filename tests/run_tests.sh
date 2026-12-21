@@ -1047,6 +1047,13 @@ expect_contains "GW: rooted はコンテンツURLを検出" "$OUT_B" "会話ア�
 expect_contains "GW: clean はメタデータURLが未設定" "$OUT_A" "会話アクション更新メタデータURL (conversation_actions_metadata_url) は設定されていません"
 expect_contains "GW: rooted はメタデータURLを検出" "$OUT_B" "会話アクション更新メタデータURL (conversation_actions_metadata_url) = https://example.com/conversationactions/metadata"
 
+echo "== シナリオGX: SELinux強制状態／ユーザーが無効化したHDRフォーマット =="
+expect_contains "GX: clean はSELinux強制状態が未設定" "$OUT_A" "SELinux強制状態 (selinux_status) は設定されていません"
+expect_contains "GX: rooted はSELinux強制状態を検出" "$OUT_B" "SELinux強制状態 (selinux_status) = 1"
+expect_contains "GX: clean はHDRフォーマットが未設定" "$OUT_A" "ユーザーが無効化したHDRフォーマット (user_disabled_hdr_formats) は設定されていません"
+expect_contains "GX: rooted はHDRフォーマットを検出" "$OUT_B" "ユーザーが無効化したHDRフォーマット (user_disabled_hdr_formats) = 1,3"
+
+
 
 
 
