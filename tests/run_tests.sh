@@ -1149,6 +1149,13 @@ expect_contains "HN: rooted はバックグラウンドブロードキャスト�
 expect_contains "HN: clean はオフロードブロードキャスト定数が未設定" "$OUT_A" "オフロードブロードキャスト定数 (bcast_offload_constants) は設定されていません"
 expect_contains "HN: rooted はオフロードブロードキャスト定数を検出" "$OUT_B" "オフロードブロードキャスト定数 (bcast_offload_constants) = bcast_timeout=30000"
 
+echo "== シナリオHO: TAREアラーム管理定数／TAREジョブスケジューラ定数 =="
+expect_contains "HO: clean はTAREアラーム管理定数が未設定" "$OUT_A" "TAREアラーム管理定数 (tare_alarm_manager_constants) は設定されていません"
+expect_contains "HO: rooted はTAREアラーム管理定数を検出" "$OUT_B" "TAREアラーム管理定数 (tare_alarm_manager_constants) = min_alarm_count=1"
+expect_contains "HO: clean はTAREジョブスケジューラ定数が未設定" "$OUT_A" "TAREジョブスケジューラ定数 (tare_job_scheduler_constants) は設定されていません"
+expect_contains "HO: rooted はTAREジョブスケジューラ定数を検出" "$OUT_B" "TAREジョブスケジューラ定数 (tare_job_scheduler_constants) = min_job_count=2"
+
+
 
 
 

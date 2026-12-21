@@ -842,6 +842,10 @@
   - バックグラウンドブロードキャスト定数（`settings get global bcast_bg_constants`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）の Settings.Global のキー BROADCAST_BG_CONSTANTS を実ファイルで確認、14889行目）
   - オフロードブロードキャスト定数（`settings get global bcast_offload_constants`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、BROADCAST_OFFLOAD_CONSTANTS、14900行目）
   - モックテストにシナリオHNを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - TAREアラーム管理定数（`settings get global tare_alarm_manager_constants`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）の Settings.Global のキー TARE_ALARM_MANAGER_CONSTANTS を実ファイルで確認、14974行目）
+  - TAREジョブスケジューラ定数（`settings get global tare_job_scheduler_constants`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、TARE_JOB_SCHEDULER_CONSTANTS、14983行目）
+  - モックテストにシナリオHOを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

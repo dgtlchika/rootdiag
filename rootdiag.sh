@@ -3158,6 +3158,26 @@ else
       ;;
   esac
 
+  _taream=$("$SETTINGS" get global tare_alarm_manager_constants 2>/dev/null)
+  case "$_taream" in
+    ""|null)
+      r_clear "TAREアラーム管理定数 (tare_alarm_manager_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TAREアラーム管理定数 (tare_alarm_manager_constants) = ${_taream}（TARE（リソース配分）のアラーム管理側の経済係数定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _tarejs=$("$SETTINGS" get global tare_job_scheduler_constants 2>/dev/null)
+  case "$_tarejs" in
+    ""|null)
+      r_clear "TAREジョブスケジューラ定数 (tare_job_scheduler_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TAREジョブスケジューラ定数 (tare_job_scheduler_constants) = ${_tarejs}（TARE（リソース配分）のジョブスケジューラ側の経済係数定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _usepsd=$("$SETTINGS" get global settings_use_psd_api 2>/dev/null)
   case "$_usepsd" in
     ""|null)
