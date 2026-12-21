@@ -4191,6 +4191,26 @@ else
       ;;
   esac
 
+  _defaultsmdpplus=$("$SETTINGS" get global default_sm_dp_plus 2>/dev/null)
+  case "$_defaultsmdpplus" in
+    ""|null)
+      r_clear "eSIMの既定SM-DP+サーバー (default_sm_dp_plus) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "eSIMの既定SM-DP+サーバー (default_sm_dp_plus) = ${_defaultsmdpplus}（eSIMプロファイル取得用の既定サーバーが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _euiccsupportedcountries=$("$SETTINGS" get global euicc_supported_countries 2>/dev/null)
+  case "$_euiccsupportedcountries" in
+    ""|null)
+      r_clear "eUICC UIを表示する国コード一覧 (euicc_supported_countries) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "eUICC UIを表示する国コード一覧 (euicc_supported_countries) = ${_euiccsupportedcountries}（eUICC UIを表示する国コード一覧が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _cdmaroamingmode=$("$SETTINGS" get global roaming_settings 2>/dev/null)
   case "$_cdmaroamingmode" in
     ""|null)

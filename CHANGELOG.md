@@ -718,6 +718,10 @@
   - Wi-FiディスプレイのWPS設定（`settings get global wifi_display_wps_config`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android14-release）で Settings.Global のキー名 WIFI_DISPLAY_WPS_CONFIG を確認、13286行目）
   - Wi-Fi移行の完了状態（`settings get global wifi_migration_completed`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、WIFI_MIGRATION_COMPLETED、13421行目）
   - モックテストにシナリオGIを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - eSIMの既定SM-DP+サーバー（`settings get global default_sm_dp_plus`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java の Settings.Global のキー名 DEFAULT_SM_DP_PLUS を実ファイルで確認）
+  - eUICC UIを表示する国コード一覧（`settings get global euicc_supported_countries`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、EUICC_SUPPORTED_COUNTRIES）
+  - モックテストにシナリオGJを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

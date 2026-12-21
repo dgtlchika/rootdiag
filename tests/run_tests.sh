@@ -1528,6 +1528,13 @@ expect_contains "GI: rooted はWPS設定を検出" "$OUT_B" "Wi-Fiディスプ�
 expect_contains "GI: clean は移行完了状態が未設定" "$OUT_A" "Wi-Fi移行の完了状態 (wifi_migration_completed) は設定されていません"
 expect_contains "GI: rooted は移行完了状態を検出" "$OUT_B" "Wi-Fi移行の完了状態 (wifi_migration_completed) = 1"
 
+echo "== シナリオGJ: eSIMの既定SM-DP+サーバー／eUICC UIを表示する国コード一覧 =="
+expect_contains "GJ: clean はSM-DP+が未設定" "$OUT_A" "eSIMの既定SM-DP+サーバー (default_sm_dp_plus) は設定されていません"
+expect_contains "GJ: rooted はSM-DP+を検出" "$OUT_B" "eSIMの既定SM-DP+サーバー (default_sm_dp_plus) = smdp.example.com"
+expect_contains "GJ: clean は国コード一覧が未設定" "$OUT_A" "eUICC UIを表示する国コード一覧 (euicc_supported_countries) は設定されていません"
+expect_contains "GJ: rooted は国コード一覧を検出" "$OUT_B" "eUICC UIを表示する国コード一覧 (euicc_supported_countries) = JP,US"
+
+
 
 
 
