@@ -2998,6 +2998,26 @@ else
       ;;
   esac
 
+  _usepsd=$("$SETTINGS" get global settings_use_psd_api 2>/dev/null)
+  case "$_usepsd" in
+    ""|null)
+      r_clear "設定のPSD API使用 (settings_use_psd_api) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "設定のPSD API使用 (settings_use_psd_api) = ${_usepsd}（設定プロバイダがPSD APIを使うかどうかが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _useextprov=$("$SETTINGS" get global settings_use_external_provider_api 2>/dev/null)
+  case "$_useextprov" in
+    ""|null)
+      r_clear "設定の外部プロバイダAPI使用 (settings_use_external_provider_api) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "設定の外部プロバイダAPI使用 (settings_use_external_provider_api) = ${_useextprov}（設定プロバイダが外部プロバイダAPIを使うかどうかが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _encsurround=$("$SETTINGS" get global encoded_surround_output 2>/dev/null)
   case "$_encsurround" in
     ""|null)

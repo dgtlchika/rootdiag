@@ -1095,6 +1095,13 @@ expect_contains "HE: rooted は確認間隔を検出" "$OUT_B" "位置情報ア�
 expect_contains "HE: clean は確認遅延が未設定" "$OUT_A" "位置情報アクセス確認の遅延 (location_access_check_delay_millis) は設定されていません"
 expect_contains "HE: rooted は確認遅延を検出" "$OUT_B" "位置情報アクセス確認の遅延 (location_access_check_delay_millis) = 60000"
 
+echo "== シナリオHF: 設定のPSD API使用／外部プロバイダAPI使用 =="
+expect_contains "HF: clean はPSD API使用が未設定" "$OUT_A" "設定のPSD API使用 (settings_use_psd_api) は設定されていません"
+expect_contains "HF: rooted はPSD API使用を検出" "$OUT_B" "設定のPSD API使用 (settings_use_psd_api) = 1"
+expect_contains "HF: clean は外部プロバイダAPI使用が未設定" "$OUT_A" "設定の外部プロバイダAPI使用 (settings_use_external_provider_api) は設定されていません"
+expect_contains "HF: rooted は外部プロバイダAPI使用を検出" "$OUT_B" "設定の外部プロバイダAPI使用 (settings_use_external_provider_api) = 1"
+
+
 
 
 

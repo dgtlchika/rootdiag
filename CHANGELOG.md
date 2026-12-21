@@ -806,6 +806,10 @@
   - 位置情報アクセス確認の間隔（`settings get global location_access_check_interval_millis`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）の Settings.Global のキー LOCATION_ACCESS_CHECK_INTERVAL_MILLIS を実ファイルで確認、10958行目）
   - 位置情報アクセス確認の遅延（`settings get global location_access_check_delay_millis`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、LOCATION_ACCESS_CHECK_DELAY_MILLIS、10976行目）
   - モックテストにシナリオHEを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - 設定のPSD API使用（`settings get global settings_use_psd_api`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）の Settings.Global のキー SETTINGS_USE_PSD_API を実ファイルで確認、12823行目）
+  - 設定の外部プロバイダAPI使用（`settings get global settings_use_external_provider_api`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、SETTINGS_USE_EXTERNAL_PROVIDER_API、12830行目）
+  - モックテストにシナリオHFを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

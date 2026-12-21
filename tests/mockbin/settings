@@ -352,6 +352,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         audio_safe_csd_dose_records) echo "record1" ;;
         location_access_check_interval_millis) echo "3600000" ;;
         location_access_check_delay_millis) echo "60000" ;;
+        settings_use_psd_api) echo "1" ;;
+        settings_use_external_provider_api) echo "1" ;;
         encoded_surround_output_enabled_formats) echo "5,6" ;;
         user_preferred_resolution_height) echo "2400" ;;
         user_preferred_resolution_width) echo "1080" ;;
@@ -739,6 +741,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         audio_safe_csd_dose_records) echo "null" ;;
         location_access_check_interval_millis) echo "null" ;;
         location_access_check_delay_millis) echo "null" ;;
+        settings_use_psd_api) echo "null" ;;
+        settings_use_external_provider_api) echo "null" ;;
         encoded_surround_output_enabled_formats) echo "null" ;;
         user_preferred_resolution_height) echo "null" ;;
         user_preferred_resolution_width) echo "null" ;;
