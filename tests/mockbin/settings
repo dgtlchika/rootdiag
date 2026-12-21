@@ -9,6 +9,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         install_non_market_apps) echo "1" ;;
         enabled_accessibility_services) echo "com.example.a11y/.A11yService" ;;
         enabled_notification_listeners) echo "com.example.listener/.ListenerService" ;;
+        default_input_method) echo "com.example.ime/.ImeService" ;;
+        enabled_input_methods) echo "com.example.ime/.ImeService" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -19,6 +21,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         install_non_market_apps) echo "0" ;;
         enabled_accessibility_services) echo "" ;;
         enabled_notification_listeners) echo "" ;;
+        default_input_method) echo "" ;;
+        enabled_input_methods) echo "" ;;
         *) echo "null" ;;
       esac
       ;;

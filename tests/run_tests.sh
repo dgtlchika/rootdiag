@@ -1179,6 +1179,13 @@ expect_contains "HS: rooted はユーザー補助サービスを検出" "$OUT_B"
 expect_contains "HS: clean は通知リスナーが未設定" "$OUT_A" "有効な通知リスナー (enabled_notification_listeners) は設定されていません"
 expect_contains "HS: rooted は通知リスナーを検出" "$OUT_B" "有効な通知リスナー (enabled_notification_listeners) = com.example.listener/.ListenerService"
 
+echo "== シナリオHT: 既定の入力方法／有効な入力方法 =="
+expect_contains "HT: clean は既定の入力方法が未設定" "$OUT_A" "既定の入力方法 (default_input_method) は設定されていません"
+expect_contains "HT: rooted は既定の入力方法を検出" "$OUT_B" "既定の入力方法 (default_input_method) = com.example.ime/.ImeService"
+expect_contains "HT: clean は有効な入力方法が未設定" "$OUT_A" "有効な入力方法 (enabled_input_methods) は設定されていません"
+expect_contains "HT: rooted は有効な入力方法を検出" "$OUT_B" "有効な入力方法 (enabled_input_methods) = com.example.ime/.ImeService"
+
+
 
 
 

@@ -862,6 +862,10 @@
   - 有効なユーザー補助サービス（`settings get secure enabled_accessibility_services`）：値がある場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ENABLED_ACCESSIBILITY_SERVICES を実ファイルで確認、7989行目）
   - 有効な通知リスナー（`settings get secure enabled_notification_listeners`）：値がある場合は「検出あり」に分類し、未設定の場合は「検出なし」（同上、ENABLED_NOTIFICATION_LISTENERS、9841行目）
   - モックテストにシナリオHSを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 既定の入力方法（`settings get secure default_input_method`）：値がある場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）で Settings.Secure のキー DEFAULT_INPUT_METHOD を実ファイルで確認、7112行目）
+  - 有効な入力方法（`settings get secure enabled_input_methods`）：値がある場合は「検出あり」に分類し、未設定の場合は「検出なし」（同上、ENABLED_INPUT_METHODS、7456行目）
+  - モックテストにシナリオHTを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

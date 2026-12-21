@@ -1210,6 +1210,26 @@ else
       ;;
   esac
 
+  _defime=$("$SETTINGS" get secure default_input_method 2>/dev/null)
+  case "$_defime" in
+    ""|null)
+      r_clear "既定の入力方法 (default_input_method) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "既定の入力方法 (default_input_method) = ${_defime}（現在選択されている入力方法（キーボード等）のコンポーネント名です）" "CAT_DEV"
+      ;;
+  esac
+
+  _enime=$("$SETTINGS" get secure enabled_input_methods 2>/dev/null)
+  case "$_enime" in
+    ""|null)
+      r_clear "有効な入力方法 (enabled_input_methods) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "有効な入力方法 (enabled_input_methods) = ${_enime}（有効化されている入力方法のID一覧です）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
