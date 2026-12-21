@@ -1480,6 +1480,13 @@ expect_contains "GA: rooted は着信音レベルを検出" "$OUT_B" "サイレ�
 expect_contains "GA: clean は設定ETagが未設定" "$OUT_A" "サイレントモード設定のETag (zen_mode_config_etag) は設定されていません"
 expect_contains "GA: rooted は設定ETagを検出" "$OUT_B" "サイレントモード設定のETag (zen_mode_config_etag) = etag-zen-001"
 
+echo "== シナリオGB: サイレントモードの継続時間／ユーザーが優先するリフレッシュレート =="
+expect_contains "GB: clean は継続時間が未設定" "$OUT_A" "サイレントモードの継続時間 (zen_duration) は設定されていません"
+expect_contains "GB: rooted は継続時間を検出" "$OUT_B" "サイレントモードの継続時間 (zen_duration) = 60"
+expect_contains "GB: clean はリフレッシュレートが未設定" "$OUT_A" "ユーザーが優先するリフレッシュレート (user_preferred_refresh_rate) は設定されていません"
+expect_contains "GB: rooted はリフレッシュレートを検出" "$OUT_B" "ユーザーが優先するリフレッシュレート (user_preferred_refresh_rate) = 120"
+
+
 
 
 

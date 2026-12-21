@@ -4071,6 +4071,26 @@ else
       ;;
   esac
 
+  _zendur=$("$SETTINGS" get global zen_duration 2>/dev/null)
+  case "$_zendur" in
+    ""|null)
+      r_clear "サイレントモードの継続時間 (zen_duration) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "サイレントモードの継続時間 (zen_duration) = ${_zendur}（サイレントモードの継続時間が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _userrefreshrate=$("$SETTINGS" get global user_preferred_refresh_rate 2>/dev/null)
+  case "$_userrefreshrate" in
+    ""|null)
+      r_clear "ユーザーが優先するリフレッシュレート (user_preferred_refresh_rate) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザーが優先するリフレッシュレート (user_preferred_refresh_rate) = ${_userrefreshrate}（ユーザーが優先するリフレッシュレートが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _deskdocksound=$("$SETTINGS" get global desk_dock_sound 2>/dev/null)
   case "$_deskdocksound" in
     ""|null)

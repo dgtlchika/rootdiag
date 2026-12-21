@@ -686,6 +686,10 @@
   - サイレントモード移行前の着信音レベル（`settings get global zen_mode_ringer_level`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名 ZEN_MODE_RINGER_LEVEL を確認、16028行目）
   - サイレントモード設定のETag（`settings get global zen_mode_config_etag`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、ZEN_MODE_CONFIG_ETAG、16037行目）
   - モックテストにシナリオGAを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - サイレントモードの継続時間（`settings get global zen_duration`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名 ZEN_DURATION を確認、17444行目）
+  - ユーザーが優先するリフレッシュレート（`settings get global user_preferred_refresh_rate`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、USER_PREFERRED_REFRESH_RATE、17485行目）
+  - モックテストにシナリオGBを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
