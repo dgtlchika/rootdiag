@@ -3038,6 +3038,26 @@ else
       ;;
   esac
 
+  _anomcfg=$("$SETTINGS" get global anomaly_config 2>/dev/null)
+  case "$_anomcfg" in
+    ""|null)
+      r_clear "異常検出設定 (anomaly_config) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "異常検出設定 (anomaly_config) = ${_anomcfg}（異常検出の設定が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _anomver=$("$SETTINGS" get global anomaly_config_version 2>/dev/null)
+  case "$_anomver" in
+    ""|null)
+      r_clear "異常検出設定のバージョン (anomaly_config_version) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "異常検出設定のバージョン (anomaly_config_version) = ${_anomver}（異常検出設定のバージョンが明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _usepsd=$("$SETTINGS" get global settings_use_psd_api 2>/dev/null)
   case "$_usepsd" in
     ""|null)

@@ -1113,6 +1113,13 @@ expect_contains "HH: rooted はデバイスプロビジョニング時のモバ�
 expect_contains "HH: clean はクイック設定のメディア表示が未設定" "$OUT_A" "クイック設定のメディア表示 (qs_media_controls) は設定されていません"
 expect_contains "HH: rooted はクイック設定のメディア表示を検出" "$OUT_B" "クイック設定のメディア表示 (qs_media_controls) = 1"
 
+echo "== シナリオHI: 異常検出設定／異常検出設定のバージョン =="
+expect_contains "HI: clean は異常検出設定が未設定" "$OUT_A" "異常検出設定 (anomaly_config) は設定されていません"
+expect_contains "HI: rooted は異常検出設定を検出" "$OUT_B" "異常検出設定 (anomaly_config) = 1"
+expect_contains "HI: clean は異常検出設定のバージョンが未設定" "$OUT_A" "異常検出設定のバージョン (anomaly_config_version) は設定されていません"
+expect_contains "HI: rooted は異常検出設定のバージョンを検出" "$OUT_B" "異常検出設定のバージョン (anomaly_config_version) = 2"
+
+
 
 
 
