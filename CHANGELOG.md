@@ -790,6 +790,10 @@
   - ユーザーが優先する解像度の高さ（`settings get global user_preferred_resolution_height`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）の Settings.Global のキー名 USER_PREFERRED_RESOLUTION_HEIGHT を実ファイルで確認、16095行目）
   - ユーザーが優先する解像度の幅（`settings get global user_preferred_resolution_width`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、USER_PREFERRED_RESOLUTION_WIDTH、16106行目）
   - モックテストにシナリオHAを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - エンコードサラウンド出力（`settings get global encoded_surround_output`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）の Settings.Global のキー名 ENCODED_SURROUND_OUTPUT を実ファイルで確認、15687行目）
+  - エンコードサラウンド出力の有効フォーマット（`settings get global encoded_surround_output_enabled_formats`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、ENCODED_SURROUND_OUTPUT_ENABLED_FORMATS、15699行目）
+  - モックテストにシナリオHBを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

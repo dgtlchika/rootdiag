@@ -345,6 +345,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         conversation_actions_content_url) echo "https://example.com/conversationactions/content" ;;
         selinux_status) echo "1" ;;
         blocked_slices) echo "com.example.slice" ;;
+        encoded_surround_output) echo "2" ;;
+        encoded_surround_output_enabled_formats) echo "5,6" ;;
         user_preferred_resolution_height) echo "2400" ;;
         user_preferred_resolution_width) echo "1080" ;;
         hdr_conversion_mode) echo "2" ;;
@@ -724,6 +726,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         conversation_actions_content_url) echo "null" ;;
         selinux_status) echo "null" ;;
         blocked_slices) echo "null" ;;
+        encoded_surround_output) echo "null" ;;
+        encoded_surround_output_enabled_formats) echo "null" ;;
         user_preferred_resolution_height) echo "null" ;;
         user_preferred_resolution_width) echo "null" ;;
         hdr_conversion_mode) echo "null" ;;

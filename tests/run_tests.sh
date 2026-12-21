@@ -1071,6 +1071,13 @@ expect_contains "HA: rooted は解像度の高さを検出" "$OUT_B" "ユーザ�
 expect_contains "HA: clean は解像度の幅が未設定" "$OUT_A" "ユーザーが優先する解像度の幅 (user_preferred_resolution_width) は設定されていません"
 expect_contains "HA: rooted は解像度の幅を検出" "$OUT_B" "ユーザーが優先する解像度の幅 (user_preferred_resolution_width) = 1080"
 
+echo "== シナリオHB: エンコードサラウンド出力／有効フォーマット =="
+expect_contains "HB: clean はサラウンド出力が未設定" "$OUT_A" "エンコードサラウンド出力 (encoded_surround_output) は設定されていません"
+expect_contains "HB: rooted はサラウンド出力を検出" "$OUT_B" "エンコードサラウンド出力 (encoded_surround_output) = 2"
+expect_contains "HB: clean は有効フォーマットが未設定" "$OUT_A" "エンコードサラウンド出力の有効フォーマット (encoded_surround_output_enabled_formats) は設定されていません"
+expect_contains "HB: rooted は有効フォーマットを検出" "$OUT_B" "エンコードサラウンド出力の有効フォーマット (encoded_surround_output_enabled_formats) = 5,6"
+
+
 
 
 

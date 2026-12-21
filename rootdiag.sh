@@ -2938,6 +2938,26 @@ else
       ;;
   esac
 
+  _encsurround=$("$SETTINGS" get global encoded_surround_output 2>/dev/null)
+  case "$_encsurround" in
+    ""|null)
+      r_clear "エンコードサラウンド出力 (encoded_surround_output) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "エンコードサラウンド出力 (encoded_surround_output) = ${_encsurround}（エンコードサラウンド出力モードが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _encsurroundfmts=$("$SETTINGS" get global encoded_surround_output_enabled_formats 2>/dev/null)
+  case "$_encsurroundfmts" in
+    ""|null)
+      r_clear "エンコードサラウンド出力の有効フォーマット (encoded_surround_output_enabled_formats) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "エンコードサラウンド出力の有効フォーマット (encoded_surround_output_enabled_formats) = ${_encsurroundfmts}（手動モードで有効なサラウンドフォーマットが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _blockedslices=$("$SETTINGS" get global blocked_slices 2>/dev/null)
   case "$_blockedslices" in
     ""|null)
