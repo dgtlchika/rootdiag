@@ -1546,6 +1546,13 @@ expect_contains "GL: rooted は音声通話回線を検出" "$OUT_B" "マルチS
 expect_contains "GL: clean はSMS回線が未設定" "$OUT_A" "マルチSIM SMSの既定回線 (multi_sim_sms) は設定されていません"
 expect_contains "GL: rooted はSMS回線を検出" "$OUT_B" "マルチSIM SMSの既定回線 (multi_sim_sms) = 2"
 
+echo "== シナリオGM: マルチSIMデータ通信の既定回線／マルチSIM音声通話の確認表示 =="
+expect_contains "GM: clean はデータ回線が未設定" "$OUT_A" "マルチSIMデータ通信の既定回線 (multi_sim_data_call) は設定されていません"
+expect_contains "GM: rooted はデータ回線を検出" "$OUT_B" "マルチSIMデータ通信の既定回線 (multi_sim_data_call) = 2"
+expect_contains "GM: clean は音声確認表示が未設定" "$OUT_A" "マルチSIM音声通話の確認表示 (multi_sim_voice_prompt) は設定されていません"
+expect_contains "GM: rooted は音声確認表示を検出" "$OUT_B" "マルチSIM音声通話の確認表示 (multi_sim_voice_prompt) = 1"
+
+
 
 
 

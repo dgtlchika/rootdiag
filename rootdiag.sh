@@ -4231,6 +4231,26 @@ else
       ;;
   esac
 
+  _multisimdatacall=$("$SETTINGS" get global multi_sim_data_call 2>/dev/null)
+  case "$_multisimdatacall" in
+    ""|null)
+      r_clear "マルチSIMデータ通信の既定回線 (multi_sim_data_call) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マルチSIMデータ通信の既定回線 (multi_sim_data_call) = ${_multisimdatacall}（データ通信に使う回線の識別子が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _multisimvoiceprompt=$("$SETTINGS" get global multi_sim_voice_prompt 2>/dev/null)
+  case "$_multisimvoiceprompt" in
+    ""|null)
+      r_clear "マルチSIM音声通話の確認表示 (multi_sim_voice_prompt) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マルチSIM音声通話の確認表示 (multi_sim_voice_prompt) = ${_multisimvoiceprompt}（通話時に回線確認を表示する設定が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _defaultsmdpplus=$("$SETTINGS" get global default_sm_dp_plus 2>/dev/null)
   case "$_defaultsmdpplus" in
     ""|null)

@@ -235,6 +235,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         carrier_app_whitelist) echo "com.example.carrier" ;;
         multi_sim_voice_call) echo "1" ;;
         multi_sim_sms) echo "2" ;;
+        multi_sim_data_call) echo "2" ;;
+        multi_sim_voice_prompt) echo "1" ;;
         default_sm_dp_plus) echo "smdp.example.com" ;;
         euicc_supported_countries) echo "JP,US" ;;
         roaming_settings) echo "1" ;;
@@ -584,6 +586,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         carrier_app_whitelist) echo "null" ;;
         multi_sim_voice_call) echo "null" ;;
         multi_sim_sms) echo "null" ;;
+        multi_sim_data_call) echo "null" ;;
+        multi_sim_voice_prompt) echo "null" ;;
         default_sm_dp_plus) echo "null" ;;
         euicc_supported_countries) echo "null" ;;
         roaming_settings) echo "null" ;;
