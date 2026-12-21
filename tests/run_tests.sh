@@ -1029,6 +1029,13 @@ expect_contains "GT: rooted はコンテンツURLを検出" "$OUT_B" "言語識�
 expect_contains "GT: clean はメタデータURLが未設定" "$OUT_A" "言語識別更新メタデータURL (lang_id_metadata_url) は設定されていません"
 expect_contains "GT: rooted はメタデータURLを検出" "$OUT_B" "言語識別更新メタデータURL (lang_id_metadata_url) = https://example.com/langid/metadata"
 
+echo "== シナリオGU: Intent Firewall更新コンテンツ／メタデータURL =="
+expect_contains "GU: clean はコンテンツURLが未設定" "$OUT_A" "Intent Firewall更新コンテンツURL (intent_firewall_content_url) は設定されていません"
+expect_contains "GU: rooted はコンテンツURLを検出" "$OUT_B" "Intent Firewall更新コンテンツURL (intent_firewall_content_url) = https://example.com/intentfw/content"
+expect_contains "GU: clean はメタデータURLが未設定" "$OUT_A" "Intent Firewall更新メタデータURL (intent_firewall_metadata_url) は設定されていません"
+expect_contains "GU: rooted はメタデータURLを検出" "$OUT_B" "Intent Firewall更新メタデータURL (intent_firewall_metadata_url) = https://example.com/intentfw/metadata"
+
+
 
 
 

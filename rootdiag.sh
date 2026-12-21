@@ -2858,6 +2858,26 @@ else
       ;;
   esac
 
+  _intentfwcontent=$("$SETTINGS" get global intent_firewall_content_url 2>/dev/null)
+  case "$_intentfwcontent" in
+    ""|null)
+      r_clear "Intent Firewall更新コンテンツURL (intent_firewall_content_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Intent Firewall更新コンテンツURL (intent_firewall_content_url) = ${_intentfwcontent}（Intent Firewallの更新コンテンツを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _intentfwmetadata=$("$SETTINGS" get global intent_firewall_metadata_url 2>/dev/null)
+  case "$_intentfwmetadata" in
+    ""|null)
+      r_clear "Intent Firewall更新メタデータURL (intent_firewall_metadata_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Intent Firewall更新メタデータURL (intent_firewall_metadata_url) = ${_intentfwmetadata}（Intent Firewallの更新メタデータを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _langidcontent=$("$SETTINGS" get global lang_id_content_url 2>/dev/null)
   case "$_langidcontent" in
     ""|null)
