@@ -1221,6 +1221,13 @@ expect_contains "HZ: rooted は色覚補正の有効を検出" "$OUT_B" "色覚�
 expect_contains "HZ: clean は自動クリックが無効" "$OUT_A" "自動クリックの有効状態 (accessibility_autoclick_enabled) = 0"
 expect_contains "HZ: rooted は自動クリックの有効を検出" "$OUT_B" "自動クリックの有効状態 (accessibility_autoclick_enabled) = 1"
 
+echo "== シナリオIA: 大きなポインターアイコンの有効状態／ナビゲーションバー画面拡大の有効状態 =="
+expect_contains "IA: clean は大きなポインターアイコンが無効" "$OUT_A" "大きなポインターアイコンの有効状態 (accessibility_large_pointer_icon) = 0"
+expect_contains "IA: rooted は大きなポインターアイコンの有効を検出" "$OUT_B" "大きなポインターアイコンの有効状態 (accessibility_large_pointer_icon) = 1"
+expect_contains "IA: clean はナビゲーションバー画面拡大が無効" "$OUT_A" "ナビゲーションバー画面拡大の有効状態 (accessibility_display_magnification_navbar_enabled) = 0"
+expect_contains "IA: rooted はナビゲーションバー画面拡大の有効を検出" "$OUT_B" "ナビゲーションバー画面拡大の有効状態 (accessibility_display_magnification_navbar_enabled) = 1"
+
+
 
 
 

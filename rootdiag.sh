@@ -1374,6 +1374,32 @@ else
       ;;
   esac
 
+  _lpicon=$("$SETTINGS" get secure accessibility_large_pointer_icon 2>/dev/null)
+  case "$_lpicon" in
+    1)
+      r_hit "大きなポインターアイコンの有効状態 (accessibility_large_pointer_icon) = 1（有効です。大きなポインターアイコンが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "大きなポインターアイコンの有効状態 (accessibility_large_pointer_icon) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "大きなポインターアイコンの有効状態 (accessibility_large_pointer_icon): 値が取得できませんでした"
+      ;;
+  esac
+
+  _magnav=$("$SETTINGS" get secure accessibility_display_magnification_navbar_enabled 2>/dev/null)
+  case "$_magnav" in
+    1)
+      r_hit "ナビゲーションバー画面拡大の有効状態 (accessibility_display_magnification_navbar_enabled) = 1（有効です。ナビゲーションバーからの画面拡大が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ナビゲーションバー画面拡大の有効状態 (accessibility_display_magnification_navbar_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ナビゲーションバー画面拡大の有効状態 (accessibility_display_magnification_navbar_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
