@@ -1540,6 +1540,13 @@ expect_contains "GK: rooted は非対応国一覧を検出" "$OUT_B" "eUICC UI�
 expect_contains "GK: clean はキャリアアプリ許可リストが未設定" "$OUT_A" "キャリアアプリの許可リスト (carrier_app_whitelist) は設定されていません"
 expect_contains "GK: rooted はキャリアアプリ許可リストを検出" "$OUT_B" "キャリアアプリの許可リスト (carrier_app_whitelist) = com.example.carrier"
 
+echo "== シナリオGL: マルチSIM音声通話の既定回線／マルチSIM SMSの既定回線 =="
+expect_contains "GL: clean は音声通話回線が未設定" "$OUT_A" "マルチSIM音声通話の既定回線 (multi_sim_voice_call) は設定されていません"
+expect_contains "GL: rooted は音声通話回線を検出" "$OUT_B" "マルチSIM音声通話の既定回線 (multi_sim_voice_call) = 1"
+expect_contains "GL: clean はSMS回線が未設定" "$OUT_A" "マルチSIM SMSの既定回線 (multi_sim_sms) は設定されていません"
+expect_contains "GL: rooted はSMS回線を検出" "$OUT_B" "マルチSIM SMSの既定回線 (multi_sim_sms) = 2"
+
+
 
 
 

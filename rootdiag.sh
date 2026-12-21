@@ -4211,6 +4211,26 @@ else
       ;;
   esac
 
+  _multisimvoicecall=$("$SETTINGS" get global multi_sim_voice_call 2>/dev/null)
+  case "$_multisimvoicecall" in
+    ""|null)
+      r_clear "マルチSIM音声通話の既定回線 (multi_sim_voice_call) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マルチSIM音声通話の既定回線 (multi_sim_voice_call) = ${_multisimvoicecall}（音声通話に使う回線の識別子が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _multisimsms=$("$SETTINGS" get global multi_sim_sms 2>/dev/null)
+  case "$_multisimsms" in
+    ""|null)
+      r_clear "マルチSIM SMSの既定回線 (multi_sim_sms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マルチSIM SMSの既定回線 (multi_sim_sms) = ${_multisimsms}（SMSに使う回線の識別子が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _defaultsmdpplus=$("$SETTINGS" get global default_sm_dp_plus 2>/dev/null)
   case "$_defaultsmdpplus" in
     ""|null)

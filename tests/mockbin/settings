@@ -233,6 +233,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_migration_completed) echo "1" ;;
         euicc_unsupported_countries) echo "CN,RU" ;;
         carrier_app_whitelist) echo "com.example.carrier" ;;
+        multi_sim_voice_call) echo "1" ;;
+        multi_sim_sms) echo "2" ;;
         default_sm_dp_plus) echo "smdp.example.com" ;;
         euicc_supported_countries) echo "JP,US" ;;
         roaming_settings) echo "1" ;;
@@ -580,6 +582,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_migration_completed) echo "null" ;;
         euicc_unsupported_countries) echo "null" ;;
         carrier_app_whitelist) echo "null" ;;
+        multi_sim_voice_call) echo "null" ;;
+        multi_sim_sms) echo "null" ;;
         default_sm_dp_plus) echo "null" ;;
         euicc_supported_countries) echo "null" ;;
         roaming_settings) echo "null" ;;
