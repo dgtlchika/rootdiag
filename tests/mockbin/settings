@@ -358,6 +358,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         battery_stats_constants) echo "max_history_files=100" ;;
         sync_manager_constants) echo "min_time_between_syncs_mins=5" ;;
         bcast_fg_constants) echo "bcast_timeout=10000" ;;
+        bcast_bg_constants) echo "bcast_timeout=20000" ;;
+        bcast_offload_constants) echo "bcast_timeout=30000" ;;
         power_manager_constants) echo "screen_off_timeout=60000" ;;
         shortcut_manager_constants) echo "reset_interval_sec=86400" ;;
         activity_manager_constants) echo "max_cached_processes=32" ;;
@@ -761,6 +763,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         battery_stats_constants) echo "null" ;;
         sync_manager_constants) echo "null" ;;
         bcast_fg_constants) echo "null" ;;
+        bcast_bg_constants) echo "null" ;;
+        bcast_offload_constants) echo "null" ;;
         power_manager_constants) echo "null" ;;
         shortcut_manager_constants) echo "null" ;;
         activity_manager_constants) echo "null" ;;

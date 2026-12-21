@@ -3138,6 +3138,26 @@ else
       ;;
   esac
 
+  _bbgconst=$("$SETTINGS" get global bcast_bg_constants 2>/dev/null)
+  case "$_bbgconst" in
+    ""|null)
+      r_clear "バックグラウンドブロードキャスト定数 (bcast_bg_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バックグラウンドブロードキャスト定数 (bcast_bg_constants) = ${_bbgconst}（バックグラウンドブロードキャストの配信調整定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _boffconst=$("$SETTINGS" get global bcast_offload_constants 2>/dev/null)
+  case "$_boffconst" in
+    ""|null)
+      r_clear "オフロードブロードキャスト定数 (bcast_offload_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "オフロードブロードキャスト定数 (bcast_offload_constants) = ${_boffconst}（オフロードブロードキャストの配信調整定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _usepsd=$("$SETTINGS" get global settings_use_psd_api 2>/dev/null)
   case "$_usepsd" in
     ""|null)

@@ -1143,6 +1143,13 @@ expect_contains "HM: rooted は同期管理定数を検出" "$OUT_B" "同期管�
 expect_contains "HM: clean はフォアグラウンドブロードキャスト定数が未設定" "$OUT_A" "フォアグラウンドブロードキャスト定数 (bcast_fg_constants) は設定されていません"
 expect_contains "HM: rooted はフォアグラウンドブロードキャスト定数を検出" "$OUT_B" "フォアグラウンドブロードキャスト定数 (bcast_fg_constants) = bcast_timeout=10000"
 
+echo "== シナリオHN: バックグラウンドブロードキャスト定数／オフロードブロードキャスト定数 =="
+expect_contains "HN: clean はバックグラウンドブロードキャスト定数が未設定" "$OUT_A" "バックグラウンドブロードキャスト定数 (bcast_bg_constants) は設定されていません"
+expect_contains "HN: rooted はバックグラウンドブロードキャスト定数を検出" "$OUT_B" "バックグラウンドブロードキャスト定数 (bcast_bg_constants) = bcast_timeout=20000"
+expect_contains "HN: clean はオフロードブロードキャスト定数が未設定" "$OUT_A" "オフロードブロードキャスト定数 (bcast_offload_constants) は設定されていません"
+expect_contains "HN: rooted はオフロードブロードキャスト定数を検出" "$OUT_B" "オフロードブロードキャスト定数 (bcast_offload_constants) = bcast_timeout=30000"
+
+
 
 
 
