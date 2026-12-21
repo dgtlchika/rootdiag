@@ -1065,6 +1065,13 @@ expect_contains "GZ: rooted はブロックされたスライスを検出" "$OUT
 expect_contains "GZ: clean はHDR変換モードが未設定" "$OUT_A" "HDR変換モード (hdr_conversion_mode) は設定されていません"
 expect_contains "GZ: rooted はHDR変換モードを検出" "$OUT_B" "HDR変換モード (hdr_conversion_mode) = 2"
 
+echo "== シナリオHA: ユーザーが優先する解像度の高さ／幅 =="
+expect_contains "HA: clean は解像度の高さが未設定" "$OUT_A" "ユーザーが優先する解像度の高さ (user_preferred_resolution_height) は設定されていません"
+expect_contains "HA: rooted は解像度の高さを検出" "$OUT_B" "ユーザーが優先する解像度の高さ (user_preferred_resolution_height) = 2400"
+expect_contains "HA: clean は解像度の幅が未設定" "$OUT_A" "ユーザーが優先する解像度の幅 (user_preferred_resolution_width) は設定されていません"
+expect_contains "HA: rooted は解像度の幅を検出" "$OUT_B" "ユーザーが優先する解像度の幅 (user_preferred_resolution_width) = 1080"
+
+
 
 
 

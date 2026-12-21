@@ -2918,6 +2918,26 @@ else
       ;;
   esac
 
+  _userprefresheight=$("$SETTINGS" get global user_preferred_resolution_height 2>/dev/null)
+  case "$_userprefresheight" in
+    ""|null)
+      r_clear "ユーザーが優先する解像度の高さ (user_preferred_resolution_height) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザーが優先する解像度の高さ (user_preferred_resolution_height) = ${_userprefresheight}（ユーザーが優先する解像度の高さが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _userprefreswidth=$("$SETTINGS" get global user_preferred_resolution_width 2>/dev/null)
+  case "$_userprefreswidth" in
+    ""|null)
+      r_clear "ユーザーが優先する解像度の幅 (user_preferred_resolution_width) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザーが優先する解像度の幅 (user_preferred_resolution_width) = ${_userprefreswidth}（ユーザーが優先する解像度の幅が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _blockedslices=$("$SETTINGS" get global blocked_slices 2>/dev/null)
   case "$_blockedslices" in
     ""|null)
