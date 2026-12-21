@@ -2838,6 +2838,26 @@ else
       ;;
   esac
 
+  _certpincontent=$("$SETTINGS" get global cert_pin_content_url 2>/dev/null)
+  case "$_certpincontent" in
+    ""|null)
+      r_clear "証明書ピニング更新コンテンツURL (cert_pin_content_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "証明書ピニング更新コンテンツURL (cert_pin_content_url) = ${_certpincontent}（証明書ピニングの更新コンテンツを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _certpinmetadata=$("$SETTINGS" get global cert_pin_metadata_url 2>/dev/null)
+  case "$_certpinmetadata" in
+    ""|null)
+      r_clear "証明書ピニング更新メタデータURL (cert_pin_metadata_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "証明書ピニング更新メタデータURL (cert_pin_metadata_url) = ${_certpinmetadata}（証明書ピニングの更新メタデータを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _dataactmobile=$("$SETTINGS" get global data_activity_timeout_mobile 2>/dev/null)
   case "$_dataactmobile" in
     ""|null)

@@ -335,6 +335,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         tether_dun_apn) echo "TestDUN,dun.example.com" ;;
         device_name) echo "TestDevice" ;;
         data_stall_recovery_on_bad_network) echo "1" ;;
+        cert_pin_content_url) echo "https://example.com/certpin/content" ;;
+        cert_pin_metadata_url) echo "https://example.com/certpin/metadata" ;;
         inet_condition_debounce_up_delay) echo "5000" ;;
         inet_condition_debounce_down_delay) echo "10000" ;;
         sms_outgoing_check_interval_ms) echo "900000" ;;
@@ -688,6 +690,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         tether_dun_apn) echo "null" ;;
         device_name) echo "null" ;;
         data_stall_recovery_on_bad_network) echo "null" ;;
+        cert_pin_content_url) echo "null" ;;
+        cert_pin_metadata_url) echo "null" ;;
         inet_condition_debounce_up_delay) echo "null" ;;
         inet_condition_debounce_down_delay) echo "null" ;;
         sms_outgoing_check_interval_ms) echo "null" ;;

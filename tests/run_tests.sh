@@ -993,6 +993,13 @@ expect_contains "CW: rooted はデフォルトDNSサーバーを検出" "$OUT_B"
 expect_contains "CW: clean は不良ネットワーク時のデータ回復が未設定" "$OUT_A" "不良ネットワーク時のデータ回復 (data_stall_recovery_on_bad_network) は設定されていません"
 expect_contains "CW: rooted は不良ネットワーク時のデータ回復を検出" "$OUT_B" "不良ネットワーク時のデータ回復 (data_stall_recovery_on_bad_network) = 1"
 
+echo "== シナリオGO: 証明書ピニング更新コンテンツ／メタデータURL =="
+expect_contains "GO: clean はコンテンツURLが未設定" "$OUT_A" "証明書ピニング更新コンテンツURL (cert_pin_content_url) は設定されていません"
+expect_contains "GO: rooted はコンテンツURLを検出" "$OUT_B" "証明書ピニング更新コンテンツURL (cert_pin_content_url) = https://example.com/certpin/content"
+expect_contains "GO: clean はメタデータURLが未設定" "$OUT_A" "証明書ピニング更新メタデータURL (cert_pin_metadata_url) は設定されていません"
+expect_contains "GO: rooted はメタデータURLを検出" "$OUT_B" "証明書ピニング更新メタデータURL (cert_pin_metadata_url) = https://example.com/certpin/metadata"
+
+
 echo "== シナリオGN: 完全接続／部分接続への遷移後の接続イベント消費時間 =="
 expect_contains "GN: clean は完全接続側が未設定" "$OUT_A" "完全接続への遷移後の接続イベント消費時間 (inet_condition_debounce_up_delay) は設定されていません"
 expect_contains "GN: rooted は完全接続側を検出" "$OUT_B" "完全接続への遷移後の接続イベント消費時間 (inet_condition_debounce_up_delay) = 5000"
