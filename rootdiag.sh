@@ -4151,6 +4151,26 @@ else
       ;;
   esac
 
+  _networkwatchlistlastreporttime=$("$SETTINGS" get global network_watchlist_last_report_time 2>/dev/null)
+  case "$_networkwatchlistlastreporttime" in
+    ""|null)
+      r_clear "ネットワークウォッチリストの最終レポート時刻 (network_watchlist_last_report_time) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ネットワークウォッチリストの最終レポート時刻 (network_watchlist_last_report_time) = ${_networkwatchlistlastreporttime}（ネットワークウォッチリストの最終レポート時刻が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wifibadgingthresholds=$("$SETTINGS" get global wifi_badging_thresholds 2>/dev/null)
+  case "$_wifibadgingthresholds" in
+    ""|null)
+      r_clear "Wi-Fiスループットのバッジしきい値 (wifi_badging_thresholds) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiスループットのバッジしきい値 (wifi_badging_thresholds) = ${_wifibadgingthresholds}（Wi-Fiスループットのバッジ（SD／HD等）しきい値が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _cdmaroamingmode=$("$SETTINGS" get global roaming_settings 2>/dev/null)
   case "$_cdmaroamingmode" in
     ""|null)

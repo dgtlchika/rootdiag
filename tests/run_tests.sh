@@ -1516,6 +1516,13 @@ expect_contains "GG: rooted はローミングモードを検出" "$OUT_B" "CDMA
 expect_contains "GG: clean はMDCリトライ回数が未設定" "$OUT_A" "MDC初期接続の最大リトライ回数 (mdc_initial_max_retry) は設定されていません"
 expect_contains "GG: rooted はMDCリトライ回数を検出" "$OUT_B" "MDC初期接続の最大リトライ回数 (mdc_initial_max_retry) = 3"
 
+echo "== シナリオGH: ネットワークウォッチリストの最終レポート時刻／Wi-Fiバッジしきい値 =="
+expect_contains "GH: clean は最終レポート時刻が未設定" "$OUT_A" "ネットワークウォッチリストの最終レポート時刻 (network_watchlist_last_report_time) は設定されていません"
+expect_contains "GH: rooted は最終レポート時刻を検出" "$OUT_B" "ネットワークウォッチリストの最終レポート時刻 (network_watchlist_last_report_time) = 1735689600000"
+expect_contains "GH: clean はバッジしきい値が未設定" "$OUT_A" "Wi-Fiスループットのバッジしきい値 (wifi_badging_thresholds) は設定されていません"
+expect_contains "GH: rooted はバッジしきい値を検出" "$OUT_B" "Wi-Fiスループットのバッジしきい値 (wifi_badging_thresholds) = 10:3000,20:5000,30:25000"
+
+
 
 
 
