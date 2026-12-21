@@ -2838,6 +2838,26 @@ else
       ;;
   esac
 
+  _apndbcontent=$("$SETTINGS" get global apn_db_content_url 2>/dev/null)
+  case "$_apndbcontent" in
+    ""|null)
+      r_clear "APNデータベース更新コンテンツURL (apn_db_content_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "APNデータベース更新コンテンツURL (apn_db_content_url) = ${_apndbcontent}（APNデータベースの更新コンテンツを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _apndbmetadata=$("$SETTINGS" get global apn_db_metadata_url 2>/dev/null)
+  case "$_apndbmetadata" in
+    ""|null)
+      r_clear "APNデータベース更新メタデータURL (apn_db_metadata_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "APNデータベース更新メタデータURL (apn_db_metadata_url) = ${_apndbmetadata}（APNデータベースの更新メタデータを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _smsshortcontent=$("$SETTINGS" get global sms_short_codes_content_url 2>/dev/null)
   case "$_smsshortcontent" in
     ""|null)

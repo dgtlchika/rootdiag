@@ -1017,6 +1017,13 @@ expect_contains "GR: rooted はコンテンツURLを検出" "$OUT_B" "SMS短縮�
 expect_contains "GR: clean はメタデータURLが未設定" "$OUT_A" "SMS短縮コード更新メタデータURL (sms_short_codes_metadata_url) は設定されていません"
 expect_contains "GR: rooted はメタデータURLを検出" "$OUT_B" "SMS短縮コード更新メタデータURL (sms_short_codes_metadata_url) = https://example.com/smsshort/metadata"
 
+echo "== シナリオGS: APNデータベース更新コンテンツ／メタデータURL =="
+expect_contains "GS: clean はコンテンツURLが未設定" "$OUT_A" "APNデータベース更新コンテンツURL (apn_db_content_url) は設定されていません"
+expect_contains "GS: rooted はコンテンツURLを検出" "$OUT_B" "APNデータベース更新コンテンツURL (apn_db_content_url) = https://example.com/apndb/content"
+expect_contains "GS: clean はメタデータURLが未設定" "$OUT_A" "APNデータベース更新メタデータURL (apn_db_metadata_url) は設定されていません"
+expect_contains "GS: rooted はメタデータURLを検出" "$OUT_B" "APNデータベース更新メタデータURL (apn_db_metadata_url) = https://example.com/apndb/metadata"
+
+
 
 
 
