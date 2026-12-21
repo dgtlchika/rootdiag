@@ -930,6 +930,10 @@
   - スタイラス手書き入力の有効状態（`settings get secure stylus_handwriting_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）7162行目で Settings.Secure のキー STYLUS_HANDWRITING_ENABLED = "stylus_handwriting_enabled" を確認）
   - ダブルタップで画面を起こす設定（`settings get secure double_tap_to_wake`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同10053行目、DOUBLE_TAP_TO_WAKE = "double_tap_to_wake"）
   - モックテストにシナリオIJを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ウェイクジェスチャーの有効状態（`settings get secure wake_gesture_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）9301行目で Settings.Secure のキー WAKE_GESTURE_ENABLED = "wake_gesture_enabled" を確認）
+  - ドーズ（Doze）の有効状態（`settings get secure doze_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同9309行目、DOZE_ENABLED = "doze_enabled"）
+  - モックテストにシナリオIKを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

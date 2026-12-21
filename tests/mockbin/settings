@@ -43,6 +43,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         stylus_buttons_enabled) echo "1" ;;
         stylus_handwriting_enabled) echo "1" ;;
         double_tap_to_wake) echo "1" ;;
+        wake_gesture_enabled) echo "1" ;;
+        doze_enabled) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -87,6 +89,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         stylus_buttons_enabled) echo "0" ;;
         stylus_handwriting_enabled) echo "0" ;;
         double_tap_to_wake) echo "0" ;;
+        wake_gesture_enabled) echo "0" ;;
+        doze_enabled) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

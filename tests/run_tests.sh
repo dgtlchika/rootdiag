@@ -1281,6 +1281,13 @@ expect_contains "IJ: rooted はスタイラス手書き入力の有効を検出"
 expect_contains "IJ: clean はダブルタップで画面を起こす設定が無効" "$OUT_A" "ダブルタップで画面を起こす設定 (double_tap_to_wake) = 0"
 expect_contains "IJ: rooted はダブルタップで画面を起こす設定の有効を検出" "$OUT_B" "ダブルタップで画面を起こす設定 (double_tap_to_wake) = 1"
 
+echo "== シナリオIK: ウェイクジェスチャーの有効状態／ドーズ（Doze）の有効状態 =="
+expect_contains "IK: clean はウェイクジェスチャーが無効" "$OUT_A" "ウェイクジェスチャーの有効状態 (wake_gesture_enabled) = 0"
+expect_contains "IK: rooted はウェイクジェスチャーの有効を検出" "$OUT_B" "ウェイクジェスチャーの有効状態 (wake_gesture_enabled) = 1"
+expect_contains "IK: clean はドーズが無効" "$OUT_A" "ドーズ（Doze）の有効状態 (doze_enabled) = 0"
+expect_contains "IK: rooted はドーズの有効を検出" "$OUT_B" "ドーズ（Doze）の有効状態 (doze_enabled) = 1"
+
+
 
 
 

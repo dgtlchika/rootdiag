@@ -1628,6 +1628,32 @@ else
       ;;
   esac
 
+  _wakegesture=$("$SETTINGS" get secure wake_gesture_enabled 2>/dev/null)
+  case "$_wakegesture" in
+    1)
+      r_hit "ウェイクジェスチャーの有効状態 (wake_gesture_enabled) = 1（有効です。ウェイクジェスチャーセンサーの動きで画面を起こす設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ウェイクジェスチャーの有効状態 (wake_gesture_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ウェイクジェスチャーの有効状態 (wake_gesture_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _doze=$("$SETTINGS" get secure doze_enabled 2>/dev/null)
+  case "$_doze" in
+    1)
+      r_hit "ドーズ（Doze）の有効状態 (doze_enabled) = 1（有効です。スリープ時にドーズへ移行する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ドーズ（Doze）の有効状態 (doze_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ドーズ（Doze）の有効状態 (doze_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
