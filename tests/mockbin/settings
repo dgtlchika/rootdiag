@@ -354,6 +354,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         location_access_check_delay_millis) echo "60000" ;;
         settings_use_psd_api) echo "1" ;;
         anomaly_config) echo "1" ;;
+        power_manager_constants) echo "screen_off_timeout=60000" ;;
+        shortcut_manager_constants) echo "reset_interval_sec=86400" ;;
         activity_manager_constants) echo "max_cached_processes=32" ;;
         app_ops_constants) echo "top_state_settle_time=10000" ;;
         anomaly_config_version) echo "2" ;;
@@ -751,6 +753,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         location_access_check_delay_millis) echo "null" ;;
         settings_use_psd_api) echo "null" ;;
         anomaly_config) echo "null" ;;
+        power_manager_constants) echo "null" ;;
+        shortcut_manager_constants) echo "null" ;;
         activity_manager_constants) echo "null" ;;
         app_ops_constants) echo "null" ;;
         anomaly_config_version) echo "null" ;;

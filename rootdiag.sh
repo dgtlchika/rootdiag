@@ -3078,6 +3078,26 @@ else
       ;;
   esac
 
+  _pmconst=$("$SETTINGS" get global power_manager_constants 2>/dev/null)
+  case "$_pmconst" in
+    ""|null)
+      r_clear "電源管理定数 (power_manager_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電源管理定数 (power_manager_constants) = ${_pmconst}（電源管理（PowerManager）の定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _scmconst=$("$SETTINGS" get global shortcut_manager_constants 2>/dev/null)
+  case "$_scmconst" in
+    ""|null)
+      r_clear "ショートカット管理定数 (shortcut_manager_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ショートカット管理定数 (shortcut_manager_constants) = ${_scmconst}（ショートカット管理（ShortcutManager）の定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _usepsd=$("$SETTINGS" get global settings_use_psd_api 2>/dev/null)
   case "$_usepsd" in
     ""|null)

@@ -1125,6 +1125,13 @@ expect_contains "HJ: rooted はアクティビティマネージャ定数を検�
 expect_contains "HJ: clean はアプリ操作定数が未設定" "$OUT_A" "アプリ操作定数 (app_ops_constants) は設定されていません"
 expect_contains "HJ: rooted はアプリ操作定数を検出" "$OUT_B" "アプリ操作定数 (app_ops_constants) = top_state_settle_time=10000"
 
+echo "== シナリオHK: 電源管理定数／ショートカット管理定数 =="
+expect_contains "HK: clean は電源管理定数が未設定" "$OUT_A" "電源管理定数 (power_manager_constants) は設定されていません"
+expect_contains "HK: rooted は電源管理定数を検出" "$OUT_B" "電源管理定数 (power_manager_constants) = screen_off_timeout=60000"
+expect_contains "HK: clean はショートカット管理定数が未設定" "$OUT_A" "ショートカット管理定数 (shortcut_manager_constants) は設定されていません"
+expect_contains "HK: rooted はショートカット管理定数を検出" "$OUT_B" "ショートカット管理定数 (shortcut_manager_constants) = reset_interval_sec=86400"
+
+
 
 
 
