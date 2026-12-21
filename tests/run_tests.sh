@@ -1077,6 +1077,13 @@ expect_contains "HB: rooted はサラウンド出力を検出" "$OUT_B" "エン�
 expect_contains "HB: clean は有効フォーマットが未設定" "$OUT_A" "エンコードサラウンド出力の有効フォーマット (encoded_surround_output_enabled_formats) は設定されていません"
 expect_contains "HB: rooted は有効フォーマットを検出" "$OUT_B" "エンコードサラウンド出力の有効フォーマット (encoded_surround_output_enabled_formats) = 5,6"
 
+echo "== シナリオHC: 安全音量の状態／安全聴取の現在CSD値 =="
+expect_contains "HC: clean は安全音量の状態が未設定" "$OUT_A" "安全音量の状態 (audio_safe_volume_state) は設定されていません"
+expect_contains "HC: rooted は安全音量の状態を検出" "$OUT_B" "安全音量の状態 (audio_safe_volume_state) = 2"
+expect_contains "HC: clean は現在CSD値が未設定" "$OUT_A" "安全聴取の現在CSD値 (audio_safe_csd_current_value) は設定されていません"
+expect_contains "HC: rooted は現在CSD値を検出" "$OUT_B" "安全聴取の現在CSD値 (audio_safe_csd_current_value) = 0.5"
+
+
 
 
 

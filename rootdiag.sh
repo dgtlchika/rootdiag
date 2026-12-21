@@ -2938,6 +2938,26 @@ else
       ;;
   esac
 
+  _safevoldstate=$("$SETTINGS" get global audio_safe_volume_state 2>/dev/null)
+  case "$_safevoldstate" in
+    ""|null)
+      r_clear "安全音量の状態 (audio_safe_volume_state) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "安全音量の状態 (audio_safe_volume_state) = ${_safevoldstate}（安全なヘッドホン音量管理の状態が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _safecsd=$("$SETTINGS" get global audio_safe_csd_current_value 2>/dev/null)
+  case "$_safecsd" in
+    ""|null)
+      r_clear "安全聴取の現在CSD値 (audio_safe_csd_current_value) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "安全聴取の現在CSD値 (audio_safe_csd_current_value) = ${_safecsd}（音響曝露量（CSD）の現在値が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _encsurround=$("$SETTINGS" get global encoded_surround_output 2>/dev/null)
   case "$_encsurround" in
     ""|null)

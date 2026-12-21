@@ -346,6 +346,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         selinux_status) echo "1" ;;
         blocked_slices) echo "com.example.slice" ;;
         encoded_surround_output) echo "2" ;;
+        audio_safe_volume_state) echo "2" ;;
+        audio_safe_csd_current_value) echo "0.5" ;;
         encoded_surround_output_enabled_formats) echo "5,6" ;;
         user_preferred_resolution_height) echo "2400" ;;
         user_preferred_resolution_width) echo "1080" ;;
@@ -727,6 +729,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         selinux_status) echo "null" ;;
         blocked_slices) echo "null" ;;
         encoded_surround_output) echo "null" ;;
+        audio_safe_volume_state) echo "null" ;;
+        audio_safe_csd_current_value) echo "null" ;;
         encoded_surround_output_enabled_formats) echo "null" ;;
         user_preferred_resolution_height) echo "null" ;;
         user_preferred_resolution_width) echo "null" ;;
