@@ -878,6 +878,10 @@
   - ユーザー補助の有効状態（`settings get secure accessibility_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）7896行目で Settings.Secure のキー ACCESSIBILITY_ENABLED = "accessibility_enabled" を確認）
   - タッチ探索の有効状態（`settings get secure touch_exploration_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同7983行目、TOUCH_EXPLORATION_ENABLED = "touch_exploration_enabled"）
   - モックテストにシナリオHWを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 画面拡大の有効状態（`settings get secure accessibility_display_magnification_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）8180行目で Settings.Secure のキー ACCESSIBILITY_DISPLAY_MAGNIFICATION_ENABLED = "accessibility_display_magnification_enabled" を確認）
+  - 色反転の有効状態（`settings get secure accessibility_display_inversion_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同8394行目、ACCESSIBILITY_DISPLAY_INVERSION_ENABLED = "accessibility_display_inversion_enabled"）
+  - モックテストにシナリオHXを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

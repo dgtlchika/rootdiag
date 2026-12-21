@@ -1203,6 +1203,13 @@ expect_contains "HW: rooted はユーザー補助の有効を検出" "$OUT_B" "�
 expect_contains "HW: clean はタッチ探索が無効" "$OUT_A" "タッチ探索の有効状態 (touch_exploration_enabled) = 0"
 expect_contains "HW: rooted はタッチ探索の有効を検出" "$OUT_B" "タッチ探索の有効状態 (touch_exploration_enabled) = 1"
 
+echo "== シナリオHX: 画面拡大の有効状態／色反転の有効状態 =="
+expect_contains "HX: clean は画面拡大が無効" "$OUT_A" "画面拡大の有効状態 (accessibility_display_magnification_enabled) = 0"
+expect_contains "HX: rooted は画面拡大の有効を検出" "$OUT_B" "画面拡大の有効状態 (accessibility_display_magnification_enabled) = 1"
+expect_contains "HX: clean は色反転が無効" "$OUT_A" "色反転の有効状態 (accessibility_display_inversion_enabled) = 0"
+expect_contains "HX: rooted は色反転の有効を検出" "$OUT_B" "色反転の有効状態 (accessibility_display_inversion_enabled) = 1"
+
+
 
 
 

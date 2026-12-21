@@ -17,6 +17,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         selected_spell_checker) echo "com.example.spell/.SpellCheckerService" ;;
         accessibility_enabled) echo "1" ;;
         touch_exploration_enabled) echo "1" ;;
+        accessibility_display_magnification_enabled) echo "1" ;;
+        accessibility_display_inversion_enabled) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -35,6 +37,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         selected_spell_checker) echo "" ;;
         accessibility_enabled) echo "0" ;;
         touch_exploration_enabled) echo "0" ;;
+        accessibility_display_magnification_enabled) echo "0" ;;
+        accessibility_display_inversion_enabled) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

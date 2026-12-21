@@ -1296,6 +1296,32 @@ else
       ;;
   esac
 
+  _mag=$("$SETTINGS" get secure accessibility_display_magnification_enabled 2>/dev/null)
+  case "$_mag" in
+    1)
+      r_hit "画面拡大の有効状態 (accessibility_display_magnification_enabled) = 1（有効です。画面の拡大表示が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "画面拡大の有効状態 (accessibility_display_magnification_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "画面拡大の有効状態 (accessibility_display_magnification_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _inv=$("$SETTINGS" get secure accessibility_display_inversion_enabled 2>/dev/null)
+  case "$_inv" in
+    1)
+      r_hit "色反転の有効状態 (accessibility_display_inversion_enabled) = 1（有効です。画面の色反転が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "色反転の有効状態 (accessibility_display_inversion_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "色反転の有効状態 (accessibility_display_inversion_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
