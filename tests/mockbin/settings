@@ -335,6 +335,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         tether_dun_apn) echo "TestDUN,dun.example.com" ;;
         device_name) echo "TestDevice" ;;
         data_stall_recovery_on_bad_network) echo "1" ;;
+        inet_condition_debounce_up_delay) echo "5000" ;;
+        inet_condition_debounce_down_delay) echo "10000" ;;
         sms_outgoing_check_interval_ms) echo "900000" ;;
         wifi_device_owner_configs_lockdown) echo "1" ;;
         adaptive_battery_management_enabled) echo "1" ;;
@@ -686,6 +688,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         tether_dun_apn) echo "null" ;;
         device_name) echo "null" ;;
         data_stall_recovery_on_bad_network) echo "null" ;;
+        inet_condition_debounce_up_delay) echo "null" ;;
+        inet_condition_debounce_down_delay) echo "null" ;;
         sms_outgoing_check_interval_ms) echo "null" ;;
         wifi_device_owner_configs_lockdown) echo "0" ;;
         adaptive_battery_management_enabled) echo "0" ;;

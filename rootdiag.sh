@@ -2818,6 +2818,26 @@ else
       ;;
   esac
 
+  _inetdebounceup=$("$SETTINGS" get global inet_condition_debounce_up_delay 2>/dev/null)
+  case "$_inetdebounceup" in
+    ""|null)
+      r_clear "完全接続への遷移後の接続イベント消費時間 (inet_condition_debounce_up_delay) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "完全接続への遷移後の接続イベント消費時間 (inet_condition_debounce_up_delay) = ${_inetdebounceup}（完全接続へ遷移した後に接続イベントを消費する時間（ミリ秒）が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _inetdebouncedown=$("$SETTINGS" get global inet_condition_debounce_down_delay 2>/dev/null)
+  case "$_inetdebouncedown" in
+    ""|null)
+      r_clear "部分接続への遷移後の接続イベント消費時間 (inet_condition_debounce_down_delay) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "部分接続への遷移後の接続イベント消費時間 (inet_condition_debounce_down_delay) = ${_inetdebouncedown}（部分接続へ遷移した後に接続イベントを消費する時間（ミリ秒）が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _dataactmobile=$("$SETTINGS" get global data_activity_timeout_mobile 2>/dev/null)
   case "$_dataactmobile" in
     ""|null)
