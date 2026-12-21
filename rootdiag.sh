@@ -2998,6 +2998,26 @@ else
       ;;
   esac
 
+  _appintegto=$("$SETTINGS" get global app_integrity_verification_timeout 2>/dev/null)
+  case "$_appintegto" in
+    ""|null)
+      r_clear "アプリ整合性検証のタイムアウト (app_integrity_verification_timeout) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アプリ整合性検証のタイムアウト (app_integrity_verification_timeout) = ${_appintegto}（アプリ整合性検証のタイムアウトが明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _verifyruleprov=$("$SETTINGS" get global verify_integrity_for_rule_provider 2>/dev/null)
+  case "$_verifyruleprov" in
+    ""|null)
+      r_clear "ルールプロバイダの整合性検証 (verify_integrity_for_rule_provider) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ルールプロバイダの整合性検証 (verify_integrity_for_rule_provider) = ${_verifyruleprov}（ルールプロバイダ経由のインストールに対する整合性検証の実施可否が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _usepsd=$("$SETTINGS" get global settings_use_psd_api 2>/dev/null)
   case "$_usepsd" in
     ""|null)

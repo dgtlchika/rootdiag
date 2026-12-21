@@ -353,6 +353,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         location_access_check_interval_millis) echo "3600000" ;;
         location_access_check_delay_millis) echo "60000" ;;
         settings_use_psd_api) echo "1" ;;
+        app_integrity_verification_timeout) echo "30000" ;;
+        verify_integrity_for_rule_provider) echo "1" ;;
         settings_use_external_provider_api) echo "1" ;;
         encoded_surround_output_enabled_formats) echo "5,6" ;;
         user_preferred_resolution_height) echo "2400" ;;
@@ -742,6 +744,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         location_access_check_interval_millis) echo "null" ;;
         location_access_check_delay_millis) echo "null" ;;
         settings_use_psd_api) echo "null" ;;
+        app_integrity_verification_timeout) echo "null" ;;
+        verify_integrity_for_rule_provider) echo "null" ;;
         settings_use_external_provider_api) echo "null" ;;
         encoded_surround_output_enabled_formats) echo "null" ;;
         user_preferred_resolution_height) echo "null" ;;

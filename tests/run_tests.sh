@@ -1101,6 +1101,13 @@ expect_contains "HF: rooted はPSD API使用を検出" "$OUT_B" "設定のPSD AP
 expect_contains "HF: clean は外部プロバイダAPI使用が未設定" "$OUT_A" "設定の外部プロバイダAPI使用 (settings_use_external_provider_api) は設定されていません"
 expect_contains "HF: rooted は外部プロバイダAPI使用を検出" "$OUT_B" "設定の外部プロバイダAPI使用 (settings_use_external_provider_api) = 1"
 
+echo "== シナリオHG: アプリ整合性検証のタイムアウト／ルールプロバイダの整合性検証 =="
+expect_contains "HG: clean はアプリ整合性検証のタイムアウトが未設定" "$OUT_A" "アプリ整合性検証のタイムアウト (app_integrity_verification_timeout) は設定されていません"
+expect_contains "HG: rooted はアプリ整合性検証のタイムアウトを検出" "$OUT_B" "アプリ整合性検証のタイムアウト (app_integrity_verification_timeout) = 30000"
+expect_contains "HG: clean はルールプロバイダの整合性検証が未設定" "$OUT_A" "ルールプロバイダの整合性検証 (verify_integrity_for_rule_provider) は設定されていません"
+expect_contains "HG: rooted はルールプロバイダの整合性検証を検出" "$OUT_B" "ルールプロバイダの整合性検証 (verify_integrity_for_rule_provider) = 1"
+
+
 
 
 

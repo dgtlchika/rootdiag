@@ -810,6 +810,10 @@
   - 設定のPSD API使用（`settings get global settings_use_psd_api`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）の Settings.Global のキー SETTINGS_USE_PSD_API を実ファイルで確認、12823行目）
   - 設定の外部プロバイダAPI使用（`settings get global settings_use_external_provider_api`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、SETTINGS_USE_EXTERNAL_PROVIDER_API、12830行目）
   - モックテストにシナリオHFを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - アプリ整合性検証のタイムアウト（`settings get global app_integrity_verification_timeout`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）の Settings.Global のキー APP_INTEGRITY_VERIFICATION_TIMEOUT を実ファイルで確認、12889行目）
+  - ルールプロバイダの整合性検証（`settings get global verify_integrity_for_rule_provider`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、INTEGRITY_CHECK_INCLUDES_RULE_PROVIDER、12922行目）
+  - モックテストにシナリオHGを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
