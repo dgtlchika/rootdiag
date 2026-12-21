@@ -1245,6 +1245,13 @@ expect_contains "ID: rooted はウィンドウ画面拡大プロンプト表示�
 expect_contains "ID: clean はフローティングメニュー移行ツールチップ表示が無効" "$OUT_A" "フローティングメニュー移行ツールチップ表示の有効状態 (accessibility_floating_menu_migration_tooltip_prompt) = 0"
 expect_contains "ID: rooted はフローティングメニュー移行ツールチップ表示の有効を検出" "$OUT_B" "フローティングメニュー移行ツールチップ表示の有効状態 (accessibility_floating_menu_migration_tooltip_prompt) = 1"
 
+echo "== シナリオIE: ロック画面でのユーザー補助ショートカットの有効状態／ユーザー補助ショートカットダイアログの表示済み状態 =="
+expect_contains "IE: clean はロック画面でのユーザー補助ショートカットが無効" "$OUT_A" "ロック画面でのユーザー補助ショートカットの有効状態 (accessibility_shortcut_on_lock_screen) = 0"
+expect_contains "IE: rooted はロック画面でのユーザー補助ショートカットの有効を検出" "$OUT_B" "ロック画面でのユーザー補助ショートカットの有効状態 (accessibility_shortcut_on_lock_screen) = 1"
+expect_contains "IE: clean はユーザー補助ショートカットダイアログが未表示" "$OUT_A" "ユーザー補助ショートカットダイアログの表示済み状態 (accessibility_shortcut_dialog_shown) = 0"
+expect_contains "IE: rooted はユーザー補助ショートカットダイアログの表示済みを検出" "$OUT_B" "ユーザー補助ショートカットダイアログの表示済み状態 (accessibility_shortcut_dialog_shown) = 1"
+
+
 
 
 

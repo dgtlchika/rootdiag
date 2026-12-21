@@ -1478,6 +1478,32 @@ else
       ;;
   esac
 
+  _sclock=$("$SETTINGS" get secure accessibility_shortcut_on_lock_screen 2>/dev/null)
+  case "$_sclock" in
+    1)
+      r_hit "ロック画面でのユーザー補助ショートカットの有効状態 (accessibility_shortcut_on_lock_screen) = 1（有効です。ロック画面でもユーザー補助ショートカットが使える設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面でのユーザー補助ショートカットの有効状態 (accessibility_shortcut_on_lock_screen) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面でのユーザー補助ショートカットの有効状態 (accessibility_shortcut_on_lock_screen): 値が取得できませんでした"
+      ;;
+  esac
+
+  _scdialog=$("$SETTINGS" get secure accessibility_shortcut_dialog_shown 2>/dev/null)
+  case "$_scdialog" in
+    1)
+      r_hit "ユーザー補助ショートカットダイアログの表示済み状態 (accessibility_shortcut_dialog_shown) = 1（表示済みです。ユーザー補助ショートカットの案内ダイアログがこのユーザーに表示されたことがある状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ユーザー補助ショートカットダイアログの表示済み状態 (accessibility_shortcut_dialog_shown) = 0（未表示です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ユーザー補助ショートカットダイアログの表示済み状態 (accessibility_shortcut_dialog_shown): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
