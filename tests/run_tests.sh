@@ -1005,6 +1005,13 @@ expect_contains "GP: rooted はコンテンツURLを検出" "$OUT_B" "タイム�
 expect_contains "GP: clean はメタデータURLが未設定" "$OUT_A" "タイムゾーン情報更新メタデータURL (tzinfo_metadata_url) は設定されていません"
 expect_contains "GP: rooted はメタデータURLを検出" "$OUT_B" "タイムゾーン情報更新メタデータURL (tzinfo_metadata_url) = https://example.com/tzinfo/metadata"
 
+echo "== シナリオGQ: SELinux更新コンテンツ／メタデータURL =="
+expect_contains "GQ: clean はコンテンツURLが未設定" "$OUT_A" "SELinux更新コンテンツURL (selinux_content_url) は設定されていません"
+expect_contains "GQ: rooted はコンテンツURLを検出" "$OUT_B" "SELinux更新コンテンツURL (selinux_content_url) = https://example.com/selinux/content"
+expect_contains "GQ: clean はメタデータURLが未設定" "$OUT_A" "SELinux更新メタデータURL (selinux_metadata_url) は設定されていません"
+expect_contains "GQ: rooted はメタデータURLを検出" "$OUT_B" "SELinux更新メタデータURL (selinux_metadata_url) = https://example.com/selinux/metadata"
+
+
 
 
 echo "== シナリオGN: 完全接続／部分接続への遷移後の接続イベント消費時間 =="

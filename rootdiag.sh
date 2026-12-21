@@ -2838,6 +2838,26 @@ else
       ;;
   esac
 
+  _selinuxcontent=$("$SETTINGS" get global selinux_content_url 2>/dev/null)
+  case "$_selinuxcontent" in
+    ""|null)
+      r_clear "SELinux更新コンテンツURL (selinux_content_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "SELinux更新コンテンツURL (selinux_content_url) = ${_selinuxcontent}（SELinuxの更新コンテンツを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _selinuxmetadata=$("$SETTINGS" get global selinux_metadata_url 2>/dev/null)
+  case "$_selinuxmetadata" in
+    ""|null)
+      r_clear "SELinux更新メタデータURL (selinux_metadata_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "SELinux更新メタデータURL (selinux_metadata_url) = ${_selinuxmetadata}（SELinuxの更新メタデータを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _tzinfocontent=$("$SETTINGS" get global tzinfo_content_url 2>/dev/null)
   case "$_tzinfocontent" in
     ""|null)
