@@ -1185,6 +1185,13 @@ expect_contains "HT: rooted は既定の入力方法を検出" "$OUT_B" "既定�
 expect_contains "HT: clean は有効な入力方法が未設定" "$OUT_A" "有効な入力方法 (enabled_input_methods) は設定されていません"
 expect_contains "HT: rooted は有効な入力方法を検出" "$OUT_B" "有効な入力方法 (enabled_input_methods) = com.example.ime/.ImeService"
 
+echo "== シナリオHU: 音声対話サービス／音声認識サービス =="
+expect_contains "HU: clean は音声対話サービスが未設定" "$OUT_A" "音声対話サービス (voice_interaction_service) は設定されていません"
+expect_contains "HU: rooted は音声対話サービスを検出" "$OUT_B" "音声対話サービス (voice_interaction_service) = com.example.voice/.VoiceInteractionService"
+expect_contains "HU: clean は音声認識サービスが未設定" "$OUT_A" "音声認識サービス (voice_recognition_service) は設定されていません"
+expect_contains "HU: rooted は音声認識サービスを検出" "$OUT_B" "音声認識サービス (voice_recognition_service) = com.example.voice/.RecognitionService"
+
+
 
 
 

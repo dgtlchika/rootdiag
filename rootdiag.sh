@@ -1230,6 +1230,26 @@ else
       ;;
   esac
 
+  _voiceint=$("$SETTINGS" get secure voice_interaction_service 2>/dev/null)
+  case "$_voiceint" in
+    ""|null)
+      r_clear "音声対話サービス (voice_interaction_service) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "音声対話サービス (voice_interaction_service) = ${_voiceint}（既定のアシスタントとして選択されている音声対話サービスのコンポーネント名です）" "CAT_DEV"
+      ;;
+  esac
+
+  _voicerec=$("$SETTINGS" get secure voice_recognition_service 2>/dev/null)
+  case "$_voicerec" in
+    ""|null)
+      r_clear "音声認識サービス (voice_recognition_service) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "音声認識サービス (voice_recognition_service) = ${_voicerec}（音声認識に使われるサービスのコンポーネント名です）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
