@@ -4041,6 +4041,16 @@ else
       ;;
   esac
 
+  _carundocksound=$("$SETTINGS" get global car_undock_sound 2>/dev/null)
+  case "$_carundocksound" in
+    ""|null)
+      r_clear "カードック解除音 (car_undock_sound) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "カードック解除音 (car_undock_sound) = ${_carundocksound}（車載ドック解除時の効果音ファイルが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _deskdocksound=$("$SETTINGS" get global desk_dock_sound 2>/dev/null)
   case "$_deskdocksound" in
     ""|null)

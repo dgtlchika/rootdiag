@@ -1470,6 +1470,11 @@ expect_contains "FY: rooted はデスクドック音を検出" "$OUT_B" "デス�
 expect_contains "FY: clean はデスクドック解除音が未設定" "$OUT_A" "デスクドック解除音 (desk_undock_sound) は設定されていません"
 expect_contains "FY: rooted はデスクドック解除音を検出" "$OUT_B" "デスクドック解除音 (desk_undock_sound) = /system/media/audio/ui/DeskUndock.ogg"
 
+echo "== シナリオFZ: カードック解除音 =="
+expect_contains "FZ: clean はカードック解除音が未設定" "$OUT_A" "カードック解除音 (car_undock_sound) は設定されていません"
+expect_contains "FZ: rooted はカードック解除音を検出" "$OUT_B" "カードック解除音 (car_undock_sound) = /system/media/audio/ui/CarUndock.ogg"
+
+
 
 
 
