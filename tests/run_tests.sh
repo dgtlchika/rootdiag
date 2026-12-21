@@ -1233,6 +1233,13 @@ expect_contains "IB: rooted は画面拡大の常時オンの有効を検出" "$
 expect_contains "IB: clean は画面拡大の入力追従が無効" "$OUT_A" "画面拡大の入力追従の有効状態 (accessibility_magnification_follow_typing_enabled) = 0"
 expect_contains "IB: rooted は画面拡大の入力追従の有効を検出" "$OUT_B" "画面拡大の入力追従の有効状態 (accessibility_magnification_follow_typing_enabled) = 1"
 
+echo "== シナリオIC: 画面拡大ジョイスティックの有効状態／フローティングメニューのフェードの有効状態 =="
+expect_contains "IC: clean は画面拡大ジョイスティックが無効" "$OUT_A" "画面拡大ジョイスティックの有効状態 (accessibility_magnification_joystick_enabled) = 0"
+expect_contains "IC: rooted は画面拡大ジョイスティックの有効を検出" "$OUT_B" "画面拡大ジョイスティックの有効状態 (accessibility_magnification_joystick_enabled) = 1"
+expect_contains "IC: clean はフローティングメニューのフェードが無効" "$OUT_A" "フローティングメニューのフェードの有効状態 (accessibility_floating_menu_fade_enabled) = 0"
+expect_contains "IC: rooted はフローティングメニューのフェードの有効を検出" "$OUT_B" "フローティングメニューのフェードの有効状態 (accessibility_floating_menu_fade_enabled) = 1"
+
+
 
 
 

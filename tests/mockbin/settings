@@ -27,6 +27,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_display_magnification_navbar_enabled) echo "1" ;;
         accessibility_magnification_always_on_enabled) echo "1" ;;
         accessibility_magnification_follow_typing_enabled) echo "1" ;;
+        accessibility_magnification_joystick_enabled) echo "1" ;;
+        accessibility_floating_menu_fade_enabled) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -55,6 +57,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_display_magnification_navbar_enabled) echo "0" ;;
         accessibility_magnification_always_on_enabled) echo "0" ;;
         accessibility_magnification_follow_typing_enabled) echo "0" ;;
+        accessibility_magnification_joystick_enabled) echo "0" ;;
+        accessibility_floating_menu_fade_enabled) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

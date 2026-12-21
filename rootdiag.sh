@@ -1426,6 +1426,32 @@ else
       ;;
   esac
 
+  _magjoy=$("$SETTINGS" get secure accessibility_magnification_joystick_enabled 2>/dev/null)
+  case "$_magjoy" in
+    1)
+      r_hit "画面拡大ジョイスティックの有効状態 (accessibility_magnification_joystick_enabled) = 1（有効です。画面拡大のジョイスティック操作が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "画面拡大ジョイスティックの有効状態 (accessibility_magnification_joystick_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "画面拡大ジョイスティックの有効状態 (accessibility_magnification_joystick_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _menufade=$("$SETTINGS" get secure accessibility_floating_menu_fade_enabled 2>/dev/null)
+  case "$_menufade" in
+    1)
+      r_hit "フローティングメニューのフェードの有効状態 (accessibility_floating_menu_fade_enabled) = 1（有効です。フローティングメニューがフェードする設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "フローティングメニューのフェードの有効状態 (accessibility_floating_menu_fade_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "フローティングメニューのフェードの有効状態 (accessibility_floating_menu_fade_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
