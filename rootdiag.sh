@@ -4051,6 +4051,26 @@ else
       ;;
   esac
 
+  _zenring=$("$SETTINGS" get global zen_mode_ringer_level 2>/dev/null)
+  case "$_zenring" in
+    ""|null)
+      r_clear "サイレントモード移行前の着信音レベル (zen_mode_ringer_level) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "サイレントモード移行前の着信音レベル (zen_mode_ringer_level) = ${_zenring}（サイレントモードへ入る前の着信音レベルが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _zenetag=$("$SETTINGS" get global zen_mode_config_etag 2>/dev/null)
+  case "$_zenetag" in
+    ""|null)
+      r_clear "サイレントモード設定のETag (zen_mode_config_etag) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "サイレントモード設定のETag (zen_mode_config_etag) = ${_zenetag}（永続化されたサイレントモード設定のETagが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _deskdocksound=$("$SETTINGS" get global desk_dock_sound 2>/dev/null)
   case "$_deskdocksound" in
     ""|null)

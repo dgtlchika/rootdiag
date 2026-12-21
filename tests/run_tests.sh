@@ -1474,6 +1474,13 @@ echo "== シナリオFZ: カードック解除音 =="
 expect_contains "FZ: clean はカードック解除音が未設定" "$OUT_A" "カードック解除音 (car_undock_sound) は設定されていません"
 expect_contains "FZ: rooted はカードック解除音を検出" "$OUT_B" "カードック解除音 (car_undock_sound) = /system/media/audio/ui/CarUndock.ogg"
 
+echo "== シナリオGA: サイレントモード移行前の着信音レベル／設定ETag =="
+expect_contains "GA: clean は着信音レベルが未設定" "$OUT_A" "サイレントモード移行前の着信音レベル (zen_mode_ringer_level) は設定されていません"
+expect_contains "GA: rooted は着信音レベルを検出" "$OUT_B" "サイレントモード移行前の着信音レベル (zen_mode_ringer_level) = 2"
+expect_contains "GA: clean は設定ETagが未設定" "$OUT_A" "サイレントモード設定のETag (zen_mode_config_etag) は設定されていません"
+expect_contains "GA: rooted は設定ETagを検出" "$OUT_B" "サイレントモード設定のETag (zen_mode_config_etag) = etag-zen-001"
+
+
 
 
 

@@ -218,6 +218,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         charging_started_sound) echo "/system/media/audio/ui/ChargingStarted.ogg" ;;
         car_dock_sound) echo "/system/media/audio/ui/CarDock.ogg" ;;
         car_undock_sound) echo "/system/media/audio/ui/CarUndock.ogg" ;;
+        zen_mode_ringer_level) echo "2" ;;
+        zen_mode_config_etag) echo "etag-zen-001" ;;
         desk_dock_sound) echo "/system/media/audio/ui/DeskDock.ogg" ;;
         desk_undock_sound) echo "/system/media/audio/ui/DeskUndock.ogg" ;;
         low_battery_sound) echo "/system/media/audio/ui/LowBattery.ogg" ;;
@@ -543,6 +545,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         charging_started_sound) echo "null" ;;
         car_dock_sound) echo "null" ;;
         car_undock_sound) echo "null" ;;
+        zen_mode_ringer_level) echo "null" ;;
+        zen_mode_config_etag) echo "null" ;;
         desk_dock_sound) echo "null" ;;
         desk_undock_sound) echo "null" ;;
         low_battery_sound) echo "null" ;;
