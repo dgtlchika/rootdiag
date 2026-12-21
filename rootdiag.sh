@@ -1550,6 +1550,32 @@ else
       ;;
   esac
 
+  _diagscroll=$("$SETTINGS" get secure accessibility_allow_diagonal_scrolling 2>/dev/null)
+  case "$_diagscroll" in
+    1)
+      r_hit "ウィンドウ画面拡大の斜めスクロール許可状態 (accessibility_allow_diagonal_scrolling) = 1（許可します。ウィンドウ画面拡大で斜め方向へのスクロールが許可される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ウィンドウ画面拡大の斜めスクロール許可状態 (accessibility_allow_diagonal_scrolling) = 0（許可しません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ウィンドウ画面拡大の斜めスクロール許可状態 (accessibility_allow_diagonal_scrolling): 値が取得できませんでした"
+      ;;
+  esac
+
+  _fontchanged=$("$SETTINGS" get secure accessibility_font_scaling_has_been_changed 2>/dev/null)
+  case "$_fontchanged" in
+    1)
+      r_hit "フォントスケーリングの変更済み状態 (accessibility_font_scaling_has_been_changed) = 1（変更済みです。フォントサイズの倍率が変更されたことがある設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "フォントスケーリングの変更済み状態 (accessibility_font_scaling_has_been_changed) = 0（未変更です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "フォントスケーリングの変更済み状態 (accessibility_font_scaling_has_been_changed): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

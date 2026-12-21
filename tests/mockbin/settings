@@ -37,6 +37,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         high_text_contrast_enabled) echo "1" ;;
         accessibility_shortcut_target_service) echo "com.example.a11y/.A11yService" ;;
         accessibility_button_targets) echo "com.example.a11y/.A11yService" ;;
+        accessibility_allow_diagonal_scrolling) echo "1" ;;
+        accessibility_font_scaling_has_been_changed) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -75,6 +77,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         high_text_contrast_enabled) echo "0" ;;
         accessibility_shortcut_target_service) echo "" ;;
         accessibility_button_targets) echo "" ;;
+        accessibility_allow_diagonal_scrolling) echo "0" ;;
+        accessibility_font_scaling_has_been_changed) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

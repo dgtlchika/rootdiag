@@ -1263,6 +1263,13 @@ expect_contains "IG: rooted はユーザー補助ショートカットの対象�
 expect_contains "IG: clean はユーザー補助ボタンの対象が未設定" "$OUT_A" "ユーザー補助ボタンの対象 (accessibility_button_targets) は設定されていません"
 expect_contains "IG: rooted はユーザー補助ボタンの対象を検出" "$OUT_B" "ユーザー補助ボタンの対象 (accessibility_button_targets) = com.example.a11y/.A11yService"
 
+echo "== シナリオIH: ウィンドウ画面拡大の斜めスクロール許可状態／フォントスケーリングの変更済み状態 =="
+expect_contains "IH: clean はウィンドウ画面拡大の斜めスクロールを許可しない" "$OUT_A" "ウィンドウ画面拡大の斜めスクロール許可状態 (accessibility_allow_diagonal_scrolling) = 0"
+expect_contains "IH: rooted はウィンドウ画面拡大の斜めスクロール許可を検出" "$OUT_B" "ウィンドウ画面拡大の斜めスクロール許可状態 (accessibility_allow_diagonal_scrolling) = 1"
+expect_contains "IH: clean はフォントスケーリングが未変更" "$OUT_A" "フォントスケーリングの変更済み状態 (accessibility_font_scaling_has_been_changed) = 0"
+expect_contains "IH: rooted はフォントスケーリングの変更済みを検出" "$OUT_B" "フォントスケーリングの変更済み状態 (accessibility_font_scaling_has_been_changed) = 1"
+
+
 
 
 
