@@ -1452,6 +1452,32 @@ else
       ;;
   esac
 
+  _winmagprompt=$("$SETTINGS" get secure accessibility_show_window_magnification_prompt 2>/dev/null)
+  case "$_winmagprompt" in
+    1)
+      r_hit "ウィンドウ画面拡大プロンプト表示の有効状態 (accessibility_show_window_magnification_prompt) = 1（有効です。全画面拡大の初回利用時にウィンドウ拡大の案内ダイアログを表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ウィンドウ画面拡大プロンプト表示の有効状態 (accessibility_show_window_magnification_prompt) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ウィンドウ画面拡大プロンプト表示の有効状態 (accessibility_show_window_magnification_prompt): 値が取得できませんでした"
+      ;;
+  esac
+
+  _menumig=$("$SETTINGS" get secure accessibility_floating_menu_migration_tooltip_prompt 2>/dev/null)
+  case "$_menumig" in
+    1)
+      r_hit "フローティングメニュー移行ツールチップ表示の有効状態 (accessibility_floating_menu_migration_tooltip_prompt) = 1（有効です。ユーザー補助ボタンがフローティングメニューへ置き換わったことを知らせるツールチップを表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "フローティングメニュー移行ツールチップ表示の有効状態 (accessibility_floating_menu_migration_tooltip_prompt) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "フローティングメニュー移行ツールチップ表示の有効状態 (accessibility_floating_menu_migration_tooltip_prompt): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

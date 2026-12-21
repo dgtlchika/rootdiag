@@ -902,6 +902,10 @@
   - 画面拡大ジョイスティックの有効状態（`settings get secure accessibility_magnification_joystick_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）11291行目で Settings.Secure のキー ACCESSIBILITY_MAGNIFICATION_JOYSTICK_ENABLED = "accessibility_magnification_joystick_enabled" を確認）
   - フローティングメニューのフェードの有効状態（`settings get secure accessibility_floating_menu_fade_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同11389行目、ACCESSIBILITY_FLOATING_MENU_FADE_ENABLED = "accessibility_floating_menu_fade_enabled"）
   - モックテストにシナリオICを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ウィンドウ画面拡大プロンプト表示の有効状態（`settings get secure accessibility_show_window_magnification_prompt`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）11314行目で Settings.Secure のキー ACCESSIBILITY_SHOW_WINDOW_MAGNIFICATION_PROMPT = "accessibility_show_window_magnification_prompt" を確認）
+  - フローティングメニュー移行ツールチップ表示の有効状態（`settings get secure accessibility_floating_menu_migration_tooltip_prompt`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同11410行目、ACCESSIBILITY_FLOATING_MENU_MIGRATION_TOOLTIP_PROMPT = "accessibility_floating_menu_migration_tooltip_prompt"）
+  - モックテストにシナリオIDを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

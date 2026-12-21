@@ -1239,6 +1239,13 @@ expect_contains "IC: rooted は画面拡大ジョイスティックの有効を�
 expect_contains "IC: clean はフローティングメニューのフェードが無効" "$OUT_A" "フローティングメニューのフェードの有効状態 (accessibility_floating_menu_fade_enabled) = 0"
 expect_contains "IC: rooted はフローティングメニューのフェードの有効を検出" "$OUT_B" "フローティングメニューのフェードの有効状態 (accessibility_floating_menu_fade_enabled) = 1"
 
+echo "== シナリオID: ウィンドウ画面拡大プロンプト表示の有効状態／フローティングメニュー移行ツールチップ表示の有効状態 =="
+expect_contains "ID: clean はウィンドウ画面拡大プロンプト表示が無効" "$OUT_A" "ウィンドウ画面拡大プロンプト表示の有効状態 (accessibility_show_window_magnification_prompt) = 0"
+expect_contains "ID: rooted はウィンドウ画面拡大プロンプト表示の有効を検出" "$OUT_B" "ウィンドウ画面拡大プロンプト表示の有効状態 (accessibility_show_window_magnification_prompt) = 1"
+expect_contains "ID: clean はフローティングメニュー移行ツールチップ表示が無効" "$OUT_A" "フローティングメニュー移行ツールチップ表示の有効状態 (accessibility_floating_menu_migration_tooltip_prompt) = 0"
+expect_contains "ID: rooted はフローティングメニュー移行ツールチップ表示の有効を検出" "$OUT_B" "フローティングメニュー移行ツールチップ表示の有効状態 (accessibility_floating_menu_migration_tooltip_prompt) = 1"
+
+
 
 
 
