@@ -2878,6 +2878,26 @@ else
       ;;
   esac
 
+  _smartselectioncontent=$("$SETTINGS" get global smart_selection_content_url 2>/dev/null)
+  case "$_smartselectioncontent" in
+    ""|null)
+      r_clear "スマート選択更新コンテンツURL (smart_selection_content_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "スマート選択更新コンテンツURL (smart_selection_content_url) = ${_smartselectioncontent}（スマート選択モデルの更新コンテンツを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _smartselectionmetadata=$("$SETTINGS" get global smart_selection_metadata_url 2>/dev/null)
+  case "$_smartselectionmetadata" in
+    ""|null)
+      r_clear "スマート選択更新メタデータURL (smart_selection_metadata_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "スマート選択更新メタデータURL (smart_selection_metadata_url) = ${_smartselectionmetadata}（スマート選択モデルの更新メタデータを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _langidcontent=$("$SETTINGS" get global lang_id_content_url 2>/dev/null)
   case "$_langidcontent" in
     ""|null)

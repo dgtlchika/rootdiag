@@ -1035,6 +1035,13 @@ expect_contains "GU: rooted はコンテンツURLを検出" "$OUT_B" "Intent Fir
 expect_contains "GU: clean はメタデータURLが未設定" "$OUT_A" "Intent Firewall更新メタデータURL (intent_firewall_metadata_url) は設定されていません"
 expect_contains "GU: rooted はメタデータURLを検出" "$OUT_B" "Intent Firewall更新メタデータURL (intent_firewall_metadata_url) = https://example.com/intentfw/metadata"
 
+echo "== シナリオGV: スマート選択更新コンテンツ／メタデータURL =="
+expect_contains "GV: clean はコンテンツURLが未設定" "$OUT_A" "スマート選択更新コンテンツURL (smart_selection_content_url) は設定されていません"
+expect_contains "GV: rooted はコンテンツURLを検出" "$OUT_B" "スマート選択更新コンテンツURL (smart_selection_content_url) = https://example.com/smartselection/content"
+expect_contains "GV: clean はメタデータURLが未設定" "$OUT_A" "スマート選択更新メタデータURL (smart_selection_metadata_url) は設定されていません"
+expect_contains "GV: rooted はメタデータURLを検出" "$OUT_B" "スマート選択更新メタデータURL (smart_selection_metadata_url) = https://example.com/smartselection/metadata"
+
+
 
 
 
