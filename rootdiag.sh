@@ -3118,6 +3118,26 @@ else
       ;;
   esac
 
+  _smconst=$("$SETTINGS" get global sync_manager_constants 2>/dev/null)
+  case "$_smconst" in
+    ""|null)
+      r_clear "同期管理定数 (sync_manager_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "同期管理定数 (sync_manager_constants) = ${_smconst}（同期管理（SyncManager）の定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _bfgconst=$("$SETTINGS" get global bcast_fg_constants 2>/dev/null)
+  case "$_bfgconst" in
+    ""|null)
+      r_clear "フォアグラウンドブロードキャスト定数 (bcast_fg_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "フォアグラウンドブロードキャスト定数 (bcast_fg_constants) = ${_bfgconst}（フォアグラウンドブロードキャストの配信調整定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _usepsd=$("$SETTINGS" get global settings_use_psd_api 2>/dev/null)
   case "$_usepsd" in
     ""|null)

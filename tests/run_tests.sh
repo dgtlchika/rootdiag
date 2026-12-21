@@ -1137,6 +1137,13 @@ expect_contains "HL: rooted はテキスト分類定数を検出" "$OUT_B" "テ�
 expect_contains "HL: clean はバッテリー統計定数が未設定" "$OUT_A" "バッテリー統計定数 (battery_stats_constants) は設定されていません"
 expect_contains "HL: rooted はバッテリー統計定数を検出" "$OUT_B" "バッテリー統計定数 (battery_stats_constants) = max_history_files=100"
 
+echo "== シナリオHM: 同期管理定数／フォアグラウンドブロードキャスト定数 =="
+expect_contains "HM: clean は同期管理定数が未設定" "$OUT_A" "同期管理定数 (sync_manager_constants) は設定されていません"
+expect_contains "HM: rooted は同期管理定数を検出" "$OUT_B" "同期管理定数 (sync_manager_constants) = min_time_between_syncs_mins=5"
+expect_contains "HM: clean はフォアグラウンドブロードキャスト定数が未設定" "$OUT_A" "フォアグラウンドブロードキャスト定数 (bcast_fg_constants) は設定されていません"
+expect_contains "HM: rooted はフォアグラウンドブロードキャスト定数を検出" "$OUT_B" "フォアグラウンドブロードキャスト定数 (bcast_fg_constants) = bcast_timeout=10000"
+
+
 
 
 
