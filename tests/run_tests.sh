@@ -1119,6 +1119,13 @@ expect_contains "HI: rooted は異常検出設定を検出" "$OUT_B" "異常検�
 expect_contains "HI: clean は異常検出設定のバージョンが未設定" "$OUT_A" "異常検出設定のバージョン (anomaly_config_version) は設定されていません"
 expect_contains "HI: rooted は異常検出設定のバージョンを検出" "$OUT_B" "異常検出設定のバージョン (anomaly_config_version) = 2"
 
+echo "== シナリオHJ: アクティビティマネージャ定数／アプリ操作定数 =="
+expect_contains "HJ: clean はアクティビティマネージャ定数が未設定" "$OUT_A" "アクティビティマネージャ定数 (activity_manager_constants) は設定されていません"
+expect_contains "HJ: rooted はアクティビティマネージャ定数を検出" "$OUT_B" "アクティビティマネージャ定数 (activity_manager_constants) = max_cached_processes=32"
+expect_contains "HJ: clean はアプリ操作定数が未設定" "$OUT_A" "アプリ操作定数 (app_ops_constants) は設定されていません"
+expect_contains "HJ: rooted はアプリ操作定数を検出" "$OUT_B" "アプリ操作定数 (app_ops_constants) = top_state_settle_time=10000"
+
+
 
 
 

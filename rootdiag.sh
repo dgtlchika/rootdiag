@@ -3058,6 +3058,26 @@ else
       ;;
   esac
 
+  _amconst=$("$SETTINGS" get global activity_manager_constants 2>/dev/null)
+  case "$_amconst" in
+    ""|null)
+      r_clear "アクティビティマネージャ定数 (activity_manager_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アクティビティマネージャ定数 (activity_manager_constants) = ${_amconst}（アクティビティマネージャの定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _appopsconst=$("$SETTINGS" get global app_ops_constants 2>/dev/null)
+  case "$_appopsconst" in
+    ""|null)
+      r_clear "アプリ操作定数 (app_ops_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アプリ操作定数 (app_ops_constants) = ${_appopsconst}（アプリ操作（AppOps）の定数（key=value形式）が明示的に設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _usepsd=$("$SETTINGS" get global settings_use_psd_api 2>/dev/null)
   case "$_usepsd" in
     ""|null)
