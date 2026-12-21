@@ -1227,6 +1227,13 @@ expect_contains "IA: rooted は大きなポインターアイコンの有効を�
 expect_contains "IA: clean はナビゲーションバー画面拡大が無効" "$OUT_A" "ナビゲーションバー画面拡大の有効状態 (accessibility_display_magnification_navbar_enabled) = 0"
 expect_contains "IA: rooted はナビゲーションバー画面拡大の有効を検出" "$OUT_B" "ナビゲーションバー画面拡大の有効状態 (accessibility_display_magnification_navbar_enabled) = 1"
 
+echo "== シナリオIB: 画面拡大の常時オンの有効状態／画面拡大の入力追従の有効状態 =="
+expect_contains "IB: clean は画面拡大の常時オンが無効" "$OUT_A" "画面拡大の常時オンの有効状態 (accessibility_magnification_always_on_enabled) = 0"
+expect_contains "IB: rooted は画面拡大の常時オンの有効を検出" "$OUT_B" "画面拡大の常時オンの有効状態 (accessibility_magnification_always_on_enabled) = 1"
+expect_contains "IB: clean は画面拡大の入力追従が無効" "$OUT_A" "画面拡大の入力追従の有効状態 (accessibility_magnification_follow_typing_enabled) = 0"
+expect_contains "IB: rooted は画面拡大の入力追従の有効を検出" "$OUT_B" "画面拡大の入力追従の有効状態 (accessibility_magnification_follow_typing_enabled) = 1"
+
+
 
 
 

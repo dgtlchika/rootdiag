@@ -894,6 +894,10 @@
   - 大きなポインターアイコンの有効状態（`settings get secure accessibility_large_pointer_icon`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）8464行目で Settings.Secure のキー ACCESSIBILITY_LARGE_POINTER_ICON = "accessibility_large_pointer_icon" を確認。0=false／1=true の明記あり）
   - ナビゲーションバー画面拡大の有効状態（`settings get secure accessibility_display_magnification_navbar_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同8196行目、ACCESSIBILITY_DISPLAY_MAGNIFICATION_NAVBAR_ENABLED = "accessibility_display_magnification_navbar_enabled"）
   - モックテストにシナリオIAを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 画面拡大の常時オンの有効状態（`settings get secure accessibility_magnification_always_on_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）11277行目で Settings.Secure のキー ACCESSIBILITY_MAGNIFICATION_ALWAYS_ON_ENABLED = "accessibility_magnification_always_on_enabled" を確認）
+  - 画面拡大の入力追従の有効状態（`settings get secure accessibility_magnification_follow_typing_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同11284行目、ACCESSIBILITY_MAGNIFICATION_FOLLOW_TYPING_ENABLED = "accessibility_magnification_follow_typing_enabled"）
+  - モックテストにシナリオIBを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

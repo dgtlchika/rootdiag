@@ -1400,6 +1400,32 @@ else
       ;;
   esac
 
+  _magalways=$("$SETTINGS" get secure accessibility_magnification_always_on_enabled 2>/dev/null)
+  case "$_magalways" in
+    1)
+      r_hit "画面拡大の常時オンの有効状態 (accessibility_magnification_always_on_enabled) = 1（有効です。画面拡大が常時オンな設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "画面拡大の常時オンの有効状態 (accessibility_magnification_always_on_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "画面拡大の常時オンの有効状態 (accessibility_magnification_always_on_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _magtype=$("$SETTINGS" get secure accessibility_magnification_follow_typing_enabled 2>/dev/null)
+  case "$_magtype" in
+    1)
+      r_hit "画面拡大の入力追従の有効状態 (accessibility_magnification_follow_typing_enabled) = 1（有効です。画面拡大が文字入力に追従する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "画面拡大の入力追従の有効状態 (accessibility_magnification_follow_typing_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "画面拡大の入力追従の有効状態 (accessibility_magnification_follow_typing_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
