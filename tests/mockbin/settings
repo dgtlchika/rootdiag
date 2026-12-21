@@ -13,6 +13,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         enabled_input_methods) echo "com.example.ime/.ImeService" ;;
         voice_interaction_service) echo "com.example.voice/.VoiceInteractionService" ;;
         voice_recognition_service) echo "com.example.voice/.RecognitionService" ;;
+        autofill_service) echo "com.example.autofill/.AutofillService" ;;
+        selected_spell_checker) echo "com.example.spell/.SpellCheckerService" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -27,6 +29,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         enabled_input_methods) echo "" ;;
         voice_interaction_service) echo "" ;;
         voice_recognition_service) echo "" ;;
+        autofill_service) echo "" ;;
+        selected_spell_checker) echo "" ;;
         *) echo "null" ;;
       esac
       ;;

@@ -870,6 +870,10 @@
   - 音声対話サービス（`settings get secure voice_interaction_service`）：値がある場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP の CTS ソース RecognitionServiceMicIndicatorTest.java で Settings.Secure のキー VOICE_INTERACTION_SERVICE = "voice_interaction_service" を確認）
   - 音声認識サービス（`settings get secure voice_recognition_service`）：値がある場合は「検出あり」に分類し、未設定の場合は「検出なし」（同上、VOICE_RECOGNITION_SERVICE = "voice_recognition_service"）
   - モックテストにシナリオHUを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 自動入力サービス（`settings get secure autofill_service`）：値がある場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）7203行目で Settings.Secure のキー AUTOFILL_SERVICE = "autofill_service" を確認）
+  - 選択中のスペルチェッカー（`settings get secure selected_spell_checker`）：値がある場合は「検出あり」に分類し、未設定の場合は「検出なし」（同9149行目、SELECTED_SPELL_CHECKER = "selected_spell_checker"）
+  - モックテストにシナリオHVを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

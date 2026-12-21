@@ -1191,6 +1191,13 @@ expect_contains "HU: rooted は音声対話サービスを検出" "$OUT_B" "音�
 expect_contains "HU: clean は音声認識サービスが未設定" "$OUT_A" "音声認識サービス (voice_recognition_service) は設定されていません"
 expect_contains "HU: rooted は音声認識サービスを検出" "$OUT_B" "音声認識サービス (voice_recognition_service) = com.example.voice/.RecognitionService"
 
+echo "== シナリオHV: 自動入力サービス／選択中のスペルチェッカー =="
+expect_contains "HV: clean は自動入力サービスが未設定" "$OUT_A" "自動入力サービス (autofill_service) は設定されていません"
+expect_contains "HV: rooted は自動入力サービスを検出" "$OUT_B" "自動入力サービス (autofill_service) = com.example.autofill/.AutofillService"
+expect_contains "HV: clean はスペルチェッカーが未設定" "$OUT_A" "選択中のスペルチェッカー (selected_spell_checker) は設定されていません"
+expect_contains "HV: rooted はスペルチェッカーを検出" "$OUT_B" "選択中のスペルチェッカー (selected_spell_checker) = com.example.spell/.SpellCheckerService"
+
+
 
 
 

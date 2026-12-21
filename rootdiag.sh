@@ -1250,6 +1250,26 @@ else
       ;;
   esac
 
+  _autofill=$("$SETTINGS" get secure autofill_service 2>/dev/null)
+  case "$_autofill" in
+    ""|null)
+      r_clear "自動入力サービス (autofill_service) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動入力サービス (autofill_service) = ${_autofill}（フォームやパスワードの自動入力に使われるサービスのコンポーネント名です）" "CAT_DEV"
+      ;;
+  esac
+
+  _spell=$("$SETTINGS" get secure selected_spell_checker 2>/dev/null)
+  case "$_spell" in
+    ""|null)
+      r_clear "選択中のスペルチェッカー (selected_spell_checker) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "選択中のスペルチェッカー (selected_spell_checker) = ${_spell}（スペルチェックに使われるサービスのコンポーネント名です）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
