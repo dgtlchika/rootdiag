@@ -1270,6 +1270,32 @@ else
       ;;
   esac
 
+  _a11y=$("$SETTINGS" get secure accessibility_enabled 2>/dev/null)
+  case "$_a11y" in
+    1)
+      r_hit "ユーザー補助の有効状態 (accessibility_enabled) = 1（有効です。ユーザー補助サービスが有効化されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ユーザー補助の有効状態 (accessibility_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ユーザー補助の有効状態 (accessibility_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _touch=$("$SETTINGS" get secure touch_exploration_enabled 2>/dev/null)
+  case "$_touch" in
+    1)
+      r_hit "タッチ探索の有効状態 (touch_exploration_enabled) = 1（有効です。画面のタッチ探索（読み上げ系の操作モード）が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "タッチ探索の有効状態 (touch_exploration_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "タッチ探索の有効状態 (touch_exploration_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

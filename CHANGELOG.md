@@ -874,6 +874,10 @@
   - 自動入力サービス（`settings get secure autofill_service`）：値がある場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）7203行目で Settings.Secure のキー AUTOFILL_SERVICE = "autofill_service" を確認）
   - 選択中のスペルチェッカー（`settings get secure selected_spell_checker`）：値がある場合は「検出あり」に分類し、未設定の場合は「検出なし」（同9149行目、SELECTED_SPELL_CHECKER = "selected_spell_checker"）
   - モックテストにシナリオHVを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ユーザー補助の有効状態（`settings get secure accessibility_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）7896行目で Settings.Secure のキー ACCESSIBILITY_ENABLED = "accessibility_enabled" を確認）
+  - タッチ探索の有効状態（`settings get secure touch_exploration_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同7983行目、TOUCH_EXPLORATION_ENABLED = "touch_exploration_enabled"）
+  - モックテストにシナリオHWを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

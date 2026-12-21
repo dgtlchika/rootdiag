@@ -1197,6 +1197,13 @@ expect_contains "HV: rooted は自動入力サービスを検出" "$OUT_B" "自�
 expect_contains "HV: clean はスペルチェッカーが未設定" "$OUT_A" "選択中のスペルチェッカー (selected_spell_checker) は設定されていません"
 expect_contains "HV: rooted はスペルチェッカーを検出" "$OUT_B" "選択中のスペルチェッカー (selected_spell_checker) = com.example.spell/.SpellCheckerService"
 
+echo "== シナリオHW: ユーザー補助の有効状態／タッチ探索の有効状態 =="
+expect_contains "HW: clean はユーザー補助が無効" "$OUT_A" "ユーザー補助の有効状態 (accessibility_enabled) = 0"
+expect_contains "HW: rooted はユーザー補助の有効を検出" "$OUT_B" "ユーザー補助の有効状態 (accessibility_enabled) = 1"
+expect_contains "HW: clean はタッチ探索が無効" "$OUT_A" "タッチ探索の有効状態 (touch_exploration_enabled) = 0"
+expect_contains "HW: rooted はタッチ探索の有効を検出" "$OUT_B" "タッチ探索の有効状態 (touch_exploration_enabled) = 1"
+
+
 
 
 

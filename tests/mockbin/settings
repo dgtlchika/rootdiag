@@ -15,6 +15,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         voice_recognition_service) echo "com.example.voice/.RecognitionService" ;;
         autofill_service) echo "com.example.autofill/.AutofillService" ;;
         selected_spell_checker) echo "com.example.spell/.SpellCheckerService" ;;
+        accessibility_enabled) echo "1" ;;
+        touch_exploration_enabled) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -31,6 +33,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         voice_recognition_service) echo "" ;;
         autofill_service) echo "" ;;
         selected_spell_checker) echo "" ;;
+        accessibility_enabled) echo "0" ;;
+        touch_exploration_enabled) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;
