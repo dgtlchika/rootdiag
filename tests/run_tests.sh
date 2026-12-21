@@ -1023,6 +1023,13 @@ expect_contains "GS: rooted はコンテンツURLを検出" "$OUT_B" "APNデー�
 expect_contains "GS: clean はメタデータURLが未設定" "$OUT_A" "APNデータベース更新メタデータURL (apn_db_metadata_url) は設定されていません"
 expect_contains "GS: rooted はメタデータURLを検出" "$OUT_B" "APNデータベース更新メタデータURL (apn_db_metadata_url) = https://example.com/apndb/metadata"
 
+echo "== シナリオGT: 言語識別更新コンテンツ／メタデータURL =="
+expect_contains "GT: clean はコンテンツURLが未設定" "$OUT_A" "言語識別更新コンテンツURL (lang_id_content_url) は設定されていません"
+expect_contains "GT: rooted はコンテンツURLを検出" "$OUT_B" "言語識別更新コンテンツURL (lang_id_content_url) = https://example.com/langid/content"
+expect_contains "GT: clean はメタデータURLが未設定" "$OUT_A" "言語識別更新メタデータURL (lang_id_metadata_url) は設定されていません"
+expect_contains "GT: rooted はメタデータURLを検出" "$OUT_B" "言語識別更新メタデータURL (lang_id_metadata_url) = https://example.com/langid/metadata"
+
+
 
 
 

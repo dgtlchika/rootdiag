@@ -2858,6 +2858,26 @@ else
       ;;
   esac
 
+  _langidcontent=$("$SETTINGS" get global lang_id_content_url 2>/dev/null)
+  case "$_langidcontent" in
+    ""|null)
+      r_clear "言語識別更新コンテンツURL (lang_id_content_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "言語識別更新コンテンツURL (lang_id_content_url) = ${_langidcontent}（言語識別モデルの更新コンテンツを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _langidmetadata=$("$SETTINGS" get global lang_id_metadata_url 2>/dev/null)
+  case "$_langidmetadata" in
+    ""|null)
+      r_clear "言語識別更新メタデータURL (lang_id_metadata_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "言語識別更新メタデータURL (lang_id_metadata_url) = ${_langidmetadata}（言語識別モデルの更新メタデータを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _smsshortcontent=$("$SETTINGS" get global sms_short_codes_content_url 2>/dev/null)
   case "$_smsshortcontent" in
     ""|null)
