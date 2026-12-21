@@ -1654,6 +1654,32 @@ else
       ;;
   esac
 
+  _screensaver=$("$SETTINGS" get secure screensaver_enabled 2>/dev/null)
+  case "$_screensaver" in
+    1)
+      r_hit "スクリーンセーバーの有効状態 (screensaver_enabled) = 1（有効です。スクリーンセーバーが有効化されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "スクリーンセーバーの有効状態 (screensaver_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "スクリーンセーバーの有効状態 (screensaver_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _screensaverdock=$("$SETTINGS" get secure screensaver_activate_on_dock 2>/dev/null)
+  case "$_screensaverdock" in
+    1)
+      r_hit "ドック接続時のスクリーンセーバー自動起動 (screensaver_activate_on_dock) = 1（有効です。ドックへ接続した時にスクリーンセーバーが自動で起動する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ドック接続時のスクリーンセーバー自動起動 (screensaver_activate_on_dock) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ドック接続時のスクリーンセーバー自動起動 (screensaver_activate_on_dock): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
