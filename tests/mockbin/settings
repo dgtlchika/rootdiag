@@ -338,6 +338,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         cert_pin_content_url) echo "https://example.com/certpin/content" ;;
         tzinfo_content_url) echo "https://example.com/tzinfo/content" ;;
         selinux_content_url) echo "https://example.com/selinux/content" ;;
+        sms_short_codes_content_url) echo "https://example.com/smsshort/content" ;;
+        sms_short_codes_metadata_url) echo "https://example.com/smsshort/metadata" ;;
         selinux_metadata_url) echo "https://example.com/selinux/metadata" ;;
         tzinfo_metadata_url) echo "https://example.com/tzinfo/metadata" ;;
         cert_pin_metadata_url) echo "https://example.com/certpin/metadata" ;;
@@ -697,6 +699,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         cert_pin_content_url) echo "null" ;;
         tzinfo_content_url) echo "null" ;;
         selinux_content_url) echo "null" ;;
+        sms_short_codes_content_url) echo "null" ;;
+        sms_short_codes_metadata_url) echo "null" ;;
         selinux_metadata_url) echo "null" ;;
         tzinfo_metadata_url) echo "null" ;;
         cert_pin_metadata_url) echo "null" ;;

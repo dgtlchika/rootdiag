@@ -2838,6 +2838,26 @@ else
       ;;
   esac
 
+  _smsshortcontent=$("$SETTINGS" get global sms_short_codes_content_url 2>/dev/null)
+  case "$_smsshortcontent" in
+    ""|null)
+      r_clear "SMS短縮コード更新コンテンツURL (sms_short_codes_content_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "SMS短縮コード更新コンテンツURL (sms_short_codes_content_url) = ${_smsshortcontent}（SMS短縮コードの更新コンテンツを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _smsshortmetadata=$("$SETTINGS" get global sms_short_codes_metadata_url 2>/dev/null)
+  case "$_smsshortmetadata" in
+    ""|null)
+      r_clear "SMS短縮コード更新メタデータURL (sms_short_codes_metadata_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "SMS短縮コード更新メタデータURL (sms_short_codes_metadata_url) = ${_smsshortmetadata}（SMS短縮コードの更新メタデータを取得するURLが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _selinuxcontent=$("$SETTINGS" get global selinux_content_url 2>/dev/null)
   case "$_selinuxcontent" in
     ""|null)

@@ -1011,6 +1011,13 @@ expect_contains "GQ: rooted はコンテンツURLを検出" "$OUT_B" "SELinux更
 expect_contains "GQ: clean はメタデータURLが未設定" "$OUT_A" "SELinux更新メタデータURL (selinux_metadata_url) は設定されていません"
 expect_contains "GQ: rooted はメタデータURLを検出" "$OUT_B" "SELinux更新メタデータURL (selinux_metadata_url) = https://example.com/selinux/metadata"
 
+echo "== シナリオGR: SMS短縮コード更新コンテンツ／メタデータURL =="
+expect_contains "GR: clean はコンテンツURLが未設定" "$OUT_A" "SMS短縮コード更新コンテンツURL (sms_short_codes_content_url) は設定されていません"
+expect_contains "GR: rooted はコンテンツURLを検出" "$OUT_B" "SMS短縮コード更新コンテンツURL (sms_short_codes_content_url) = https://example.com/smsshort/content"
+expect_contains "GR: clean はメタデータURLが未設定" "$OUT_A" "SMS短縮コード更新メタデータURL (sms_short_codes_metadata_url) は設定されていません"
+expect_contains "GR: rooted はメタデータURLを検出" "$OUT_B" "SMS短縮コード更新メタデータURL (sms_short_codes_metadata_url) = https://example.com/smsshort/metadata"
+
+
 
 
 
