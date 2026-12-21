@@ -1534,6 +1534,13 @@ expect_contains "GJ: rooted はSM-DP+を検出" "$OUT_B" "eSIMの既定SM-DP+サ
 expect_contains "GJ: clean は国コード一覧が未設定" "$OUT_A" "eUICC UIを表示する国コード一覧 (euicc_supported_countries) は設定されていません"
 expect_contains "GJ: rooted は国コード一覧を検出" "$OUT_B" "eUICC UIを表示する国コード一覧 (euicc_supported_countries) = JP,US"
 
+echo "== シナリオGK: eUICC UIを表示しない国コード一覧／キャリアアプリの許可リスト =="
+expect_contains "GK: clean は非対応国一覧が未設定" "$OUT_A" "eUICC UIを表示しない国コード一覧 (euicc_unsupported_countries) は設定されていません"
+expect_contains "GK: rooted は非対応国一覧を検出" "$OUT_B" "eUICC UIを表示しない国コード一覧 (euicc_unsupported_countries) = CN,RU"
+expect_contains "GK: clean はキャリアアプリ許可リストが未設定" "$OUT_A" "キャリアアプリの許可リスト (carrier_app_whitelist) は設定されていません"
+expect_contains "GK: rooted はキャリアアプリ許可リストを検出" "$OUT_B" "キャリアアプリの許可リスト (carrier_app_whitelist) = com.example.carrier"
+
+
 
 
 

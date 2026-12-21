@@ -4191,6 +4191,26 @@ else
       ;;
   esac
 
+  _euiccunsupportedcountries=$("$SETTINGS" get global euicc_unsupported_countries 2>/dev/null)
+  case "$_euiccunsupportedcountries" in
+    ""|null)
+      r_clear "eUICC UIを表示しない国コード一覧 (euicc_unsupported_countries) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "eUICC UIを表示しない国コード一覧 (euicc_unsupported_countries) = ${_euiccunsupportedcountries}（eUICC UIを表示しない国コード一覧が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _carrierappwhitelist=$("$SETTINGS" get global carrier_app_whitelist 2>/dev/null)
+  case "$_carrierappwhitelist" in
+    ""|null)
+      r_clear "キャリアアプリの許可リスト (carrier_app_whitelist) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャリアアプリの許可リスト (carrier_app_whitelist) = ${_carrierappwhitelist}（キャリアアプリの許可リストが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _defaultsmdpplus=$("$SETTINGS" get global default_sm_dp_plus 2>/dev/null)
   case "$_defaultsmdpplus" in
     ""|null)

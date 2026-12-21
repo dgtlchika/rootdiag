@@ -722,6 +722,10 @@
   - eSIMの既定SM-DP+サーバー（`settings get global default_sm_dp_plus`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java の Settings.Global のキー名 DEFAULT_SM_DP_PLUS を実ファイルで確認）
   - eUICC UIを表示する国コード一覧（`settings get global euicc_supported_countries`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、EUICC_SUPPORTED_COUNTRIES）
   - モックテストにシナリオGJを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - eUICC UIを表示しない国コード一覧（`settings get global euicc_unsupported_countries`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java の Settings.Global のキー名 EUICC_UNSUPPORTED_COUNTRIES を実ファイルで確認、12345行目）
+  - キャリアアプリの許可リスト（`settings get global carrier_app_whitelist`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、CARRIER_APP_WHITELIST、13127行目）
+  - モックテストにシナリオGKを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
