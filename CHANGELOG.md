@@ -706,6 +706,10 @@
   - CDMAセルブロードキャストSMS（`settings get global cdma_cell_broadcast_sms`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android14-release）で Settings.Global のキー名 CDMA_CELL_BROADCAST_SMS を確認、12207行目）
   - CDMA加入モード（`settings get global subscription_mode`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、CDMA_SUBSCRIPTION_MODE、12225行目）
   - モックテストにシナリオGFを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - CDMAローミングモード（`settings get global roaming_settings`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android14-release）で Settings.Global のキー名 CDMA_ROAMING_MODE を確認、12217行目）
+  - MDC初期接続の最大リトライ回数（`settings get global mdc_initial_max_retry`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、MDC_INITIAL_MAX_RETRY、12277行目）
+  - モックテストにシナリオGGを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

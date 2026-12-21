@@ -4151,6 +4151,26 @@ else
       ;;
   esac
 
+  _cdmaroamingmode=$("$SETTINGS" get global roaming_settings 2>/dev/null)
+  case "$_cdmaroamingmode" in
+    ""|null)
+      r_clear "CDMAローミングモード (roaming_settings) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "CDMAローミングモード (roaming_settings) = ${_cdmaroamingmode}（CDMAのローミングモードが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _mdcinitialmaxretry=$("$SETTINGS" get global mdc_initial_max_retry 2>/dev/null)
+  case "$_mdcinitialmaxretry" in
+    ""|null)
+      r_clear "MDC初期接続の最大リトライ回数 (mdc_initial_max_retry) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "MDC初期接続の最大リトライ回数 (mdc_initial_max_retry) = ${_mdcinitialmaxretry}（モバイルデータ初期接続のリトライ回数が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _cdmacellbroadcastsms=$("$SETTINGS" get global cdma_cell_broadcast_sms 2>/dev/null)
   case "$_cdmacellbroadcastsms" in
     ""|null)

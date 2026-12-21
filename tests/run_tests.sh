@@ -1510,6 +1510,13 @@ expect_contains "GF: rooted はセルブロードキャストSMSを検出" "$OUT
 expect_contains "GF: clean は加入モードが未設定" "$OUT_A" "CDMA加入モード (subscription_mode) は設定されていません"
 expect_contains "GF: rooted は加入モードを検出" "$OUT_B" "CDMA加入モード (subscription_mode) = 1"
 
+echo "== シナリオGG: CDMAローミングモード／MDC初期接続の最大リトライ回数 =="
+expect_contains "GG: clean はローミングモードが未設定" "$OUT_A" "CDMAローミングモード (roaming_settings) は設定されていません"
+expect_contains "GG: rooted はローミングモードを検出" "$OUT_B" "CDMAローミングモード (roaming_settings) = 1"
+expect_contains "GG: clean はMDCリトライ回数が未設定" "$OUT_A" "MDC初期接続の最大リトライ回数 (mdc_initial_max_retry) は設定されていません"
+expect_contains "GG: rooted はMDCリトライ回数を検出" "$OUT_B" "MDC初期接続の最大リトライ回数 (mdc_initial_max_retry) = 3"
+
+
 
 
 
