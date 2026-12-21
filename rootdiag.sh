@@ -4091,6 +4091,26 @@ else
       ;;
   esac
 
+  _styluseverused=$("$SETTINGS" get global stylus_ever_used 2>/dev/null)
+  case "$_styluseverused" in
+    ""|null)
+      r_clear "スタイラスの使用履歴 (stylus_ever_used) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "スタイラスの使用履歴 (stylus_ever_used) = ${_styluseverused}（スタイラスが使用された記録が明示的に残されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _autofillloglevel=$("$SETTINGS" get global autofill_logging_level 2>/dev/null)
+  case "$_autofillloglevel" in
+    ""|null)
+      r_clear "自動入力のログレベル (autofill_logging_level) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動入力のログレベル (autofill_logging_level) = ${_autofillloglevel}（自動入力のログレベルが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _deskdocksound=$("$SETTINGS" get global desk_dock_sound 2>/dev/null)
   case "$_deskdocksound" in
     ""|null)

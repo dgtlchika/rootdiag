@@ -1486,6 +1486,13 @@ expect_contains "GB: rooted は継続時間を検出" "$OUT_B" "サイレント�
 expect_contains "GB: clean はリフレッシュレートが未設定" "$OUT_A" "ユーザーが優先するリフレッシュレート (user_preferred_refresh_rate) は設定されていません"
 expect_contains "GB: rooted はリフレッシュレートを検出" "$OUT_B" "ユーザーが優先するリフレッシュレート (user_preferred_refresh_rate) = 120"
 
+echo "== シナリオGC: スタイラスの使用履歴／自動入力のログレベル =="
+expect_contains "GC: clean はスタイラス使用履歴が未設定" "$OUT_A" "スタイラスの使用履歴 (stylus_ever_used) は設定されていません"
+expect_contains "GC: rooted はスタイラス使用履歴を検出" "$OUT_B" "スタイラスの使用履歴 (stylus_ever_used) = 1"
+expect_contains "GC: clean は自動入力ログレベルが未設定" "$OUT_A" "自動入力のログレベル (autofill_logging_level) は設定されていません"
+expect_contains "GC: rooted は自動入力ログレベルを検出" "$OUT_B" "自動入力のログレベル (autofill_logging_level) = 1"
+
+
 
 
 
