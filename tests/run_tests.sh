@@ -1089,6 +1089,13 @@ expect_contains "HD: rooted は次回CSD警告を検出" "$OUT_B" "安全聴取�
 expect_contains "HD: clean はCSD線量記録が未設定" "$OUT_A" "安全聴取のCSD線量記録 (audio_safe_csd_dose_records) は設定されていません"
 expect_contains "HD: rooted はCSD線量記録を検出" "$OUT_B" "安全聴取のCSD線量記録 (audio_safe_csd_dose_records) = record1"
 
+echo "== シナリオHE: 位置情報アクセス確認の間隔／遅延 =="
+expect_contains "HE: clean は確認間隔が未設定" "$OUT_A" "位置情報アクセス確認の間隔 (location_access_check_interval_millis) は設定されていません"
+expect_contains "HE: rooted は確認間隔を検出" "$OUT_B" "位置情報アクセス確認の間隔 (location_access_check_interval_millis) = 3600000"
+expect_contains "HE: clean は確認遅延が未設定" "$OUT_A" "位置情報アクセス確認の遅延 (location_access_check_delay_millis) は設定されていません"
+expect_contains "HE: rooted は確認遅延を検出" "$OUT_B" "位置情報アクセス確認の遅延 (location_access_check_delay_millis) = 60000"
+
+
 
 
 

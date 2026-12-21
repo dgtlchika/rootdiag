@@ -2978,6 +2978,26 @@ else
       ;;
   esac
 
+  _loccheckint=$("$SETTINGS" get global location_access_check_interval_millis 2>/dev/null)
+  case "$_loccheckint" in
+    ""|null)
+      r_clear "位置情報アクセス確認の間隔 (location_access_check_interval_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "位置情報アクセス確認の間隔 (location_access_check_interval_millis) = ${_loccheckint}（位置情報アクセス確認の間隔（ミリ秒）が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _loccheckdelay=$("$SETTINGS" get global location_access_check_delay_millis 2>/dev/null)
+  case "$_loccheckdelay" in
+    ""|null)
+      r_clear "位置情報アクセス確認の遅延 (location_access_check_delay_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "位置情報アクセス確認の遅延 (location_access_check_delay_millis) = ${_loccheckdelay}（位置情報アクセス確認の遅延（ミリ秒）が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _encsurround=$("$SETTINGS" get global encoded_surround_output 2>/dev/null)
   case "$_encsurround" in
     ""|null)
