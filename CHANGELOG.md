@@ -910,6 +910,10 @@
   - ロック画面でのユーザー補助ショートカットの有効状態（`settings get secure accessibility_shortcut_on_lock_screen`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）7910行目で Settings.Secure のキー ACCESSIBILITY_SHORTCUT_ON_LOCK_SCREEN = "accessibility_shortcut_on_lock_screen" を確認）
   - ユーザー補助ショートカットダイアログの表示済み状態（`settings get secure accessibility_shortcut_dialog_shown`）：表示済み（1）の場合は「検出あり」に分類し、未表示（0）の場合は「検出なし」（同7918行目、ACCESSIBILITY_SHORTCUT_DIALOG_SHOWN = "accessibility_shortcut_dialog_shown"）
   - モックテストにシナリオIEを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ユーザー補助ショートカットダイアログのタイムアウト制限スキップ状態（`settings get secure skip_accessibility_shortcut_dialog_timeout_restriction`）：スキップ（1）の場合は「検出あり」に分類し、スキップしない（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）7928行目で Settings.Secure のキー SKIP_ACCESSIBILITY_SHORTCUT_DIALOG_TIMEOUT_RESTRICTION = "skip_accessibility_shortcut_dialog_timeout_restriction" を確認）
+  - 高コントラストテキストの有効状態（`settings get secure high_text_contrast_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同8159行目、ACCESSIBILITY_HIGH_TEXT_CONTRAST_ENABLED = "high_text_contrast_enabled"）
+  - モックテストにシナリオIFを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

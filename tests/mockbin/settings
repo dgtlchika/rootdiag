@@ -33,6 +33,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_floating_menu_migration_tooltip_prompt) echo "1" ;;
         accessibility_shortcut_on_lock_screen) echo "1" ;;
         accessibility_shortcut_dialog_shown) echo "1" ;;
+        skip_accessibility_shortcut_dialog_timeout_restriction) echo "1" ;;
+        high_text_contrast_enabled) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -67,6 +69,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_floating_menu_migration_tooltip_prompt) echo "0" ;;
         accessibility_shortcut_on_lock_screen) echo "0" ;;
         accessibility_shortcut_dialog_shown) echo "0" ;;
+        skip_accessibility_shortcut_dialog_timeout_restriction) echo "0" ;;
+        high_text_contrast_enabled) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

@@ -1504,6 +1504,32 @@ else
       ;;
   esac
 
+  _skipdlg=$("$SETTINGS" get secure skip_accessibility_shortcut_dialog_timeout_restriction 2>/dev/null)
+  case "$_skipdlg" in
+    1)
+      r_hit "ユーザー補助ショートカットダイアログのタイムアウト制限スキップ状態 (skip_accessibility_shortcut_dialog_timeout_restriction) = 1（スキップします。ユーザー補助ショートカットダイアログのタイムアウト制限が適用されない設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ユーザー補助ショートカットダイアログのタイムアウト制限スキップ状態 (skip_accessibility_shortcut_dialog_timeout_restriction) = 0（スキップしません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ユーザー補助ショートカットダイアログのタイムアウト制限スキップ状態 (skip_accessibility_shortcut_dialog_timeout_restriction): 値が取得できませんでした"
+      ;;
+  esac
+
+  _hitext=$("$SETTINGS" get secure high_text_contrast_enabled 2>/dev/null)
+  case "$_hitext" in
+    1)
+      r_hit "高コントラストテキストの有効状態 (high_text_contrast_enabled) = 1（有効です。テキストを高コントラストで描画する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "高コントラストテキストの有効状態 (high_text_contrast_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "高コントラストテキストの有効状態 (high_text_contrast_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

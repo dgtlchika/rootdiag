@@ -1251,6 +1251,13 @@ expect_contains "IE: rooted はロック画面でのユーザー補助ショー�
 expect_contains "IE: clean はユーザー補助ショートカットダイアログが未表示" "$OUT_A" "ユーザー補助ショートカットダイアログの表示済み状態 (accessibility_shortcut_dialog_shown) = 0"
 expect_contains "IE: rooted はユーザー補助ショートカットダイアログの表示済みを検出" "$OUT_B" "ユーザー補助ショートカットダイアログの表示済み状態 (accessibility_shortcut_dialog_shown) = 1"
 
+echo "== シナリオIF: ユーザー補助ショートカットダイアログのタイムアウト制限スキップ状態／高コントラストテキストの有効状態 =="
+expect_contains "IF: clean はユーザー補助ショートカットダイアログのタイムアウト制限をスキップしない" "$OUT_A" "ユーザー補助ショートカットダイアログのタイムアウト制限スキップ状態 (skip_accessibility_shortcut_dialog_timeout_restriction) = 0"
+expect_contains "IF: rooted はユーザー補助ショートカットダイアログのタイムアウト制限スキップを検出" "$OUT_B" "ユーザー補助ショートカットダイアログのタイムアウト制限スキップ状態 (skip_accessibility_shortcut_dialog_timeout_restriction) = 1"
+expect_contains "IF: clean は高コントラストテキストが無効" "$OUT_A" "高コントラストテキストの有効状態 (high_text_contrast_enabled) = 0"
+expect_contains "IF: rooted は高コントラストテキストの有効を検出" "$OUT_B" "高コントラストテキストの有効状態 (high_text_contrast_enabled) = 1"
+
+
 
 
 
