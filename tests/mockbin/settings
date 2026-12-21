@@ -7,6 +7,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         anr_show_background) echo "1" ;;
         mock_location) echo "1" ;;
         install_non_market_apps) echo "1" ;;
+        enabled_accessibility_services) echo "com.example.a11y/.A11yService" ;;
+        enabled_notification_listeners) echo "com.example.listener/.ListenerService" ;;
         *) echo "null" ;;
       esac
       ;;
@@ -15,6 +17,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         anr_show_background) echo "0" ;;
         mock_location) echo "0" ;;
         install_non_market_apps) echo "0" ;;
+        enabled_accessibility_services) echo "" ;;
+        enabled_notification_listeners) echo "" ;;
         *) echo "null" ;;
       esac
       ;;

@@ -1173,6 +1173,13 @@ expect_contains "HR: rooted はモックロケーションの有効を検出" "$
 expect_contains "HR: clean は提供元不明アプリのインストールが不許可" "$OUT_A" "提供元不明アプリのインストール許可 (install_non_market_apps) = 0"
 expect_contains "HR: rooted は提供元不明アプリのインストール許可を検出" "$OUT_B" "提供元不明アプリのインストール許可 (install_non_market_apps) = 1"
 
+echo "== シナリオHS: ユーザー補助サービス／通知リスナー =="
+expect_contains "HS: clean はユーザー補助サービスが未設定" "$OUT_A" "有効なユーザー補助サービス (enabled_accessibility_services) は設定されていません"
+expect_contains "HS: rooted はユーザー補助サービスを検出" "$OUT_B" "有効なユーザー補助サービス (enabled_accessibility_services) = com.example.a11y/.A11yService"
+expect_contains "HS: clean は通知リスナーが未設定" "$OUT_A" "有効な通知リスナー (enabled_notification_listeners) は設定されていません"
+expect_contains "HS: rooted は通知リスナーを検出" "$OUT_B" "有効な通知リスナー (enabled_notification_listeners) = com.example.listener/.ListenerService"
+
+
 
 
 

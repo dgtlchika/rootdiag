@@ -858,6 +858,10 @@
   - モックロケーションの許可（`settings get secure mock_location`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ALLOW_MOCK_LOCATION を実ファイルで確認、6928行目。現行では使われなくなった設定である旨も表示に明記）
   - 提供元不明アプリのインストール許可（`settings get secure install_non_market_apps`）：許可（1）の場合は「検出あり」に分類し、不許可（0）の場合は「検出なし」（同上、INSTALL_NON_MARKET_APPS、7536行目）
   - モックテストにシナリオHRを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 有効なユーザー補助サービス（`settings get secure enabled_accessibility_services`）：値がある場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ENABLED_ACCESSIBILITY_SERVICES を実ファイルで確認、7989行目）
+  - 有効な通知リスナー（`settings get secure enabled_notification_listeners`）：値がある場合は「検出あり」に分類し、未設定の場合は「検出なし」（同上、ENABLED_NOTIFICATION_LISTENERS、9841行目）
+  - モックテストにシナリオHSを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

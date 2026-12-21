@@ -1190,6 +1190,26 @@ else
       ;;
   esac
 
+  _a11y=$("$SETTINGS" get secure enabled_accessibility_services 2>/dev/null)
+  case "$_a11y" in
+    ""|null)
+      r_clear "有効なユーザー補助サービス (enabled_accessibility_services) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "有効なユーザー補助サービス (enabled_accessibility_services) = ${_a11y}（画面内容の読み取りや操作の自動化が可能なユーザー補助サービスが有効化されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _notiflisten=$("$SETTINGS" get secure enabled_notification_listeners 2>/dev/null)
+  case "$_notiflisten" in
+    ""|null)
+      r_clear "有効な通知リスナー (enabled_notification_listeners) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "有効な通知リスナー (enabled_notification_listeners) = ${_notiflisten}（通知内容を読み取れる通知リスナーサービスが有効化されている設定です）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
