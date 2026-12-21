@@ -1059,6 +1059,13 @@ expect_contains "GY: rooted はポリシー制御を検出" "$OUT_B" "ウィン�
 expect_contains "GY: clean はHDRフォーマット許可が未設定" "$OUT_A" "ユーザーが無効化したHDRフォーマットの許可 (are_user_disabled_hdr_formats_allowed) は設定されていません"
 expect_contains "GY: rooted はHDRフォーマット許可を検出" "$OUT_B" "ユーザーが無効化したHDRフォーマットの許可 (are_user_disabled_hdr_formats_allowed) = 1"
 
+echo "== シナリオGZ: ブロックされたスライス／HDR変換モード =="
+expect_contains "GZ: clean はブロックされたスライスが未設定" "$OUT_A" "ブロックされたスライス (blocked_slices) は設定されていません"
+expect_contains "GZ: rooted はブロックされたスライスを検出" "$OUT_B" "ブロックされたスライス (blocked_slices) = com.example.slice"
+expect_contains "GZ: clean はHDR変換モードが未設定" "$OUT_A" "HDR変換モード (hdr_conversion_mode) は設定されていません"
+expect_contains "GZ: rooted はHDR変換モードを検出" "$OUT_B" "HDR変換モード (hdr_conversion_mode) = 2"
+
+
 
 
 

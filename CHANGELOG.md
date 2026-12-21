@@ -782,6 +782,10 @@
   - ウィンドウポリシー制御（`settings get global policy_control`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）の Settings.Global のキー名 POLICY_CONTROL を実ファイルで確認、15905行目）
   - ユーザーが無効化したHDRフォーマットの許可（`settings get global are_user_disabled_hdr_formats_allowed`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、ARE_USER_DISABLED_HDR_FORMATS_ALLOWED、15980行目。1=無効化したフォーマットもアプリへ報告／0=報告しない）
   - モックテストにシナリオGYを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加
+  - ブロックされたスライス（`settings get global blocked_slices`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（AOSP の Settings.java（android-14.0.0_r1）の Settings.Global のキー名 BLOCKED_SLICES を実ファイルで確認、15924行目）
+  - HDR変換モード（`settings get global hdr_conversion_mode`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（同上、HDR_CONVERSION_MODE、16119行目）
+  - モックテストにシナリオGZを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

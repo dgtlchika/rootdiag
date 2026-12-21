@@ -2918,6 +2918,26 @@ else
       ;;
   esac
 
+  _blockedslices=$("$SETTINGS" get global blocked_slices 2>/dev/null)
+  case "$_blockedslices" in
+    ""|null)
+      r_clear "ブロックされたスライス (blocked_slices) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ブロックされたスライス (blocked_slices) = ${_blockedslices}（表示がブロックされたスライスのリストが明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _hdrconversionmode=$("$SETTINGS" get global hdr_conversion_mode 2>/dev/null)
+  case "$_hdrconversionmode" in
+    ""|null)
+      r_clear "HDR変換モード (hdr_conversion_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "HDR変換モード (hdr_conversion_mode) = ${_hdrconversionmode}（HDR変換モードの選択が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _conversationactionscontent=$("$SETTINGS" get global conversation_actions_content_url 2>/dev/null)
   case "$_conversationactionscontent" in
     ""|null)
