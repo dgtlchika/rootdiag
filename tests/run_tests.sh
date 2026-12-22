@@ -1359,6 +1359,13 @@ expect_contains "IW: rooted はサイレント通知表示の有効を検出" "$
 expect_contains "IW: clean は簡易ホームコントロールの認証なし使用が無効" "$OUT_A" "ロック画面での簡易ホームコントロールの認証なし使用 (lockscreen_allow_trivial_controls) = 0"
 expect_contains "IW: rooted は簡易ホームコントロールの認証なし使用の有効を検出" "$OUT_B" "ロック画面での簡易ホームコントロールの認証なし使用 (lockscreen_allow_trivial_controls) = 1"
 
+echo "== シナリオIX: ロック画面でのホームコントロール表示／ロック中の電源メニューコンテンツ表示 =="
+expect_contains "IX: clean はホームコントロール表示が無効" "$OUT_A" "ロック画面でのホームコントロール表示 (lockscreen_show_controls) = 0"
+expect_contains "IX: rooted はホームコントロール表示の有効を検出" "$OUT_B" "ロック画面でのホームコントロール表示 (lockscreen_show_controls) = 1"
+expect_contains "IX: clean は電源メニューコンテンツ表示が無効" "$OUT_A" "ロック中の電源メニューコンテンツ表示 (power_menu_locked_show_content) = 0"
+expect_contains "IX: rooted は電源メニューコンテンツ表示の有効を検出" "$OUT_B" "ロック中の電源メニューコンテンツ表示 (power_menu_locked_show_content) = 1"
+
+
 
 
 

@@ -1966,6 +1966,32 @@ else
       ;;
   esac
 
+  _showctl=$("$SETTINGS" get secure lockscreen_show_controls 2>/dev/null)
+  case "$_showctl" in
+    1)
+      r_hit "ロック画面でのホームコントロール表示 (lockscreen_show_controls) = 1（有効です。ロック画面からホームコントロールを表示できる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面でのホームコントロール表示 (lockscreen_show_controls) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面でのホームコントロール表示 (lockscreen_show_controls): 値が取得できませんでした"
+      ;;
+  esac
+
+  _pmcontent=$("$SETTINGS" get secure power_menu_locked_show_content 2>/dev/null)
+  case "$_pmcontent" in
+    1)
+      r_hit "ロック中の電源メニューコンテンツ表示 (power_menu_locked_show_content) = 1（有効です。ロック中に電源メニューのコンテンツを表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック中の電源メニューコンテンツ表示 (power_menu_locked_show_content) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック中の電源メニューコンテンツ表示 (power_menu_locked_show_content): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

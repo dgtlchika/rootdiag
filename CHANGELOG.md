@@ -982,6 +982,10 @@
   - ロック画面でのサイレント通知表示（`settings get secure lock_screen_show_silent_notifications`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java 9948行目で Settings.Secure のキー LOCK_SCREEN_SHOW_SILENT_NOTIFICATIONS = "lock_screen_show_silent_notifications" を確認）
   - ロック画面での簡易ホームコントロールの認証なし使用（`settings get secure lockscreen_allow_trivial_controls`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同10693行目、LOCKSCREEN_ALLOW_TRIVIAL_CONTROLS = "lockscreen_allow_trivial_controls"）
   - モックテストにシナリオIWを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ロック画面でのホームコントロール表示（`settings get secure lockscreen_show_controls`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー LOCKSCREEN_SHOW_CONTROLS = "lockscreen_show_controls" を確認）
+  - ロック中の電源メニューコンテンツ表示（`settings get secure power_menu_locked_show_content`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 POWER_MENU_LOCKED_SHOW_CONTENT = "power_menu_locked_show_content"）
+  - モックテストにシナリオIXを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
