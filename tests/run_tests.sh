@@ -1317,6 +1317,13 @@ expect_contains "IP: rooted は充電音の有効を検出" "$OUT_B" "充電音�
 expect_contains "IP: clean は充電バイブレーションが無効" "$OUT_A" "充電バイブレーションの有効状態 (charging_vibration_enabled) = 0"
 expect_contains "IP: rooted は充電バイブレーションの有効を検出" "$OUT_B" "充電バイブレーションの有効状態 (charging_vibration_enabled) = 1"
 
+echo "== シナリオIQ: アダプティブスリープの有効状態／電源メニューのバグレポート表示 =="
+expect_contains "IQ: clean はアダプティブスリープが無効" "$OUT_A" "アダプティブスリープの有効状態 (adaptive_sleep) = 0"
+expect_contains "IQ: rooted はアダプティブスリープの有効を検出" "$OUT_B" "アダプティブスリープの有効状態 (adaptive_sleep) = 1"
+expect_contains "IQ: clean は電源メニューのバグレポート表示が無効" "$OUT_A" "電源メニューのバグレポート表示 (bugreport_in_power_menu) = 0"
+expect_contains "IQ: rooted は電源メニューのバグレポート表示の有効を検出" "$OUT_B" "電源メニューのバグレポート表示 (bugreport_in_power_menu) = 1"
+
+
 
 
 

@@ -1784,6 +1784,32 @@ else
       ;;
   esac
 
+  _adpslp=$("$SETTINGS" get secure adaptive_sleep 2>/dev/null)
+  case "$_adpslp" in
+    1)
+      r_hit "アダプティブスリープの有効状態 (adaptive_sleep) = 1（有効です。画面を見ている間はスリープしない設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アダプティブスリープの有効状態 (adaptive_sleep) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アダプティブスリープの有効状態 (adaptive_sleep): 値が取得できませんでした"
+      ;;
+  esac
+
+  _bugmenu=$("$SETTINGS" get secure bugreport_in_power_menu 2>/dev/null)
+  case "$_bugmenu" in
+    1)
+      r_hit "電源メニューのバグレポート表示 (bugreport_in_power_menu) = 1（有効です。電源メニューにバグレポート項目を表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "電源メニューのバグレポート表示 (bugreport_in_power_menu) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "電源メニューのバグレポート表示 (bugreport_in_power_menu): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

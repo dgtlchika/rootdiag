@@ -53,6 +53,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         backup_enabled) echo "1" ;;
         spell_checker_enabled) echo "1" ;;
         charging_sounds_enabled) echo "1" ;;
+        adaptive_sleep) echo "1" ;;
+        bugreport_in_power_menu) echo "1" ;;
         charging_vibration_enabled) echo "1" ;;
         doze_enabled) echo "1" ;;
         *) echo "null" ;;
@@ -109,6 +111,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         backup_enabled) echo "0" ;;
         spell_checker_enabled) echo "0" ;;
         charging_sounds_enabled) echo "0" ;;
+        adaptive_sleep) echo "0" ;;
+        bugreport_in_power_menu) echo "0" ;;
         charging_vibration_enabled) echo "0" ;;
         doze_enabled) echo "0" ;;
         *) echo "null" ;;
