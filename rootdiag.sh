@@ -2538,6 +2538,32 @@ else
       ;;
   esac
 
+  _uitrans=$("$SETTINGS" get secure ui_translation_enabled 2>/dev/null)
+  case "$_uitrans" in
+    1)
+      r_hit "UI翻訳の有効状態 (ui_translation_enabled) = 1（有効です。UI翻訳が有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "UI翻訳の有効状態 (ui_translation_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "UI翻訳の有効状態 (ui_translation_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _communal=$("$SETTINGS" get secure communal_mode_enabled 2>/dev/null)
+  case "$_communal" in
+    1)
+      r_hit "コミューナルモードの有効状態 (communal_mode_enabled) = 1（有効です。コミューナルモードが許可された状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "コミューナルモードの有効状態 (communal_mode_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "コミューナルモードの有効状態 (communal_mode_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

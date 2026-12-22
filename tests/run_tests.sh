@@ -1491,6 +1491,13 @@ expect_contains "JS: rooted はアプリ向け顔認証の有効を検出" "$OUT
 expect_contains "JS: clean はアプリ向け生体認証が無効" "$OUT_A" "アプリ向け生体認証の有効状態 (biometric_app_enabled) = 0"
 expect_contains "JS: rooted はアプリ向け生体認証の有効を検出" "$OUT_B" "アプリ向け生体認証の有効状態 (biometric_app_enabled) = 1"
 
+echo "== シナリオJT: UI翻訳／コミューナルモードの有効状態 =="
+expect_contains "JT: clean はUI翻訳が無効" "$OUT_A" "UI翻訳の有効状態 (ui_translation_enabled) = 0"
+expect_contains "JT: rooted はUI翻訳の有効を検出" "$OUT_B" "UI翻訳の有効状態 (ui_translation_enabled) = 1"
+expect_contains "JT: clean はコミューナルモードが無効" "$OUT_A" "コミューナルモードの有効状態 (communal_mode_enabled) = 0"
+expect_contains "JT: rooted はコミューナルモードの有効を検出" "$OUT_B" "コミューナルモードの有効状態 (communal_mode_enabled) = 1"
+
+
 
 
 

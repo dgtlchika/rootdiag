@@ -103,6 +103,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         tty_mode_enabled) echo "1" ;;
         face_unlock_app_enabled) echo "1" ;;
         biometric_app_enabled) echo "1" ;;
+        ui_translation_enabled) echo "1" ;;
+        communal_mode_enabled) echo "1" ;;
         enhanced_voice_privacy_enabled) echo "1" ;;
         show_notification_snooze) echo "1" ;;
         notification_bubbles) echo "1" ;;
@@ -217,6 +219,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         tty_mode_enabled) echo "0" ;;
         face_unlock_app_enabled) echo "0" ;;
         biometric_app_enabled) echo "0" ;;
+        ui_translation_enabled) echo "0" ;;
+        communal_mode_enabled) echo "0" ;;
         enhanced_voice_privacy_enabled) echo "0" ;;
         show_notification_snooze) echo "0" ;;
         notification_bubbles) echo "0" ;;
