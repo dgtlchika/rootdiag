@@ -55,6 +55,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         charging_sounds_enabled) echo "1" ;;
         adaptive_sleep) echo "1" ;;
         odi_captions_enabled) echo "1" ;;
+        emergency_gesture_enabled) echo "1" ;;
+        emergency_gesture_sound_enabled) echo "1" ;;
         global_actions_panel_enabled) echo "1" ;;
         bugreport_in_power_menu) echo "1" ;;
         charging_vibration_enabled) echo "1" ;;
@@ -115,6 +117,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         charging_sounds_enabled) echo "0" ;;
         adaptive_sleep) echo "0" ;;
         odi_captions_enabled) echo "0" ;;
+        emergency_gesture_enabled) echo "0" ;;
+        emergency_gesture_sound_enabled) echo "0" ;;
         global_actions_panel_enabled) echo "0" ;;
         bugreport_in_power_menu) echo "0" ;;
         charging_vibration_enabled) echo "0" ;;

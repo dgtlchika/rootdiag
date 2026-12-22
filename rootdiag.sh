@@ -1836,6 +1836,32 @@ else
       ;;
   esac
 
+  _emerg=$("$SETTINGS" get secure emergency_gesture_enabled 2>/dev/null)
+  case "$_emerg" in
+    1)
+      r_hit "緊急ジェスチャーの有効状態 (emergency_gesture_enabled) = 1（有効です。緊急通報ジェスチャーが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "緊急ジェスチャーの有効状態 (emergency_gesture_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "緊急ジェスチャーの有効状態 (emergency_gesture_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _emergsnd=$("$SETTINGS" get secure emergency_gesture_sound_enabled 2>/dev/null)
+  case "$_emergsnd" in
+    1)
+      r_hit "緊急ジェスチャー音の有効状態 (emergency_gesture_sound_enabled) = 1（有効です。緊急ジェスチャー時の音が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "緊急ジェスチャー音の有効状態 (emergency_gesture_sound_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "緊急ジェスチャー音の有効状態 (emergency_gesture_sound_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

@@ -1329,6 +1329,13 @@ expect_contains "IR: rooted はオンデバイス字幕の有効を検出" "$OUT
 expect_contains "IR: clean はグローバルアクションパネルが無効" "$OUT_A" "グローバルアクションパネルの有効状態 (global_actions_panel_enabled) = 0"
 expect_contains "IR: rooted はグローバルアクションパネルの有効を検出" "$OUT_B" "グローバルアクションパネルの有効状態 (global_actions_panel_enabled) = 1"
 
+echo "== シナリオIS: 緊急ジェスチャーの有効状態／緊急ジェスチャー音の有効状態 =="
+expect_contains "IS: clean は緊急ジェスチャーが無効" "$OUT_A" "緊急ジェスチャーの有効状態 (emergency_gesture_enabled) = 0"
+expect_contains "IS: rooted は緊急ジェスチャーの有効を検出" "$OUT_B" "緊急ジェスチャーの有効状態 (emergency_gesture_enabled) = 1"
+expect_contains "IS: clean は緊急ジェスチャー音が無効" "$OUT_A" "緊急ジェスチャー音の有効状態 (emergency_gesture_sound_enabled) = 0"
+expect_contains "IS: rooted は緊急ジェスチャー音の有効を検出" "$OUT_B" "緊急ジェスチャー音の有効状態 (emergency_gesture_sound_enabled) = 1"
+
+
 
 
 
