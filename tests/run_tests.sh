@@ -1545,6 +1545,13 @@ expect_contains "KB: rooted はユーザーセットアップ完了を検出" "$
 expect_contains "KB: clean はナイトモード表示が無効" "$OUT_A" "ナイトモード（夜間モード）表示の有効状態 (night_display_activated) = 0"
 expect_contains "KB: rooted はナイトモード表示の有効を検出" "$OUT_B" "ナイトモード（夜間モード）表示の有効状態 (night_display_activated) = 1"
 
+echo "== シナリオKC: 電源ボタン2回押しカメラ起動ジェスチャー無効化／顔認証キーガード解除 =="
+expect_contains "KC: clean は電源ボタン2回押しカメラ起動が有効" "$OUT_A" "電源ボタン2回押しによるカメラ起動ジェスチャーの無効化状態 (camera_double_tap_power_gesture_disabled) = 0"
+expect_contains "KC: rooted は電源ボタン2回押しカメラ起動の無効化を検出" "$OUT_B" "電源ボタン2回押しによるカメラ起動ジェスチャーの無効化状態 (camera_double_tap_power_gesture_disabled) = 1"
+expect_contains "KC: clean は顔認証キーガード解除が無効" "$OUT_A" "顔認証によるキーガード解除の有効状態 (face_unlock_dismisses_keyguard) = 0"
+expect_contains "KC: rooted は顔認証キーガード解除の有効を検出" "$OUT_B" "顔認証によるキーガード解除の有効状態 (face_unlock_dismisses_keyguard) = 1"
+
+
 
 
 

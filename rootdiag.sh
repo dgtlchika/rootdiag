@@ -2772,6 +2772,32 @@ else
       ;;
   esac
 
+  _camdtap=$("$SETTINGS" get secure camera_double_tap_power_gesture_disabled 2>/dev/null)
+  case "$_camdtap" in
+    1)
+      r_hit "電源ボタン2回押しによるカメラ起動ジェスチャーの無効化状態 (camera_double_tap_power_gesture_disabled) = 1（無効化です。画面オフ時に電源ボタンを2回押してカメラを起動するジェスチャーが無効化されている状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "電源ボタン2回押しによるカメラ起動ジェスチャーの無効化状態 (camera_double_tap_power_gesture_disabled) = 0（有効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "電源ボタン2回押しによるカメラ起動ジェスチャーの無効化状態 (camera_double_tap_power_gesture_disabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _facekg=$("$SETTINGS" get secure face_unlock_dismisses_keyguard 2>/dev/null)
+  case "$_facekg" in
+    1)
+      r_hit "顔認証によるキーガード解除の有効状態 (face_unlock_dismisses_keyguard) = 1（有効です。顔認証でキーガードが解除される状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "顔認証によるキーガード解除の有効状態 (face_unlock_dismisses_keyguard) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "顔認証によるキーガード解除の有効状態 (face_unlock_dismisses_keyguard): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
