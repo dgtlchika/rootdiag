@@ -2226,6 +2226,32 @@ else
       ;;
   esac
 
+  _tpover=$("$SETTINGS" get secure trackpad_gesture_overview_enabled 2>/dev/null)
+  case "$_tpover" in
+    1)
+      r_hit "トラックパッドの概要ジェスチャー (trackpad_gesture_overview_enabled) = 1（有効です。トラックパッドの概要ジェスチャーが使える設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "トラックパッドの概要ジェスチャー (trackpad_gesture_overview_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "トラックパッドの概要ジェスチャー (trackpad_gesture_overview_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _tpnotif=$("$SETTINGS" get secure trackpad_gesture_notification_enabled 2>/dev/null)
+  case "$_tpnotif" in
+    1)
+      r_hit "トラックパッドの通知ジェスチャー (trackpad_gesture_notification_enabled) = 1（有効です。トラックパッドの通知ジェスチャーが使える設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "トラックパッドの通知ジェスチャー (trackpad_gesture_notification_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "トラックパッドの通知ジェスチャー (trackpad_gesture_notification_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

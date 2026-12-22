@@ -80,6 +80,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         in_call_notification_enabled) echo "1" ;;
         trackpad_gesture_back_enabled) echo "1" ;;
         trackpad_gesture_home_enabled) echo "1" ;;
+        trackpad_gesture_overview_enabled) echo "1" ;;
+        trackpad_gesture_notification_enabled) echo "1" ;;
         show_notification_snooze) echo "1" ;;
         notification_bubbles) echo "1" ;;
         hush_gesture_used) echo "1" ;;
@@ -170,6 +172,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         in_call_notification_enabled) echo "0" ;;
         trackpad_gesture_back_enabled) echo "0" ;;
         trackpad_gesture_home_enabled) echo "0" ;;
+        trackpad_gesture_overview_enabled) echo "0" ;;
+        trackpad_gesture_notification_enabled) echo "0" ;;
         show_notification_snooze) echo "0" ;;
         notification_bubbles) echo "0" ;;
         hush_gesture_used) echo "0" ;;

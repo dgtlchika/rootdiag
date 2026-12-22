@@ -1419,6 +1419,13 @@ expect_contains "JG: rooted はトラックパッドの戻るジェスチャー�
 expect_contains "JG: clean はトラックパッドのホームジェスチャーが無効" "$OUT_A" "トラックパッドのホームジェスチャー (trackpad_gesture_home_enabled) = 0"
 expect_contains "JG: rooted はトラックパッドのホームジェスチャーの有効を検出" "$OUT_B" "トラックパッドのホームジェスチャー (trackpad_gesture_home_enabled) = 1"
 
+echo "== シナリオJH: トラックパッドの概要／通知ジェスチャー =="
+expect_contains "JH: clean はトラックパッドの概要ジェスチャーが無効" "$OUT_A" "トラックパッドの概要ジェスチャー (trackpad_gesture_overview_enabled) = 0"
+expect_contains "JH: rooted はトラックパッドの概要ジェスチャーの有効を検出" "$OUT_B" "トラックパッドの概要ジェスチャー (trackpad_gesture_overview_enabled) = 1"
+expect_contains "JH: clean はトラックパッドの通知ジェスチャーが無効" "$OUT_A" "トラックパッドの通知ジェスチャー (trackpad_gesture_notification_enabled) = 0"
+expect_contains "JH: rooted はトラックパッドの通知ジェスチャーの有効を検出" "$OUT_B" "トラックパッドの通知ジェスチャー (trackpad_gesture_notification_enabled) = 1"
+
+
 
 
 
