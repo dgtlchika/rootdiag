@@ -1323,6 +1323,13 @@ expect_contains "IQ: rooted はアダプティブスリープの有効を検出"
 expect_contains "IQ: clean は電源メニューのバグレポート表示が無効" "$OUT_A" "電源メニューのバグレポート表示 (bugreport_in_power_menu) = 0"
 expect_contains "IQ: rooted は電源メニューのバグレポート表示の有効を検出" "$OUT_B" "電源メニューのバグレポート表示 (bugreport_in_power_menu) = 1"
 
+echo "== シナリオIR: オンデバイス字幕の有効状態／グローバルアクションパネルの有効状態 =="
+expect_contains "IR: clean はオンデバイス字幕が無効" "$OUT_A" "オンデバイス字幕の有効状態 (odi_captions_enabled) = 0"
+expect_contains "IR: rooted はオンデバイス字幕の有効を検出" "$OUT_B" "オンデバイス字幕の有効状態 (odi_captions_enabled) = 1"
+expect_contains "IR: clean はグローバルアクションパネルが無効" "$OUT_A" "グローバルアクションパネルの有効状態 (global_actions_panel_enabled) = 0"
+expect_contains "IR: rooted はグローバルアクションパネルの有効を検出" "$OUT_B" "グローバルアクションパネルの有効状態 (global_actions_panel_enabled) = 1"
+
+
 
 
 

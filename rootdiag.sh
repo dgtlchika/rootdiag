@@ -1810,6 +1810,32 @@ else
       ;;
   esac
 
+  _odicapt=$("$SETTINGS" get secure odi_captions_enabled 2>/dev/null)
+  case "$_odicapt" in
+    1)
+      r_hit "オンデバイス字幕の有効状態 (odi_captions_enabled) = 1（有効です。端末上の字幕生成が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "オンデバイス字幕の有効状態 (odi_captions_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "オンデバイス字幕の有効状態 (odi_captions_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _gapanel=$("$SETTINGS" get secure global_actions_panel_enabled 2>/dev/null)
+  case "$_gapanel" in
+    1)
+      r_hit "グローバルアクションパネルの有効状態 (global_actions_panel_enabled) = 1（有効です。電源長押しのパネルが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "グローバルアクションパネルの有効状態 (global_actions_panel_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "グローバルアクションパネルの有効状態 (global_actions_panel_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

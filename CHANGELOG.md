@@ -958,6 +958,10 @@
   - アダプティブスリープの有効状態（`settings get secure adaptive_sleep`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java 6873行目で Settings.Secure のキー ADAPTIVE_SLEEP = "adaptive_sleep" を確認）
   - 電源メニューのバグレポート表示（`settings get secure bugreport_in_power_menu`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同6896行目、BUGREPORT_IN_POWER_MENU = "bugreport_in_power_menu"）
   - モックテストにシナリオIQを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - オンデバイス字幕の有効状態（`settings get secure odi_captions_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java 7036行目で Settings.Secure のキー ODI_CAPTIONS_ENABLED = "odi_captions_enabled" を確認）
+  - グローバルアクションパネルの有効状態（`settings get secure global_actions_panel_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同8023行目、GLOBAL_ACTIONS_PANEL_ENABLED = "global_actions_panel_enabled"）
+  - モックテストにシナリオIRを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
