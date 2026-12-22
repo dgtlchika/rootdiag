@@ -3058,6 +3058,32 @@ else
       ;;
   esac
 
+  _fic=$("$SETTINGS" get secure accessibility_force_invert_color_enabled 2>/dev/null)
+  case "$_fic" in
+    1)
+      r_hit "色の強制反転 (accessibility_force_invert_color_enabled) = 1（有効です。ダークテーマ非対応アプリの色を強制的に反転する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "色の強制反転 (accessibility_force_invert_color_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "色の強制反転 (accessibility_force_invert_color_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _spk=$("$SETTINGS" get secure accessibility_speak_password 2>/dev/null)
+  case "$_spk" in
+    1)
+      r_hit "パスワードの読み上げ (accessibility_speak_password) = 1（有効です。ユーザー補助モードでパスワードを読み上げる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "パスワードの読み上げ (accessibility_speak_password) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "パスワードの読み上げ (accessibility_speak_password): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

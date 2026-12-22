@@ -1150,6 +1150,10 @@
   - 長押しタイムアウト（`settings get secure long_press_timeout`）：既定値400ミリ秒から変更されている場合は「検出あり」に分類し、400の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー LONG_PRESS_TIMEOUT = "long_press_timeout" を確認、長押しと判定されるまでの時間ミリ秒の明記あり）
   - 色補正の種類（`settings get secure accessibility_display_daltonizer`）：-1以外の場合は「検出あり」に分類し、-1の場合は「検出なし」（同 ACCESSIBILITY_DISPLAY_DALTONIZER = "accessibility_display_daltonizer"、色空間調整の種類を指定する整数で -1=無効の明記あり）
   - モックテストにシナリオKMを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 色の強制反転（`settings get secure accessibility_force_invert_color_enabled`）：1の場合は「検出あり」に分類し、0の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー ACCESSIBILITY_FORCE_INVERT_COLOR_ENABLED = "accessibility_force_invert_color_enabled" を確認、ダークテーマ非対応アプリの色を強制反転する旨の明記あり）
+  - パスワードの読み上げ（`settings get secure accessibility_speak_password`）：1の場合は「検出あり」に分類し、0の場合は「検出なし」（同 ACCESSIBILITY_SPEAK_PASSWORD = "accessibility_speak_password"、ユーザー補助モードでパスワードを読み上げるかどうかの明記あり）
+  - モックテストにシナリオKNを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

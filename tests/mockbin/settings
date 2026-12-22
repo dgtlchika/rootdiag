@@ -131,6 +131,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_non_interactive_ui_timeout_ms) echo "10000" ;;
         accessibility_magnification_mode) echo "3" ;;
         accessibility_magnification_capability) echo "3" ;;
+        accessibility_force_invert_color_enabled) echo "1" ;;
+        accessibility_speak_password) echo "1" ;;
         long_press_timeout) echo "1000" ;;
         accessibility_display_daltonizer) echo "12" ;;
         accessibility_magnification_two_finger_triple_tap_enabled) echo "1" ;;
@@ -285,6 +287,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_non_interactive_ui_timeout_ms) echo "0" ;;
         accessibility_magnification_mode) echo "0" ;;
         accessibility_magnification_capability) echo "0" ;;
+        accessibility_force_invert_color_enabled) echo "0" ;;
+        accessibility_speak_password) echo "0" ;;
         long_press_timeout) echo "400" ;;
         accessibility_display_daltonizer) echo "-1" ;;
         accessibility_magnification_two_finger_triple_tap_enabled) echo "0" ;;

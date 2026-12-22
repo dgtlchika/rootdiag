@@ -1611,6 +1611,13 @@ expect_contains "KM: rooted は長押しタイムアウト1000ミリ秒を検出
 expect_contains "KM: clean は色補正の種類なし" "$OUT_A" "色補正の種類 (accessibility_display_daltonizer) = -1"
 expect_contains "KM: rooted は色補正の種類を検出" "$OUT_B" "色補正の種類 (accessibility_display_daltonizer) = 12"
 
+echo "== シナリオKN: 色の強制反転／パスワードの読み上げ =="
+expect_contains "KN: clean は色の強制反転なし" "$OUT_A" "色の強制反転 (accessibility_force_invert_color_enabled) = 0"
+expect_contains "KN: rooted は色の強制反転を検出" "$OUT_B" "色の強制反転 (accessibility_force_invert_color_enabled) = 1"
+expect_contains "KN: clean はパスワードの読み上げなし" "$OUT_A" "パスワードの読み上げ (accessibility_speak_password) = 0"
+expect_contains "KN: rooted はパスワードの読み上げを検出" "$OUT_B" "パスワードの読み上げ (accessibility_speak_password) = 1"
+
+
 
 
 
