@@ -1066,6 +1066,10 @@
   - 空間オーディオの有効状態（`settings get secure spatial_audio_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー SPATIAL_AUDIO_ENABLED = "spatial_audio_enabled" を確認、9926行目、Type int で 0=disabled／1=enabled の明記あり）
   - TTYモードの有効状態（`settings get secure tty_mode_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 TTY_MODE_ENABLED = "tty_mode_enabled"、8865行目、0=disabled／1=enabled の明記あり）
   - モックテストにシナリオJRを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - アプリ向け顔認証の有効状態（`settings get secure face_unlock_app_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー FACE_UNLOCK_APP_ENABLED = "face_unlock_app_enabled" を確認、10207行目、アプリ（BiometricPrompt）向けに顔認証を許可するかどうかの明記あり）
+  - アプリ向け生体認証の有効状態（`settings get secure biometric_app_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 BIOMETRIC_APP_ENABLED = "biometric_app_enabled"、10305行目、アプリ（BiometricPrompt）向けに生体認証を許可するかどうかの明記あり）
+  - モックテストにシナリオJSを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

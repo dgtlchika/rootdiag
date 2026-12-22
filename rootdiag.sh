@@ -2512,6 +2512,32 @@ else
       ;;
   esac
 
+  _faceapp=$("$SETTINGS" get secure face_unlock_app_enabled 2>/dev/null)
+  case "$_faceapp" in
+    1)
+      r_hit "アプリ向け顔認証の有効状態 (face_unlock_app_enabled) = 1（有効です。アプリ向け顔認証が有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アプリ向け顔認証の有効状態 (face_unlock_app_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アプリ向け顔認証の有効状態 (face_unlock_app_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _bioapp=$("$SETTINGS" get secure biometric_app_enabled 2>/dev/null)
+  case "$_bioapp" in
+    1)
+      r_hit "アプリ向け生体認証の有効状態 (biometric_app_enabled) = 1（有効です。アプリ向け生体認証が有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アプリ向け生体認証の有効状態 (biometric_app_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アプリ向け生体認証の有効状態 (biometric_app_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

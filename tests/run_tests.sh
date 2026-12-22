@@ -1485,6 +1485,13 @@ expect_contains "JR: rooted は空間オーディオの有効を検出" "$OUT_B"
 expect_contains "JR: clean はTTYモードが無効" "$OUT_A" "TTYモードの有効状態 (tty_mode_enabled) = 0"
 expect_contains "JR: rooted はTTYモードの有効を検出" "$OUT_B" "TTYモードの有効状態 (tty_mode_enabled) = 1"
 
+echo "== シナリオJS: アプリ向け顔認証／生体認証の有効状態 =="
+expect_contains "JS: clean はアプリ向け顔認証が無効" "$OUT_A" "アプリ向け顔認証の有効状態 (face_unlock_app_enabled) = 0"
+expect_contains "JS: rooted はアプリ向け顔認証の有効を検出" "$OUT_B" "アプリ向け顔認証の有効状態 (face_unlock_app_enabled) = 1"
+expect_contains "JS: clean はアプリ向け生体認証が無効" "$OUT_A" "アプリ向け生体認証の有効状態 (biometric_app_enabled) = 0"
+expect_contains "JS: rooted はアプリ向け生体認証の有効を検出" "$OUT_B" "アプリ向け生体認証の有効状態 (biometric_app_enabled) = 1"
+
+
 
 
 
