@@ -1299,6 +1299,13 @@ expect_contains "IM: rooted はスリープ時の自動起動の有効を検出"
 expect_contains "IM: clean はアシストジェスチャーが無効" "$OUT_A" "アシストジェスチャーの有効状態 (assist_gesture_enabled) = 0"
 expect_contains "IM: rooted はアシストジェスチャーの有効を検出" "$OUT_B" "アシストジェスチャーの有効状態 (assist_gesture_enabled) = 1"
 
+echo "== シナリオIN: 片手モードの有効状態／通知履歴の有効状態 =="
+expect_contains "IN: clean は片手モードが無効" "$OUT_A" "片手モードの有効状態 (one_handed_mode_enabled) = 0"
+expect_contains "IN: rooted は片手モードの有効を検出" "$OUT_B" "片手モードの有効状態 (one_handed_mode_enabled) = 1"
+expect_contains "IN: clean は通知履歴が無効" "$OUT_A" "通知履歴の有効状態 (notification_history_enabled) = 0"
+expect_contains "IN: rooted は通知履歴の有効を検出" "$OUT_B" "通知履歴の有効状態 (notification_history_enabled) = 1"
+
+
 
 
 

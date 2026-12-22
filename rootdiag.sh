@@ -1706,6 +1706,32 @@ else
       ;;
   esac
 
+  _onehanded=$("$SETTINGS" get secure one_handed_mode_enabled 2>/dev/null)
+  case "$_onehanded" in
+    1)
+      r_hit "片手モードの有効状態 (one_handed_mode_enabled) = 1（有効です。片手モードが有効化されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "片手モードの有効状態 (one_handed_mode_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "片手モードの有効状態 (one_handed_mode_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _notifhistory=$("$SETTINGS" get secure notification_history_enabled 2>/dev/null)
+  case "$_notifhistory" in
+    1)
+      r_hit "通知履歴の有効状態 (notification_history_enabled) = 1（有効です。受信した通知の履歴が保持される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "通知履歴の有効状態 (notification_history_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通知履歴の有効状態 (notification_history_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
