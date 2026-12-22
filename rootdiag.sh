@@ -3006,6 +3006,32 @@ else
       ;;
   esac
 
+  _amtt=$("$SETTINGS" get secure accessibility_magnification_two_finger_triple_tap_enabled 2>/dev/null)
+  case "$_amtt" in
+    1)
+      r_hit "画面拡大の2本指トリプルタップ起動 (accessibility_magnification_two_finger_triple_tap_enabled) = 1（有効です。2本指のトリプルタップで画面拡大を起動できます）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "画面拡大の2本指トリプルタップ起動 (accessibility_magnification_two_finger_triple_tap_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "画面拡大の2本指トリプルタップ起動 (accessibility_magnification_two_finger_triple_tap_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _asfp=$("$SETTINGS" get secure accessibility_single_finger_panning_enabled 2>/dev/null)
+  case "$_asfp" in
+    1)
+      r_hit "画面拡大の1本指パンニング (accessibility_single_finger_panning_enabled) = 1（有効です。拡大中に1本指で表示範囲を移動できます）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "画面拡大の1本指パンニング (accessibility_single_finger_panning_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "画面拡大の1本指パンニング (accessibility_single_finger_panning_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

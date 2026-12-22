@@ -1599,6 +1599,13 @@ expect_contains "KK: rooted は画面拡大のモード設定を検出" "$OUT_B"
 expect_contains "KK: clean は画面拡大の対応範囲なし" "$OUT_A" "画面拡大の対応範囲 (accessibility_magnification_capability) = 0"
 expect_contains "KK: rooted は画面拡大の対応範囲設定を検出" "$OUT_B" "画面拡大の対応範囲 (accessibility_magnification_capability) = 3"
 
+echo "== シナリオKL: 画面拡大の2本指トリプルタップ起動／1本指パンニング =="
+expect_contains "KL: clean は画面拡大の2本指トリプルタップ起動なし" "$OUT_A" "画面拡大の2本指トリプルタップ起動 (accessibility_magnification_two_finger_triple_tap_enabled) = 0"
+expect_contains "KL: rooted は画面拡大の2本指トリプルタップ起動を検出" "$OUT_B" "画面拡大の2本指トリプルタップ起動 (accessibility_magnification_two_finger_triple_tap_enabled) = 1"
+expect_contains "KL: clean は画面拡大の1本指パンニングなし" "$OUT_A" "画面拡大の1本指パンニング (accessibility_single_finger_panning_enabled) = 0"
+expect_contains "KL: rooted は画面拡大の1本指パンニングを検出" "$OUT_B" "画面拡大の1本指パンニング (accessibility_single_finger_panning_enabled) = 1"
+
+
 
 
 
