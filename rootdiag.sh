@@ -2096,6 +2096,32 @@ else
       ;;
   esac
 
+  _dozequickpickup=$("$SETTINGS" get secure doze_quick_pickup_gesture 2>/dev/null)
+  case "$_dozequickpickup" in
+    1)
+      r_hit "クイックピックアップでのドーズ表示 (doze_quick_pickup_gesture) = 1（有効です。素早い持ち上げで画面表示を起こすジェスチャーの設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "クイックピックアップでのドーズ表示 (doze_quick_pickup_gesture) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "クイックピックアップでのドーズ表示 (doze_quick_pickup_gesture): 値が取得できませんでした"
+      ;;
+  esac
+
+  _notifbadging=$("$SETTINGS" get secure notification_badging 2>/dev/null)
+  case "$_notifbadging" in
+    1)
+      r_hit "通知バッジ表示 (notification_badging) = 1（有効です。ランチャーが通知バッジを表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "通知バッジ表示 (notification_badging) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通知バッジ表示 (notification_badging): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

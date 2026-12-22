@@ -1389,6 +1389,13 @@ expect_contains "JB: rooted は長押しでのドーズ表示の有効を検出"
 expect_contains "JB: clean は画面表示を起こすジェスチャーでのドーズ表示が無効" "$OUT_A" "画面表示を起こすジェスチャーでのドーズ表示 (doze_wake_display_gesture) = 0"
 expect_contains "JB: rooted は画面表示を起こすジェスチャーでのドーズ表示の有効を検出" "$OUT_B" "画面表示を起こすジェスチャーでのドーズ表示 (doze_wake_display_gesture) = 1"
 
+echo "== シナリオJC: クイックピックアップでのドーズ表示／通知バッジ表示 =="
+expect_contains "JC: clean はクイックピックアップでのドーズ表示が無効" "$OUT_A" "クイックピックアップでのドーズ表示 (doze_quick_pickup_gesture) = 0"
+expect_contains "JC: rooted はクイックピックアップでのドーズ表示の有効を検出" "$OUT_B" "クイックピックアップでのドーズ表示 (doze_quick_pickup_gesture) = 1"
+expect_contains "JC: clean は通知バッジ表示が無効" "$OUT_A" "通知バッジ表示 (notification_badging) = 0"
+expect_contains "JC: rooted は通知バッジ表示の有効を検出" "$OUT_B" "通知バッジ表示 (notification_badging) = 1"
+
+
 
 
 
