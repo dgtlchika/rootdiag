@@ -2356,6 +2356,32 @@ else
       ;;
   esac
 
+  _sd=$("$SETTINGS" get secure suppress_doze 2>/dev/null)
+  case "$_sd" in
+    1)
+      r_hit "ドーズ抑制 (suppress_doze) = 1（有効です。現在のドーズ設定を抑制してドーズを無効化する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ドーズ抑制 (suppress_doze) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ドーズ抑制 (suppress_doze): 値が取得できませんでした"
+      ;;
+  esac
+
+  _agsc=$("$SETTINGS" get secure assist_gesture_setup_complete 2>/dev/null)
+  case "$_agsc" in
+    1)
+      r_hit "アシストジェスチャーの遅延セットアップ完了 (assist_gesture_setup_complete) = 1（完了です。アシストジェスチャーの遅延セットアップが完了している状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アシストジェスチャーの遅延セットアップ完了 (assist_gesture_setup_complete) = 0（未完了です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アシストジェスチャーの遅延セットアップ完了 (assist_gesture_setup_complete): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

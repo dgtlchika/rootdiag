@@ -1449,6 +1449,13 @@ expect_contains "JL: rooted はアシストのタッチジェスチャーの有�
 expect_contains "JL: clean はホームボタン長押しによるアシスト起動が無効" "$OUT_A" "ホームボタン長押しによるアシスト起動 (assist_long_press_home_enabled) = 0"
 expect_contains "JL: rooted はホームボタン長押しによるアシスト起動の有効を検出" "$OUT_B" "ホームボタン長押しによるアシスト起動 (assist_long_press_home_enabled) = 1"
 
+echo "== シナリオJM: ドーズ抑制／アシストジェスチャーの遅延セットアップ完了 =="
+expect_contains "JM: clean はドーズ抑制が無効" "$OUT_A" "ドーズ抑制 (suppress_doze) = 0"
+expect_contains "JM: rooted はドーズ抑制の有効を検出" "$OUT_B" "ドーズ抑制 (suppress_doze) = 1"
+expect_contains "JM: clean はアシストジェスチャーの遅延セットアップが未完了" "$OUT_A" "アシストジェスチャーの遅延セットアップ完了 (assist_gesture_setup_complete) = 0"
+expect_contains "JM: rooted はアシストジェスチャーの遅延セットアップ完了を検出" "$OUT_B" "アシストジェスチャーの遅延セットアップ完了 (assist_gesture_setup_complete) = 1"
+
+
 
 
 

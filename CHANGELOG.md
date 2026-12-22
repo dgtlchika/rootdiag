@@ -1042,6 +1042,10 @@
   - アシストのタッチジェスチャー（`settings get secure assist_touch_gesture_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ASSIST_TOUCH_GESTURE_ENABLED = "assist_touch_gesture_enabled" を確認、10433行目）
   - ホームボタン長押しによるアシスト起動（`settings get secure assist_long_press_home_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 ASSIST_LONG_PRESS_HOME_ENABLED = "assist_long_press_home_enabled"、10441行目）
   - モックテストにシナリオJLを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ドーズ抑制（`settings get secure suppress_doze`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー SUPPRESS_DOZE = "suppress_doze" を確認、9377行目）
+  - アシストジェスチャーの遅延セットアップ完了（`settings get secure assist_gesture_setup_complete`）：完了（1）の場合は「検出あり」に分類し、未完了（0）の場合は「検出なし」（同 ASSIST_GESTURE_SETUP_COMPLETE = "assist_gesture_setup_complete"、型は int で 0=false／1=true の明記あり、10426行目）
+  - モックテストにシナリオJMを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
