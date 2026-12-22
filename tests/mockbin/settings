@@ -91,6 +91,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         assist_long_press_home_enabled) echo "1" ;;
         suppress_doze) echo "1" ;;
         assist_gesture_setup_complete) echo "1" ;;
+        lock_screen_when_trust_lost) echo "1" ;;
+        display_white_balance_enabled) echo "1" ;;
         enhanced_voice_privacy_enabled) echo "1" ;;
         show_notification_snooze) echo "1" ;;
         notification_bubbles) echo "1" ;;
@@ -193,6 +195,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         assist_long_press_home_enabled) echo "0" ;;
         suppress_doze) echo "0" ;;
         assist_gesture_setup_complete) echo "0" ;;
+        lock_screen_when_trust_lost) echo "0" ;;
+        display_white_balance_enabled) echo "0" ;;
         enhanced_voice_privacy_enabled) echo "0" ;;
         show_notification_snooze) echo "0" ;;
         notification_bubbles) echo "0" ;;

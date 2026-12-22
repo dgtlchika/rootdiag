@@ -1455,6 +1455,13 @@ expect_contains "JM: rooted はドーズ抑制の有効を検出" "$OUT_B" "ド�
 expect_contains "JM: clean はアシストジェスチャーの遅延セットアップが未完了" "$OUT_A" "アシストジェスチャーの遅延セットアップ完了 (assist_gesture_setup_complete) = 0"
 expect_contains "JM: rooted はアシストジェスチャーの遅延セットアップ完了を検出" "$OUT_B" "アシストジェスチャーの遅延セットアップ完了 (assist_gesture_setup_complete) = 1"
 
+echo "== シナリオJN: 信頼喪失時の画面ロック／ディスプレイのホワイトバランス =="
+expect_contains "JN: clean は信頼喪失時の画面ロックが無効" "$OUT_A" "信頼喪失時の画面ロック (lock_screen_when_trust_lost) = 0"
+expect_contains "JN: rooted は信頼喪失時の画面ロックの有効を検出" "$OUT_B" "信頼喪失時の画面ロック (lock_screen_when_trust_lost) = 1"
+expect_contains "JN: clean はディスプレイのホワイトバランスが無効" "$OUT_A" "ディスプレイのホワイトバランス (display_white_balance_enabled) = 0"
+expect_contains "JN: rooted はディスプレイのホワイトバランスの有効を検出" "$OUT_B" "ディスプレイのホワイトバランス (display_white_balance_enabled) = 1"
+
+
 
 
 

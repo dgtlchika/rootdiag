@@ -2382,6 +2382,32 @@ else
       ;;
   esac
 
+  _lswtl=$("$SETTINGS" get secure lock_screen_when_trust_lost 2>/dev/null)
+  case "$_lswtl" in
+    1)
+      r_hit "信頼喪失時の画面ロック (lock_screen_when_trust_lost) = 1（有効です。信頼が失われた時に画面をロックする設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "信頼喪失時の画面ロック (lock_screen_when_trust_lost) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "信頼喪失時の画面ロック (lock_screen_when_trust_lost): 値が取得できませんでした"
+      ;;
+  esac
+
+  _dwbe=$("$SETTINGS" get secure display_white_balance_enabled 2>/dev/null)
+  case "$_dwbe" in
+    1)
+      r_hit "ディスプレイのホワイトバランス (display_white_balance_enabled) = 1（有効です。ディスプレイのホワイトバランスが有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ディスプレイのホワイトバランス (display_white_balance_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ディスプレイのホワイトバランス (display_white_balance_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
