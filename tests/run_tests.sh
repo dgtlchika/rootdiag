@@ -1407,6 +1407,13 @@ expect_contains "JE: rooted はコンテンツキャプチャの有効を検出"
 expect_contains "JE: clean は通知バブル表示が無効" "$OUT_A" "通知バブル表示 (notification_bubbles) = 0"
 expect_contains "JE: rooted は通知バブル表示の有効を検出" "$OUT_B" "通知バブル表示 (notification_bubbles) = 1"
 
+echo "== シナリオJF: 通話中通知／通知スヌーズ表示 =="
+expect_contains "JF: clean は通話中通知が無効" "$OUT_A" "通話中通知 (in_call_notification_enabled) = 0"
+expect_contains "JF: rooted は通話中通知の有効を検出" "$OUT_B" "通話中通知 (in_call_notification_enabled) = 1"
+expect_contains "JF: clean は通知スヌーズ表示が無効" "$OUT_A" "通知スヌーズ表示 (show_notification_snooze) = 0"
+expect_contains "JF: rooted は通知スヌーズ表示の有効を検出" "$OUT_B" "通知スヌーズ表示 (show_notification_snooze) = 1"
+
+
 
 
 

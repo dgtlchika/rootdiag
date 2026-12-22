@@ -2174,6 +2174,32 @@ else
       ;;
   esac
 
+  _incallnotif=$("$SETTINGS" get secure in_call_notification_enabled 2>/dev/null)
+  case "$_incallnotif" in
+    1)
+      r_hit "通話中通知 (in_call_notification_enabled) = 1（有効です。通話中に通知音を鳴らす設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "通話中通知 (in_call_notification_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通話中通知 (in_call_notification_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _notifsnooze=$("$SETTINGS" get secure show_notification_snooze 2>/dev/null)
+  case "$_notifsnooze" in
+    1)
+      r_hit "通知スヌーズ表示 (show_notification_snooze) = 1（有効です。通知にスヌーズ選択肢を表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "通知スヌーズ表示 (show_notification_snooze) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通知スヌーズ表示 (show_notification_snooze): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
