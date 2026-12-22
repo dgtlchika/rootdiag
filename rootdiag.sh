@@ -2850,6 +2850,32 @@ else
       ;;
   esac
 
+  _tusc=$("$SETTINGS" get secure tv_user_setup_complete 2>/dev/null)
+  case "$_tusc" in
+    1)
+      r_hit "TVユーザーセットアップ完了の状態 (tv_user_setup_complete) = 1（完了です。TVデバイスでセットアップウィザードによるユーザー設定が完了している状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "TVユーザーセットアップ完了の状態 (tv_user_setup_complete) = 0（未完了です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "TVユーザーセットアップ完了の状態 (tv_user_setup_complete): 値が取得できませんでした"
+      ;;
+  esac
+
+  _lael=$("$SETTINGS" get secure lock_to_app_exit_locked 2>/dev/null)
+  case "$_lael" in
+    1)
+      r_hit "アプリ固定終了時のキーガードロックの有効状態 (lock_to_app_exit_locked) = 1（有効です。アプリ固定を終了するとキーガードがロックされる状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アプリ固定終了時のキーガードロックの有効状態 (lock_to_app_exit_locked) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アプリ固定終了時のキーガードロックの有効状態 (lock_to_app_exit_locked): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

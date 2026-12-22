@@ -1563,6 +1563,13 @@ expect_contains "KE: rooted はロック画面2行時計表示の有効を検出
 expect_contains "KE: clean はステータスバーのバイブレーションアイコン表示が無効" "$OUT_A" "ステータスバーのバイブレーションアイコン表示の有効状態 (status_bar_show_vibrate_icon) = 0"
 expect_contains "KE: rooted はステータスバーのバイブレーションアイコン表示の有効を検出" "$OUT_B" "ステータスバーのバイブレーションアイコン表示の有効状態 (status_bar_show_vibrate_icon) = 1"
 
+echo "== シナリオKF: TVユーザーセットアップ完了／アプリ固定終了時キーガードロック =="
+expect_contains "KF: clean はTVユーザーセットアップが未完了" "$OUT_A" "TVユーザーセットアップ完了の状態 (tv_user_setup_complete) = 0"
+expect_contains "KF: rooted はTVユーザーセットアップ完了を検出" "$OUT_B" "TVユーザーセットアップ完了の状態 (tv_user_setup_complete) = 1"
+expect_contains "KF: clean はアプリ固定終了時キーガードロックが無効" "$OUT_A" "アプリ固定終了時のキーガードロックの有効状態 (lock_to_app_exit_locked) = 0"
+expect_contains "KF: rooted はアプリ固定終了時キーガードロックの有効を検出" "$OUT_B" "アプリ固定終了時のキーガードロックの有効状態 (lock_to_app_exit_locked) = 1"
+
+
 
 
 

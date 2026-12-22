@@ -1118,6 +1118,10 @@
   - ロック画面の2行時計表示の有効状態（`settings get secure lockscreen_use_double_line_clock`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー LOCKSCREEN_USE_DOUBLE_LINE_CLOCK = "lockscreen_use_double_line_clock" を確認、10708行目、ロック画面で2行時計を使うかどうかの明記あり）
   - ステータスバーのバイブレーションアイコン表示の有効状態（`settings get secure status_bar_show_vibrate_icon`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 STATUS_BAR_SHOW_VIBRATE_ICON = "status_bar_show_vibrate_icon"、10716行目、ステータスバーにバイブレーションアイコンを表示するかどうかの明記あり）
   - モックテストにシナリオKEを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - TVユーザーセットアップ完了の状態（`settings get secure tv_user_setup_complete`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー TV_USER_SETUP_COMPLETE = "tv_user_setup_complete" を確認、7416行目、セットアップウィザードで現在のユーザーが設定済みかどうか（0 = false, 1 = true）の明記あり）
+  - アプリ固定終了時のキーガードロックの有効状態（`settings get secure lock_to_app_exit_locked`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 LOCK_TO_APP_EXIT_LOCKED = "lock_to_app_exit_locked"、7680行目、アプリ固定を終了するとキーガードをロックするかどうかの明記あり）
+  - モックテストにシナリオKFを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
