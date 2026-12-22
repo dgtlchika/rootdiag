@@ -1617,6 +1617,13 @@ expect_contains "KN: rooted は色の強制反転を検出" "$OUT_B" "色の強�
 expect_contains "KN: clean はパスワードの読み上げなし" "$OUT_A" "パスワードの読み上げ (accessibility_speak_password) = 0"
 expect_contains "KN: rooted はパスワードの読み上げを検出" "$OUT_B" "パスワードの読み上げ (accessibility_speak_password) = 1"
 
+echo "== シナリオKO: フローティングメニューのサイズ／アイコン種別 =="
+expect_contains "KO: clean はフローティングメニューのサイズが小" "$OUT_A" "フローティングメニューのサイズ (accessibility_floating_menu_size) = 0"
+expect_contains "KO: rooted はフローティングメニューのサイズ大を検出" "$OUT_B" "フローティングメニューのサイズ (accessibility_floating_menu_size) = 1"
+expect_contains "KO: clean はフローティングメニューのアイコンが全円" "$OUT_A" "フローティングメニューのアイコン種別 (accessibility_floating_menu_icon_type) = 0"
+expect_contains "KO: rooted はフローティングメニューのアイコン半円を検出" "$OUT_B" "フローティングメニューのアイコン種別 (accessibility_floating_menu_icon_type) = 1"
+
+
 
 
 

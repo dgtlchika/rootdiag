@@ -1154,6 +1154,10 @@
   - 色の強制反転（`settings get secure accessibility_force_invert_color_enabled`）：1の場合は「検出あり」に分類し、0の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー ACCESSIBILITY_FORCE_INVERT_COLOR_ENABLED = "accessibility_force_invert_color_enabled" を確認、ダークテーマ非対応アプリの色を強制反転する旨の明記あり）
   - パスワードの読み上げ（`settings get secure accessibility_speak_password`）：1の場合は「検出あり」に分類し、0の場合は「検出なし」（同 ACCESSIBILITY_SPEAK_PASSWORD = "accessibility_speak_password"、ユーザー補助モードでパスワードを読み上げるかどうかの明記あり）
   - モックテストにシナリオKNを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - フローティングメニューのサイズ（`settings get secure accessibility_floating_menu_size`）：1（大）の場合は「検出あり」に分類し、0（小）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ACCESSIBILITY_FLOATING_MENU_SIZE = "accessibility_floating_menu_size" を確認、0=小／1=大の明記あり）
+  - フローティングメニューのアイコン種別（`settings get secure accessibility_floating_menu_icon_type`）：1（半円）の場合は「検出あり」に分類し、0（全円）の場合は「検出なし」（同 ACCESSIBILITY_FLOATING_MENU_ICON_TYPE = "accessibility_floating_menu_icon_type"、0=全円／1=半円の明記あり）
+  - モックテストにシナリオKOを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

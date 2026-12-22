@@ -3084,6 +3084,32 @@ else
       ;;
   esac
 
+  _fms=$("$SETTINGS" get secure accessibility_floating_menu_size 2>/dev/null)
+  case "$_fms" in
+    1)
+      r_hit "フローティングメニューのサイズ (accessibility_floating_menu_size) = 1（大サイズです。ユーザー補助フローティングメニューの大きさの設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "フローティングメニューのサイズ (accessibility_floating_menu_size) = 0（小サイズです）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "フローティングメニューのサイズ (accessibility_floating_menu_size): 値が取得できませんでした"
+      ;;
+  esac
+
+  _fmi=$("$SETTINGS" get secure accessibility_floating_menu_icon_type 2>/dev/null)
+  case "$_fmi" in
+    1)
+      r_hit "フローティングメニューのアイコン種別 (accessibility_floating_menu_icon_type) = 1（半円タイプです。ユーザー補助フローティングメニューのアイコン形状の設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "フローティングメニューのアイコン種別 (accessibility_floating_menu_icon_type) = 0（全円タイプです）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "フローティングメニューのアイコン種別 (accessibility_floating_menu_icon_type): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
