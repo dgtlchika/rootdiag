@@ -1527,6 +1527,13 @@ expect_contains "JY: rooted はロック画面リモート入力許可の有効�
 expect_contains "JY: clean はスクリーンセーバーのホームコントロール表示が無効" "$OUT_A" "スクリーンセーバーでのホームコントロール表示の有効状態 (screensaver_home_controls_enabled) = 0"
 expect_contains "JY: rooted はスクリーンセーバーのホームコントロール表示の有効を検出" "$OUT_B" "スクリーンセーバーでのホームコントロール表示の有効状態 (screensaver_home_controls_enabled) = 1"
 
+echo "== シナリオJZ: ロック画面メディアコントロール表示／通知のRTLスワイプ消去 =="
+expect_contains "JZ: clean はロック画面メディアコントロール表示が無効" "$OUT_A" "ロック画面でのメディアコントロール表示の有効状態 (media_controls_lock_screen) = 0"
+expect_contains "JZ: rooted はロック画面メディアコントロール表示の有効を検出" "$OUT_B" "ロック画面でのメディアコントロール表示の有効状態 (media_controls_lock_screen) = 1"
+expect_contains "JZ: clean は通知のRTLスワイプ消去が無効" "$OUT_A" "通知の右から左へのスワイプ消去の有効状態 (notification_dismiss_rtl) = 0"
+expect_contains "JZ: rooted は通知のRTLスワイプ消去の有効を検出" "$OUT_B" "通知の右から左へのスワイプ消去の有効状態 (notification_dismiss_rtl) = 1"
+
+
 
 
 

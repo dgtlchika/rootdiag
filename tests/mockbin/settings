@@ -113,6 +113,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lockscreen_weather_enabled) echo "1" ;;
         show_rotation_suggestions) echo "1" ;;
         lock_screen_allow_remote_input) echo "1" ;;
+        media_controls_lock_screen) echo "1" ;;
+        notification_dismiss_rtl) echo "1" ;;
         screensaver_home_controls_enabled) echo "1" ;;
         skip_first_use_hints) echo "1" ;;
         enhanced_voice_privacy_enabled) echo "1" ;;
@@ -239,6 +241,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lockscreen_weather_enabled) echo "0" ;;
         show_rotation_suggestions) echo "0" ;;
         lock_screen_allow_remote_input) echo "0" ;;
+        media_controls_lock_screen) echo "0" ;;
+        notification_dismiss_rtl) echo "0" ;;
         screensaver_home_controls_enabled) echo "0" ;;
         skip_first_use_hints) echo "0" ;;
         enhanced_voice_privacy_enabled) echo "0" ;;

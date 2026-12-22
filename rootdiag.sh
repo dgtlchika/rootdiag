@@ -2694,6 +2694,32 @@ else
       ;;
   esac
 
+  _medialock=$("$SETTINGS" get secure media_controls_lock_screen 2>/dev/null)
+  case "$_medialock" in
+    1)
+      r_hit "ロック画面でのメディアコントロール表示の有効状態 (media_controls_lock_screen) = 1（有効です。ロック画面にメディアコントロールが表示される状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面でのメディアコントロール表示の有効状態 (media_controls_lock_screen) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面でのメディアコントロール表示の有効状態 (media_controls_lock_screen): 値が取得できませんでした"
+      ;;
+  esac
+
+  _notifrtl=$("$SETTINGS" get secure notification_dismiss_rtl 2>/dev/null)
+  case "$_notifrtl" in
+    1)
+      r_hit "通知の右から左へのスワイプ消去の有効状態 (notification_dismiss_rtl) = 1（有効です。通知が右から左へのスワイプで消去される状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "通知の右から左へのスワイプ消去の有効状態 (notification_dismiss_rtl) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通知の右から左へのスワイプ消去の有効状態 (notification_dismiss_rtl): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
