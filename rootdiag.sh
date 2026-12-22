@@ -1862,6 +1862,32 @@ else
       ;;
   esac
 
+  _camlift=$("$SETTINGS" get secure camera_lift_trigger_enabled 2>/dev/null)
+  case "$_camlift" in
+    1)
+      r_hit "カメラリフトトリガーの有効状態 (camera_lift_trigger_enabled) = 1（有効です。端末を持ち上げてカメラを起動するトリガーが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "カメラリフトトリガーの有効状態 (camera_lift_trigger_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "カメラリフトトリガーの有効状態 (camera_lift_trigger_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _facekg=$("$SETTINGS" get secure face_unlock_keyguard_enabled 2>/dev/null)
+  case "$_facekg" in
+    1)
+      r_hit "顔認証のロック画面での有効状態 (face_unlock_keyguard_enabled) = 1（有効です。ロック画面での顔認証が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "顔認証のロック画面での有効状態 (face_unlock_keyguard_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "顔認証のロック画面での有効状態 (face_unlock_keyguard_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

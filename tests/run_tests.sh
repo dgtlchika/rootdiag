@@ -1335,6 +1335,13 @@ expect_contains "IS: rooted は緊急ジェスチャーの有効を検出" "$OUT
 expect_contains "IS: clean は緊急ジェスチャー音が無効" "$OUT_A" "緊急ジェスチャー音の有効状態 (emergency_gesture_sound_enabled) = 0"
 expect_contains "IS: rooted は緊急ジェスチャー音の有効を検出" "$OUT_B" "緊急ジェスチャー音の有効状態 (emergency_gesture_sound_enabled) = 1"
 
+echo "== シナリオIT: カメラリフトトリガーの有効状態／顔認証のロック画面での有効状態 =="
+expect_contains "IT: clean はカメラリフトトリガーが無効" "$OUT_A" "カメラリフトトリガーの有効状態 (camera_lift_trigger_enabled) = 0"
+expect_contains "IT: rooted はカメラリフトトリガーの有効を検出" "$OUT_B" "カメラリフトトリガーの有効状態 (camera_lift_trigger_enabled) = 1"
+expect_contains "IT: clean は顔認証のロック画面が無効" "$OUT_A" "顔認証のロック画面での有効状態 (face_unlock_keyguard_enabled) = 0"
+expect_contains "IT: rooted は顔認証のロック画面の有効を検出" "$OUT_B" "顔認証のロック画面での有効状態 (face_unlock_keyguard_enabled) = 1"
+
+
 
 
 

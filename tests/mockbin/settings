@@ -57,6 +57,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         odi_captions_enabled) echo "1" ;;
         emergency_gesture_enabled) echo "1" ;;
         emergency_gesture_sound_enabled) echo "1" ;;
+        camera_lift_trigger_enabled) echo "1" ;;
+        face_unlock_keyguard_enabled) echo "1" ;;
         global_actions_panel_enabled) echo "1" ;;
         bugreport_in_power_menu) echo "1" ;;
         charging_vibration_enabled) echo "1" ;;
@@ -119,6 +121,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         odi_captions_enabled) echo "0" ;;
         emergency_gesture_enabled) echo "0" ;;
         emergency_gesture_sound_enabled) echo "0" ;;
+        camera_lift_trigger_enabled) echo "0" ;;
+        face_unlock_keyguard_enabled) echo "0" ;;
         global_actions_panel_enabled) echo "0" ;;
         bugreport_in_power_menu) echo "0" ;;
         charging_vibration_enabled) echo "0" ;;
