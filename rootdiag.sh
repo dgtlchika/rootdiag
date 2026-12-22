@@ -2408,6 +2408,32 @@ else
       ;;
   esac
 
+  _cgd=$("$SETTINGS" get secure camera_gesture_disabled 2>/dev/null)
+  case "$_cgd" in
+    1)
+      r_hit "カメラ起動ジェスチャーの無効化 (camera_gesture_disabled) = 1（無効化されています。カメラを起動するジェスチャーがオフになっている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "カメラ起動ジェスチャーの無効化 (camera_gesture_disabled) = 0（無効化されていません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "カメラ起動ジェスチャーの無効化 (camera_gesture_disabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _awen=$("$SETTINGS" get secure aware_enabled 2>/dev/null)
+  case "$_awen" in
+    1)
+      r_hit "Aware機能の有効状態 (aware_enabled) = 1（有効です。周囲の状況を検知するAware機能が有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Aware機能の有効状態 (aware_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Aware機能の有効状態 (aware_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

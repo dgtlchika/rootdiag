@@ -1461,6 +1461,13 @@ expect_contains "JN: rooted は信頼喪失時の画面ロックの有効を検�
 expect_contains "JN: clean はディスプレイのホワイトバランスが無効" "$OUT_A" "ディスプレイのホワイトバランス (display_white_balance_enabled) = 0"
 expect_contains "JN: rooted はディスプレイのホワイトバランスの有効を検出" "$OUT_B" "ディスプレイのホワイトバランス (display_white_balance_enabled) = 1"
 
+echo "== シナリオJO: カメラ起動ジェスチャーの無効化／Aware機能の有効状態 =="
+expect_contains "JO: clean はカメラ起動ジェスチャーが無効化されていない" "$OUT_A" "カメラ起動ジェスチャーの無効化 (camera_gesture_disabled) = 0"
+expect_contains "JO: rooted はカメラ起動ジェスチャーの無効化を検出" "$OUT_B" "カメラ起動ジェスチャーの無効化 (camera_gesture_disabled) = 1"
+expect_contains "JO: clean はAware機能が無効" "$OUT_A" "Aware機能の有効状態 (aware_enabled) = 0"
+expect_contains "JO: rooted はAware機能の有効を検出" "$OUT_B" "Aware機能の有効状態 (aware_enabled) = 1"
+
+
 
 
 
