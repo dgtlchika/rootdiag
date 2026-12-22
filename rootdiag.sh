@@ -2746,6 +2746,32 @@ else
       ;;
   esac
 
+  _usersetup=$("$SETTINGS" get secure user_setup_complete 2>/dev/null)
+  case "$_usersetup" in
+    1)
+      r_hit "ユーザーセットアップ完了状態 (user_setup_complete) = 1（完了です。セットアップウィザードが完了している状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ユーザーセットアップ完了状態 (user_setup_complete) = 0（未完了です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ユーザーセットアップ完了状態 (user_setup_complete): 値が取得できませんでした"
+      ;;
+  esac
+
+  _nightdisp=$("$SETTINGS" get secure night_display_activated 2>/dev/null)
+  case "$_nightdisp" in
+    1)
+      r_hit "ナイトモード（夜間モード）表示の有効状態 (night_display_activated) = 1（有効です。ナイトモード表示が有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ナイトモード（夜間モード）表示の有効状態 (night_display_activated) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ナイトモード（夜間モード）表示の有効状態 (night_display_activated): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

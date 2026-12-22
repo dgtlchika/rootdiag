@@ -1102,6 +1102,10 @@
   - カメラベース自動回転の有効状態（`settings get secure camera_autorotate`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー CAMERA_AUTOROTATE = "camera_autorotate" を確認、カメラベースの自動回転が有効かどうかを示すキーの明記あり）
   - アダプティブ充電の有効状態（`settings get secure adaptive_charging_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 ADAPTIVE_CHARGING_ENABLED = "adaptive_charging_enabled"、Type: int（0=false／1=true）の明記あり）
   - モックテストにシナリオKAを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ユーザーセットアップ完了状態（`settings get secure user_setup_complete`）：完了（1）の場合は「検出あり」に分類し、未完了（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー USER_SETUP_COMPLETE = "user_setup_complete" を確認、7349行目、Type: int（0=false／1=true）の明記あり）
+  - ナイトモード（夜間モード）表示の有効状態（`settings get secure night_display_activated`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 NIGHT_DISPLAY_ACTIVATED = "night_display_activated"、10463行目、Night display が現在有効かどうかを示す明記あり）
+  - モックテストにシナリオKBを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

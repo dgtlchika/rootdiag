@@ -1539,6 +1539,13 @@ expect_contains "KA: rooted はカメラベース自動回転の有効を検出"
 expect_contains "KA: clean はアダプティブ充電が無効" "$OUT_A" "アダプティブ充電の有効状態 (adaptive_charging_enabled) = 0"
 expect_contains "KA: rooted はアダプティブ充電の有効を検出" "$OUT_B" "アダプティブ充電の有効状態 (adaptive_charging_enabled) = 1"
 
+echo "== シナリオKB: ユーザーセットアップ完了／ナイトモード表示 =="
+expect_contains "KB: clean はユーザーセットアップが未完了" "$OUT_A" "ユーザーセットアップ完了状態 (user_setup_complete) = 0"
+expect_contains "KB: rooted はユーザーセットアップ完了を検出" "$OUT_B" "ユーザーセットアップ完了状態 (user_setup_complete) = 1"
+expect_contains "KB: clean はナイトモード表示が無効" "$OUT_A" "ナイトモード（夜間モード）表示の有効状態 (night_display_activated) = 0"
+expect_contains "KB: rooted はナイトモード表示の有効を検出" "$OUT_B" "ナイトモード（夜間モード）表示の有効状態 (night_display_activated) = 1"
+
+
 
 
 
