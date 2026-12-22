@@ -2278,6 +2278,32 @@ else
       ;;
   esac
 
+  _adisc=$("$SETTINGS" get secure assist_disclosure_enabled 2>/dev/null)
+  case "$_adisc" in
+    1)
+      r_hit "アシストへの画面送信の開示表示 (assist_disclosure_enabled) = 1（有効です。画面情報がアシストアプリへ送られる際に開示表示が行われる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アシストへの画面送信の開示表示 (assist_disclosure_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アシストへの画面送信の開示表示 (assist_disclosure_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _evp=$("$SETTINGS" get secure enhanced_voice_privacy_enabled 2>/dev/null)
+  case "$_evp" in
+    1)
+      r_hit "拡張音声プライバシー (enhanced_voice_privacy_enabled) = 1（有効です。拡張音声プライバシーモードが有効化されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "拡張音声プライバシー (enhanced_voice_privacy_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "拡張音声プライバシー (enhanced_voice_privacy_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

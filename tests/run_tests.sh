@@ -1431,6 +1431,13 @@ expect_contains "JI: rooted はアシストへの画面コンテキスト送信�
 expect_contains "JI: clean はアシストへのスクリーンショット送信が無効" "$OUT_A" "アシストへのスクリーンショット送信 (assist_screenshot_enabled) = 0"
 expect_contains "JI: rooted はアシストへのスクリーンショット送信の有効を検出" "$OUT_B" "アシストへのスクリーンショット送信 (assist_screenshot_enabled) = 1"
 
+echo "== シナリオJJ: アシストへの画面送信の開示表示／拡張音声プライバシー =="
+expect_contains "JJ: clean はアシストへの画面送信の開示表示が無効" "$OUT_A" "アシストへの画面送信の開示表示 (assist_disclosure_enabled) = 0"
+expect_contains "JJ: rooted はアシストへの画面送信の開示表示の有効を検出" "$OUT_B" "アシストへの画面送信の開示表示 (assist_disclosure_enabled) = 1"
+expect_contains "JJ: clean は拡張音声プライバシーが無効" "$OUT_A" "拡張音声プライバシー (enhanced_voice_privacy_enabled) = 0"
+expect_contains "JJ: rooted は拡張音声プライバシーの有効を検出" "$OUT_B" "拡張音声プライバシー (enhanced_voice_privacy_enabled) = 1"
+
+
 
 
 
