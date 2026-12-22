@@ -2460,6 +2460,32 @@ else
       ;;
   esac
 
+  _flash=$("$SETTINGS" get secure flashlight_enabled 2>/dev/null)
+  case "$_flash" in
+    1)
+      r_hit "フラッシュライトの有効状態 (flashlight_enabled) = 1（有効です。フラッシュライトが点灯している状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "フラッシュライトの有効状態 (flashlight_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "フラッシュライトの有効状態 (flashlight_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _biokg=$("$SETTINGS" get secure biometric_keyguard_enabled 2>/dev/null)
+  case "$_biokg" in
+    1)
+      r_hit "生体認証のキーガード利用 (biometric_keyguard_enabled) = 1（有効です。生体認証がキーガードで許可されている状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "生体認証のキーガード利用 (biometric_keyguard_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "生体認証のキーガード利用 (biometric_keyguard_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

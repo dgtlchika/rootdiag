@@ -1058,6 +1058,10 @@
   - Awareロックの有効状態（`settings get secure aware_lock_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー AWARE_LOCK_ENABLED = "aware_lock_enabled" を確認、11191行目）
   - タップジェスチャーの有効状態（`settings get secure tap_gesture`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 TAP_GESTURE = "tap_gesture"、11198行目）
   - モックテストにシナリオJPを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - フラッシュライトの有効状態（`settings get secure flashlight_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー FLASHLIGHT_ENABLED = "flashlight_enabled" を確認、10158行目）
+  - 生体認証のキーガード利用（`settings get secure biometric_keyguard_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 BIOMETRIC_KEYGUARD_ENABLED = "biometric_keyguard_enabled"、10298行目）
+  - モックテストにシナリオJQを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

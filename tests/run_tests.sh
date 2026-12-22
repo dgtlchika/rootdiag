@@ -1473,6 +1473,13 @@ expect_contains "JP: rooted はAwareロックの有効を検出" "$OUT_B" "Aware
 expect_contains "JP: clean はタップジェスチャーが無効" "$OUT_A" "タップジェスチャーの有効状態 (tap_gesture) = 0"
 expect_contains "JP: rooted はタップジェスチャーの有効を検出" "$OUT_B" "タップジェスチャーの有効状態 (tap_gesture) = 1"
 
+echo "== シナリオJQ: フラッシュライト／生体認証キーガードの有効状態 =="
+expect_contains "JQ: clean はフラッシュライトが無効" "$OUT_A" "フラッシュライトの有効状態 (flashlight_enabled) = 0"
+expect_contains "JQ: rooted はフラッシュライトの有効を検出" "$OUT_B" "フラッシュライトの有効状態 (flashlight_enabled) = 1"
+expect_contains "JQ: clean は生体認証キーガードが無効" "$OUT_A" "生体認証のキーガード利用 (biometric_keyguard_enabled) = 0"
+expect_contains "JQ: rooted は生体認証キーガードの有効を検出" "$OUT_B" "生体認証のキーガード利用 (biometric_keyguard_enabled) = 1"
+
+
 
 
 
