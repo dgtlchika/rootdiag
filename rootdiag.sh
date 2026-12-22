@@ -1680,6 +1680,32 @@ else
       ;;
   esac
 
+  _screensaversleep=$("$SETTINGS" get secure screensaver_activate_on_sleep 2>/dev/null)
+  case "$_screensaversleep" in
+    1)
+      r_hit "スリープ時のスクリーンセーバー自動起動 (screensaver_activate_on_sleep) = 1（有効です。画面がタイムアウトした時にスクリーンセーバーが自動で起動する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "スリープ時のスクリーンセーバー自動起動 (screensaver_activate_on_sleep) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "スリープ時のスクリーンセーバー自動起動 (screensaver_activate_on_sleep): 値が取得できませんでした"
+      ;;
+  esac
+
+  _assistgesture=$("$SETTINGS" get secure assist_gesture_enabled 2>/dev/null)
+  case "$_assistgesture" in
+    1)
+      r_hit "アシストジェスチャーの有効状態 (assist_gesture_enabled) = 1（有効です。アシストジェスチャーが有効化されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アシストジェスチャーの有効状態 (assist_gesture_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アシストジェスチャーの有効状態 (assist_gesture_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

@@ -46,6 +46,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         wake_gesture_enabled) echo "1" ;;
         screensaver_enabled) echo "1" ;;
         screensaver_activate_on_dock) echo "1" ;;
+        screensaver_activate_on_sleep) echo "1" ;;
+        assist_gesture_enabled) echo "1" ;;
         doze_enabled) echo "1" ;;
         *) echo "null" ;;
       esac
@@ -94,6 +96,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         wake_gesture_enabled) echo "0" ;;
         screensaver_enabled) echo "0" ;;
         screensaver_activate_on_dock) echo "0" ;;
+        screensaver_activate_on_sleep) echo "0" ;;
+        assist_gesture_enabled) echo "0" ;;
         doze_enabled) echo "0" ;;
         *) echo "null" ;;
       esac

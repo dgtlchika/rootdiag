@@ -1293,6 +1293,13 @@ expect_contains "IL: rooted はスクリーンセーバーの有効を検出" "$
 expect_contains "IL: clean はドック接続時の自動起動が無効" "$OUT_A" "ドック接続時のスクリーンセーバー自動起動 (screensaver_activate_on_dock) = 0"
 expect_contains "IL: rooted はドック接続時の自動起動の有効を検出" "$OUT_B" "ドック接続時のスクリーンセーバー自動起動 (screensaver_activate_on_dock) = 1"
 
+echo "== シナリオIM: スリープ時のスクリーンセーバー自動起動／アシストジェスチャーの有効状態 =="
+expect_contains "IM: clean はスリープ時の自動起動が無効" "$OUT_A" "スリープ時のスクリーンセーバー自動起動 (screensaver_activate_on_sleep) = 0"
+expect_contains "IM: rooted はスリープ時の自動起動の有効を検出" "$OUT_B" "スリープ時のスクリーンセーバー自動起動 (screensaver_activate_on_sleep) = 1"
+expect_contains "IM: clean はアシストジェスチャーが無効" "$OUT_A" "アシストジェスチャーの有効状態 (assist_gesture_enabled) = 0"
+expect_contains "IM: rooted はアシストジェスチャーの有効を検出" "$OUT_B" "アシストジェスチャーの有効状態 (assist_gesture_enabled) = 1"
+
+
 
 
 
