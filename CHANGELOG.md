@@ -1170,6 +1170,10 @@
   - ゲームダッシュボードの常時表示（`settings get secure game_dashboard_always_on`）：1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー GAME_DASHBOARD_ALWAYS_ON = "game_dashboard_always_on" を確認）
   - 顔認証の再登録（`settings get secure face_unlock_re_enroll`）：1（再登録が必要）の場合は「検出あり」に分類し、0（再登録不要）の場合は「検出なし」（同 FACE_UNLOCK_RE_ENROLL = "face_unlock_re_enroll" と値の定義 0=再登録不要／1=再登録が必要を確認）
   - モックテストにシナリオKRを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 音量ボタン長押しの消音ジェスチャー（`settings get secure volume_hush_gesture`）：1（バイブレーション）または2（ミュート）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー VOLUME_HUSH_GESTURE = "volume_hush_gesture"（10886行目）と値の定義 0=OFF／1=VIBRATE／2=MUTE を確認）
+  - 運転中のBluetooth自動オン（`settings get secure bluetooth_on_while_driving`）：1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」（同 BLUETOOTH_ON_WHILE_DRIVING = "bluetooth_on_while_driving"（10876行目）を確認）
+  - モックテストにシナリオKSを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

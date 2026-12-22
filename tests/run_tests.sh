@@ -1641,6 +1641,13 @@ expect_contains "KR: rooted はゲームダッシュボード常時表示を検�
 expect_contains "KR: clean は顔認証の再登録が不要" "$OUT_A" "顔認証の再登録 (face_unlock_re_enroll) = 0"
 expect_contains "KR: rooted は顔認証の再登録が必要な状態を検出" "$OUT_B" "顔認証の再登録 (face_unlock_re_enroll) = 1"
 
+echo "== シナリオKS: 音量ボタン長押しの消音ジェスチャー／運転中のBluetooth自動オン =="
+expect_contains "KS: clean は消音ジェスチャーが無効" "$OUT_A" "音量ボタン長押しの消音ジェスチャー (volume_hush_gesture) = 0"
+expect_contains "KS: rooted は消音ジェスチャーを検出" "$OUT_B" "音量ボタン長押しの消音ジェスチャー (volume_hush_gesture) = 2"
+expect_contains "KS: clean は運転中Bluetooth自動オンが無効" "$OUT_A" "運転中のBluetooth自動オン (bluetooth_on_while_driving) = 0"
+expect_contains "KS: rooted は運転中Bluetooth自動オンを検出" "$OUT_B" "運転中のBluetooth自動オン (bluetooth_on_while_driving) = 1"
+
+
 
 
 

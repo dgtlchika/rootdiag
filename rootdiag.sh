@@ -3188,6 +3188,32 @@ else
       ;;
   esac
 
+  _vhg=$("$SETTINGS" get secure volume_hush_gesture 2>/dev/null)
+  case "$_vhg" in
+    1|2)
+      r_hit "音量ボタン長押しの消音ジェスチャー (volume_hush_gesture) = $_vhg（1=バイブレーション／2=ミュートへの切替が有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "音量ボタン長押しの消音ジェスチャー (volume_hush_gesture) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "音量ボタン長押しの消音ジェスチャー (volume_hush_gesture): 値が取得できませんでした"
+      ;;
+  esac
+
+  _bowd=$("$SETTINGS" get secure bluetooth_on_while_driving 2>/dev/null)
+  case "$_bowd" in
+    1)
+      r_hit "運転中のBluetooth自動オン (bluetooth_on_while_driving) = 1（運転検出時にBluetoothを自動で再有効化する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "運転中のBluetooth自動オン (bluetooth_on_while_driving) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "運転中のBluetooth自動オン (bluetooth_on_while_driving): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

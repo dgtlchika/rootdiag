@@ -136,6 +136,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_floating_menu_icon_type) echo "1" ;;
         incall_power_button_behavior) echo "2" ;;
         lock_pattern_visible_pattern) echo "1" ;;
+        volume_hush_gesture) echo "2" ;;
+        bluetooth_on_while_driving) echo "1" ;;
         game_dashboard_always_on) echo "1" ;;
         face_unlock_re_enroll) echo "1" ;;
         incall_back_button_behavior) echo "1" ;;
@@ -300,6 +302,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_floating_menu_icon_type) echo "0" ;;
         incall_power_button_behavior) echo "1" ;;
         lock_pattern_visible_pattern) echo "0" ;;
+        volume_hush_gesture) echo "0" ;;
+        bluetooth_on_while_driving) echo "0" ;;
         game_dashboard_always_on) echo "0" ;;
         face_unlock_re_enroll) echo "0" ;;
         incall_back_button_behavior) echo "0" ;;
