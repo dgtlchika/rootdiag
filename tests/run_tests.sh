@@ -1575,6 +1575,13 @@ expect_contains "KG: rooted はトラックパッドのクイック切替ジェ�
 expect_contains "KG: clean はナビゲーションバーのキッズモードが無効" "$OUT_A" "ナビゲーションバーのキッズモードの有効状態 (nav_bar_kids_mode) = 0"
 expect_contains "KG: rooted はナビゲーションバーのキッズモードの有効を検出" "$OUT_B" "ナビゲーションバーのキッズモードの有効状態 (nav_bar_kids_mode) = 1"
 
+echo "== シナリオKH: 物理キーボードのスティッキキー／マウスキー =="
+expect_contains "KH: clean は物理キーボードのスティッキーキーが無効" "$OUT_A" "物理キーボードのスティッキーキーの有効状態 (accessibility_sticky_keys) = 0"
+expect_contains "KH: rooted は物理キーボードのスティッキーキーの有効を検出" "$OUT_B" "物理キーボードのスティッキーキーの有効状態 (accessibility_sticky_keys) = 1"
+expect_contains "KH: clean は物理キーボードのマウスキーが無効" "$OUT_A" "物理キーボードのマウスキーの有効状態 (accessibility_mouse_keys_enabled) = 0"
+expect_contains "KH: rooted は物理キーボードのマウスキーの有効を検出" "$OUT_B" "物理キーボードのマウスキーの有効状態 (accessibility_mouse_keys_enabled) = 1"
+
+
 
 
 

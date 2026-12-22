@@ -2902,6 +2902,32 @@ else
       ;;
   esac
 
+  _astk=$("$SETTINGS" get secure accessibility_sticky_keys 2>/dev/null)
+  case "$_astk" in
+    1)
+      r_hit "物理キーボードのスティッキーキーの有効状態 (accessibility_sticky_keys) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "物理キーボードのスティッキーキーの有効状態 (accessibility_sticky_keys) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "物理キーボードのスティッキーキーの有効状態 (accessibility_sticky_keys): 値が取得できませんでした"
+      ;;
+  esac
+
+  _amke=$("$SETTINGS" get secure accessibility_mouse_keys_enabled 2>/dev/null)
+  case "$_amke" in
+    1)
+      r_hit "物理キーボードのマウスキーの有効状態 (accessibility_mouse_keys_enabled) = 1（有効です。物理キーボードのキーでマウスポインタを操作できる状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "物理キーボードのマウスキーの有効状態 (accessibility_mouse_keys_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "物理キーボードのマウスキーの有効状態 (accessibility_mouse_keys_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

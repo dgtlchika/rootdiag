@@ -1126,6 +1126,10 @@
   - トラックパッドのクイック切替ジェスチャーの有効状態（`settings get secure trackpad_gesture_quick_switch_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー TRACKPAD_GESTURE_QUICK_SWITCH_ENABLED = "trackpad_gesture_quick_switch_enabled" を確認、11123行目、型 int で 0 = false／1 = true の明記あり）
   - ナビゲーションバーのキッズモードの有効状態（`settings get secure nav_bar_kids_mode`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 NAV_BAR_KIDS_MODE = "nav_bar_kids_mode"、11054行目、端末がキッズナビゲーションモードかどうか、型 int で 0 = false／1 = true の明記あり）
   - モックテストにシナリオKGを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 物理キーボードのスティッキーキーの有効状態（`settings get secure accessibility_sticky_keys`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー ACCESSIBILITY_STICKY_KEYS = "accessibility_sticky_keys" を確認、boolean 値でスティッキキー機能の有効／無効を表す明記あり）
+  - 物理キーボードのマウスキーの有効状態（`settings get secure accessibility_mouse_keys_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 ACCESSIBILITY_MOUSE_KEYS_ENABLED = "accessibility_mouse_keys_enabled"、有効時は物理キーボードのキーでマウスポインタを操作できる明記あり）
+  - モックテストにシナリオKHを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
