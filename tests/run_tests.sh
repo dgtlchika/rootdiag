@@ -1365,6 +1365,13 @@ expect_contains "IX: rooted はホームコントロール表示の有効を検�
 expect_contains "IX: clean は電源メニューコンテンツ表示が無効" "$OUT_A" "ロック中の電源メニューコンテンツ表示 (power_menu_locked_show_content) = 0"
 expect_contains "IX: rooted は電源メニューコンテンツ表示の有効を検出" "$OUT_B" "ロック中の電源メニューコンテンツ表示 (power_menu_locked_show_content) = 1"
 
+echo "== シナリオIY: 常時表示（アンビエント表示）の有効状態／ハッシュジェスチャーの使用履歴 =="
+expect_contains "IY: clean は常時表示が無効" "$OUT_A" "常時表示（アンビエント表示）の有効状態 (doze_always_on) = 0"
+expect_contains "IY: rooted は常時表示の有効を検出" "$OUT_B" "常時表示（アンビエント表示）の有効状態 (doze_always_on) = 1"
+expect_contains "IY: clean はハッシュジェスチャーが未使用" "$OUT_A" "ハッシュジェスチャーの使用履歴 (hush_gesture_used) = 0"
+expect_contains "IY: rooted はハッシュジェスチャーの使用済みを検出" "$OUT_B" "ハッシュジェスチャーの使用履歴 (hush_gesture_used) = 1"
+
+
 
 
 

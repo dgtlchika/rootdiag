@@ -1992,6 +1992,32 @@ else
       ;;
   esac
 
+  _dozeon=$("$SETTINGS" get secure doze_always_on 2>/dev/null)
+  case "$_dozeon" in
+    1)
+      r_hit "常時表示（アンビエント表示）の有効状態 (doze_always_on) = 1（有効です。画面消灯中も時刻等を常時表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "常時表示（アンビエント表示）の有効状態 (doze_always_on) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "常時表示（アンビエント表示）の有効状態 (doze_always_on): 値が取得できませんでした"
+      ;;
+  esac
+
+  _hushused=$("$SETTINGS" get secure hush_gesture_used 2>/dev/null)
+  case "$_hushused" in
+    1)
+      r_hit "ハッシュジェスチャーの使用履歴 (hush_gesture_used) = 1（使用済みです。着信音を止めるジェスチャーが使われたことがある設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ハッシュジェスチャーの使用履歴 (hush_gesture_used) = 0（未使用です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ハッシュジェスチャーの使用履歴 (hush_gesture_used): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
