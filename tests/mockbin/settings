@@ -50,6 +50,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         assist_gesture_enabled) echo "1" ;;
         one_handed_mode_enabled) echo "1" ;;
         notification_history_enabled) echo "1" ;;
+        backup_enabled) echo "1" ;;
+        spell_checker_enabled) echo "1" ;;
         doze_enabled) echo "1" ;;
         *) echo "null" ;;
       esac
@@ -102,6 +104,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         assist_gesture_enabled) echo "0" ;;
         one_handed_mode_enabled) echo "0" ;;
         notification_history_enabled) echo "0" ;;
+        backup_enabled) echo "0" ;;
+        spell_checker_enabled) echo "0" ;;
         doze_enabled) echo "0" ;;
         *) echo "null" ;;
       esac

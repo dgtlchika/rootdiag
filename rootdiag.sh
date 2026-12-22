@@ -1732,6 +1732,32 @@ else
       ;;
   esac
 
+  _backupen=$("$SETTINGS" get secure backup_enabled 2>/dev/null)
+  case "$_backupen" in
+    1)
+      r_hit "バックアップの有効状態 (backup_enabled) = 1（有効です。設定のバックアップが有効化されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "バックアップの有効状態 (backup_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "バックアップの有効状態 (backup_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _spellchk=$("$SETTINGS" get secure spell_checker_enabled 2>/dev/null)
+  case "$_spellchk" in
+    1)
+      r_hit "スペルチェッカーの有効状態 (spell_checker_enabled) = 1（有効です。スペルチェッカーが有効化されている設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "スペルチェッカーの有効状態 (spell_checker_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "スペルチェッカーの有効状態 (spell_checker_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

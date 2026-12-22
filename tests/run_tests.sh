@@ -1305,6 +1305,13 @@ expect_contains "IN: rooted は片手モードの有効を検出" "$OUT_B" "片�
 expect_contains "IN: clean は通知履歴が無効" "$OUT_A" "通知履歴の有効状態 (notification_history_enabled) = 0"
 expect_contains "IN: rooted は通知履歴の有効を検出" "$OUT_B" "通知履歴の有効状態 (notification_history_enabled) = 1"
 
+echo "== シナリオIO: バックアップの有効状態／スペルチェッカーの有効状態 =="
+expect_contains "IO: clean はバックアップが無効" "$OUT_A" "バックアップの有効状態 (backup_enabled) = 0"
+expect_contains "IO: rooted はバックアップの有効を検出" "$OUT_B" "バックアップの有効状態 (backup_enabled) = 1"
+expect_contains "IO: clean はスペルチェッカーが無効" "$OUT_A" "スペルチェッカーの有効状態 (spell_checker_enabled) = 0"
+expect_contains "IO: rooted はスペルチェッカーの有効を検出" "$OUT_B" "スペルチェッカーの有効状態 (spell_checker_enabled) = 1"
+
+
 
 
 
