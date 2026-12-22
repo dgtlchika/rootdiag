@@ -111,6 +111,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         backup_scheduling_enabled) echo "1" ;;
         instant_apps_enabled) echo "1" ;;
         lockscreen_weather_enabled) echo "1" ;;
+        show_rotation_suggestions) echo "1" ;;
+        skip_first_use_hints) echo "1" ;;
         enhanced_voice_privacy_enabled) echo "1" ;;
         show_notification_snooze) echo "1" ;;
         notification_bubbles) echo "1" ;;
@@ -233,6 +235,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         backup_scheduling_enabled) echo "0" ;;
         instant_apps_enabled) echo "0" ;;
         lockscreen_weather_enabled) echo "0" ;;
+        show_rotation_suggestions) echo "0" ;;
+        skip_first_use_hints) echo "0" ;;
         enhanced_voice_privacy_enabled) echo "0" ;;
         show_notification_snooze) echo "0" ;;
         notification_bubbles) echo "0" ;;

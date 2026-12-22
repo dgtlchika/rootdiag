@@ -2642,6 +2642,32 @@ else
       ;;
   esac
 
+  _rotsuggest=$("$SETTINGS" get secure show_rotation_suggestions 2>/dev/null)
+  case "$_rotsuggest" in
+    1)
+      r_hit "回転提案表示の有効状態 (show_rotation_suggestions) = 1（有効です。回転ロック中にSystem UIへ回転提案が送られる状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "回転提案表示の有効状態 (show_rotation_suggestions) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "回転提案表示の有効状態 (show_rotation_suggestions): 値が取得できませんでした"
+      ;;
+  esac
+
+  _skiphints=$("$SETTINGS" get secure skip_first_use_hints 2>/dev/null)
+  case "$_skiphints" in
+    1)
+      r_hit "初回ヒント省略の有効状態 (skip_first_use_hints) = 1（有効です。アプリが初回起動時の案内ヒントを省略する状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "初回ヒント省略の有効状態 (skip_first_use_hints) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "初回ヒント省略の有効状態 (skip_first_use_hints): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

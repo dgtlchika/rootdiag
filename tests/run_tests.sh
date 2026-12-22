@@ -1515,6 +1515,13 @@ expect_contains "JW: rooted はインスタントアプリの有効を検出" "$
 expect_contains "JW: clean はロック画面の天気表示が無効" "$OUT_A" "ロック画面の天気表示の有効状態 (lockscreen_weather_enabled) = 0"
 expect_contains "JW: rooted はロック画面の天気表示の有効を検出" "$OUT_B" "ロック画面の天気表示の有効状態 (lockscreen_weather_enabled) = 1"
 
+echo "== シナリオJX: 回転提案表示／初回ヒント省略の有効状態 =="
+expect_contains "JX: clean は回転提案表示が無効" "$OUT_A" "回転提案表示の有効状態 (show_rotation_suggestions) = 0"
+expect_contains "JX: rooted は回転提案表示の有効を検出" "$OUT_B" "回転提案表示の有効状態 (show_rotation_suggestions) = 1"
+expect_contains "JX: clean は初回ヒント省略が無効" "$OUT_A" "初回ヒント省略の有効状態 (skip_first_use_hints) = 0"
+expect_contains "JX: rooted は初回ヒント省略の有効を検出" "$OUT_B" "初回ヒント省略の有効状態 (skip_first_use_hints) = 1"
+
+
 
 
 
