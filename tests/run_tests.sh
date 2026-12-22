@@ -1623,6 +1623,13 @@ expect_contains "KO: rooted はフローティングメニューのサイズ大�
 expect_contains "KO: clean はフローティングメニューのアイコンが全円" "$OUT_A" "フローティングメニューのアイコン種別 (accessibility_floating_menu_icon_type) = 0"
 expect_contains "KO: rooted はフローティングメニューのアイコン半円を検出" "$OUT_B" "フローティングメニューのアイコン種別 (accessibility_floating_menu_icon_type) = 1"
 
+echo "== シナリオKP: 通話中の電源ボタンの動作／ロックパターンの可視性 =="
+expect_contains "KP: clean は通話中の電源ボタンで画面オフ" "$OUT_A" "通話中の電源ボタンの動作 (incall_power_button_behavior) = 1"
+expect_contains "KP: rooted は通話中の電源ボタンで通話終了を検出" "$OUT_B" "通話中の電源ボタンの動作 (incall_power_button_behavior) = 2"
+expect_contains "KP: clean はロックパターンが見えない" "$OUT_A" "ロックパターンの可視性 (lock_pattern_visible_pattern) = 0"
+expect_contains "KP: rooted はロックパターン可視を検出" "$OUT_B" "ロックパターンの可視性 (lock_pattern_visible_pattern) = 1"
+
+
 
 
 

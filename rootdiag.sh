@@ -3110,6 +3110,32 @@ else
       ;;
   esac
 
+  _ipb=$("$SETTINGS" get secure incall_power_button_behavior 2>/dev/null)
+  case "$_ipb" in
+    2)
+      r_hit "通話中の電源ボタンの動作 (incall_power_button_behavior) = 2（電源ボタンで通話を終了します。通話中の電源ボタン動作の設定です）" "CAT_DEV"
+      ;;
+    1)
+      r_clear "通話中の電源ボタンの動作 (incall_power_button_behavior) = 1（電源ボタンで画面をオフにします）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通話中の電源ボタンの動作 (incall_power_button_behavior): 値が取得できませんでした"
+      ;;
+  esac
+
+  _lpv=$("$SETTINGS" get secure lock_pattern_visible_pattern 2>/dev/null)
+  case "$_lpv" in
+    1)
+      r_hit "ロックパターンの可視性 (lock_pattern_visible_pattern) = 1（入力したパターンが見える設定です。画面ロックのパターン表示の設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロックパターンの可視性 (lock_pattern_visible_pattern) = 0（入力したパターンが見えません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロックパターンの可視性 (lock_pattern_visible_pattern): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

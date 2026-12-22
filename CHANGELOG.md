@@ -1158,6 +1158,10 @@
   - フローティングメニューのサイズ（`settings get secure accessibility_floating_menu_size`）：1（大）の場合は「検出あり」に分類し、0（小）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ACCESSIBILITY_FLOATING_MENU_SIZE = "accessibility_floating_menu_size" を確認、0=小／1=大の明記あり）
   - フローティングメニューのアイコン種別（`settings get secure accessibility_floating_menu_icon_type`）：1（半円）の場合は「検出あり」に分類し、0（全円）の場合は「検出なし」（同 ACCESSIBILITY_FLOATING_MENU_ICON_TYPE = "accessibility_floating_menu_icon_type"、0=全円／1=半円の明記あり）
   - モックテストにシナリオKOを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 通話中の電源ボタンの動作（`settings get secure incall_power_button_behavior`）：2（電源ボタンで通話を終了）の場合は「検出あり」に分類し、1（画面オフ）の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー INCALL_POWER_BUTTON_BEHAVIOR = "incall_power_button_behavior" を確認。PhoneWindowManager が Settings.Secure から読むキー）
+  - ロックパターンの可視性（`settings get secure lock_pattern_visible_pattern`）：1（入力したパターンが見える）の場合は「検出あり」に分類し、0（見えない）の場合は「検出なし」（同 LOCK_PATTERN_VISIBLE = "lock_pattern_visible_pattern"、Android Developers の Settings.Secure リファレンスで 0/1 の記載を確認）
+  - モックテストにシナリオKPを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
