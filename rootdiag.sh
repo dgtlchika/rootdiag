@@ -3032,6 +3032,32 @@ else
       ;;
   esac
 
+  _lpt=$("$SETTINGS" get secure long_press_timeout 2>/dev/null)
+  case "$_lpt" in
+    400)
+      r_clear "長押しタイムアウト (long_press_timeout) = 400（既定値のままです）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "長押しタイムアウト (long_press_timeout): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "長押しタイムアウト (long_press_timeout) = $_lpt（既定値400ミリ秒から変更されています。長押しと判定されるまでの時間ミリ秒です）" "CAT_DEV"
+      ;;
+  esac
+
+  _adlz=$("$SETTINGS" get secure accessibility_display_daltonizer 2>/dev/null)
+  case "$_adlz" in
+    -1)
+      r_clear "色補正の種類 (accessibility_display_daltonizer) = -1（無効です）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "色補正の種類 (accessibility_display_daltonizer): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "色補正の種類 (accessibility_display_daltonizer) = $_adlz（色補正の種類が設定されています。0=モノクロ／11・12・13=色覚特性ごとの補正です）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

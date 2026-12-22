@@ -1605,6 +1605,13 @@ expect_contains "KL: rooted は画面拡大の2本指トリプルタップ起動
 expect_contains "KL: clean は画面拡大の1本指パンニングなし" "$OUT_A" "画面拡大の1本指パンニング (accessibility_single_finger_panning_enabled) = 0"
 expect_contains "KL: rooted は画面拡大の1本指パンニングを検出" "$OUT_B" "画面拡大の1本指パンニング (accessibility_single_finger_panning_enabled) = 1"
 
+echo "== シナリオKM: 長押しタイムアウト／色補正の種類 =="
+expect_contains "KM: clean は長押しタイムアウト400ミリ秒" "$OUT_A" "長押しタイムアウト (long_press_timeout) = 400"
+expect_contains "KM: rooted は長押しタイムアウト1000ミリ秒を検出" "$OUT_B" "長押しタイムアウト (long_press_timeout) = 1000"
+expect_contains "KM: clean は色補正の種類なし" "$OUT_A" "色補正の種類 (accessibility_display_daltonizer) = -1"
+expect_contains "KM: rooted は色補正の種類を検出" "$OUT_B" "色補正の種類 (accessibility_display_daltonizer) = 12"
+
+
 
 
 
