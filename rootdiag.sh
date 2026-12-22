@@ -2252,6 +2252,32 @@ else
       ;;
   esac
 
+  _astruct=$("$SETTINGS" get secure assist_structure_enabled 2>/dev/null)
+  case "$_astruct" in
+    1)
+      r_hit "アシストへの画面コンテキスト送信 (assist_structure_enabled) = 1（有効です。現在のアプリの画面情報がアシストアプリへ送られる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アシストへの画面コンテキスト送信 (assist_structure_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アシストへの画面コンテキスト送信 (assist_structure_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _ashot=$("$SETTINGS" get secure assist_screenshot_enabled 2>/dev/null)
+  case "$_ashot" in
+    1)
+      r_hit "アシストへのスクリーンショット送信 (assist_screenshot_enabled) = 1（有効です。画面のスクリーンショットがアシストアプリへ送られる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アシストへのスクリーンショット送信 (assist_screenshot_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アシストへのスクリーンショット送信 (assist_screenshot_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

@@ -1026,6 +1026,10 @@
   - トラックパッドの概要ジェスチャー（`settings get secure trackpad_gesture_overview_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（aosp-mirror main）で Settings.Secure のキー TRACKPAD_GESTURE_OVERVIEW_ENABLED = "trackpad_gesture_overview_enabled" を確認、12189行目、型は int で 0=false／1=true の明記あり）
   - トラックパッドの通知ジェスチャー（`settings get secure trackpad_gesture_notification_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 TRACKPAD_GESTURE_NOTIFICATION_ENABLED = "trackpad_gesture_notification_enabled"、12197行目、型は int で 0=false／1=true の明記あり）
   - モックテストにシナリオJHを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - アシストへの画面コンテキスト送信（`settings get secure assist_structure_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（aosp-mirror main）で Settings.Secure のキー ASSIST_STRUCTURE_ENABLED = "assist_structure_enabled" を確認、10660行目）
+  - アシストへのスクリーンショット送信（`settings get secure assist_screenshot_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 ASSIST_SCREENSHOT_ENABLED = "assist_screenshot_enabled"、10669行目）
+  - モックテストにシナリオJIを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

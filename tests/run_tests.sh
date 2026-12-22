@@ -1425,6 +1425,13 @@ expect_contains "JH: rooted はトラックパッドの概要ジェスチャー�
 expect_contains "JH: clean はトラックパッドの通知ジェスチャーが無効" "$OUT_A" "トラックパッドの通知ジェスチャー (trackpad_gesture_notification_enabled) = 0"
 expect_contains "JH: rooted はトラックパッドの通知ジェスチャーの有効を検出" "$OUT_B" "トラックパッドの通知ジェスチャー (trackpad_gesture_notification_enabled) = 1"
 
+echo "== シナリオJI: アシストへの画面コンテキスト／スクリーンショット送信 =="
+expect_contains "JI: clean はアシストへの画面コンテキスト送信が無効" "$OUT_A" "アシストへの画面コンテキスト送信 (assist_structure_enabled) = 0"
+expect_contains "JI: rooted はアシストへの画面コンテキスト送信の有効を検出" "$OUT_B" "アシストへの画面コンテキスト送信 (assist_structure_enabled) = 1"
+expect_contains "JI: clean はアシストへのスクリーンショット送信が無効" "$OUT_A" "アシストへのスクリーンショット送信 (assist_screenshot_enabled) = 0"
+expect_contains "JI: rooted はアシストへのスクリーンショット送信の有効を検出" "$OUT_B" "アシストへのスクリーンショット送信 (assist_screenshot_enabled) = 1"
+
+
 
 
 
