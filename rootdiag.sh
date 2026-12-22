@@ -2616,6 +2616,32 @@ else
       ;;
   esac
 
+  _instantapps=$("$SETTINGS" get secure instant_apps_enabled 2>/dev/null)
+  case "$_instantapps" in
+    1)
+      r_hit "インスタントアプリの有効状態 (instant_apps_enabled) = 1（有効です。WebアクションAPIが有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "インスタントアプリの有効状態 (instant_apps_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "インスタントアプリの有効状態 (instant_apps_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _lockweather=$("$SETTINGS" get secure lockscreen_weather_enabled 2>/dev/null)
+  case "$_lockweather" in
+    1)
+      r_hit "ロック画面の天気表示の有効状態 (lockscreen_weather_enabled) = 1（有効です。ロック画面に天気が表示される状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面の天気表示の有効状態 (lockscreen_weather_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面の天気表示の有効状態 (lockscreen_weather_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

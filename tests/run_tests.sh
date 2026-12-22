@@ -1509,6 +1509,13 @@ expect_contains "JV: rooted はバックアップの自動復元の有効を検�
 expect_contains "JV: clean はバックアップスケジューリングが無効" "$OUT_A" "バックアップスケジューリングの有効状態 (backup_scheduling_enabled) = 0"
 expect_contains "JV: rooted はバックアップスケジューリングの有効を検出" "$OUT_B" "バックアップスケジューリングの有効状態 (backup_scheduling_enabled) = 1"
 
+echo "== シナリオJW: インスタントアプリ／ロック画面の天気表示の有効状態 =="
+expect_contains "JW: clean はインスタントアプリが無効" "$OUT_A" "インスタントアプリの有効状態 (instant_apps_enabled) = 0"
+expect_contains "JW: rooted はインスタントアプリの有効を検出" "$OUT_B" "インスタントアプリの有効状態 (instant_apps_enabled) = 1"
+expect_contains "JW: clean はロック画面の天気表示が無効" "$OUT_A" "ロック画面の天気表示の有効状態 (lockscreen_weather_enabled) = 0"
+expect_contains "JW: rooted はロック画面の天気表示の有効を検出" "$OUT_B" "ロック画面の天気表示の有効状態 (lockscreen_weather_enabled) = 1"
+
+
 
 
 

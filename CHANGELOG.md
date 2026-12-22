@@ -1082,6 +1082,10 @@
   - バックアップの自動復元の有効状態（`settings get secure backup_auto_restore`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー BACKUP_AUTO_RESTORE = "backup_auto_restore" を確認、8894行目、Type int（0 = disabled, 1 = enabled）でインストール時にアプリデータをバックアップから自動復元するかどうかの明記あり）
   - バックアップスケジューリングの有効状態（`settings get secure backup_scheduling_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 BACKUP_SCHEDULING_ENABLED = "backup_scheduling_enabled"、8900行目、フレームワークのバックアップスケジューリングが有効かどうかの明記あり）
   - モックテストにシナリオJVを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - インスタントアプリの有効状態（`settings get secure instant_apps_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー INSTANT_APPS_ENABLED = "instant_apps_enabled" を確認、10725行目、WebアクションAPIが有効かどうかの明記あり）
+  - ロック画面の天気表示の有効状態（`settings get secure lockscreen_weather_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 LOCK_SCREEN_WEATHER_ENABLED = "lockscreen_weather_enabled"、11627行目、ロック画面の天気が有効かどうかの明記あり）
+  - モックテストにシナリオJWを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
