@@ -990,6 +990,10 @@
   - 常時表示（アンビエント表示）の有効状態（`settings get secure doze_always_on`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー DOZE_ALWAYS_ON = "doze_always_on" を確認）
   - ハッシュジェスチャーの使用履歴（`settings get secure hush_gesture_used`）：使用済み（1）の場合は「検出あり」に分類し、未使用（0）の場合は「検出なし」（同 HUSH_GESTURE_USED = "hush_gesture_used"、BOOLEAN_VALIDATOR）
   - モックテストにシナリオIYを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 持ち上げ時のドーズ表示（`settings get secure doze_pulse_on_pick_up`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー DOZE_PICK_UP_GESTURE = "doze_pulse_on_pick_up" を確認、9327行目）
+  - タップジェスチャーでのドーズ表示（`settings get secure doze_tap_gesture`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 DOZE_TAP_SCREEN_GESTURE = "doze_tap_gesture"、9348行目）
+  - モックテストにシナリオIZを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

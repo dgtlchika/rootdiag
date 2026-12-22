@@ -66,6 +66,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lockscreen_allow_trivial_controls) echo "1" ;;
         lockscreen_show_controls) echo "1" ;;
         doze_always_on) echo "1" ;;
+        doze_pulse_on_pick_up) echo "1" ;;
+        doze_tap_gesture) echo "1" ;;
         hush_gesture_used) echo "1" ;;
         power_menu_locked_show_content) echo "1" ;;
         lockscreen_show_wallet) echo "1" ;;
@@ -140,6 +142,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lockscreen_allow_trivial_controls) echo "0" ;;
         lockscreen_show_controls) echo "0" ;;
         doze_always_on) echo "0" ;;
+        doze_pulse_on_pick_up) echo "0" ;;
+        doze_tap_gesture) echo "0" ;;
         hush_gesture_used) echo "0" ;;
         power_menu_locked_show_content) echo "0" ;;
         lockscreen_show_wallet) echo "0" ;;

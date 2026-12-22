@@ -1371,6 +1371,13 @@ expect_contains "IY: rooted は常時表示の有効を検出" "$OUT_B" "常時�
 expect_contains "IY: clean はハッシュジェスチャーが未使用" "$OUT_A" "ハッシュジェスチャーの使用履歴 (hush_gesture_used) = 0"
 expect_contains "IY: rooted はハッシュジェスチャーの使用済みを検出" "$OUT_B" "ハッシュジェスチャーの使用履歴 (hush_gesture_used) = 1"
 
+echo "== シナリオIZ: 持ち上げ時のドーズ表示／タップジェスチャーでのドーズ表示 =="
+expect_contains "IZ: clean は持ち上げ時のドーズ表示が無効" "$OUT_A" "持ち上げ時のドーズ表示 (doze_pulse_on_pick_up) = 0"
+expect_contains "IZ: rooted は持ち上げ時のドーズ表示の有効を検出" "$OUT_B" "持ち上げ時のドーズ表示 (doze_pulse_on_pick_up) = 1"
+expect_contains "IZ: clean はタップジェスチャーでのドーズ表示が無効" "$OUT_A" "タップジェスチャーでのドーズ表示 (doze_tap_gesture) = 0"
+expect_contains "IZ: rooted はタップジェスチャーでのドーズ表示の有効を検出" "$OUT_B" "タップジェスチャーでのドーズ表示 (doze_tap_gesture) = 1"
+
+
 
 
 

@@ -2018,6 +2018,32 @@ else
       ;;
   esac
 
+  _dozepickup=$("$SETTINGS" get secure doze_pulse_on_pick_up 2>/dev/null)
+  case "$_dozepickup" in
+    1)
+      r_hit "持ち上げ時のドーズ表示 (doze_pulse_on_pick_up) = 1（有効です。端末を持ち上げると画面が点灯して通知等を表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "持ち上げ時のドーズ表示 (doze_pulse_on_pick_up) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "持ち上げ時のドーズ表示 (doze_pulse_on_pick_up): 値が取得できませんでした"
+      ;;
+  esac
+
+  _dozetap=$("$SETTINGS" get secure doze_tap_gesture 2>/dev/null)
+  case "$_dozetap" in
+    1)
+      r_hit "タップジェスチャーでのドーズ表示 (doze_tap_gesture) = 1（有効です。画面タップでドーズ表示を起こす設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "タップジェスチャーでのドーズ表示 (doze_tap_gesture) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "タップジェスチャーでのドーズ表示 (doze_tap_gesture): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
