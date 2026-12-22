@@ -1341,6 +1341,13 @@ expect_contains "IT: rooted はカメラリフトトリガーの有効を検出"
 expect_contains "IT: clean は顔認証のロック画面が無効" "$OUT_A" "顔認証のロック画面での有効状態 (face_unlock_keyguard_enabled) = 0"
 expect_contains "IT: rooted は顔認証のロック画面の有効を検出" "$OUT_B" "顔認証のロック画面での有効状態 (face_unlock_keyguard_enabled) = 1"
 
+echo "== シナリオIU: ロック画面での通知表示／ロック画面でのプライベート通知表示の許可 =="
+expect_contains "IU: clean はロック画面の通知表示が無効" "$OUT_A" "ロック画面での通知表示 (lock_screen_show_notifications) = 0"
+expect_contains "IU: rooted はロック画面の通知表示の有効を検出" "$OUT_B" "ロック画面での通知表示 (lock_screen_show_notifications) = 1"
+expect_contains "IU: clean はプライベート通知表示が不許可" "$OUT_A" "ロック画面でのプライベート通知表示の許可 (lock_screen_allow_private_notifications) = 0"
+expect_contains "IU: rooted はプライベート通知表示の許可を検出" "$OUT_B" "ロック画面でのプライベート通知表示の許可 (lock_screen_allow_private_notifications) = 1"
+
+
 
 
 

@@ -1888,6 +1888,32 @@ else
       ;;
   esac
 
+  _locknotif=$("$SETTINGS" get secure lock_screen_show_notifications 2>/dev/null)
+  case "$_locknotif" in
+    1)
+      r_hit "ロック画面での通知表示 (lock_screen_show_notifications) = 1（有効です。ロック画面に通知を表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面での通知表示 (lock_screen_show_notifications) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面での通知表示 (lock_screen_show_notifications): 値が取得できませんでした"
+      ;;
+  esac
+
+  _lockpriv=$("$SETTINGS" get secure lock_screen_allow_private_notifications 2>/dev/null)
+  case "$_lockpriv" in
+    1)
+      r_hit "ロック画面でのプライベート通知表示の許可 (lock_screen_allow_private_notifications) = 1（許可です。ロック画面に通知の全文を表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面でのプライベート通知表示の許可 (lock_screen_allow_private_notifications) = 0（不許可です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面でのプライベート通知表示の許可 (lock_screen_allow_private_notifications): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
