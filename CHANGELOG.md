@@ -1034,6 +1034,10 @@
   - アシストへの画面送信の開示表示（`settings get secure assist_disclosure_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ASSIST_DISCLOSURE_ENABLED = "assist_disclosure_enabled" を確認、9775行目）
   - 拡張音声プライバシー（`settings get secure enhanced_voice_privacy_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 ENHANCED_VOICE_PRIVACY_ENABLED = "enhanced_voice_privacy_enabled"、8856行目）
   - モックテストにシナリオJJを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - アシストジェスチャーによるアラート消音（`settings get secure assist_gesture_silence_alerts_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ASSIST_GESTURE_SILENCE_ALERTS_ENABLED = "assist_gesture_silence_alerts_enabled" を確認、10405行目）
+  - アシストジェスチャーによる画面復帰（`settings get secure assist_gesture_wake_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 ASSIST_GESTURE_WAKE_ENABLED = "assist_gesture_wake_enabled"、10414行目）
+  - モックテストにシナリオJKを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

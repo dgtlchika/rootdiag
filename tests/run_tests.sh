@@ -1437,6 +1437,13 @@ expect_contains "JJ: rooted はアシストへの画面送信の開示表示の�
 expect_contains "JJ: clean は拡張音声プライバシーが無効" "$OUT_A" "拡張音声プライバシー (enhanced_voice_privacy_enabled) = 0"
 expect_contains "JJ: rooted は拡張音声プライバシーの有効を検出" "$OUT_B" "拡張音声プライバシー (enhanced_voice_privacy_enabled) = 1"
 
+echo "== シナリオJK: アシストジェスチャーによるアラート消音／画面復帰 =="
+expect_contains "JK: clean はアシストジェスチャーによるアラート消音が無効" "$OUT_A" "アシストジェスチャーによるアラート消音 (assist_gesture_silence_alerts_enabled) = 0"
+expect_contains "JK: rooted はアシストジェスチャーによるアラート消音の有効を検出" "$OUT_B" "アシストジェスチャーによるアラート消音 (assist_gesture_silence_alerts_enabled) = 1"
+expect_contains "JK: clean はアシストジェスチャーによる画面復帰が無効" "$OUT_A" "アシストジェスチャーによる画面復帰 (assist_gesture_wake_enabled) = 0"
+expect_contains "JK: rooted はアシストジェスチャーによる画面復帰の有効を検出" "$OUT_B" "アシストジェスチャーによる画面復帰 (assist_gesture_wake_enabled) = 1"
+
+
 
 
 

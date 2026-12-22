@@ -2304,6 +2304,32 @@ else
       ;;
   esac
 
+  _agsa=$("$SETTINGS" get secure assist_gesture_silence_alerts_enabled 2>/dev/null)
+  case "$_agsa" in
+    1)
+      r_hit "アシストジェスチャーによるアラート消音 (assist_gesture_silence_alerts_enabled) = 1（有効です。アシストジェスチャーでアラートを消音する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アシストジェスチャーによるアラート消音 (assist_gesture_silence_alerts_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アシストジェスチャーによるアラート消音 (assist_gesture_silence_alerts_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _agw=$("$SETTINGS" get secure assist_gesture_wake_enabled 2>/dev/null)
+  case "$_agw" in
+    1)
+      r_hit "アシストジェスチャーによる画面復帰 (assist_gesture_wake_enabled) = 1（有効です。アシストジェスチャーで端末を起こす設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アシストジェスチャーによる画面復帰 (assist_gesture_wake_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アシストジェスチャーによる画面復帰 (assist_gesture_wake_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
