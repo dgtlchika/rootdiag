@@ -3162,6 +3162,32 @@ else
       ;;
   esac
 
+  _gdao=$("$SETTINGS" get secure game_dashboard_always_on 2>/dev/null)
+  case "$_gdao" in
+    1)
+      r_hit "ゲームダッシュボードの常時表示 (game_dashboard_always_on) = 1（全てのゲームでゲームダッシュボードのショートカットを常時表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ゲームダッシュボードの常時表示 (game_dashboard_always_on) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ゲームダッシュボードの常時表示 (game_dashboard_always_on): 値が取得できませんでした"
+      ;;
+  esac
+
+  _fure=$("$SETTINGS" get secure face_unlock_re_enroll 2>/dev/null)
+  case "$_fure" in
+    1)
+      r_hit "顔認証の再登録 (face_unlock_re_enroll) = 1（顔データの再登録が必要な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "顔認証の再登録 (face_unlock_re_enroll) = 0（再登録は不要です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "顔認証の再登録 (face_unlock_re_enroll): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

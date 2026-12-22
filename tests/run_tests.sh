@@ -1635,6 +1635,13 @@ expect_contains "KQ: rooted は通話中の戻るボタンで通話終了を検�
 expect_contains "KQ: clean は下端スワイプ通知が無効" "$OUT_A" "下端スワイプで通知を開く (swipe_bottom_to_notification_enabled) = 0"
 expect_contains "KQ: rooted は下端スワイプ通知を検出" "$OUT_B" "下端スワイプで通知を開く (swipe_bottom_to_notification_enabled) = 1"
 
+echo "== シナリオKR: ゲームダッシュボードの常時表示／顔認証の再登録 =="
+expect_contains "KR: clean はゲームダッシュボード常時表示が無効" "$OUT_A" "ゲームダッシュボードの常時表示 (game_dashboard_always_on) = 0"
+expect_contains "KR: rooted はゲームダッシュボード常時表示を検出" "$OUT_B" "ゲームダッシュボードの常時表示 (game_dashboard_always_on) = 1"
+expect_contains "KR: clean は顔認証の再登録が不要" "$OUT_A" "顔認証の再登録 (face_unlock_re_enroll) = 0"
+expect_contains "KR: rooted は顔認証の再登録が必要な状態を検出" "$OUT_B" "顔認証の再登録 (face_unlock_re_enroll) = 1"
+
+
 
 
 

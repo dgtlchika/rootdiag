@@ -1166,6 +1166,10 @@
   - 通話中の戻るボタンの動作（`settings get secure incall_back_button_behavior`）：1（戻るボタンで通話を終了）の場合は「検出あり」に分類し、0（通常の動作）の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー INCALL_BACK_BUTTON_BEHAVIOR = "incall_back_button_behavior" と値の定義 0=NONE／1=HANGUP を確認）
   - 下端スワイプで通知を開く（`settings get secure swipe_bottom_to_notification_enabled`）：1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」（同 SWIPE_BOTTOM_TO_NOTIFICATION_ENABLED = "swipe_bottom_to_notification_enabled" を確認。ユーザー設定として下端スワイプで通知シェードを開くかどうかのキー）
   - モックテストにシナリオKQを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ゲームダッシュボードの常時表示（`settings get secure game_dashboard_always_on`）：1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー GAME_DASHBOARD_ALWAYS_ON = "game_dashboard_always_on" を確認）
+  - 顔認証の再登録（`settings get secure face_unlock_re_enroll`）：1（再登録が必要）の場合は「検出あり」に分類し、0（再登録不要）の場合は「検出なし」（同 FACE_UNLOCK_RE_ENROLL = "face_unlock_re_enroll" と値の定義 0=再登録不要／1=再登録が必要を確認）
+  - モックテストにシナリオKRを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
