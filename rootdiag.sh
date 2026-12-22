@@ -2954,6 +2954,32 @@ else
       ;;
   esac
 
+  _aiut=$("$SETTINGS" get secure accessibility_interactive_ui_timeout_ms 2>/dev/null)
+  case "$_aiut" in
+    0)
+      r_clear "インタラクティブUIの推奨タイムアウト (accessibility_interactive_ui_timeout_ms) = 0（未設定です。システム既定が使われます）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "インタラクティブUIの推奨タイムアウト (accessibility_interactive_ui_timeout_ms): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "インタラクティブUIの推奨タイムアウト (accessibility_interactive_ui_timeout_ms) = $_aiut（設定されています。操作が必要なコントロールの推奨表示時間ミリ秒です）" "CAT_DEV"
+      ;;
+  esac
+
+  _aniut=$("$SETTINGS" get secure accessibility_non_interactive_ui_timeout_ms 2>/dev/null)
+  case "$_aniut" in
+    0)
+      r_clear "非インタラクティブUIの推奨タイムアウト (accessibility_non_interactive_ui_timeout_ms) = 0（未設定です。システム既定が使われます）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "非インタラクティブUIの推奨タイムアウト (accessibility_non_interactive_ui_timeout_ms): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "非インタラクティブUIの推奨タイムアウト (accessibility_non_interactive_ui_timeout_ms) = $_aniut（設定されています。操作が不要なコントロールの推奨表示時間ミリ秒です）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

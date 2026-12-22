@@ -1587,6 +1587,13 @@ expect_contains "KI: rooted は物理キーボードのバウンスキーの有�
 expect_contains "KI: clean は物理キーボードのスローキーが無効" "$OUT_A" "物理キーボードのスローキーの有効状態 (accessibility_slow_keys) = 0"
 expect_contains "KI: rooted は物理キーボードのスローキーの有効を検出" "$OUT_B" "物理キーボードのスローキーの有効状態 (accessibility_slow_keys) = 500"
 
+echo "== シナリオKJ: アクセシビリティUIタイムアウト =="
+expect_contains "KJ: clean はインタラクティブUIの推奨タイムアウトが未設定" "$OUT_A" "インタラクティブUIの推奨タイムアウト (accessibility_interactive_ui_timeout_ms) = 0"
+expect_contains "KJ: rooted はインタラクティブUIの推奨タイムアウトの設定を検出" "$OUT_B" "インタラクティブUIの推奨タイムアウト (accessibility_interactive_ui_timeout_ms) = 10000"
+expect_contains "KJ: clean は非インタラクティブUIの推奨タイムアウトが未設定" "$OUT_A" "非インタラクティブUIの推奨タイムアウト (accessibility_non_interactive_ui_timeout_ms) = 0"
+expect_contains "KJ: rooted は非インタラクティブUIの推奨タイムアウトの設定を検出" "$OUT_B" "非インタラクティブUIの推奨タイムアウト (accessibility_non_interactive_ui_timeout_ms) = 10000"
+
+
 
 
 
