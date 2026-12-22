@@ -1443,6 +1443,13 @@ expect_contains "JK: rooted はアシストジェスチャーによるアラー�
 expect_contains "JK: clean はアシストジェスチャーによる画面復帰が無効" "$OUT_A" "アシストジェスチャーによる画面復帰 (assist_gesture_wake_enabled) = 0"
 expect_contains "JK: rooted はアシストジェスチャーによる画面復帰の有効を検出" "$OUT_B" "アシストジェスチャーによる画面復帰 (assist_gesture_wake_enabled) = 1"
 
+echo "== シナリオJL: アシストのタッチジェスチャー／ホームボタン長押しによるアシスト起動 =="
+expect_contains "JL: clean はアシストのタッチジェスチャーが無効" "$OUT_A" "アシストのタッチジェスチャー (assist_touch_gesture_enabled) = 0"
+expect_contains "JL: rooted はアシストのタッチジェスチャーの有効を検出" "$OUT_B" "アシストのタッチジェスチャー (assist_touch_gesture_enabled) = 1"
+expect_contains "JL: clean はホームボタン長押しによるアシスト起動が無効" "$OUT_A" "ホームボタン長押しによるアシスト起動 (assist_long_press_home_enabled) = 0"
+expect_contains "JL: rooted はホームボタン長押しによるアシスト起動の有効を検出" "$OUT_B" "ホームボタン長押しによるアシスト起動 (assist_long_press_home_enabled) = 1"
+
+
 
 
 

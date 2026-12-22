@@ -2330,6 +2330,32 @@ else
       ;;
   esac
 
+  _atg=$("$SETTINGS" get secure assist_touch_gesture_enabled 2>/dev/null)
+  case "$_atg" in
+    1)
+      r_hit "アシストのタッチジェスチャー (assist_touch_gesture_enabled) = 1（有効です。タッチジェスチャーでアシストを起動する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アシストのタッチジェスチャー (assist_touch_gesture_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アシストのタッチジェスチャー (assist_touch_gesture_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _alph=$("$SETTINGS" get secure assist_long_press_home_enabled 2>/dev/null)
+  case "$_alph" in
+    1)
+      r_hit "ホームボタン長押しによるアシスト起動 (assist_long_press_home_enabled) = 1（有効です。ホームボタンの長押しでアシストを起動する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ホームボタン長押しによるアシスト起動 (assist_long_press_home_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ホームボタン長押しによるアシスト起動 (assist_long_press_home_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
