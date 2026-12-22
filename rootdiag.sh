@@ -2876,6 +2876,32 @@ else
       ;;
   esac
 
+  _tgqs=$("$SETTINGS" get secure trackpad_gesture_quick_switch_enabled 2>/dev/null)
+  case "$_tgqs" in
+    1)
+      r_hit "トラックパッドのクイック切替ジェスチャーの有効状態 (trackpad_gesture_quick_switch_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "トラックパッドのクイック切替ジェスチャーの有効状態 (trackpad_gesture_quick_switch_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "トラックパッドのクイック切替ジェスチャーの有効状態 (trackpad_gesture_quick_switch_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _nbkm=$("$SETTINGS" get secure nav_bar_kids_mode 2>/dev/null)
+  case "$_nbkm" in
+    1)
+      r_hit "ナビゲーションバーのキッズモードの有効状態 (nav_bar_kids_mode) = 1（有効です。端末がキッズナビゲーションモードになっている状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ナビゲーションバーのキッズモードの有効状態 (nav_bar_kids_mode) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ナビゲーションバーのキッズモードの有効状態 (nav_bar_kids_mode): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

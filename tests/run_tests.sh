@@ -1569,6 +1569,13 @@ expect_contains "KF: rooted はTVユーザーセットアップ完了を検出" 
 expect_contains "KF: clean はアプリ固定終了時キーガードロックが無効" "$OUT_A" "アプリ固定終了時のキーガードロックの有効状態 (lock_to_app_exit_locked) = 0"
 expect_contains "KF: rooted はアプリ固定終了時キーガードロックの有効を検出" "$OUT_B" "アプリ固定終了時のキーガードロックの有効状態 (lock_to_app_exit_locked) = 1"
 
+echo "== シナリオKG: トラックパッドのクイック切替ジェスチャー／ナビゲーションバーのキッズモード =="
+expect_contains "KG: clean はトラックパッドのクイック切替ジェスチャーが無効" "$OUT_A" "トラックパッドのクイック切替ジェスチャーの有効状態 (trackpad_gesture_quick_switch_enabled) = 0"
+expect_contains "KG: rooted はトラックパッドのクイック切替ジェスチャーの有効を検出" "$OUT_B" "トラックパッドのクイック切替ジェスチャーの有効状態 (trackpad_gesture_quick_switch_enabled) = 1"
+expect_contains "KG: clean はナビゲーションバーのキッズモードが無効" "$OUT_A" "ナビゲーションバーのキッズモードの有効状態 (nav_bar_kids_mode) = 0"
+expect_contains "KG: rooted はナビゲーションバーのキッズモードの有効を検出" "$OUT_B" "ナビゲーションバーのキッズモードの有効状態 (nav_bar_kids_mode) = 1"
+
+
 
 
 
