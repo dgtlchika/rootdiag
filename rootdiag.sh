@@ -2928,6 +2928,32 @@ else
       ;;
   esac
 
+  _abke=$("$SETTINGS" get secure accessibility_bounce_keys 2>/dev/null)
+  case "$_abke" in
+    0)
+      r_clear "物理キーボードのバウンスキーの有効状態 (accessibility_bounce_keys) = 0（無効です）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "物理キーボードのバウンスキーの有効状態 (accessibility_bounce_keys): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "物理キーボードのバウンスキーの有効状態 (accessibility_bounce_keys) = $_abke（有効です。同じキーの再押下を無視する閾値ミリ秒です）" "CAT_DEV"
+      ;;
+  esac
+
+  _askey=$("$SETTINGS" get secure accessibility_slow_keys 2>/dev/null)
+  case "$_askey" in
+    0)
+      r_clear "物理キーボードのスローキーの有効状態 (accessibility_slow_keys) = 0（無効です）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "物理キーボードのスローキーの有効状態 (accessibility_slow_keys): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "物理キーボードのスローキーの有効状態 (accessibility_slow_keys) = $_askey（有効です。キーを押し続ける必要がある閾値ミリ秒です）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

@@ -125,6 +125,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lock_to_app_exit_locked) echo "1" ;;
         accessibility_sticky_keys) echo "1" ;;
         accessibility_mouse_keys_enabled) echo "1" ;;
+        accessibility_bounce_keys) echo "500" ;;
+        accessibility_slow_keys) echo "500" ;;
         trackpad_gesture_quick_switch_enabled) echo "1" ;;
         nav_bar_kids_mode) echo "1" ;;
         status_bar_show_vibrate_icon) echo "1" ;;
@@ -269,6 +271,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lock_to_app_exit_locked) echo "0" ;;
         accessibility_sticky_keys) echo "0" ;;
         accessibility_mouse_keys_enabled) echo "0" ;;
+        accessibility_bounce_keys) echo "0" ;;
+        accessibility_slow_keys) echo "0" ;;
         trackpad_gesture_quick_switch_enabled) echo "0" ;;
         nav_bar_kids_mode) echo "0" ;;
         status_bar_show_vibrate_icon) echo "0" ;;

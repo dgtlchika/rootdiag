@@ -1581,6 +1581,13 @@ expect_contains "KH: rooted は物理キーボードのスティッキーキー�
 expect_contains "KH: clean は物理キーボードのマウスキーが無効" "$OUT_A" "物理キーボードのマウスキーの有効状態 (accessibility_mouse_keys_enabled) = 0"
 expect_contains "KH: rooted は物理キーボードのマウスキーの有効を検出" "$OUT_B" "物理キーボードのマウスキーの有効状態 (accessibility_mouse_keys_enabled) = 1"
 
+echo "== シナリオKI: 物理キーボードのバウンスキー／スローキー =="
+expect_contains "KI: clean は物理キーボードのバウンスキーが無効" "$OUT_A" "物理キーボードのバウンスキーの有効状態 (accessibility_bounce_keys) = 0"
+expect_contains "KI: rooted は物理キーボードのバウンスキーの有効を検出" "$OUT_B" "物理キーボードのバウンスキーの有効状態 (accessibility_bounce_keys) = 500"
+expect_contains "KI: clean は物理キーボードのスローキーが無効" "$OUT_A" "物理キーボードのスローキーの有効状態 (accessibility_slow_keys) = 0"
+expect_contains "KI: rooted は物理キーボードのスローキーの有効を検出" "$OUT_B" "物理キーボードのスローキーの有効状態 (accessibility_slow_keys) = 500"
+
+
 
 
 
