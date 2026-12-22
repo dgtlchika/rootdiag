@@ -2798,6 +2798,32 @@ else
       ;;
   esac
 
+  _rbc=$("$SETTINGS" get secure reduce_bright_colors_activated 2>/dev/null)
+  case "$_rbc" in
+    1)
+      r_hit "明るさ低減（Reduce Bright Colors）の有効状態 (reduce_bright_colors_activated) = 1（有効です。色調整による明るさ低減が有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "明るさ低減（Reduce Bright Colors）の有効状態 (reduce_bright_colors_activated) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "明るさ低減（Reduce Bright Colors）の有効状態 (reduce_bright_colors_activated): 値が取得できませんでした"
+      ;;
+  esac
+
+  _rbcp=$("$SETTINGS" get secure reduce_bright_colors_persist_across_reboots 2>/dev/null)
+  case "$_rbcp" in
+    1)
+      r_hit "明るさ低減（Reduce Bright Colors）の再起動後も維持する設定 (reduce_bright_colors_persist_across_reboots) = 1（有効です。再起動後も明るさ低減が維持される状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "明るさ低減（Reduce Bright Colors）の再起動後も維持する設定 (reduce_bright_colors_persist_across_reboots) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "明るさ低減（Reduce Bright Colors）の再起動後も維持する設定 (reduce_bright_colors_persist_across_reboots): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

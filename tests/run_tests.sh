@@ -1551,6 +1551,13 @@ expect_contains "KC: rooted は電源ボタン2回押しカメラ起動の無効
 expect_contains "KC: clean は顔認証キーガード解除が無効" "$OUT_A" "顔認証によるキーガード解除の有効状態 (face_unlock_dismisses_keyguard) = 0"
 expect_contains "KC: rooted は顔認証キーガード解除の有効を検出" "$OUT_B" "顔認証によるキーガード解除の有効状態 (face_unlock_dismisses_keyguard) = 1"
 
+echo "== シナリオKD: 明るさ低減／明るさ低減の再起動後維持 =="
+expect_contains "KD: clean は明るさ低減が無効" "$OUT_A" "明るさ低減（Reduce Bright Colors）の有効状態 (reduce_bright_colors_activated) = 0"
+expect_contains "KD: rooted は明るさ低減の有効を検出" "$OUT_B" "明るさ低減（Reduce Bright Colors）の有効状態 (reduce_bright_colors_activated) = 1"
+expect_contains "KD: clean は明るさ低減の再起動後維持が無効" "$OUT_A" "明るさ低減（Reduce Bright Colors）の再起動後も維持する設定 (reduce_bright_colors_persist_across_reboots) = 0"
+expect_contains "KD: rooted は明るさ低減の再起動後維持の有効を検出" "$OUT_B" "明るさ低減（Reduce Bright Colors）の再起動後も維持する設定 (reduce_bright_colors_persist_across_reboots) = 1"
+
+
 
 
 

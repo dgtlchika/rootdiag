@@ -118,6 +118,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         user_setup_complete) echo "1" ;;
         camera_double_tap_power_gesture_disabled) echo "1" ;;
         face_unlock_dismisses_keyguard) echo "1" ;;
+        reduce_bright_colors_activated) echo "1" ;;
+        reduce_bright_colors_persist_across_reboots) echo "1" ;;
         night_display_activated) echo "1" ;;
         adaptive_charging_enabled) echo "1" ;;
         notification_dismiss_rtl) echo "1" ;;
@@ -252,6 +254,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         user_setup_complete) echo "0" ;;
         camera_double_tap_power_gesture_disabled) echo "0" ;;
         face_unlock_dismisses_keyguard) echo "0" ;;
+        reduce_bright_colors_activated) echo "0" ;;
+        reduce_bright_colors_persist_across_reboots) echo "0" ;;
         night_display_activated) echo "0" ;;
         adaptive_charging_enabled) echo "0" ;;
         notification_dismiss_rtl) echo "0" ;;
