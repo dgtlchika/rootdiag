@@ -2720,6 +2720,32 @@ else
       ;;
   esac
 
+  _camrotate=$("$SETTINGS" get secure camera_autorotate 2>/dev/null)
+  case "$_camrotate" in
+    1)
+      r_hit "カメラベース自動回転の有効状態 (camera_autorotate) = 1（有効です。カメラベースの自動回転が有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "カメラベース自動回転の有効状態 (camera_autorotate) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "カメラベース自動回転の有効状態 (camera_autorotate): 値が取得できませんでした"
+      ;;
+  esac
+
+  _adaptchg=$("$SETTINGS" get secure adaptive_charging_enabled 2>/dev/null)
+  case "$_adaptchg" in
+    1)
+      r_hit "アダプティブ充電の有効状態 (adaptive_charging_enabled) = 1（有効です。アダプティブ充電が有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アダプティブ充電の有効状態 (adaptive_charging_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アダプティブ充電の有効状態 (adaptive_charging_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

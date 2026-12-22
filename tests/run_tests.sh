@@ -1533,6 +1533,13 @@ expect_contains "JZ: rooted はロック画面メディアコントロール表�
 expect_contains "JZ: clean は通知のRTLスワイプ消去が無効" "$OUT_A" "通知の右から左へのスワイプ消去の有効状態 (notification_dismiss_rtl) = 0"
 expect_contains "JZ: rooted は通知のRTLスワイプ消去の有効を検出" "$OUT_B" "通知の右から左へのスワイプ消去の有効状態 (notification_dismiss_rtl) = 1"
 
+echo "== シナリオKA: カメラベース自動回転／アダプティブ充電 =="
+expect_contains "KA: clean はカメラベース自動回転が無効" "$OUT_A" "カメラベース自動回転の有効状態 (camera_autorotate) = 0"
+expect_contains "KA: rooted はカメラベース自動回転の有効を検出" "$OUT_B" "カメラベース自動回転の有効状態 (camera_autorotate) = 1"
+expect_contains "KA: clean はアダプティブ充電が無効" "$OUT_A" "アダプティブ充電の有効状態 (adaptive_charging_enabled) = 0"
+expect_contains "KA: rooted はアダプティブ充電の有効を検出" "$OUT_B" "アダプティブ充電の有効状態 (adaptive_charging_enabled) = 1"
+
+
 
 
 
