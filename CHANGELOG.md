@@ -1138,6 +1138,10 @@
   - インタラクティブUIの推奨タイムアウト（`settings get secure accessibility_interactive_ui_timeout_ms`）：0以外の値（ミリ秒）の場合は「検出あり」に分類し、0の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー ACCESSIBILITY_INTERACTIVE_UI_TIMEOUT_MS = "accessibility_interactive_ui_timeout_ms" を確認、操作が必要なコントロールの推奨タイムアウト（ミリ秒）の明記あり）
   - 非インタラクティブUIの推奨タイムアウト（`settings get secure accessibility_non_interactive_ui_timeout_ms`）：0以外の値（ミリ秒）の場合は「検出あり」に分類し、0の場合は「検出なし」（同 ACCESSIBILITY_NON_INTERACTIVE_UI_TIMEOUT_MS = "accessibility_non_interactive_ui_timeout_ms"、操作が不要なコントロールの推奨タイムアウト（ミリ秒）の明記あり）
   - モックテストにシナリオKJを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 画面拡大のモード（`settings get secure accessibility_magnification_mode`）：0以外の値の場合は「検出あり」に分類し、0の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー ACCESSIBILITY_MAGNIFICATION_MODE = "accessibility_magnification_mode" を確認、値 1=全画面／2=ウィンドウ／3=両方の明記あり）
+  - 画面拡大の対応範囲（`settings get secure accessibility_magnification_capability`）：0以外の値の場合は「検出あり」に分類し、0の場合は「検出なし」（同 ACCESSIBILITY_MAGNIFICATION_CAPABILITY = "accessibility_magnification_capability"、対応する拡大モードの明記あり）
+  - モックテストにシナリオKKを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

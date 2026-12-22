@@ -2980,6 +2980,32 @@ else
       ;;
   esac
 
+  _amm=$("$SETTINGS" get secure accessibility_magnification_mode 2>/dev/null)
+  case "$_amm" in
+    0)
+      r_clear "画面拡大のモード (accessibility_magnification_mode) = 0（拡大モードなしです）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "画面拡大のモード (accessibility_magnification_mode): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "画面拡大のモード (accessibility_magnification_mode) = $_amm（設定されています。1=全画面／2=ウィンドウ／3=両方の拡大モードです）" "CAT_DEV"
+      ;;
+  esac
+
+  _amc=$("$SETTINGS" get secure accessibility_magnification_capability 2>/dev/null)
+  case "$_amc" in
+    0)
+      r_clear "画面拡大の対応範囲 (accessibility_magnification_capability) = 0（対応する拡大モードなしです）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "画面拡大の対応範囲 (accessibility_magnification_capability): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "画面拡大の対応範囲 (accessibility_magnification_capability) = $_amc（設定されています。対応する拡大モードのビットマスクです）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

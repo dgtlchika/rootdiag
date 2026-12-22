@@ -129,6 +129,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_slow_keys) echo "500" ;;
         accessibility_interactive_ui_timeout_ms) echo "10000" ;;
         accessibility_non_interactive_ui_timeout_ms) echo "10000" ;;
+        accessibility_magnification_mode) echo "3" ;;
+        accessibility_magnification_capability) echo "3" ;;
         trackpad_gesture_quick_switch_enabled) echo "1" ;;
         nav_bar_kids_mode) echo "1" ;;
         status_bar_show_vibrate_icon) echo "1" ;;
@@ -277,6 +279,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_slow_keys) echo "0" ;;
         accessibility_interactive_ui_timeout_ms) echo "0" ;;
         accessibility_non_interactive_ui_timeout_ms) echo "0" ;;
+        accessibility_magnification_mode) echo "0" ;;
+        accessibility_magnification_capability) echo "0" ;;
         trackpad_gesture_quick_switch_enabled) echo "0" ;;
         nav_bar_kids_mode) echo "0" ;;
         status_bar_show_vibrate_icon) echo "0" ;;

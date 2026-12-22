@@ -1593,6 +1593,13 @@ expect_contains "KJ: rooted はインタラクティブUIの推奨タイムア�
 expect_contains "KJ: clean は非インタラクティブUIの推奨タイムアウトが未設定" "$OUT_A" "非インタラクティブUIの推奨タイムアウト (accessibility_non_interactive_ui_timeout_ms) = 0"
 expect_contains "KJ: rooted は非インタラクティブUIの推奨タイムアウトの設定を検出" "$OUT_B" "非インタラクティブUIの推奨タイムアウト (accessibility_non_interactive_ui_timeout_ms) = 10000"
 
+echo "== シナリオKK: 画面拡大のモード／対応範囲 =="
+expect_contains "KK: clean は画面拡大のモードなし" "$OUT_A" "画面拡大のモード (accessibility_magnification_mode) = 0"
+expect_contains "KK: rooted は画面拡大のモード設定を検出" "$OUT_B" "画面拡大のモード (accessibility_magnification_mode) = 3"
+expect_contains "KK: clean は画面拡大の対応範囲なし" "$OUT_A" "画面拡大の対応範囲 (accessibility_magnification_capability) = 0"
+expect_contains "KK: rooted は画面拡大の対応範囲設定を検出" "$OUT_B" "画面拡大の対応範囲 (accessibility_magnification_capability) = 3"
+
+
 
 
 
