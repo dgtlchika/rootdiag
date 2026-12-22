@@ -1377,6 +1377,13 @@ expect_contains "IZ: rooted は持ち上げ時のドーズ表示の有効を検�
 expect_contains "IZ: clean はタップジェスチャーでのドーズ表示が無効" "$OUT_A" "タップジェスチャーでのドーズ表示 (doze_tap_gesture) = 0"
 expect_contains "IZ: rooted はタップジェスチャーでのドーズ表示の有効を検出" "$OUT_B" "タップジェスチャーでのドーズ表示 (doze_tap_gesture) = 1"
 
+echo "== シナリオJA: ダブルタップでのドーズ表示／画面を起こすジェスチャーでのドーズ表示 =="
+expect_contains "JA: clean はダブルタップでのドーズ表示が無効" "$OUT_A" "ダブルタップでのドーズ表示 (doze_pulse_on_double_tap) = 0"
+expect_contains "JA: rooted はダブルタップでのドーズ表示の有効を検出" "$OUT_B" "ダブルタップでのドーズ表示 (doze_pulse_on_double_tap) = 1"
+expect_contains "JA: clean は画面を起こすジェスチャーでのドーズ表示が無効" "$OUT_A" "画面を起こすジェスチャーでのドーズ表示 (doze_wake_screen_gesture) = 0"
+expect_contains "JA: rooted は画面を起こすジェスチャーでのドーズ表示の有効を検出" "$OUT_B" "画面を起こすジェスチャーでのドーズ表示 (doze_wake_screen_gesture) = 1"
+
+
 
 
 

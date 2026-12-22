@@ -994,6 +994,10 @@
   - 持ち上げ時のドーズ表示（`settings get secure doze_pulse_on_pick_up`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー DOZE_PICK_UP_GESTURE = "doze_pulse_on_pick_up" を確認、9327行目）
   - タップジェスチャーでのドーズ表示（`settings get secure doze_tap_gesture`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 DOZE_TAP_SCREEN_GESTURE = "doze_tap_gesture"、9348行目）
   - モックテストにシナリオIZを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ダブルタップでのドーズ表示（`settings get secure doze_pulse_on_double_tap`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）で Settings.Secure のキー DOZE_DOUBLE_TAP_GESTURE = "doze_pulse_on_double_tap" を確認、9341行目）
+  - 画面を起こすジェスチャーでのドーズ表示（`settings get secure doze_wake_screen_gesture`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 DOZE_WAKE_LOCK_SCREEN_GESTURE = "doze_wake_screen_gesture"、9355行目）
+  - モックテストにシナリオJAを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

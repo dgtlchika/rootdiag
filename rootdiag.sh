@@ -2044,6 +2044,32 @@ else
       ;;
   esac
 
+  _dozedoubletap=$("$SETTINGS" get secure doze_pulse_on_double_tap 2>/dev/null)
+  case "$_dozedoubletap" in
+    1)
+      r_hit "ダブルタップでのドーズ表示 (doze_pulse_on_double_tap) = 1（有効です。画面のダブルタップでドーズ表示を起こす設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ダブルタップでのドーズ表示 (doze_pulse_on_double_tap) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ダブルタップでのドーズ表示 (doze_pulse_on_double_tap): 値が取得できませんでした"
+      ;;
+  esac
+
+  _dozewakescreen=$("$SETTINGS" get secure doze_wake_screen_gesture 2>/dev/null)
+  case "$_dozewakescreen" in
+    1)
+      r_hit "画面を起こすジェスチャーでのドーズ表示 (doze_wake_screen_gesture) = 1（有効です。画面を起こすジェスチャーでドーズ表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "画面を起こすジェスチャーでのドーズ表示 (doze_wake_screen_gesture) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "画面を起こすジェスチャーでのドーズ表示 (doze_wake_screen_gesture): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
