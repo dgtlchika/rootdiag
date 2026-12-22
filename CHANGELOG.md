@@ -1114,6 +1114,10 @@
   - 明るさ低減（Reduce Bright Colors）の有効状態（`settings get secure reduce_bright_colors_activated`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー REDUCE_BRIGHT_COLORS_ACTIVATED = "reduce_bright_colors_activated" を確認、8510行目、Reduce Bright Colors（色調整による明るさ低減）が有効かどうかの明記あり）
   - 明るさ低減（Reduce Bright Colors）の再起動後も維持する設定（`settings get secure reduce_bright_colors_persist_across_reboots`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 REDUCE_BRIGHT_COLORS_PERSIST_ACROSS_REBOOTS = "reduce_bright_colors_persist_across_reboots"、8527行目、再起動後も維持すべきかどうかの明記あり）
   - モックテストにシナリオKDを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ロック画面の2行時計表示の有効状態（`settings get secure lockscreen_use_double_line_clock`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー LOCKSCREEN_USE_DOUBLE_LINE_CLOCK = "lockscreen_use_double_line_clock" を確認、10708行目、ロック画面で2行時計を使うかどうかの明記あり）
+  - ステータスバーのバイブレーションアイコン表示の有効状態（`settings get secure status_bar_show_vibrate_icon`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 STATUS_BAR_SHOW_VIBRATE_ICON = "status_bar_show_vibrate_icon"、10716行目、ステータスバーにバイブレーションアイコンを表示するかどうかの明記あり）
+  - モックテストにシナリオKEを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

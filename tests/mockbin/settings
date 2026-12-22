@@ -120,6 +120,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         face_unlock_dismisses_keyguard) echo "1" ;;
         reduce_bright_colors_activated) echo "1" ;;
         reduce_bright_colors_persist_across_reboots) echo "1" ;;
+        lockscreen_use_double_line_clock) echo "1" ;;
+        status_bar_show_vibrate_icon) echo "1" ;;
         night_display_activated) echo "1" ;;
         adaptive_charging_enabled) echo "1" ;;
         notification_dismiss_rtl) echo "1" ;;
@@ -256,6 +258,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         face_unlock_dismisses_keyguard) echo "0" ;;
         reduce_bright_colors_activated) echo "0" ;;
         reduce_bright_colors_persist_across_reboots) echo "0" ;;
+        lockscreen_use_double_line_clock) echo "0" ;;
+        status_bar_show_vibrate_icon) echo "0" ;;
         night_display_activated) echo "0" ;;
         adaptive_charging_enabled) echo "0" ;;
         notification_dismiss_rtl) echo "0" ;;

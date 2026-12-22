@@ -1557,6 +1557,13 @@ expect_contains "KD: rooted は明るさ低減の有効を検出" "$OUT_B" "明�
 expect_contains "KD: clean は明るさ低減の再起動後維持が無効" "$OUT_A" "明るさ低減（Reduce Bright Colors）の再起動後も維持する設定 (reduce_bright_colors_persist_across_reboots) = 0"
 expect_contains "KD: rooted は明るさ低減の再起動後維持の有効を検出" "$OUT_B" "明るさ低減（Reduce Bright Colors）の再起動後も維持する設定 (reduce_bright_colors_persist_across_reboots) = 1"
 
+echo "== シナリオKE: ロック画面2行時計表示／ステータスバーのバイブレーションアイコン表示 =="
+expect_contains "KE: clean はロック画面2行時計表示が無効" "$OUT_A" "ロック画面の2行時計表示の有効状態 (lockscreen_use_double_line_clock) = 0"
+expect_contains "KE: rooted はロック画面2行時計表示の有効を検出" "$OUT_B" "ロック画面の2行時計表示の有効状態 (lockscreen_use_double_line_clock) = 1"
+expect_contains "KE: clean はステータスバーのバイブレーションアイコン表示が無効" "$OUT_A" "ステータスバーのバイブレーションアイコン表示の有効状態 (status_bar_show_vibrate_icon) = 0"
+expect_contains "KE: rooted はステータスバーのバイブレーションアイコン表示の有効を検出" "$OUT_B" "ステータスバーのバイブレーションアイコン表示の有効状態 (status_bar_show_vibrate_icon) = 1"
+
+
 
 
 

@@ -2824,6 +2824,32 @@ else
       ;;
   esac
 
+  _dlc=$("$SETTINGS" get secure lockscreen_use_double_line_clock 2>/dev/null)
+  case "$_dlc" in
+    1)
+      r_hit "ロック画面の2行時計表示の有効状態 (lockscreen_use_double_line_clock) = 1（有効です。ロック画面の時計が2行表示になる状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面の2行時計表示の有効状態 (lockscreen_use_double_line_clock) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面の2行時計表示の有効状態 (lockscreen_use_double_line_clock): 値が取得できませんでした"
+      ;;
+  esac
+
+  _svi=$("$SETTINGS" get secure status_bar_show_vibrate_icon 2>/dev/null)
+  case "$_svi" in
+    1)
+      r_hit "ステータスバーのバイブレーションアイコン表示の有効状態 (status_bar_show_vibrate_icon) = 1（有効です。バイブレーションアイコンがステータスバーに表示される状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ステータスバーのバイブレーションアイコン表示の有効状態 (status_bar_show_vibrate_icon) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ステータスバーのバイブレーションアイコン表示の有効状態 (status_bar_show_vibrate_icon): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
