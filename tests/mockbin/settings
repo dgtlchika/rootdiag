@@ -76,6 +76,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         notification_badging) echo "1" ;;
         silence_gesture) echo "1" ;;
         camera_double_twist_to_flip_enabled) echo "1" ;;
+        content_capture_enabled) echo "1" ;;
+        notification_bubbles) echo "1" ;;
         hush_gesture_used) echo "1" ;;
         power_menu_locked_show_content) echo "1" ;;
         lockscreen_show_wallet) echo "1" ;;
@@ -160,6 +162,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         notification_badging) echo "0" ;;
         silence_gesture) echo "0" ;;
         camera_double_twist_to_flip_enabled) echo "0" ;;
+        content_capture_enabled) echo "0" ;;
+        notification_bubbles) echo "0" ;;
         hush_gesture_used) echo "0" ;;
         power_menu_locked_show_content) echo "0" ;;
         lockscreen_show_wallet) echo "0" ;;

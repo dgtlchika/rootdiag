@@ -1401,6 +1401,13 @@ expect_contains "JD: rooted はサイレンスジェスチャーの有効を検�
 expect_contains "JD: clean はカメラのダブルツイスト切り替えが無効" "$OUT_A" "カメラのダブルツイスト切り替え (camera_double_twist_to_flip_enabled) = 0"
 expect_contains "JD: rooted はカメラのダブルツイスト切り替えの有効を検出" "$OUT_B" "カメラのダブルツイスト切り替え (camera_double_twist_to_flip_enabled) = 1"
 
+echo "== シナリオJE: コンテンツキャプチャ／通知バブル表示 =="
+expect_contains "JE: clean はコンテンツキャプチャが無効" "$OUT_A" "コンテンツキャプチャ (content_capture_enabled) = 0"
+expect_contains "JE: rooted はコンテンツキャプチャの有効を検出" "$OUT_B" "コンテンツキャプチャ (content_capture_enabled) = 1"
+expect_contains "JE: clean は通知バブル表示が無効" "$OUT_A" "通知バブル表示 (notification_bubbles) = 0"
+expect_contains "JE: rooted は通知バブル表示の有効を検出" "$OUT_B" "通知バブル表示 (notification_bubbles) = 1"
+
+
 
 
 

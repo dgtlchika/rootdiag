@@ -2148,6 +2148,32 @@ else
       ;;
   esac
 
+  _contentcapture=$("$SETTINGS" get secure content_capture_enabled 2>/dev/null)
+  case "$_contentcapture" in
+    1)
+      r_hit "コンテンツキャプチャ (content_capture_enabled) = 1（有効です。画面内容をキャプチャする機能の設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "コンテンツキャプチャ (content_capture_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "コンテンツキャプチャ (content_capture_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _notificationbubbles=$("$SETTINGS" get secure notification_bubbles 2>/dev/null)
+  case "$_notificationbubbles" in
+    1)
+      r_hit "通知バブル表示 (notification_bubbles) = 1（有効です。通知をバブルで表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "通知バブル表示 (notification_bubbles) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通知バブル表示 (notification_bubbles): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
