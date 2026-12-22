@@ -1940,6 +1940,32 @@ else
       ;;
   esac
 
+  _silent=$("$SETTINGS" get secure lock_screen_show_silent_notifications 2>/dev/null)
+  case "$_silent" in
+    1)
+      r_hit "ロック画面でのサイレント通知表示 (lock_screen_show_silent_notifications) = 1（有効です。ロック画面にサイレント通知を表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面でのサイレント通知表示 (lock_screen_show_silent_notifications) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面でのサイレント通知表示 (lock_screen_show_silent_notifications): 値が取得できませんでした"
+      ;;
+  esac
+
+  _trivial=$("$SETTINGS" get secure lockscreen_allow_trivial_controls 2>/dev/null)
+  case "$_trivial" in
+    1)
+      r_hit "ロック画面での簡易ホームコントロールの認証なし使用 (lockscreen_allow_trivial_controls) = 1（有効です。ロック画面から認証なしで簡易なホームコントロールを使える設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面での簡易ホームコントロールの認証なし使用 (lockscreen_allow_trivial_controls) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面での簡易ホームコントロールの認証なし使用 (lockscreen_allow_trivial_controls): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

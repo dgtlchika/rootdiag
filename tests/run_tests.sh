@@ -1353,6 +1353,13 @@ expect_contains "IV: rooted はQRコードスキャナー表示の有効を検�
 expect_contains "IV: clean はウォレット表示が無効" "$OUT_A" "ロック画面でのウォレット表示 (lockscreen_show_wallet) = 0"
 expect_contains "IV: rooted はウォレット表示の有効を検出" "$OUT_B" "ロック画面でのウォレット表示 (lockscreen_show_wallet) = 1"
 
+echo "== シナリオIW: ロック画面でのサイレント通知表示／ロック画面での簡易ホームコントロールの認証なし使用 =="
+expect_contains "IW: clean はサイレント通知表示が無効" "$OUT_A" "ロック画面でのサイレント通知表示 (lock_screen_show_silent_notifications) = 0"
+expect_contains "IW: rooted はサイレント通知表示の有効を検出" "$OUT_B" "ロック画面でのサイレント通知表示 (lock_screen_show_silent_notifications) = 1"
+expect_contains "IW: clean は簡易ホームコントロールの認証なし使用が無効" "$OUT_A" "ロック画面での簡易ホームコントロールの認証なし使用 (lockscreen_allow_trivial_controls) = 0"
+expect_contains "IW: rooted は簡易ホームコントロールの認証なし使用の有効を検出" "$OUT_B" "ロック画面での簡易ホームコントロールの認証なし使用 (lockscreen_allow_trivial_controls) = 1"
+
+
 
 
 
