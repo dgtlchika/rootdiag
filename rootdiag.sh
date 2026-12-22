@@ -2434,6 +2434,32 @@ else
       ;;
   esac
 
+  _awlock=$("$SETTINGS" get secure aware_lock_enabled 2>/dev/null)
+  case "$_awlock" in
+    1)
+      r_hit "Awareロックの有効状態 (aware_lock_enabled) = 1（有効です。Awareによるロックが有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Awareロックの有効状態 (aware_lock_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Awareロックの有効状態 (aware_lock_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _tapg=$("$SETTINGS" get secure tap_gesture 2>/dev/null)
+  case "$_tapg" in
+    1)
+      r_hit "タップジェスチャーの有効状態 (tap_gesture) = 1（有効です。タップジェスチャーが有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "タップジェスチャーの有効状態 (tap_gesture) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "タップジェスチャーの有効状態 (tap_gesture): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

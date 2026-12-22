@@ -1467,6 +1467,13 @@ expect_contains "JO: rooted はカメラ起動ジェスチャーの無効化を�
 expect_contains "JO: clean はAware機能が無効" "$OUT_A" "Aware機能の有効状態 (aware_enabled) = 0"
 expect_contains "JO: rooted はAware機能の有効を検出" "$OUT_B" "Aware機能の有効状態 (aware_enabled) = 1"
 
+echo "== シナリオJP: Awareロック／タップジェスチャーの有効状態 =="
+expect_contains "JP: clean はAwareロックが無効" "$OUT_A" "Awareロックの有効状態 (aware_lock_enabled) = 0"
+expect_contains "JP: rooted はAwareロックの有効を検出" "$OUT_B" "Awareロックの有効状態 (aware_lock_enabled) = 1"
+expect_contains "JP: clean はタップジェスチャーが無効" "$OUT_A" "タップジェスチャーの有効状態 (tap_gesture) = 0"
+expect_contains "JP: rooted はタップジェスチャーの有効を検出" "$OUT_B" "タップジェスチャーの有効状態 (tap_gesture) = 1"
+
+
 
 
 
