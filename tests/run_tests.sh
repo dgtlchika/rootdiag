@@ -1521,6 +1521,13 @@ expect_contains "JX: rooted は回転提案表示の有効を検出" "$OUT_B" "�
 expect_contains "JX: clean は初回ヒント省略が無効" "$OUT_A" "初回ヒント省略の有効状態 (skip_first_use_hints) = 0"
 expect_contains "JX: rooted は初回ヒント省略の有効を検出" "$OUT_B" "初回ヒント省略の有効状態 (skip_first_use_hints) = 1"
 
+echo "== シナリオJY: ロック画面リモート入力許可／スクリーンセーバーのホームコントロール表示 =="
+expect_contains "JY: clean はロック画面リモート入力許可が無効" "$OUT_A" "ロック画面でのリモート入力許可状態 (lock_screen_allow_remote_input) = 0"
+expect_contains "JY: rooted はロック画面リモート入力許可の有効を検出" "$OUT_B" "ロック画面でのリモート入力許可状態 (lock_screen_allow_remote_input) = 1"
+expect_contains "JY: clean はスクリーンセーバーのホームコントロール表示が無効" "$OUT_A" "スクリーンセーバーでのホームコントロール表示の有効状態 (screensaver_home_controls_enabled) = 0"
+expect_contains "JY: rooted はスクリーンセーバーのホームコントロール表示の有効を検出" "$OUT_B" "スクリーンセーバーでのホームコントロール表示の有効状態 (screensaver_home_controls_enabled) = 1"
+
+
 
 
 

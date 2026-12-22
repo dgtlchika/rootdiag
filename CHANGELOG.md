@@ -1090,6 +1090,10 @@
   - 回転提案表示の有効状態（`settings get secure show_rotation_suggestions`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー SHOW_ROTATION_SUGGESTIONS = "show_rotation_suggestions" を確認、9787行目、回転ロック中にSystem UIへ回転提案を送るかどうかの明記あり）
   - 初回ヒント省略の有効状態（`settings get secure skip_first_use_hints`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 SKIP_FIRST_USE_HINTS = "skip_first_use_hints"、9909行目、0=ヒント表示／1=ヒント省略の明記あり）
   - モックテストにシナリオJXを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ロック画面でのリモート入力許可状態（`settings get secure lock_screen_allow_remote_input`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー LOCK_SCREEN_ALLOW_REMOTE_INPUT = "lock_screen_allow_remote_input" を確認、7794行目、ロック解除なしに通知へリモート入力できるかどうかの明記あり）
+  - スクリーンセーバーでのホームコントロール表示の有効状態（`settings get secure screensaver_home_controls_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 SCREENSAVER_HOME_CONTROLS_ENABLED = "screensaver_home_controls_enabled"、9617行目、スクリーンセーバー上にホームコントロールを表示するかどうかの明記あり）
+  - モックテストにシナリオJYを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

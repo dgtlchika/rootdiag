@@ -2668,6 +2668,32 @@ else
       ;;
   esac
 
+  _lockremote=$("$SETTINGS" get secure lock_screen_allow_remote_input 2>/dev/null)
+  case "$_lockremote" in
+    1)
+      r_hit "ロック画面でのリモート入力許可状態 (lock_screen_allow_remote_input) = 1（有効です。ロックを解除せずに通知へリモート入力できる状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面でのリモート入力許可状態 (lock_screen_allow_remote_input) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面でのリモート入力許可状態 (lock_screen_allow_remote_input): 値が取得できませんでした"
+      ;;
+  esac
+
+  _sshome=$("$SETTINGS" get secure screensaver_home_controls_enabled 2>/dev/null)
+  case "$_sshome" in
+    1)
+      r_hit "スクリーンセーバーでのホームコントロール表示の有効状態 (screensaver_home_controls_enabled) = 1（有効です。スクリーンセーバー上にホームコントロールが表示される状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "スクリーンセーバーでのホームコントロール表示の有効状態 (screensaver_home_controls_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "スクリーンセーバーでのホームコントロール表示の有効状態 (screensaver_home_controls_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
