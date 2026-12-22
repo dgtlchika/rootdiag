@@ -1383,6 +1383,13 @@ expect_contains "JA: rooted はダブルタップでのドーズ表示の有効�
 expect_contains "JA: clean は画面を起こすジェスチャーでのドーズ表示が無効" "$OUT_A" "画面を起こすジェスチャーでのドーズ表示 (doze_wake_screen_gesture) = 0"
 expect_contains "JA: rooted は画面を起こすジェスチャーでのドーズ表示の有効を検出" "$OUT_B" "画面を起こすジェスチャーでのドーズ表示 (doze_wake_screen_gesture) = 1"
 
+echo "== シナリオJB: 長押しでのドーズ表示／画面表示を起こすジェスチャーでのドーズ表示 =="
+expect_contains "JB: clean は長押しでのドーズ表示が無効" "$OUT_A" "長押しでのドーズ表示 (doze_pulse_on_long_press) = 0"
+expect_contains "JB: rooted は長押しでのドーズ表示の有効を検出" "$OUT_B" "長押しでのドーズ表示 (doze_pulse_on_long_press) = 1"
+expect_contains "JB: clean は画面表示を起こすジェスチャーでのドーズ表示が無効" "$OUT_A" "画面表示を起こすジェスチャーでのドーズ表示 (doze_wake_display_gesture) = 0"
+expect_contains "JB: rooted は画面表示を起こすジェスチャーでのドーズ表示の有効を検出" "$OUT_B" "画面表示を起こすジェスチャーでのドーズ表示 (doze_wake_display_gesture) = 1"
+
+
 
 
 

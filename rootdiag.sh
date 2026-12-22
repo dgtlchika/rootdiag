@@ -2070,6 +2070,32 @@ else
       ;;
   esac
 
+  _dozelongpress=$("$SETTINGS" get secure doze_pulse_on_long_press 2>/dev/null)
+  case "$_dozelongpress" in
+    1)
+      r_hit "長押しでのドーズ表示 (doze_pulse_on_long_press) = 1（有効です。画面の長押しでドーズ表示を起こす設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "長押しでのドーズ表示 (doze_pulse_on_long_press) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "長押しでのドーズ表示 (doze_pulse_on_long_press): 値が取得できませんでした"
+      ;;
+  esac
+
+  _dozewakedisplay=$("$SETTINGS" get secure doze_wake_display_gesture 2>/dev/null)
+  case "$_dozewakedisplay" in
+    1)
+      r_hit "画面表示を起こすジェスチャーでのドーズ表示 (doze_wake_display_gesture) = 1（有効です。画面表示を起こすジェスチャーでドーズ表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "画面表示を起こすジェスチャーでのドーズ表示 (doze_wake_display_gesture) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "画面表示を起こすジェスチャーでのドーズ表示 (doze_wake_display_gesture): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
