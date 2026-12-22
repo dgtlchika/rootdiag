@@ -1758,6 +1758,32 @@ else
       ;;
   esac
 
+  _chgsnd=$("$SETTINGS" get secure charging_sounds_enabled 2>/dev/null)
+  case "$_chgsnd" in
+    1)
+      r_hit "充電音の有効状態 (charging_sounds_enabled) = 1（有効です。充電開始時に音を鳴らす設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "充電音の有効状態 (charging_sounds_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "充電音の有効状態 (charging_sounds_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _chgvib=$("$SETTINGS" get secure charging_vibration_enabled 2>/dev/null)
+  case "$_chgvib" in
+    1)
+      r_hit "充電バイブレーションの有効状態 (charging_vibration_enabled) = 1（有効です。充電開始時に振動する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "充電バイブレーションの有効状態 (charging_vibration_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "充電バイブレーションの有効状態 (charging_vibration_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

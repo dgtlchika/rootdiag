@@ -1311,6 +1311,13 @@ expect_contains "IO: rooted はバックアップの有効を検出" "$OUT_B" "�
 expect_contains "IO: clean はスペルチェッカーが無効" "$OUT_A" "スペルチェッカーの有効状態 (spell_checker_enabled) = 0"
 expect_contains "IO: rooted はスペルチェッカーの有効を検出" "$OUT_B" "スペルチェッカーの有効状態 (spell_checker_enabled) = 1"
 
+echo "== シナリオIP: 充電音の有効状態／充電バイブレーションの有効状態 =="
+expect_contains "IP: clean は充電音が無効" "$OUT_A" "充電音の有効状態 (charging_sounds_enabled) = 0"
+expect_contains "IP: rooted は充電音の有効を検出" "$OUT_B" "充電音の有効状態 (charging_sounds_enabled) = 1"
+expect_contains "IP: clean は充電バイブレーションが無効" "$OUT_A" "充電バイブレーションの有効状態 (charging_vibration_enabled) = 0"
+expect_contains "IP: rooted は充電バイブレーションの有効を検出" "$OUT_B" "充電バイブレーションの有効状態 (charging_vibration_enabled) = 1"
+
+
 
 
 
