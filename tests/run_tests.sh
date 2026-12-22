@@ -1647,6 +1647,13 @@ expect_contains "KS: rooted は消音ジェスチャーを検出" "$OUT_B" "音�
 expect_contains "KS: clean は運転中Bluetooth自動オンが無効" "$OUT_A" "運転中のBluetooth自動オン (bluetooth_on_while_driving) = 0"
 expect_contains "KS: rooted は運転中Bluetooth自動オンを検出" "$OUT_B" "運転中のBluetooth自動オン (bluetooth_on_while_driving) = 1"
 
+echo "== シナリオKT: ロックパターンの振動フィードバック／クリップボードアクセス通知 =="
+expect_contains "KT: clean は振動フィードバックが無効" "$OUT_A" "ロックパターンの振動フィードバック (lock_pattern_tactile_feedback_enabled) = 0"
+expect_contains "KT: rooted は振動フィードバックを検出" "$OUT_B" "ロックパターンの振動フィードバック (lock_pattern_tactile_feedback_enabled) = 1"
+expect_contains "KT: clean はクリップボードアクセス通知が有効" "$OUT_A" "クリップボードアクセス通知 (clipboard_show_access_notifications) = 1"
+expect_contains "KT: rooted はクリップボードアクセス通知の無効化を検出" "$OUT_B" "クリップボードアクセス通知 (clipboard_show_access_notifications) = 0"
+
+
 
 
 

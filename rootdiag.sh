@@ -3214,6 +3214,32 @@ else
       ;;
   esac
 
+  _lptf=$("$SETTINGS" get secure lock_pattern_tactile_feedback_enabled 2>/dev/null)
+  case "$_lptf" in
+    1)
+      r_hit "ロックパターンの振動フィードバック (lock_pattern_tactile_feedback_enabled) = 1（パターン入力時に振動する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロックパターンの振動フィードバック (lock_pattern_tactile_feedback_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロックパターンの振動フィードバック (lock_pattern_tactile_feedback_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _csan=$("$SETTINGS" get secure clipboard_show_access_notifications 2>/dev/null)
+  case "$_csan" in
+    0)
+      r_hit "クリップボードアクセス通知 (clipboard_show_access_notifications) = 0（他アプリのクリップボード読み取り時に通知を表示しない設定です）" "CAT_DEV"
+      ;;
+    1)
+      r_clear "クリップボードアクセス通知 (clipboard_show_access_notifications) = 1（読み取り時に通知を表示します）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "クリップボードアクセス通知 (clipboard_show_access_notifications): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
