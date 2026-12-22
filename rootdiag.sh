@@ -2200,6 +2200,32 @@ else
       ;;
   esac
 
+  _tpback=$("$SETTINGS" get secure trackpad_gesture_back_enabled 2>/dev/null)
+  case "$_tpback" in
+    1)
+      r_hit "トラックパッドの戻るジェスチャー (trackpad_gesture_back_enabled) = 1（有効です。トラックパッドの戻るジェスチャーが使える設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "トラックパッドの戻るジェスチャー (trackpad_gesture_back_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "トラックパッドの戻るジェスチャー (trackpad_gesture_back_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _tphome=$("$SETTINGS" get secure trackpad_gesture_home_enabled 2>/dev/null)
+  case "$_tphome" in
+    1)
+      r_hit "トラックパッドのホームジェスチャー (trackpad_gesture_home_enabled) = 1（有効です。トラックパッドのホームジェスチャーが使える設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "トラックパッドのホームジェスチャー (trackpad_gesture_home_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "トラックパッドのホームジェスチャー (trackpad_gesture_home_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

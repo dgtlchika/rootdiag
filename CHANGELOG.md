@@ -1018,6 +1018,10 @@
   - 通話中通知（`settings get secure in_call_notification_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android14-release）で Settings.Secure のキー IN_CALL_NOTIFICATION_ENABLED = "in_call_notification_enabled" を確認、8118行目、値は boolean（1 or 0）の明記あり）
   - 通知スヌーズ表示（`settings get secure show_notification_snooze`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 SHOW_NOTIFICATION_SNOOZE = "show_notification_snooze"、9969行目、型は int で 0=false／1=true の明記あり）
   - モックテストにシナリオJFを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - トラックパッドの戻るジェスチャー（`settings get secure trackpad_gesture_back_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（aosp-mirror main）で Settings.Secure のキー TRACKPAD_GESTURE_BACK_ENABLED = "trackpad_gesture_back_enabled" を確認、12173行目、型は int で 0=false／1=true の明記あり）
+  - トラックパッドのホームジェスチャー（`settings get secure trackpad_gesture_home_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 TRACKPAD_GESTURE_HOME_ENABLED = "trackpad_gesture_home_enabled"、12181行目、型は int で 0=false／1=true の明記あり）
+  - モックテストにシナリオJGを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

@@ -1413,6 +1413,13 @@ expect_contains "JF: rooted は通話中通知の有効を検出" "$OUT_B" "通�
 expect_contains "JF: clean は通知スヌーズ表示が無効" "$OUT_A" "通知スヌーズ表示 (show_notification_snooze) = 0"
 expect_contains "JF: rooted は通知スヌーズ表示の有効を検出" "$OUT_B" "通知スヌーズ表示 (show_notification_snooze) = 1"
 
+echo "== シナリオJG: トラックパッドの戻る／ホームジェスチャー =="
+expect_contains "JG: clean はトラックパッドの戻るジェスチャーが無効" "$OUT_A" "トラックパッドの戻るジェスチャー (trackpad_gesture_back_enabled) = 0"
+expect_contains "JG: rooted はトラックパッドの戻るジェスチャーの有効を検出" "$OUT_B" "トラックパッドの戻るジェスチャー (trackpad_gesture_back_enabled) = 1"
+expect_contains "JG: clean はトラックパッドのホームジェスチャーが無効" "$OUT_A" "トラックパッドのホームジェスチャー (trackpad_gesture_home_enabled) = 0"
+expect_contains "JG: rooted はトラックパッドのホームジェスチャーの有効を検出" "$OUT_B" "トラックパッドのホームジェスチャー (trackpad_gesture_home_enabled) = 1"
+
+
 
 
 
