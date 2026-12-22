@@ -1479,6 +1479,13 @@ expect_contains "JQ: rooted はフラッシュライトの有効を検出" "$OUT
 expect_contains "JQ: clean は生体認証キーガードが無効" "$OUT_A" "生体認証のキーガード利用 (biometric_keyguard_enabled) = 0"
 expect_contains "JQ: rooted は生体認証キーガードの有効を検出" "$OUT_B" "生体認証のキーガード利用 (biometric_keyguard_enabled) = 1"
 
+echo "== シナリオJR: 空間オーディオ／TTYモードの有効状態 =="
+expect_contains "JR: clean は空間オーディオが無効" "$OUT_A" "空間オーディオの有効状態 (spatial_audio_enabled) = 0"
+expect_contains "JR: rooted は空間オーディオの有効を検出" "$OUT_B" "空間オーディオの有効状態 (spatial_audio_enabled) = 1"
+expect_contains "JR: clean はTTYモードが無効" "$OUT_A" "TTYモードの有効状態 (tty_mode_enabled) = 0"
+expect_contains "JR: rooted はTTYモードの有効を検出" "$OUT_B" "TTYモードの有効状態 (tty_mode_enabled) = 1"
+
+
 
 
 

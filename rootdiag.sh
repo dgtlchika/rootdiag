@@ -2486,6 +2486,32 @@ else
       ;;
   esac
 
+  _spatial=$("$SETTINGS" get secure spatial_audio_enabled 2>/dev/null)
+  case "$_spatial" in
+    1)
+      r_hit "空間オーディオの有効状態 (spatial_audio_enabled) = 1（有効です。空間オーディオが有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "空間オーディオの有効状態 (spatial_audio_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "空間オーディオの有効状態 (spatial_audio_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _tty=$("$SETTINGS" get secure tty_mode_enabled 2>/dev/null)
+  case "$_tty" in
+    1)
+      r_hit "TTYモードの有効状態 (tty_mode_enabled) = 1（有効です。TTYモードが有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "TTYモードの有効状態 (tty_mode_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "TTYモードの有効状態 (tty_mode_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
