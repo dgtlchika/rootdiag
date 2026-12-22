@@ -3240,6 +3240,32 @@ else
       ;;
   esac
 
+  _ocvu=$("$SETTINGS" get secure odi_captions_volume_ui_enabled 2>/dev/null)
+  case "$_ocvu" in
+    1)
+      r_hit "ライブキャプションボタンの音量UI表示 (odi_captions_volume_ui_enabled) = 1（音量ロッカーにライブキャプションボタンを表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ライブキャプションボタンの音量UI表示 (odi_captions_volume_ui_enabled) = 0（表示しません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ライブキャプションボタンの音量UI表示 (odi_captions_volume_ui_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _uaard=$("$SETTINGS" get secure usb_audio_automatic_routing_disabled 2>/dev/null)
+  case "$_uaard" in
+    1)
+      r_hit "USBオーディオ自動ルーティング無効 (usb_audio_automatic_routing_disabled) = 1（USBオーディオ機器への自動ルーティングが無効化されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "USBオーディオ自動ルーティング無効 (usb_audio_automatic_routing_disabled) = 0（自動ルーティングは有効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "USBオーディオ自動ルーティング無効 (usb_audio_automatic_routing_disabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

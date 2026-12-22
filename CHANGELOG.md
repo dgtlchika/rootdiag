@@ -1178,6 +1178,10 @@
   - ロックパターンの振動フィードバック（`settings get secure lock_pattern_tactile_feedback_enabled`）：1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」（Android Developers の Settings.Secure リファレンスで LOCK_PATTERN_TACTILE_FEEDBACK_ENABLED = "lock_pattern_tactile_feedback_enabled"（0 = false／1 = true）を確認）
   - クリップボードアクセス通知（`settings get secure clipboard_show_access_notifications`）：0（通知を表示しない）の場合は「検出あり」に分類し、1（表示する）の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー CLIPBOARD_SHOW_ACCESS_NOTIFICATIONS = "clipboard_show_access_notifications"（Whether to show clipboard access notifications）を確認）
   - モックテストにシナリオKTを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ライブキャプションボタンの音量UI表示（`settings get secure odi_captions_volume_ui_enabled`）：1（表示する）の場合は「検出あり」に分類し、0（表示しない）の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー ODI_CAPTIONS_VOLUME_UI_ENABLED = "odi_captions_volume_ui_enabled"（Setting to indicate live caption button show or hide in the volume rocker）を確認）
+  - USBオーディオ自動ルーティング無効（`settings get secure usb_audio_automatic_routing_disabled`）：1（自動ルーティング無効）の場合は「検出あり」に分類し、0（有効）の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー USB_AUDIO_AUTOMATIC_ROUTING_DISABLED = "usb_audio_automatic_routing_disabled"（値は boolean（1 or 0）で 1 は自動ルーティング無効の明記あり）を確認）
+  - モックテストにシナリオKUを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

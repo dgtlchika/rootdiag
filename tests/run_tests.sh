@@ -1653,6 +1653,13 @@ expect_contains "KT: rooted は振動フィードバックを検出" "$OUT_B" "�
 expect_contains "KT: clean はクリップボードアクセス通知が有効" "$OUT_A" "クリップボードアクセス通知 (clipboard_show_access_notifications) = 1"
 expect_contains "KT: rooted はクリップボードアクセス通知の無効化を検出" "$OUT_B" "クリップボードアクセス通知 (clipboard_show_access_notifications) = 0"
 
+echo "== シナリオKU: ライブキャプションボタンの音量UI表示／USBオーディオ自動ルーティング無効 =="
+expect_contains "KU: clean はライブキャプションボタン非表示" "$OUT_A" "ライブキャプションボタンの音量UI表示 (odi_captions_volume_ui_enabled) = 0"
+expect_contains "KU: rooted はライブキャプションボタン表示を検出" "$OUT_B" "ライブキャプションボタンの音量UI表示 (odi_captions_volume_ui_enabled) = 1"
+expect_contains "KU: clean はUSBオーディオ自動ルーティング有効" "$OUT_A" "USBオーディオ自動ルーティング無効 (usb_audio_automatic_routing_disabled) = 0"
+expect_contains "KU: rooted はUSBオーディオ自動ルーティング無効化を検出" "$OUT_B" "USBオーディオ自動ルーティング無効 (usb_audio_automatic_routing_disabled) = 1"
+
+
 
 
 
