@@ -3136,6 +3136,32 @@ else
       ;;
   esac
 
+  _ibb=$("$SETTINGS" get secure incall_back_button_behavior 2>/dev/null)
+  case "$_ibb" in
+    1)
+      r_hit "通話中の戻るボタンの動作 (incall_back_button_behavior) = 1（戻るボタンで通話を終了します。通話中の戻るボタン動作の設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "通話中の戻るボタンの動作 (incall_back_button_behavior) = 0（戻るボタンは通常の動作をします）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通話中の戻るボタンの動作 (incall_back_button_behavior): 値が取得できませんでした"
+      ;;
+  esac
+
+  _sbn=$("$SETTINGS" get secure swipe_bottom_to_notification_enabled 2>/dev/null)
+  case "$_sbn" in
+    1)
+      r_hit "下端スワイプで通知を開く (swipe_bottom_to_notification_enabled) = 1（画面下端のスワイプで通知シェードを開く設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "下端スワイプで通知を開く (swipe_bottom_to_notification_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "下端スワイプで通知を開く (swipe_bottom_to_notification_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

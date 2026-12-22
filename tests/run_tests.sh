@@ -1629,6 +1629,13 @@ expect_contains "KP: rooted は通話中の電源ボタンで通話終了を検�
 expect_contains "KP: clean はロックパターンが見えない" "$OUT_A" "ロックパターンの可視性 (lock_pattern_visible_pattern) = 0"
 expect_contains "KP: rooted はロックパターン可視を検出" "$OUT_B" "ロックパターンの可視性 (lock_pattern_visible_pattern) = 1"
 
+echo "== シナリオKQ: 通話中の戻るボタンの動作／下端スワイプで通知を開く =="
+expect_contains "KQ: clean は通話中の戻るボタンが通常動作" "$OUT_A" "通話中の戻るボタンの動作 (incall_back_button_behavior) = 0"
+expect_contains "KQ: rooted は通話中の戻るボタンで通話終了を検出" "$OUT_B" "通話中の戻るボタンの動作 (incall_back_button_behavior) = 1"
+expect_contains "KQ: clean は下端スワイプ通知が無効" "$OUT_A" "下端スワイプで通知を開く (swipe_bottom_to_notification_enabled) = 0"
+expect_contains "KQ: rooted は下端スワイプ通知を検出" "$OUT_B" "下端スワイプで通知を開く (swipe_bottom_to_notification_enabled) = 1"
+
+
 
 
 

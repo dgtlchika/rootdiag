@@ -136,6 +136,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_floating_menu_icon_type) echo "1" ;;
         incall_power_button_behavior) echo "2" ;;
         lock_pattern_visible_pattern) echo "1" ;;
+        incall_back_button_behavior) echo "1" ;;
+        swipe_bottom_to_notification_enabled) echo "1" ;;
         accessibility_speak_password) echo "1" ;;
         long_press_timeout) echo "1000" ;;
         accessibility_display_daltonizer) echo "12" ;;
@@ -296,6 +298,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_floating_menu_icon_type) echo "0" ;;
         incall_power_button_behavior) echo "1" ;;
         lock_pattern_visible_pattern) echo "0" ;;
+        incall_back_button_behavior) echo "0" ;;
+        swipe_bottom_to_notification_enabled) echo "0" ;;
         accessibility_speak_password) echo "0" ;;
         long_press_timeout) echo "400" ;;
         accessibility_display_daltonizer) echo "-1" ;;
