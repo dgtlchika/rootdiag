@@ -1347,6 +1347,13 @@ expect_contains "IU: rooted はロック画面の通知表示の有効を検出"
 expect_contains "IU: clean はプライベート通知表示が不許可" "$OUT_A" "ロック画面でのプライベート通知表示の許可 (lock_screen_allow_private_notifications) = 0"
 expect_contains "IU: rooted はプライベート通知表示の許可を検出" "$OUT_B" "ロック画面でのプライベート通知表示の許可 (lock_screen_allow_private_notifications) = 1"
 
+echo "== シナリオIV: ロック画面でのQRコードスキャナー表示／ロック画面でのウォレット表示 =="
+expect_contains "IV: clean はQRコードスキャナー表示が無効" "$OUT_A" "ロック画面でのQRコードスキャナー表示 (lock_screen_show_qr_code_scanner) = 0"
+expect_contains "IV: rooted はQRコードスキャナー表示の有効を検出" "$OUT_B" "ロック画面でのQRコードスキャナー表示 (lock_screen_show_qr_code_scanner) = 1"
+expect_contains "IV: clean はウォレット表示が無効" "$OUT_A" "ロック画面でのウォレット表示 (lockscreen_show_wallet) = 0"
+expect_contains "IV: rooted はウォレット表示の有効を検出" "$OUT_B" "ロック画面でのウォレット表示 (lockscreen_show_wallet) = 1"
+
+
 
 
 

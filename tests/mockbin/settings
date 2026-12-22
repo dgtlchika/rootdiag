@@ -61,6 +61,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         face_unlock_keyguard_enabled) echo "1" ;;
         lock_screen_show_notifications) echo "1" ;;
         lock_screen_allow_private_notifications) echo "1" ;;
+        lock_screen_show_qr_code_scanner) echo "1" ;;
+        lockscreen_show_wallet) echo "1" ;;
         global_actions_panel_enabled) echo "1" ;;
         bugreport_in_power_menu) echo "1" ;;
         charging_vibration_enabled) echo "1" ;;
@@ -127,6 +129,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         face_unlock_keyguard_enabled) echo "0" ;;
         lock_screen_show_notifications) echo "0" ;;
         lock_screen_allow_private_notifications) echo "0" ;;
+        lock_screen_show_qr_code_scanner) echo "0" ;;
+        lockscreen_show_wallet) echo "0" ;;
         global_actions_panel_enabled) echo "0" ;;
         bugreport_in_power_menu) echo "0" ;;
         charging_vibration_enabled) echo "0" ;;

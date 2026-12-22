@@ -1914,6 +1914,32 @@ else
       ;;
   esac
 
+  _qrscan=$("$SETTINGS" get secure lock_screen_show_qr_code_scanner 2>/dev/null)
+  case "$_qrscan" in
+    1)
+      r_hit "ロック画面でのQRコードスキャナー表示 (lock_screen_show_qr_code_scanner) = 1（有効です。ロック画面にQRコードスキャナーの入口を表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面でのQRコードスキャナー表示 (lock_screen_show_qr_code_scanner) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面でのQRコードスキャナー表示 (lock_screen_show_qr_code_scanner): 値が取得できませんでした"
+      ;;
+  esac
+
+  _wallet=$("$SETTINGS" get secure lockscreen_show_wallet 2>/dev/null)
+  case "$_wallet" in
+    1)
+      r_hit "ロック画面でのウォレット表示 (lockscreen_show_wallet) = 1（有効です。ロック画面にウォレットを表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面でのウォレット表示 (lockscreen_show_wallet) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面でのウォレット表示 (lockscreen_show_wallet): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
