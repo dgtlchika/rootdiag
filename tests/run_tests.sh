@@ -1395,6 +1395,13 @@ expect_contains "JC: rooted はクイックピックアップでのドーズ表�
 expect_contains "JC: clean は通知バッジ表示が無効" "$OUT_A" "通知バッジ表示 (notification_badging) = 0"
 expect_contains "JC: rooted は通知バッジ表示の有効を検出" "$OUT_B" "通知バッジ表示 (notification_badging) = 1"
 
+echo "== シナリオJD: サイレンスジェスチャー／カメラのダブルツイスト切り替え =="
+expect_contains "JD: clean はサイレンスジェスチャーが無効" "$OUT_A" "サイレンスジェスチャー (silence_gesture) = 0"
+expect_contains "JD: rooted はサイレンスジェスチャーの有効を検出" "$OUT_B" "サイレンスジェスチャー (silence_gesture) = 1"
+expect_contains "JD: clean はカメラのダブルツイスト切り替えが無効" "$OUT_A" "カメラのダブルツイスト切り替え (camera_double_twist_to_flip_enabled) = 0"
+expect_contains "JD: rooted はカメラのダブルツイスト切り替えの有効を検出" "$OUT_B" "カメラのダブルツイスト切り替え (camera_double_twist_to_flip_enabled) = 1"
+
+
 
 
 

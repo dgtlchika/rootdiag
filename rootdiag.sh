@@ -2122,6 +2122,32 @@ else
       ;;
   esac
 
+  _silencegesture=$("$SETTINGS" get secure silence_gesture 2>/dev/null)
+  case "$_silencegesture" in
+    1)
+      r_hit "サイレンスジェスチャー (silence_gesture) = 1（有効です。音を消すジェスチャーの設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "サイレンスジェスチャー (silence_gesture) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "サイレンスジェスチャー (silence_gesture): 値が取得できませんでした"
+      ;;
+  esac
+
+  _cameradoubletwist=$("$SETTINGS" get secure camera_double_twist_to_flip_enabled 2>/dev/null)
+  case "$_cameradoubletwist" in
+    1)
+      r_hit "カメラのダブルツイスト切り替え (camera_double_twist_to_flip_enabled) = 1（有効です。端末を2回ひねって前後カメラを切り替える設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "カメラのダブルツイスト切り替え (camera_double_twist_to_flip_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "カメラのダブルツイスト切り替え (camera_double_twist_to_flip_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
