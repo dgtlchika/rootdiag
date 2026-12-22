@@ -2564,6 +2564,32 @@ else
       ;;
   esac
 
+  _sfpsauth=$("$SETTINGS" get secure sfps_performant_auth_enabled_v2 2>/dev/null)
+  case "$_sfpsauth" in
+    1)
+      r_hit "サイド指紋センサーの高性能認証の有効状態 (sfps_performant_auth_enabled_v2) = 1（有効です。サイド指紋センサーで高性能認証が有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "サイド指紋センサーの高性能認証の有効状態 (sfps_performant_auth_enabled_v2) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "サイド指紋センサーの高性能認証の有効状態 (sfps_performant_auth_enabled_v2): 値が取得できませんでした"
+      ;;
+  esac
+
+  _biovirt=$("$SETTINGS" get secure biometric_virtual_enabled 2>/dev/null)
+  case "$_biovirt" in
+    1)
+      r_hit "生体認証仮想センサーの有効状態 (biometric_virtual_enabled) = 1（有効です。生体認証の仮想センサーが有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "生体認証仮想センサーの有効状態 (biometric_virtual_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "生体認証仮想センサーの有効状態 (biometric_virtual_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

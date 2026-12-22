@@ -1074,6 +1074,10 @@
   - UI翻訳の有効状態（`settings get secure ui_translation_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー UI_TRANSLATION_ENABLED = "ui_translation_enabled" を確認、9520行目）
   - コミューナルモードの有効状態（`settings get secure communal_mode_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 COMMUNAL_MODE_ENABLED = "communal_mode_enabled"、11572行目、この端末でコミューナルモードを許可するかどうかの明記あり）
   - モックテストにシナリオJTを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - サイド指紋センサーの高性能認証の有効状態（`settings get secure sfps_performant_auth_enabled_v2`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー SFPS_PERFORMANT_AUTH_ENABLED = "sfps_performant_auth_enabled_v2" を確認、10275行目、SFPS端末で高性能認証設定を有効にするかどうかの明記あり）
+  - 生体認証仮想センサーの有効状態（`settings get secure biometric_virtual_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 BIOMETRIC_VIRTUAL_ENABLED = "biometric_virtual_enabled"、10291行目、仮想センサーが有効かどうかの明記あり）
+  - モックテストにシナリオJUを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

@@ -1497,6 +1497,13 @@ expect_contains "JT: rooted はUI翻訳の有効を検出" "$OUT_B" "UI翻訳の
 expect_contains "JT: clean はコミューナルモードが無効" "$OUT_A" "コミューナルモードの有効状態 (communal_mode_enabled) = 0"
 expect_contains "JT: rooted はコミューナルモードの有効を検出" "$OUT_B" "コミューナルモードの有効状態 (communal_mode_enabled) = 1"
 
+echo "== シナリオJU: サイド指紋センサー高性能認証／生体認証仮想センサーの有効状態 =="
+expect_contains "JU: clean はサイド指紋センサーの高性能認証が無効" "$OUT_A" "サイド指紋センサーの高性能認証の有効状態 (sfps_performant_auth_enabled_v2) = 0"
+expect_contains "JU: rooted はサイド指紋センサーの高性能認証の有効を検出" "$OUT_B" "サイド指紋センサーの高性能認証の有効状態 (sfps_performant_auth_enabled_v2) = 1"
+expect_contains "JU: clean は生体認証仮想センサーが無効" "$OUT_A" "生体認証仮想センサーの有効状態 (biometric_virtual_enabled) = 0"
+expect_contains "JU: rooted は生体認証仮想センサーの有効を検出" "$OUT_B" "生体認証仮想センサーの有効状態 (biometric_virtual_enabled) = 1"
+
+
 
 
 
