@@ -1665,6 +1665,13 @@ expect_contains "KV: rooted はVPNロックダウンを検出" "$OUT_B" "常時�
 expect_contains "KV: clean はRTT通話モード無効" "$OUT_A" "RTT通話モード (rtt_calling_mode) = 0"
 expect_contains "KV: rooted はRTT通話モードを検出" "$OUT_B" "RTT通話モード (rtt_calling_mode) = 1"
 
+echo "== シナリオKW: ナビゲーションバーの常時表示／フォントの太さ調整 =="
+expect_contains "KW: clean はナビゲーションバー強制表示なし" "$OUT_A" "ナビゲーションバーの常時表示 (nav_bar_force_visible) = 0"
+expect_contains "KW: rooted はナビゲーションバー強制表示を検出" "$OUT_B" "ナビゲーションバーの常時表示 (nav_bar_force_visible) = 1"
+expect_contains "KW: clean はフォント太さ調整なし" "$OUT_A" "フォントの太さ調整 (font_weight_adjustment) = 0"
+expect_contains "KW: rooted はフォント太さ調整を検出" "$OUT_B" "フォントの太さ調整 (font_weight_adjustment) = 300"
+
+
 
 
 

@@ -3292,6 +3292,32 @@ else
       ;;
   esac
 
+  _nbfv=$("$SETTINGS" get secure nav_bar_force_visible 2>/dev/null)
+  case "$_nbfv" in
+    1)
+      r_hit "ナビゲーションバーの常時表示 (nav_bar_force_visible) = 1（没入モードでもナビゲーションバーを常に表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ナビゲーションバーの常時表示 (nav_bar_force_visible) = 0（強制表示しません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ナビゲーションバーの常時表示 (nav_bar_force_visible): 値が取得できませんでした"
+      ;;
+  esac
+
+  _fwa=$("$SETTINGS" get secure font_weight_adjustment 2>/dev/null)
+  case "$_fwa" in
+    0)
+      r_clear "フォントの太さ調整 (font_weight_adjustment) = 0（調整なしです）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "フォントの太さ調整 (font_weight_adjustment): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "フォントの太さ調整 (font_weight_adjustment) = $_fwa（文字を太く／細く表示する調整値が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

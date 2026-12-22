@@ -142,6 +142,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         usb_audio_automatic_routing_disabled) echo "1" ;;
         always_on_vpn_lockdown) echo "1" ;;
         rtt_calling_mode) echo "1" ;;
+        nav_bar_force_visible) echo "1" ;;
+        font_weight_adjustment) echo "300" ;;
         clipboard_show_access_notifications) echo "0" ;;
         bluetooth_on_while_driving) echo "1" ;;
         game_dashboard_always_on) echo "1" ;;
@@ -314,6 +316,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         usb_audio_automatic_routing_disabled) echo "0" ;;
         always_on_vpn_lockdown) echo "0" ;;
         rtt_calling_mode) echo "0" ;;
+        nav_bar_force_visible) echo "0" ;;
+        font_weight_adjustment) echo "0" ;;
         clipboard_show_access_notifications) echo "1" ;;
         bluetooth_on_while_driving) echo "0" ;;
         game_dashboard_always_on) echo "0" ;;

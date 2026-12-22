@@ -1186,6 +1186,10 @@
   - 常時接続VPNのロックダウン（`settings get secure always_on_vpn_lockdown`）：1（VPN外の接続をブロック）の場合は「検出あり」に分類し、0（許可）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ALWAYS_ON_VPN_LOCKDOWN = "always_on_vpn_lockdown"（Whether to block networking outside of VPN connections while always-on is set）を確認）
   - RTT通話モード（`settings get secure rtt_calling_mode`）：1（ON）の場合は「検出あり」に分類し、0（OFF）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー RTT_CALLING_MODE = "rtt_calling_mode"（User-selected RTT mode、Boolean value、0 = OFF／1 = ON）を確認）
   - モックテストにシナリオKVを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ナビゲーションバーの常時表示（`settings get secure nav_bar_force_visible`）：1（没入モードでも常時表示）の場合は「検出あり」に分類し、0（強制表示しない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー NAV_BAR_FORCE_VISIBLE = "nav_bar_force_visible"（Indicates whether the nav bar is forced to always be visible, even in immersive mode、Type: int (0 for false, 1 for true)、11046行目）を確認）
+  - フォントの太さ調整（`settings get secure font_weight_adjustment`）：0以外の値（太字表示では300）の場合は「検出あり」に分類し、0（調整なし）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー FONT_WEIGHT_ADJUSTMENT = "font_weight_adjustment"（The adjustment in font weight. This is used to draw text in bold、8140行目）を確認）
+  - モックテストにシナリオKWを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
