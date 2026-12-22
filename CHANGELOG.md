@@ -1078,6 +1078,10 @@
   - サイド指紋センサーの高性能認証の有効状態（`settings get secure sfps_performant_auth_enabled_v2`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー SFPS_PERFORMANT_AUTH_ENABLED = "sfps_performant_auth_enabled_v2" を確認、10275行目、SFPS端末で高性能認証設定を有効にするかどうかの明記あり）
   - 生体認証仮想センサーの有効状態（`settings get secure biometric_virtual_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 BIOMETRIC_VIRTUAL_ENABLED = "biometric_virtual_enabled"、10291行目、仮想センサーが有効かどうかの明記あり）
   - モックテストにシナリオJUを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - バックアップの自動復元の有効状態（`settings get secure backup_auto_restore`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー BACKUP_AUTO_RESTORE = "backup_auto_restore" を確認、8894行目、Type int（0 = disabled, 1 = enabled）でインストール時にアプリデータをバックアップから自動復元するかどうかの明記あり）
+  - バックアップスケジューリングの有効状態（`settings get secure backup_scheduling_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」（同 BACKUP_SCHEDULING_ENABLED = "backup_scheduling_enabled"、8900行目、フレームワークのバックアップスケジューリングが有効かどうかの明記あり）
+  - モックテストにシナリオJVを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

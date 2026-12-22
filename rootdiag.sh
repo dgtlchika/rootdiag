@@ -2590,6 +2590,32 @@ else
       ;;
   esac
 
+  _bkprestore=$("$SETTINGS" get secure backup_auto_restore 2>/dev/null)
+  case "$_bkprestore" in
+    1)
+      r_hit "バックアップの自動復元の有効状態 (backup_auto_restore) = 1（有効です。インストール時にバックアップからアプリデータが自動復元される状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "バックアップの自動復元の有効状態 (backup_auto_restore) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "バックアップの自動復元の有効状態 (backup_auto_restore): 値が取得できませんでした"
+      ;;
+  esac
+
+  _bkpsched=$("$SETTINGS" get secure backup_scheduling_enabled 2>/dev/null)
+  case "$_bkpsched" in
+    1)
+      r_hit "バックアップスケジューリングの有効状態 (backup_scheduling_enabled) = 1（有効です。フレームワークのバックアップスケジューリングが有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "バックアップスケジューリングの有効状態 (backup_scheduling_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "バックアップスケジューリングの有効状態 (backup_scheduling_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

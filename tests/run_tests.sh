@@ -1503,6 +1503,13 @@ expect_contains "JU: rooted はサイド指紋センサーの高性能認証の�
 expect_contains "JU: clean は生体認証仮想センサーが無効" "$OUT_A" "生体認証仮想センサーの有効状態 (biometric_virtual_enabled) = 0"
 expect_contains "JU: rooted は生体認証仮想センサーの有効を検出" "$OUT_B" "生体認証仮想センサーの有効状態 (biometric_virtual_enabled) = 1"
 
+echo "== シナリオJV: バックアップ自動復元／バックアップスケジューリングの有効状態 =="
+expect_contains "JV: clean はバックアップの自動復元が無効" "$OUT_A" "バックアップの自動復元の有効状態 (backup_auto_restore) = 0"
+expect_contains "JV: rooted はバックアップの自動復元の有効を検出" "$OUT_B" "バックアップの自動復元の有効状態 (backup_auto_restore) = 1"
+expect_contains "JV: clean はバックアップスケジューリングが無効" "$OUT_A" "バックアップスケジューリングの有効状態 (backup_scheduling_enabled) = 0"
+expect_contains "JV: rooted はバックアップスケジューリングの有効を検出" "$OUT_B" "バックアップスケジューリングの有効状態 (backup_scheduling_enabled) = 1"
+
+
 
 
 

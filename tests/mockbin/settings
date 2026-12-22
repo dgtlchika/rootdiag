@@ -107,6 +107,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         communal_mode_enabled) echo "1" ;;
         sfps_performant_auth_enabled_v2) echo "1" ;;
         biometric_virtual_enabled) echo "1" ;;
+        backup_auto_restore) echo "1" ;;
+        backup_scheduling_enabled) echo "1" ;;
         enhanced_voice_privacy_enabled) echo "1" ;;
         show_notification_snooze) echo "1" ;;
         notification_bubbles) echo "1" ;;
@@ -225,6 +227,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         communal_mode_enabled) echo "0" ;;
         sfps_performant_auth_enabled_v2) echo "0" ;;
         biometric_virtual_enabled) echo "0" ;;
+        backup_auto_restore) echo "0" ;;
+        backup_scheduling_enabled) echo "0" ;;
         enhanced_voice_privacy_enabled) echo "0" ;;
         show_notification_snooze) echo "0" ;;
         notification_bubbles) echo "0" ;;
