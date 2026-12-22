@@ -1182,6 +1182,10 @@
   - ライブキャプションボタンの音量UI表示（`settings get secure odi_captions_volume_ui_enabled`）：1（表示する）の場合は「検出あり」に分類し、0（表示しない）の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー ODI_CAPTIONS_VOLUME_UI_ENABLED = "odi_captions_volume_ui_enabled"（Setting to indicate live caption button show or hide in the volume rocker）を確認）
   - USBオーディオ自動ルーティング無効（`settings get secure usb_audio_automatic_routing_disabled`）：1（自動ルーティング無効）の場合は「検出あり」に分類し、0（有効）の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー USB_AUDIO_AUTOMATIC_ROUTING_DISABLED = "usb_audio_automatic_routing_disabled"（値は boolean（1 or 0）で 1 は自動ルーティング無効の明記あり）を確認）
   - モックテストにシナリオKUを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 常時接続VPNのロックダウン（`settings get secure always_on_vpn_lockdown`）：1（VPN外の接続をブロック）の場合は「検出あり」に分類し、0（許可）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ALWAYS_ON_VPN_LOCKDOWN = "always_on_vpn_lockdown"（Whether to block networking outside of VPN connections while always-on is set）を確認）
+  - RTT通話モード（`settings get secure rtt_calling_mode`）：1（ON）の場合は「検出あり」に分類し、0（OFF）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー RTT_CALLING_MODE = "rtt_calling_mode"（User-selected RTT mode、Boolean value、0 = OFF／1 = ON）を確認）
+  - モックテストにシナリオKVを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

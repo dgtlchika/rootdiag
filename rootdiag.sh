@@ -3266,6 +3266,32 @@ else
       ;;
   esac
 
+  _aovl=$("$SETTINGS" get secure always_on_vpn_lockdown 2>/dev/null)
+  case "$_aovl" in
+    1)
+      r_hit "常時接続VPNのロックダウン (always_on_vpn_lockdown) = 1（常時接続VPNの外側のネットワーク接続をブロックする設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "常時接続VPNのロックダウン (always_on_vpn_lockdown) = 0（VPN外の接続も許可します）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "常時接続VPNのロックダウン (always_on_vpn_lockdown): 値が取得できませんでした"
+      ;;
+  esac
+
+  _rtt=$("$SETTINGS" get secure rtt_calling_mode 2>/dev/null)
+  case "$_rtt" in
+    1)
+      r_hit "RTT通話モード (rtt_calling_mode) = 1（通話をRTT（リアルタイムテキスト）通話として応答する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "RTT通話モード (rtt_calling_mode) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "RTT通話モード (rtt_calling_mode): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

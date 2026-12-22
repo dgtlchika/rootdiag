@@ -1659,6 +1659,13 @@ expect_contains "KU: rooted はライブキャプションボタン表示を検�
 expect_contains "KU: clean はUSBオーディオ自動ルーティング有効" "$OUT_A" "USBオーディオ自動ルーティング無効 (usb_audio_automatic_routing_disabled) = 0"
 expect_contains "KU: rooted はUSBオーディオ自動ルーティング無効化を検出" "$OUT_B" "USBオーディオ自動ルーティング無効 (usb_audio_automatic_routing_disabled) = 1"
 
+echo "== シナリオKV: 常時接続VPNのロックダウン／RTT通話モード =="
+expect_contains "KV: clean はVPNロックダウンなし" "$OUT_A" "常時接続VPNのロックダウン (always_on_vpn_lockdown) = 0"
+expect_contains "KV: rooted はVPNロックダウンを検出" "$OUT_B" "常時接続VPNのロックダウン (always_on_vpn_lockdown) = 1"
+expect_contains "KV: clean はRTT通話モード無効" "$OUT_A" "RTT通話モード (rtt_calling_mode) = 0"
+expect_contains "KV: rooted はRTT通話モードを検出" "$OUT_B" "RTT通話モード (rtt_calling_mode) = 1"
+
+
 
 
 

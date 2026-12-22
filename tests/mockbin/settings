@@ -140,6 +140,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lock_pattern_tactile_feedback_enabled) echo "1" ;;
         odi_captions_volume_ui_enabled) echo "1" ;;
         usb_audio_automatic_routing_disabled) echo "1" ;;
+        always_on_vpn_lockdown) echo "1" ;;
+        rtt_calling_mode) echo "1" ;;
         clipboard_show_access_notifications) echo "0" ;;
         bluetooth_on_while_driving) echo "1" ;;
         game_dashboard_always_on) echo "1" ;;
@@ -310,6 +312,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lock_pattern_tactile_feedback_enabled) echo "0" ;;
         odi_captions_volume_ui_enabled) echo "0" ;;
         usb_audio_automatic_routing_disabled) echo "0" ;;
+        always_on_vpn_lockdown) echo "0" ;;
+        rtt_calling_mode) echo "0" ;;
         clipboard_show_access_notifications) echo "1" ;;
         bluetooth_on_while_driving) echo "0" ;;
         game_dashboard_always_on) echo "0" ;;
