@@ -3842,6 +3842,26 @@ else
       ;;
   esac
 
+  _dsi=$("$SETTINGS" get secure disabled_system_input_methods 2>/dev/null)
+  case "$_dsi" in
+    ""|null)
+      r_clear "無効化されたシステム入力メソッド (disabled_system_input_methods) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "無効化されたシステム入力メソッド (disabled_system_input_methods) = ${_dsi}（設定されています。無効化されたシステム入力メソッドIDの一覧です）" "CAT_DEV"
+      ;;
+  esac
+
+  _tep=$("$SETTINGS" get secure tts_enabled_plugins 2>/dev/null)
+  case "$_tep" in
+    ""|null)
+      r_clear "有効なTTSプラグイン (tts_enabled_plugins) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "有効なTTSプラグイン (tts_enabled_plugins) = ${_tep}（設定されています。有効なTTSプラグインパッケージの一覧です）" "CAT_DEV"
+      ;;
+  esac
+
   _sqt=$("$SETTINGS" get secure sysui_qs_tiles 2>/dev/null)
   case "$_sqt" in
     ""|null)

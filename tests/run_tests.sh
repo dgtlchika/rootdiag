@@ -1776,6 +1776,12 @@ echo "== シナリオLZ: 会話ストリップ表示／ニアバイシェアリ�
 echo "== シナリオMA: 主要な資格情報サービス／常時接続VPNアプリ =="
 echo "== シナリオMB: クイック設定タイルの並び／自動追加済みクイック設定タイル =="
 echo "== シナリオMC: ステータスバーアイコンのブラックリスト／有効な通知アシスタント =="
+echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
+expect_contains "MD: clean は無効化されたシステム入力メソッドなし" "$OUT_A" "無効化されたシステム入力メソッド (disabled_system_input_methods) は未設定です"
+expect_contains "MD: rooted は無効化されたシステム入力メソッドを検出" "$OUT_B" "無効化されたシステム入力メソッド (disabled_system_input_methods) = com.example.disabledime/.DisabledInputMethodService"
+expect_contains "MD: clean は有効なTTSプラグインなし" "$OUT_A" "有効なTTSプラグイン (tts_enabled_plugins) は未設定です"
+expect_contains "MD: rooted は有効なTTSプラグインを検出" "$OUT_B" "有効なTTSプラグイン (tts_enabled_plugins) = com.example.tts.plugin"
+
 expect_contains "MC: clean はステータスバーアイコンのブラックリストなし" "$OUT_A" "ステータスバーアイコンのブラックリスト (icon_blacklist) は未設定です"
 expect_contains "MC: rooted はステータスバーアイコンのブラックリストを検出" "$OUT_B" "ステータスバーアイコンのブラックリスト (icon_blacklist) = wifi,bt,cast"
 expect_contains "MC: clean は有効な通知アシスタントなし" "$OUT_A" "有効な通知アシスタント (enabled_notification_assistant) は未設定です"
