@@ -1226,6 +1226,10 @@
   - おやすみモード設定サジェストの表示済み状態（`settings get secure zen_settings_suggestion_viewed`）：1（おやすみモード設定サジェストがユーザーに表示済み）の場合は「検出あり」に分類し、0（未表示）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ZEN_SETTINGS_SUGGESTION_VIEWED = "zen_settings_suggestion_viewed"（If nonzero, zen setting suggestion has been viewed by user、8109行目）を確認）
   - グローバルアクションパネルのデバッグモード（`settings get secure global_actions_panel_debug_enabled`）：1（デバッグモードが有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー GLOBAL_ACTIONS_PANEL_DEBUG_ENABLED = "global_actions_panel_debug_enabled"（Enables debug mode for the Global Actions Panel.、8037行目）を確認）
   - モックテストにシナリオLFを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 初回クラッシュダイアログ表示の開発者オプション（`settings get secure show_first_crash_dialog_dev_option`）：1（フォアグラウンドプロセスのクラッシュ時にダイアログを表示）の場合は「検出あり」に分類し、0（表示しない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー SHOW_FIRST_CRASH_DIALOG_DEV_OPTION = "show_first_crash_dialog_dev_option"（If nonzero, crashes in foreground processes will bring up a dialog、9126行目）を確認）
+  - 生体認証のデバッグモード（`settings get secure biometric_debug_enabled`）：1（デバッグが有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー BIOMETRIC_DEBUG_ENABLED = "biometric_debug_enabled"（Whether or not debugging is enabled、10282行目）を確認）
+  - モックテストにシナリオLGを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

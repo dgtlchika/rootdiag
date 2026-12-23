@@ -3552,6 +3552,32 @@ else
       ;;
   esac
 
+  _sfcd=$("$SETTINGS" get secure show_first_crash_dialog_dev_option 2>/dev/null)
+  case "$_sfcd" in
+    1)
+      r_hit "初回クラッシュダイアログ表示の開発者オプション (show_first_crash_dialog_dev_option) = 1（フォアグラウンドプロセスのクラッシュ時にダイアログが表示される状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "初回クラッシュダイアログ表示の開発者オプション (show_first_crash_dialog_dev_option) = 0（フォアグラウンドプロセスのクラッシュ時にダイアログは表示されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "初回クラッシュダイアログ表示の開発者オプション (show_first_crash_dialog_dev_option): 値が取得できませんでした"
+      ;;
+  esac
+
+  _bde=$("$SETTINGS" get secure biometric_debug_enabled 2>/dev/null)
+  case "$_bde" in
+    1)
+      r_hit "生体認証のデバッグモード (biometric_debug_enabled) = 1（生体認証のデバッグが有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "生体認証のデバッグモード (biometric_debug_enabled) = 0（生体認証のデバッグは無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "生体認証のデバッグモード (biometric_debug_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

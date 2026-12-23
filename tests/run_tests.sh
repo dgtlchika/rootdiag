@@ -1725,6 +1725,13 @@ expect_contains "LF: rooted はおやすみモード設定サジェスト表示�
 expect_contains "LF: clean はグローバルアクションパネルのデバッグモードなし" "$OUT_A" "グローバルアクションパネルのデバッグモード (global_actions_panel_debug_enabled) = 0"
 expect_contains "LF: rooted はグローバルアクションパネルのデバッグモードを検出" "$OUT_B" "グローバルアクションパネルのデバッグモード (global_actions_panel_debug_enabled) = 1"
 
+echo "== シナリオLG: 初回クラッシュダイアログ表示の開発者オプション／生体認証のデバッグモード =="
+expect_contains "LG: clean は初回クラッシュダイアログ表示なし" "$OUT_A" "初回クラッシュダイアログ表示の開発者オプション (show_first_crash_dialog_dev_option) = 0"
+expect_contains "LG: rooted は初回クラッシュダイアログ表示を検出" "$OUT_B" "初回クラッシュダイアログ表示の開発者オプション (show_first_crash_dialog_dev_option) = 1"
+expect_contains "LG: clean は生体認証のデバッグモードなし" "$OUT_A" "生体認証のデバッグモード (biometric_debug_enabled) = 0"
+expect_contains "LG: rooted は生体認証のデバッグモードを検出" "$OUT_B" "生体認証のデバッグモード (biometric_debug_enabled) = 1"
+
+
 
 
 
