@@ -3682,6 +3682,26 @@ else
       ;;
   esac
 
+  _lccf=$("$SETTINGS" get secure lock_screen_custom_clock_face 2>/dev/null)
+  case "$_lccf" in
+    ""|null)
+      r_clear "ロック画面のカスタム時計フェイス (lock_screen_custom_clock_face) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロック画面のカスタム時計フェイス (lock_screen_custom_clock_face) = ${_lccf}（設定されています。ロック画面と常時表示画面に表示する時計フェイスです）" "CAT_DEV"
+      ;;
+  esac
+
+  _dcf=$("$SETTINGS" get secure docked_clock_face 2>/dev/null)
+  case "$_dcf" in
+    ""|null)
+      r_clear "ドック時の時計フェイス (docked_clock_face) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ドック時の時計フェイス (docked_clock_face) = ${_dcf}（設定されています。ドック接続時にロック画面と常時表示画面に表示する時計フェイスです）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

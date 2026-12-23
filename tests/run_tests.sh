@@ -1753,6 +1753,13 @@ expect_contains "LK: rooted は画面拡大のスケールを検出" "$OUT_B" "�
 expect_contains "LK: clean は画面拡大の自動更新無効" "$OUT_A" "画面拡大の自動更新 (accessibility_display_magnification_auto_update) = 0"
 expect_contains "LK: rooted は画面拡大の自動更新を検出" "$OUT_B" "画面拡大の自動更新 (accessibility_display_magnification_auto_update) = 1"
 
+echo "== シナリオLL: ロック画面のカスタム時計フェイス／ドック時の時計フェイス =="
+expect_contains "LL: clean はカスタム時計フェイス未設定" "$OUT_A" "ロック画面のカスタム時計フェイス (lock_screen_custom_clock_face) は設定されていません"
+expect_contains "LL: rooted はカスタム時計フェイスを検出" "$OUT_B" "ロック画面のカスタム時計フェイス (lock_screen_custom_clock_face) = com.example.clockface"
+expect_contains "LL: clean はドック時の時計フェイス未設定" "$OUT_A" "ドック時の時計フェイス (docked_clock_face) は設定されていません"
+expect_contains "LL: rooted はドック時の時計フェイスを検出" "$OUT_B" "ドック時の時計フェイス (docked_clock_face) = com.example.dockedclock"
+
+
 expect_contains "LJ: clean は画面消灯後のロック遅延なし" "$OUT_A" "画面消灯後のロックまでの時間 (lock_screen_lock_after_timeout) = 0"
 expect_contains "LJ: rooted は画面消灯後のロック遅延を検出" "$OUT_B" "画面消灯後のロックまでの時間 (lock_screen_lock_after_timeout) = 5000"
 
