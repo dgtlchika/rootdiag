@@ -176,6 +176,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         enabled_print_services) echo "com.example.print/.PrintService" ;;
         nfc_payment_default_component) echo "com.example.pay/.NfcPaymentService" ;;
         credential_service) echo "com.example.cred/.CredentialService" ;;
+        sms_default_application) echo "com.example.messages" ;;
+        dialer_default_application) echo "com.example.dialer" ;;
         lock_screen_owner_info) echo "Example Owner" ;;
         immersive_mode_confirmations) echo "confirmed" ;;
         input_methods_subtype_history) echo "com.example.ime/.LatinIME;106" ;;
@@ -396,6 +398,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         enabled_print_services) echo "" ;;
         nfc_payment_default_component) echo "" ;;
         credential_service) echo "" ;;
+        sms_default_application) echo "" ;;
+        dialer_default_application) echo "" ;;
         lock_screen_owner_info) echo "" ;;
         immersive_mode_confirmations) echo "" ;;
         input_methods_subtype_history) echo "" ;;

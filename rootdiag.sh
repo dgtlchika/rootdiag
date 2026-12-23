@@ -3762,6 +3762,26 @@ else
       ;;
   esac
 
+  _smsda=$("$SETTINGS" get secure sms_default_application 2>/dev/null)
+  case "$_smsda" in
+    ""|null)
+      r_clear "既定のSMSアプリ (sms_default_application) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "既定のSMSアプリ (sms_default_application) = ${_smsda}（設定されています。主要なSMSアプリとして構成されているパッケージです）" "CAT_DEV"
+      ;;
+  esac
+
+  _dda=$("$SETTINGS" get secure dialer_default_application 2>/dev/null)
+  case "$_dda" in
+    ""|null)
+      r_clear "既定のダイヤラーアプリ (dialer_default_application) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "既定のダイヤラーアプリ (dialer_default_application) = ${_dda}（設定されています。既定のダイヤラーアプリとして構成されているパッケージです）" "CAT_DEV"
+      ;;
+  esac
+
   _eps=$("$SETTINGS" get secure enabled_print_services 2>/dev/null)
   case "$_eps" in
     ""|null)

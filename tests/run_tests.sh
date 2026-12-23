@@ -1767,6 +1767,12 @@ echo "== シナリオLQ: 有効な印刷サービス／選択中の入力方法�
 echo "== シナリオLR: 入力方法サブタイプの履歴／選択中のスペルチェッカーサブタイプ =="
 echo "== シナリオLS: NFC決済の既定コンポーネント／没入モードの確認 =="
 echo "== シナリオLT: 資格情報サービス／ロック画面の所有者情報 =="
+echo "== シナリオLU: 既定のSMSアプリ／既定のダイヤラーアプリ =="
+expect_contains "LU: clean はSMS既定なし" "$OUT_A" "既定のSMSアプリ (sms_default_application) は未設定です"
+expect_contains "LU: rooted はSMS既定を検出" "$OUT_B" "既定のSMSアプリ (sms_default_application) = com.example.messages"
+expect_contains "LU: clean はダイヤラー既定なし" "$OUT_A" "既定のダイヤラーアプリ (dialer_default_application) は未設定です"
+expect_contains "LU: rooted はダイヤラー既定を検出" "$OUT_B" "既定のダイヤラーアプリ (dialer_default_application) = com.example.dialer"
+
 expect_contains "LT: clean は資格情報サービスなし" "$OUT_A" "資格情報サービス (credential_service) は未設定です"
 expect_contains "LT: rooted は資格情報サービスを検出" "$OUT_B" "資格情報サービス (credential_service) = com.example.cred/.CredentialService"
 expect_contains "LT: clean は所有者情報なし" "$OUT_A" "ロック画面の所有者情報 (lock_screen_owner_info) は未設定です"

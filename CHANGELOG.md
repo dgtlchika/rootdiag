@@ -1282,6 +1282,10 @@
   - 資格情報サービス（`settings get secure credential_service`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1、7188行目）で Settings.Secure のキー CREDENTIAL_SERVICE = "credential_service"（The currently selected credential service(s) flattened ComponentName）を確認）
   - ロック画面の所有者情報（`settings get secure lock_screen_owner_info`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイル7735行目で Settings.Secure のキー LOCK_SCREEN_OWNER_INFO = "lock_screen_owner_info"（This preference contains the string that shows for owner info on LockScreen）を確認）
   - モックテストにシナリオLTを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 既定のSMSアプリ（`settings get secure sms_default_application`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1、9718行目）で Settings.Secure のキー SMS_DEFAULT_APPLICATION = "sms_default_application"（Specifies the package name currently configured to be the primary sms application）を確認）
+  - 既定のダイヤラーアプリ（`settings get secure dialer_default_application`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイル9726行目で Settings.Secure のキー DIALER_DEFAULT_APPLICATION = "dialer_default_application"（Specifies the package name currently configured to be the default dialer application）を確認）
+  - モックテストにシナリオLUを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
