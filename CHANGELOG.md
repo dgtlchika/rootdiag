@@ -1350,6 +1350,10 @@
   - 色のコントラストレベル（`settings get secure contrast_level`）：値が既定値（0）以外に設定されている場合は「検出あり」に分類し、既定値・未設定の場合は「検出なし」（Settings.Secure のキー CONTRAST_LEVEL = "contrast_level" を AOSP frameworks/base の Settings.java で確認、色のコントラストを -1〜1 の float で表す記載あり）
   - 最小限のポストプロセッシングの許可（`settings get secure minimal_post_processing_allowed`）：値が0の場合は「検出あり」に分類し、それ以外（1・未設定）の場合は「検出なし」（同 MINIMAL_POST_PROCESSING_ALLOWED = "minimal_post_processing_allowed" を確認、0=不許可／1=許可が既定の動作である旨の記載と併せて照合）
   - モックテストにシナリオMKを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 補聴器への着信音ルーティング（`settings get secure hearing_aid_ringtone_routing`）：値が1（補聴器へ）または2（端末スピーカーへ）の場合は「検出あり」に分類し、既定値（0）・未設定の場合は「検出なし」（Settings.Secure のキー HEARING_AID_RINGTONE_ROUTING = "hearing_aid_ringtone_routing" を AOSP frameworks/base の Settings.java で確認、0=既定／1=補聴器へ／2=端末スピーカーへ、の記載あり）
+  - 補聴器への通話ルーティング（`settings get secure hearing_aid_call_routing`）：値が1（補聴器へ）または2（端末スピーカーへ）の場合は「検出あり」に分類し、既定値（0）・未設定の場合は「検出なし」（同 HEARING_AID_CALL_ROUTING = "hearing_aid_call_routing" を確認、着信音版と同じ値の意味の記載と併せて照合）
+  - モックテストにシナリオMLを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

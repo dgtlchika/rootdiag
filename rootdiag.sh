@@ -3902,6 +3902,26 @@ else
       ;;
   esac
 
+  _harr=$("$SETTINGS" get secure hearing_aid_ringtone_routing 2>/dev/null)
+  case "$_harr" in
+    1|2)
+      r_hit "補聴器への着信音ルーティング (hearing_aid_ringtone_routing) が既定以外に設定されています（着信音を補聴器／端末スピーカーのどちらへ流すかを指定する設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "補聴器への着信音ルーティング (hearing_aid_ringtone_routing) は既定値（0）です" "CAT_DEV"
+      ;;
+  esac
+
+  _hacr=$("$SETTINGS" get secure hearing_aid_call_routing 2>/dev/null)
+  case "$_hacr" in
+    1|2)
+      r_hit "補聴器への通話ルーティング (hearing_aid_call_routing) が既定以外に設定されています（通話音声を補聴器／端末スピーカーのどちらへ流すかを指定する設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "補聴器への通話ルーティング (hearing_aid_call_routing) は既定値（0）です" "CAT_DEV"
+      ;;
+  esac
+
   _ctl=$("$SETTINGS" get secure contrast_level 2>/dev/null)
   case "$_ctl" in
     0|0.0|""|null)

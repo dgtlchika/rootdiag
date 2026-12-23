@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオML: 補聴器への着信音ルーティング／補聴器への通話ルーティング =="
+expect_contains "ML: clean は着信音ルーティングが既定値" "$OUT_A" "補聴器への着信音ルーティング (hearing_aid_ringtone_routing) は既定値（0）です"
+expect_contains "ML: rooted は着信音ルーティングの変更を検出" "$OUT_B" "補聴器への着信音ルーティング (hearing_aid_ringtone_routing) が既定以外に設定されています"
+expect_contains "ML: clean は通話ルーティングが既定値" "$OUT_A" "補聴器への通話ルーティング (hearing_aid_call_routing) は既定値（0）です"
+expect_contains "ML: rooted は通話ルーティングの変更を検出" "$OUT_B" "補聴器への通話ルーティング (hearing_aid_call_routing) が既定以外に設定されています"
+
 echo "== シナリオMK: 色のコントラストレベル／最小限のポストプロセッシングの許可 =="
 expect_contains "MK: clean はコントラストレベルが既定値" "$OUT_A" "色のコントラストレベル (contrast_level) は既定値（0）です"
 expect_contains "MK: rooted はコントラストレベルの変更を検出" "$OUT_B" "色のコントラストレベル (contrast_level) が既定値（0）から変更されています"

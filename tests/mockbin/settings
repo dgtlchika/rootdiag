@@ -191,6 +191,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         one_handed_mode_activated) echo "1" ;;
         night_display_auto_mode) echo "1" ;;
         contrast_level) echo "1" ;;
+        hearing_aid_ringtone_routing) echo "1" ;;
+        hearing_aid_call_routing) echo "2" ;;
         minimal_post_processing_allowed) echo "0" ;;
         multi_press_timeout) echo "600" ;;
         system_navigation_keys_enabled) echo "1" ;;
@@ -445,6 +447,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         one_handed_mode_activated) echo "0" ;;
         night_display_auto_mode) echo "0" ;;
         contrast_level) echo "0" ;;
+        hearing_aid_ringtone_routing) echo "0" ;;
+        hearing_aid_call_routing) echo "0" ;;
         minimal_post_processing_allowed) echo "1" ;;
         multi_press_timeout) echo "300" ;;
         system_navigation_keys_enabled) echo "0" ;;
