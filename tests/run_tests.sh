@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMV: 通知フィードバック表示／SMS送信時の回線選択表示 =="
+expect_contains "MV: clean は通知フィードバック表示が無効" "$OUT_A" "通知フィードバック表示 (notification_feedback_enabled) = 0"
+expect_contains "MV: rooted は通知フィードバック表示を検出" "$OUT_B" "通知フィードバック表示 (notification_feedback_enabled) = 1"
+expect_contains "MV: clean はSMS送信時の回線選択表示が無効" "$OUT_A" "SMS送信時の回線選択表示 (multi_sim_sms_prompt) = 0"
+expect_contains "MV: rooted はSMS送信時の回線選択表示を検出" "$OUT_B" "SMS送信時の回線選択表示 (multi_sim_sms_prompt) = 1"
+
 echo "== シナリオMU: People Space表示／新しい通知の破棄表示 =="
 expect_contains "MU: clean はPeople Space表示が無効" "$OUT_A" "People Space表示 (show_people_space) = 0"
 expect_contains "MU: rooted はPeople Space表示を検出" "$OUT_B" "People Space表示 (show_people_space) = 1"

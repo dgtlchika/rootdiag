@@ -1390,6 +1390,10 @@
   - People Space表示（`settings get global show_people_space`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー SHOW_PEOPLE_SPACE = "show_people_space" を AOSP frameworks/base の Settings.java で確認、Whether to show People Space／0: Disabled (default)／1: Enabled の記載あり）
   - 新しい通知の破棄表示（`settings get global show_new_notif_dismiss`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 SHOW_NEW_NOTIF_DISMISS = "show_new_notif_dismiss" を確認、Whether to show new notification dismissal／0: Disabled／1: Enabled の記載あり）
   - モックテストにシナリオMUを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - 通知フィードバック表示（`settings get global notification_feedback_enabled`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー NOTIFICATION_FEEDBACK_ENABLED = "notification_feedback_enabled" を AOSP frameworks/base の Settings.java で確認、The value 1 - enable, 0 - disable の記載あり）
+  - SMS送信時の回線選択表示（`settings get global multi_sim_sms_prompt`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 MULTI_SIM_SMS_PROMPT = "multi_sim_sms_prompt" を確認、Used to provide option to user to select subscription during send SMS／The value 1 - enable, 0 - disable の記載あり）
+  - モックテストにシナリオMVを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

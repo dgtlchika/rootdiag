@@ -5907,6 +5907,32 @@ else
       ;;
   esac
 
+  _notiffeedback=$("$SETTINGS" get global notification_feedback_enabled 2>/dev/null)
+  case "$_notiffeedback" in
+    1)
+      r_hit "通知フィードバック表示 (notification_feedback_enabled) = 1（有効です。通知アシスタントが変更した通知に指標を表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "通知フィードバック表示 (notification_feedback_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通知フィードバック表示 (notification_feedback_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _smsprompt=$("$SETTINGS" get global multi_sim_sms_prompt 2>/dev/null)
+  case "$_smsprompt" in
+    1)
+      r_hit "SMS送信時の回線選択表示 (multi_sim_sms_prompt) = 1（有効です。SMS送信時に回線の選択肢を表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "SMS送信時の回線選択表示 (multi_sim_sms_prompt) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "SMS送信時の回線選択表示 (multi_sim_sms_prompt): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)
