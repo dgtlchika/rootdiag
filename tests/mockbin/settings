@@ -188,6 +188,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         sysui_qs_tiles) echo "wifi,bt,flashlight,airplane" ;;
         disabled_system_input_methods) echo "com.example.disabledime/.DisabledInputMethodService" ;;
         tts_default_pitch) echo "150" ;;
+        location_time_zone_detection_enabled) echo "1" ;;
+        trust_agents_extend_unlock) echo "1" ;;
         tts_default_rate) echo "150" ;;
         tts_enabled_plugins) echo "com.example.tts.plugin" ;;
         icon_blacklist) echo "wifi,bt,cast" ;;
@@ -430,6 +432,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         sysui_qs_tiles) echo "" ;;
         disabled_system_input_methods) echo "" ;;
         tts_default_pitch) echo "100" ;;
+        location_time_zone_detection_enabled) echo "0" ;;
+        trust_agents_extend_unlock) echo "0" ;;
         tts_default_rate) echo "100" ;;
         tts_enabled_plugins) echo "" ;;
         icon_blacklist) echo "" ;;

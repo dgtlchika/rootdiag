@@ -1326,6 +1326,10 @@
   - TTSの既定ピッチ（`settings get secure tts_default_pitch`）：既定値（100）以外の場合は変更ありとして「検出あり」に分類し、既定値・未設定の場合は「検出なし」（Settings.Secure のキー TTS_DEFAULT_PITCH = "tts_default_pitch" を TextToSpeechSettings の Settings.Secure.getInt 参照で確認、既定値は TextToSpeech.Engine.DEFAULT_PITCH = 100）
   - TTSの既定速度（`settings get secure tts_default_rate`）：既定値（100）以外の場合は変更ありとして「検出あり」に分類し、既定値・未設定の場合は「検出なし」（同 TTS_DEFAULT_RATE = "tts_default_rate"、既定値は TextToSpeech.Engine.DEFAULT_RATE = 100）
   - モックテストにシナリオMEを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 位置情報によるタイムゾーン検出（`settings get secure location_time_zone_detection_enabled`）：値が1の場合は「検出あり」に分類し、それ以外（0・未設定）の場合は「検出なし」（Settings.Secure のキー LOCATION_TIME_ZONE_DETECTION_ENABLED = "location_time_zone_detection_enabled" を AOSP frameworks/base の Settings.java（android-14.0.0_r1）7648行目で確認）
+  - トラストエージェントのロック延長（`settings get secure trust_agents_extend_unlock`）：値が1の場合は「検出あり」に分類し、それ以外（0・未設定）の場合は「検出なし」（同 TRUST_AGENTS_EXTEND_UNLOCK = "trust_agents_extend_unlock"、10449行目・Trust Agents が extend unlock モードかどうかを制御する旨を確認）
+  - モックテストにシナリオMFを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

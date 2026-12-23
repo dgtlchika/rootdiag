@@ -3842,6 +3842,26 @@ else
       ;;
   esac
 
+  _ltz=$("$SETTINGS" get secure location_time_zone_detection_enabled 2>/dev/null)
+  case "$_ltz" in
+    1)
+      r_hit "位置情報によるタイムゾーン検出 (location_time_zone_detection_enabled) が有効です" "CAT_DEV"
+      ;;
+    *)
+      r_clear "位置情報によるタイムゾーン検出 (location_time_zone_detection_enabled) は無効です" "CAT_DEV"
+      ;;
+  esac
+
+  _tae=$("$SETTINGS" get secure trust_agents_extend_unlock 2>/dev/null)
+  case "$_tae" in
+    1)
+      r_hit "トラストエージェントのロック延長 (trust_agents_extend_unlock) が有効です（信頼できるデバイス等でロック解除状態を延長するモードです）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "トラストエージェントのロック延長 (trust_agents_extend_unlock) は無効です" "CAT_DEV"
+      ;;
+  esac
+
   _tdp=$("$SETTINGS" get secure tts_default_pitch 2>/dev/null)
   case "$_tdp" in
     ""|null|100)

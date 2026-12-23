@@ -1778,6 +1778,12 @@ echo "== シナリオMB: クイック設定タイルの並び／自動追加済�
 echo "== シナリオMC: ステータスバーアイコンのブラックリスト／有効な通知アシスタント =="
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
+echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+expect_contains "MF: clean は位置情報タイムゾーン検出が無効" "$OUT_A" "位置情報によるタイムゾーン検出 (location_time_zone_detection_enabled) は無効です"
+expect_contains "MF: rooted は位置情報タイムゾーン検出の有効を検出" "$OUT_B" "位置情報によるタイムゾーン検出 (location_time_zone_detection_enabled) が有効です"
+expect_contains "MF: clean はトラストエージェントのロック延長が無効" "$OUT_A" "トラストエージェントのロック延長 (trust_agents_extend_unlock) は無効です"
+expect_contains "MF: rooted はトラストエージェントのロック延長の有効を検出" "$OUT_B" "トラストエージェントのロック延長 (trust_agents_extend_unlock) が有効です"
+
 expect_contains "ME: clean はTTS既定ピッチが既定値" "$OUT_A" "TTSの既定ピッチ (tts_default_pitch) は既定値（100）です"
 expect_contains "ME: rooted はTTS既定ピッチの変更を検出" "$OUT_B" "TTSの既定ピッチ (tts_default_pitch) = 150"
 expect_contains "ME: clean はTTS既定速度が既定値" "$OUT_A" "TTSの既定速度 (tts_default_rate) は既定値（100）です"
