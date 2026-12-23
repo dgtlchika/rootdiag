@@ -187,6 +187,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         people_strip) echo "1" ;;
         sysui_qs_tiles) echo "wifi,bt,flashlight,airplane" ;;
         disabled_system_input_methods) echo "com.example.disabledime/.DisabledInputMethodService" ;;
+        tts_default_pitch) echo "150" ;;
+        tts_default_rate) echo "150" ;;
         tts_enabled_plugins) echo "com.example.tts.plugin" ;;
         icon_blacklist) echo "wifi,bt,cast" ;;
         enabled_notification_assistant) echo "com.example.assistant/.NotificationAssistantService" ;;
@@ -427,6 +429,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         people_strip) echo "0" ;;
         sysui_qs_tiles) echo "" ;;
         disabled_system_input_methods) echo "" ;;
+        tts_default_pitch) echo "100" ;;
+        tts_default_rate) echo "100" ;;
         tts_enabled_plugins) echo "" ;;
         icon_blacklist) echo "" ;;
         enabled_notification_assistant) echo "" ;;

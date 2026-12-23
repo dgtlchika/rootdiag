@@ -3842,6 +3842,26 @@ else
       ;;
   esac
 
+  _tdp=$("$SETTINGS" get secure tts_default_pitch 2>/dev/null)
+  case "$_tdp" in
+    ""|null|100)
+      r_clear "TTSの既定ピッチ (tts_default_pitch) は既定値（100）です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TTSの既定ピッチ (tts_default_pitch) = ${_tdp}（既定値100から変更されています。TTSの声の高さの既定値です）" "CAT_DEV"
+      ;;
+  esac
+
+  _tdr=$("$SETTINGS" get secure tts_default_rate 2>/dev/null)
+  case "$_tdr" in
+    ""|null|100)
+      r_clear "TTSの既定速度 (tts_default_rate) は既定値（100）です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TTSの既定速度 (tts_default_rate) = ${_tdr}（既定値100から変更されています。TTSの読み上げ速度の既定値です）" "CAT_DEV"
+      ;;
+  esac
+
   _dsi=$("$SETTINGS" get secure disabled_system_input_methods 2>/dev/null)
   case "$_dsi" in
     ""|null)

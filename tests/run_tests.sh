@@ -1777,6 +1777,12 @@ echo "== シナリオMA: 主要な資格情報サービス／常時接続VPNア�
 echo "== シナリオMB: クイック設定タイルの並び／自動追加済みクイック設定タイル =="
 echo "== シナリオMC: ステータスバーアイコンのブラックリスト／有効な通知アシスタント =="
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
+echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
+expect_contains "ME: clean はTTS既定ピッチが既定値" "$OUT_A" "TTSの既定ピッチ (tts_default_pitch) は既定値（100）です"
+expect_contains "ME: rooted はTTS既定ピッチの変更を検出" "$OUT_B" "TTSの既定ピッチ (tts_default_pitch) = 150"
+expect_contains "ME: clean はTTS既定速度が既定値" "$OUT_A" "TTSの既定速度 (tts_default_rate) は既定値（100）です"
+expect_contains "ME: rooted はTTS既定速度の変更を検出" "$OUT_B" "TTSの既定速度 (tts_default_rate) = 150"
+
 expect_contains "MD: clean は無効化されたシステム入力メソッドなし" "$OUT_A" "無効化されたシステム入力メソッド (disabled_system_input_methods) は未設定です"
 expect_contains "MD: rooted は無効化されたシステム入力メソッドを検出" "$OUT_B" "無効化されたシステム入力メソッド (disabled_system_input_methods) = com.example.disabledime/.DisabledInputMethodService"
 expect_contains "MD: clean は有効なTTSプラグインなし" "$OUT_A" "有効なTTSプラグイン (tts_enabled_plugins) は未設定です"
