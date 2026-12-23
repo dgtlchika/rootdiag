@@ -3882,6 +3882,26 @@ else
       ;;
   esac
 
+  _mpt=$("$SETTINGS" get secure multi_press_timeout 2>/dev/null)
+  case "$_mpt" in
+    300|""|null)
+      r_clear "マルチプレスのタイムアウト (multi_press_timeout) は既定値（300ミリ秒）です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マルチプレスのタイムアウト (multi_press_timeout) が既定値（300ミリ秒）から変更されています（連続押しを同じマルチプレスとみなす間隔の設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _snke=$("$SETTINGS" get secure system_navigation_keys_enabled 2>/dev/null)
+  case "$_snke" in
+    1)
+      r_hit "システムナビゲーションキーの有効化 (system_navigation_keys_enabled) が有効です（システムナビゲーションキーが有効化されている設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "システムナビゲーションキーの有効化 (system_navigation_keys_enabled) は無効です" "CAT_DEV"
+      ;;
+  esac
+
   _ndam=$("$SETTINGS" get secure night_display_auto_mode 2>/dev/null)
   case "$_ndam" in
     1|2)

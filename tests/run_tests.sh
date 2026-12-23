@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMJ: マルチプレスのタイムアウト／システムナビゲーションキーの有効化 =="
+expect_contains "MJ: clean はマルチプレスのタイムアウトが既定値" "$OUT_A" "マルチプレスのタイムアウト (multi_press_timeout) は既定値（300ミリ秒）です"
+expect_contains "MJ: rooted はマルチプレスのタイムアウトの変更を検出" "$OUT_B" "マルチプレスのタイムアウト (multi_press_timeout) が既定値（300ミリ秒）から変更されています"
+expect_contains "MJ: clean はシステムナビゲーションキーの有効化が無効" "$OUT_A" "システムナビゲーションキーの有効化 (system_navigation_keys_enabled) は無効です"
+expect_contains "MJ: rooted はシステムナビゲーションキーの有効化の有効を検出" "$OUT_B" "システムナビゲーションキーの有効化 (system_navigation_keys_enabled) が有効です"
+
 echo "== シナリオMI: UIナイトモード／親プロファイル音の同期 =="
 expect_contains "MI: clean はUIナイトモードが無効" "$OUT_A" "UIナイトモード (ui_night_mode) は無効です"
 expect_contains "MI: rooted はUIナイトモードの有効を検出" "$OUT_B" "UIナイトモード (ui_night_mode) が有効です"

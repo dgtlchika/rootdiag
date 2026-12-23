@@ -190,6 +190,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         tts_default_pitch) echo "150" ;;
         one_handed_mode_activated) echo "1" ;;
         night_display_auto_mode) echo "1" ;;
+        multi_press_timeout) echo "600" ;;
+        system_navigation_keys_enabled) echo "1" ;;
         ui_night_mode) echo "2" ;;
         sync_parent_sounds) echo "1" ;;
         qs_media_recommend) echo "1" ;;
@@ -440,6 +442,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         tts_default_pitch) echo "100" ;;
         one_handed_mode_activated) echo "0" ;;
         night_display_auto_mode) echo "0" ;;
+        multi_press_timeout) echo "300" ;;
+        system_navigation_keys_enabled) echo "0" ;;
         ui_night_mode) echo "1" ;;
         sync_parent_sounds) echo "0" ;;
         qs_media_recommend) echo "0" ;;
