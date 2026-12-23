@@ -1190,6 +1190,10 @@
   - ナビゲーションバーの常時表示（`settings get secure nav_bar_force_visible`）：1（没入モードでも常時表示）の場合は「検出あり」に分類し、0（強制表示しない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー NAV_BAR_FORCE_VISIBLE = "nav_bar_force_visible"（Indicates whether the nav bar is forced to always be visible, even in immersive mode、Type: int (0 for false, 1 for true)、11046行目）を確認）
   - フォントの太さ調整（`settings get secure font_weight_adjustment`）：0以外の値（太字表示では300）の場合は「検出あり」に分類し、0（調整なし）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー FONT_WEIGHT_ADJUSTMENT = "font_weight_adjustment"（The adjustment in font weight. This is used to draw text in bold、8140行目）を確認）
   - モックテストにシナリオKWを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 顔認証の常時確認要求（`settings get secure face_unlock_always_require_confirmation`）：1（顔認証のたびにユーザー確認が常に必要）の場合は「検出あり」に分類し、0（常時確認を要求しない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー FACE_UNLOCK_ALWAYS_REQUIRE_CONFIRMATION = "face_unlock_always_require_confirmation"（Whether or not face unlock always requires user confirmation、10217行目）を確認）
+  - 顔認証登録時の多様なポーズ要求（`settings get secure face_unlock_diversity_required`）：1（登録時に多様なポーズのセットを要求）の場合は「検出あり」に分類し、0（要求しない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー FACE_UNLOCK_DIVERSITY_REQUIRED = "face_unlock_diversity_required"（Whether or not face unlock requires a diverse set of poses during enrollment、10198行目）を確認）
+  - モックテストにシナリオKXを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

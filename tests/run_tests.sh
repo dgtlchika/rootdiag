@@ -1671,6 +1671,13 @@ expect_contains "KW: rooted はナビゲーションバー強制表示を検出"
 expect_contains "KW: clean はフォント太さ調整なし" "$OUT_A" "フォントの太さ調整 (font_weight_adjustment) = 0"
 expect_contains "KW: rooted はフォント太さ調整を検出" "$OUT_B" "フォントの太さ調整 (font_weight_adjustment) = 300"
 
+echo "== シナリオKX: 顔認証の常時確認要求／顔認証登録時の多様なポーズ要求 =="
+expect_contains "KX: clean は顔認証常時確認要求なし" "$OUT_A" "顔認証の常時確認要求 (face_unlock_always_require_confirmation) = 0"
+expect_contains "KX: rooted は顔認証常時確認要求を検出" "$OUT_B" "顔認証の常時確認要求 (face_unlock_always_require_confirmation) = 1"
+expect_contains "KX: clean は顔認証多様ポーズ要求なし" "$OUT_A" "顔認証登録時の多様なポーズ要求 (face_unlock_diversity_required) = 0"
+expect_contains "KX: rooted は顔認証多様ポーズ要求を検出" "$OUT_B" "顔認証登録時の多様なポーズ要求 (face_unlock_diversity_required) = 1"
+
+
 
 
 

@@ -3318,6 +3318,32 @@ else
       ;;
   esac
 
+  _fuarc=$("$SETTINGS" get secure face_unlock_always_require_confirmation 2>/dev/null)
+  case "$_fuarc" in
+    1)
+      r_hit "顔認証の常時確認要求 (face_unlock_always_require_confirmation) = 1（顔認証のたびにユーザー確認が常に必要になる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "顔認証の常時確認要求 (face_unlock_always_require_confirmation) = 0（常時確認は要求しません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "顔認証の常時確認要求 (face_unlock_always_require_confirmation): 値が取得できませんでした"
+      ;;
+  esac
+
+  _fudr=$("$SETTINGS" get secure face_unlock_diversity_required 2>/dev/null)
+  case "$_fudr" in
+    1)
+      r_hit "顔認証登録時の多様なポーズ要求 (face_unlock_diversity_required) = 1（登録時に多様なポーズのセットが要求される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "顔認証登録時の多様なポーズ要求 (face_unlock_diversity_required) = 0（多様なポーズは要求しません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "顔認証登録時の多様なポーズ要求 (face_unlock_diversity_required): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
