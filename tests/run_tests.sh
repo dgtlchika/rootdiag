@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMT: ナイトモードのシステム上書きオン／ナイトモードのシステム上書きオフ =="
+expect_contains "MT: clean は上書きオンが無効" "$OUT_A" "ナイトモードのシステム上書きオン (ui_night_mode_override_on) は無効（0）です"
+expect_contains "MT: rooted は上書きオンを検出" "$OUT_B" "ナイトモードのシステム上書きオン (ui_night_mode_override_on) が有効です"
+expect_contains "MT: clean は上書きオフが無効" "$OUT_A" "ナイトモードのシステム上書きオフ (ui_night_mode_override_off) は無効（0）です"
+expect_contains "MT: rooted は上書きオフを検出" "$OUT_B" "ナイトモードのシステム上書きオフ (ui_night_mode_override_off) が有効です"
+
 echo "== シナリオMS: アプリ権限の自動取り消しの無効化／通知アシスタント設定の未更新状態 =="
 expect_contains "MS: clean は自動取り消し無効化が無効" "$OUT_A" "アプリ権限の自動取り消しの無効化 (auto_revoke_disabled) は無効（0）です"
 expect_contains "MS: rooted は自動取り消し無効化を検出" "$OUT_B" "アプリ権限の自動取り消しの無効化 (auto_revoke_disabled) が有効です"

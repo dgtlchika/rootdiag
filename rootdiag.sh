@@ -3902,6 +3902,26 @@ else
       ;;
   esac
 
+  _nmoon=$("$SETTINGS" get secure ui_night_mode_override_on 2>/dev/null)
+  case "$_nmoon" in
+    1)
+      r_hit "ナイトモードのシステム上書きオン (ui_night_mode_override_on) が有効です（ナイトモードがシステムによってオンへ上書きされている状態です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "ナイトモードのシステム上書きオン (ui_night_mode_override_on) は無効（0）です" "CAT_DEV"
+      ;;
+  esac
+
+  _nmooff=$("$SETTINGS" get secure ui_night_mode_override_off 2>/dev/null)
+  case "$_nmooff" in
+    1)
+      r_hit "ナイトモードのシステム上書きオフ (ui_night_mode_override_off) が有効です（ナイトモードがシステムによってオフへ上書きされている状態です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "ナイトモードのシステム上書きオフ (ui_night_mode_override_off) は無効（0）です" "CAT_DEV"
+      ;;
+  esac
+
   _ard=$("$SETTINGS" get secure auto_revoke_disabled 2>/dev/null)
   case "$_ard" in
     1)
