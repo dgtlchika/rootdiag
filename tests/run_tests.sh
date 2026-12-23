@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMS: アプリ権限の自動取り消しの無効化／通知アシスタント設定の未更新状態 =="
+expect_contains "MS: clean は自動取り消し無効化が無効" "$OUT_A" "アプリ権限の自動取り消しの無効化 (auto_revoke_disabled) は無効（0）です"
+expect_contains "MS: rooted は自動取り消し無効化を検出" "$OUT_B" "アプリ権限の自動取り消しの無効化 (auto_revoke_disabled) が有効です"
+expect_contains "MS: clean は通知アシスタント未更新が未記録" "$OUT_A" "通知アシスタント設定の未更新状態 (nas_settings_updated) は未記録（0）です"
+expect_contains "MS: rooted は通知アシスタント未更新を検出" "$OUT_B" "通知アシスタント設定の未更新状態 (nas_settings_updated) が記録されています"
+
 echo "== シナリオMR: バッテリーセーバー警告の確認済み／自動バッテリーセーバー提案の抑制 =="
 expect_contains "MR: clean は警告確認が未記録" "$OUT_A" "バッテリーセーバー警告の確認済み (low_power_warning_acknowledged) は未記録（0）です"
 expect_contains "MR: rooted は警告確認済みを検出" "$OUT_B" "バッテリーセーバー警告の確認済み (low_power_warning_acknowledged) が記録されています"

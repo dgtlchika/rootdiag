@@ -3902,6 +3902,26 @@ else
       ;;
   esac
 
+  _ard=$("$SETTINGS" get secure auto_revoke_disabled 2>/dev/null)
+  case "$_ard" in
+    1)
+      r_hit "アプリ権限の自動取り消しの無効化 (auto_revoke_disabled) が有効です（未使用アプリの権限を自動で取り消すシステム機能が無効化されている設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "アプリ権限の自動取り消しの無効化 (auto_revoke_disabled) は無効（0）です" "CAT_DEV"
+      ;;
+  esac
+
+  _nasu=$("$SETTINGS" get secure nas_settings_updated 2>/dev/null)
+  case "$_nasu" in
+    1)
+      r_hit "通知アシスタント設定の未更新状態 (nas_settings_updated) が記録されています（通知アシスタント設定が新しい変更を反映していない状態を示す記録です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "通知アシスタント設定の未更新状態 (nas_settings_updated) は未記録（0）です" "CAT_DEV"
+      ;;
+  esac
+
   _lpwa=$("$SETTINGS" get secure low_power_warning_acknowledged 2>/dev/null)
   case "$_lpwa" in
     1)

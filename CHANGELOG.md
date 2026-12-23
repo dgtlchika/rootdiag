@@ -1378,6 +1378,10 @@
   - バッテリーセーバー警告の確認済み（`settings get secure low_power_warning_acknowledged`）：値が1（確認済み）の場合は「検出あり」に分類し、0・未設定の場合は「検出なし」（Settings.Secure のキー LOW_POWER_WARNING_ACKNOWLEDGED = "low_power_warning_acknowledged" を AOSP frameworks/base の Settings.java（android-14.0.0_r1、10913行目）で確認、Whether the "first time battery saver warning" dialog needs to be shown (0: default) or not (1) の記載あり）
   - 自動バッテリーセーバー提案の抑制（`settings get secure suppress_auto_battery_saver_suggestion`）：値が1（抑制済み）の場合は「検出あり」に分類し、0・未設定の場合は「検出なし」（同 SUPPRESS_AUTO_BATTERY_SAVER_SUGGESTION = "suppress_auto_battery_saver_suggestion" を確認、10931行目、0 (default) has not been suppressed / 1 it has been suppressed の記載あり）
   - モックテストにシナリオMRを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - アプリ権限の自動取り消しの無効化（`settings get secure auto_revoke_disabled`）：値が1（無効化）の場合は「検出あり」に分類し、0・未設定の場合は「検出なし」（Settings.Secure のキー AUTO_REVOKE_DISABLED = "auto_revoke_disabled" を AOSP frameworks/base の Settings.java（android-14.0.0_r1、10995行目）で確認、Whether or not the system Auto Revoke feature is disabled の記載あり）
+  - 通知アシスタント設定の未更新状態（`settings get secure nas_settings_updated`）：値が1（未更新）の場合は「検出あり」に分類し、0・未設定の場合は「検出なし」（同 NAS_SETTINGS_UPDATED = "nas_settings_updated" を確認、11475行目、If nonzero, nas has not been updated to reflect new changes の記載あり）
+  - モックテストにシナリオMSを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

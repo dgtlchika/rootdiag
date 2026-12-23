@@ -191,6 +191,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         one_handed_mode_activated) echo "1" ;;
         night_display_auto_mode) echo "1" ;;
         contrast_level) echo "1" ;;
+        auto_revoke_disabled) echo "1" ;;
+        nas_settings_updated) echo "1" ;;
         low_power_warning_acknowledged) echo "1" ;;
         suppress_auto_battery_saver_suggestion) echo "1" ;;
         lock_pattern_autolock) echo "1" ;;
@@ -459,6 +461,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         one_handed_mode_activated) echo "0" ;;
         night_display_auto_mode) echo "0" ;;
         contrast_level) echo "0" ;;
+        auto_revoke_disabled) echo "0" ;;
+        nas_settings_updated) echo "0" ;;
         low_power_warning_acknowledged) echo "0" ;;
         suppress_auto_battery_saver_suggestion) echo "0" ;;
         lock_pattern_autolock) echo "0" ;;
