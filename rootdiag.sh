@@ -3902,6 +3902,26 @@ else
       ;;
   esac
 
+  _lpwa=$("$SETTINGS" get secure low_power_warning_acknowledged 2>/dev/null)
+  case "$_lpwa" in
+    1)
+      r_hit "バッテリーセーバー警告の確認済み (low_power_warning_acknowledged) が記録されています（初回のバッテリーセーバー警告ダイアログを確認済みとする記録です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "バッテリーセーバー警告の確認済み (low_power_warning_acknowledged) は未記録（0）です" "CAT_DEV"
+      ;;
+  esac
+
+  _sabss=$("$SETTINGS" get secure suppress_auto_battery_saver_suggestion 2>/dev/null)
+  case "$_sabss" in
+    1)
+      r_hit "自動バッテリーセーバー提案の抑制 (suppress_auto_battery_saver_suggestion) が有効です（自動バッテリーセーバーの提案を表示しない設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "自動バッテリーセーバー提案の抑制 (suppress_auto_battery_saver_suggestion) は無効（0）です" "CAT_DEV"
+      ;;
+  esac
+
   _lpa=$("$SETTINGS" get secure lock_pattern_autolock 2>/dev/null)
   case "$_lpa" in
     1)

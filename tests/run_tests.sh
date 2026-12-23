@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMR: バッテリーセーバー警告の確認済み／自動バッテリーセーバー提案の抑制 =="
+expect_contains "MR: clean は警告確認が未記録" "$OUT_A" "バッテリーセーバー警告の確認済み (low_power_warning_acknowledged) は未記録（0）です"
+expect_contains "MR: rooted は警告確認済みを検出" "$OUT_B" "バッテリーセーバー警告の確認済み (low_power_warning_acknowledged) が記録されています"
+expect_contains "MR: clean は提案抑制が無効" "$OUT_A" "自動バッテリーセーバー提案の抑制 (suppress_auto_battery_saver_suggestion) は無効（0）です"
+expect_contains "MR: rooted は提案抑制の有効化を検出" "$OUT_B" "自動バッテリーセーバー提案の抑制 (suppress_auto_battery_saver_suggestion) が有効です"
+
 echo "== シナリオMQ: ロックパターンの自動ロック／クロスプロファイルカレンダーの共有 =="
 expect_contains "MQ: clean は自動ロックが無効" "$OUT_A" "ロックパターンの自動ロック (lock_pattern_autolock) は無効（0）です"
 expect_contains "MQ: rooted は自動ロックの有効化を検出" "$OUT_B" "ロックパターンの自動ロック (lock_pattern_autolock) が有効です"
