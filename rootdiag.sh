@@ -3902,6 +3902,26 @@ else
       ;;
   esac
 
+  _hamr=$("$SETTINGS" get secure hearing_aid_media_routing 2>/dev/null)
+  case "$_hamr" in
+    1|2)
+      r_hit "補聴器へのメディア音ルーティング (hearing_aid_media_routing) が既定以外に設定されています（メディア音を補聴器／端末スピーカーのどちらへ流すかを指定する設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "補聴器へのメディア音ルーティング (hearing_aid_media_routing) は既定値（0）です" "CAT_DEV"
+      ;;
+  esac
+
+  _hass=$("$SETTINGS" get secure hearing_aid_system_sounds_routing 2>/dev/null)
+  case "$_hass" in
+    1|2)
+      r_hit "補聴器へのシステム音ルーティング (hearing_aid_system_sounds_routing) が既定以外に設定されています（システム音を補聴器／端末スピーカーのどちらへ流すかを指定する設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "補聴器へのシステム音ルーティング (hearing_aid_system_sounds_routing) は既定値（0）です" "CAT_DEV"
+      ;;
+  esac
+
   _nvm=$("$SETTINGS" get secure navigation_mode 2>/dev/null)
   case "$_nvm" in
     1|2)
