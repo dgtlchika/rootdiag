@@ -3862,6 +3862,26 @@ else
       ;;
   esac
 
+  _ndam=$("$SETTINGS" get secure night_display_auto_mode 2>/dev/null)
+  case "$_ndam" in
+    1|2)
+      r_hit "夜間表示の自動モード (night_display_auto_mode) が有効です（夜間表示が自動でオン／オフに切り替わる設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "夜間表示の自動モード (night_display_auto_mode) は無効です" "CAT_DEV"
+      ;;
+  esac
+
+  _qmr=$("$SETTINGS" get secure qs_media_recommend 2>/dev/null)
+  case "$_qmr" in
+    1)
+      r_hit "メディアコントロールのレコメンド表示 (qs_media_recommend) が有効です（メディアコントロールに文脈に応じた提案が表示される設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "メディアコントロールのレコメンド表示 (qs_media_recommend) は無効です" "CAT_DEV"
+      ;;
+  esac
+
   _ohm=$("$SETTINGS" get secure one_handed_mode_activated 2>/dev/null)
   case "$_ohm" in
     1)

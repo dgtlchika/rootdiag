@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMH: 夜間表示の自動モード／メディアコントロールのレコメンド表示 =="
+expect_contains "MH: clean は夜間表示の自動モードが無効" "$OUT_A" "夜間表示の自動モード (night_display_auto_mode) は無効です"
+expect_contains "MH: rooted は夜間表示の自動モードの有効を検出" "$OUT_B" "夜間表示の自動モード (night_display_auto_mode) が有効です"
+expect_contains "MH: clean はメディアコントロールのレコメンド表示が無効" "$OUT_A" "メディアコントロールのレコメンド表示 (qs_media_recommend) は無効です"
+expect_contains "MH: rooted はメディアコントロールのレコメンド表示の有効を検出" "$OUT_B" "メディアコントロールのレコメンド表示 (qs_media_recommend) が有効です"
+
 echo "== シナリオMG: 片手モードの起動状態／片手モードをアプリタップで終了 =="
 expect_contains "MG: clean は片手モードの起動状態が無効" "$OUT_A" "片手モードの起動状態 (one_handed_mode_activated) は無効です"
 expect_contains "MG: rooted は片手モードの起動状態の有効を検出" "$OUT_B" "片手モードの起動状態 (one_handed_mode_activated) が有効です"
