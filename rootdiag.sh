@@ -5933,6 +5933,32 @@ else
       ;;
   esac
 
+  _modemstack=$("$SETTINGS" get global modem_stack_enabled_for_slot 2>/dev/null)
+  case "$_modemstack" in
+    1)
+      r_hit "モデムスタックの有効状態 (modem_stack_enabled_for_slot) = 1（有効です。物理スロットに対応する論理モデムが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "モデムスタックの有効状態 (modem_stack_enabled_for_slot) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "モデムスタックの有効状態 (modem_stack_enabled_for_slot): 値が取得できませんでした"
+      ;;
+  esac
+
+  _contactagg=$("$SETTINGS" get global new_contact_aggregator 2>/dev/null)
+  case "$_contactagg" in
+    1)
+      r_hit "新しい連絡先アグリゲーター (new_contact_aggregator) = 1（有効です。新しい連絡先の集約機能を使う設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "新しい連絡先アグリゲーター (new_contact_aggregator) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "新しい連絡先アグリゲーター (new_contact_aggregator): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)

@@ -1394,6 +1394,10 @@
   - 通知フィードバック表示（`settings get global notification_feedback_enabled`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー NOTIFICATION_FEEDBACK_ENABLED = "notification_feedback_enabled" を AOSP frameworks/base の Settings.java で確認、The value 1 - enable, 0 - disable の記載あり）
   - SMS送信時の回線選択表示（`settings get global multi_sim_sms_prompt`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 MULTI_SIM_SMS_PROMPT = "multi_sim_sms_prompt" を確認、Used to provide option to user to select subscription during send SMS／The value 1 - enable, 0 - disable の記載あり）
   - モックテストにシナリオMVを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - モデムスタックの有効状態（`settings get global modem_stack_enabled_for_slot`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー MODEM_STACK_ENABLED_FOR_SLOT = "modem_stack_enabled_for_slot" を AOSP frameworks/base の Settings.java（android14-release、17262行目）で確認、Whether corresponding logical modem is enabled for a physical slot／The value 1 - enable, 0 - disable の記載あり）
+  - 新しい連絡先アグリゲーター（`settings get global new_contact_aggregator`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 NEW_CONTACT_AGGREGATOR = "new_contact_aggregator" を確認、17270行目、Whether to enable new contacts aggregator or not／The value 1 - enable, 0 - disable の記載あり）
+  - モックテストにシナリオMWを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

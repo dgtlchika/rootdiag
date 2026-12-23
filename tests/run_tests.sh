@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMW: モデムスタックの有効状態／新しい連絡先アグリゲーター =="
+expect_contains "MW: clean はモデムスタックが無効" "$OUT_A" "モデムスタックの有効状態 (modem_stack_enabled_for_slot) = 0"
+expect_contains "MW: rooted はモデムスタックの有効を検出" "$OUT_B" "モデムスタックの有効状態 (modem_stack_enabled_for_slot) = 1"
+expect_contains "MW: clean は新しい連絡先アグリゲーターが無効" "$OUT_A" "新しい連絡先アグリゲーター (new_contact_aggregator) = 0"
+expect_contains "MW: rooted は新しい連絡先アグリゲーターの有効を検出" "$OUT_B" "新しい連絡先アグリゲーター (new_contact_aggregator) = 1"
+
 echo "== シナリオMV: 通知フィードバック表示／SMS送信時の回線選択表示 =="
 expect_contains "MV: clean は通知フィードバック表示が無効" "$OUT_A" "通知フィードバック表示 (notification_feedback_enabled) = 0"
 expect_contains "MV: rooted は通知フィードバック表示を検出" "$OUT_B" "通知フィードバック表示 (notification_feedback_enabled) = 1"
