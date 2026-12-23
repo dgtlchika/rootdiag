@@ -191,6 +191,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         one_handed_mode_activated) echo "1" ;;
         night_display_auto_mode) echo "1" ;;
         contrast_level) echo "1" ;;
+        lock_pattern_autolock) echo "1" ;;
+        cross_profile_calendar_enabled) echo "1" ;;
         keep_profile_in_background) echo "1" ;;
         device_demo_mode) echo "1" ;;
         release_compress_blocks_on_install) echo "1" ;;
@@ -455,6 +457,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         one_handed_mode_activated) echo "0" ;;
         night_display_auto_mode) echo "0" ;;
         contrast_level) echo "0" ;;
+        lock_pattern_autolock) echo "0" ;;
+        cross_profile_calendar_enabled) echo "0" ;;
         keep_profile_in_background) echo "0" ;;
         device_demo_mode) echo "0" ;;
         release_compress_blocks_on_install) echo "0" ;;

@@ -3902,6 +3902,26 @@ else
       ;;
   esac
 
+  _lpa=$("$SETTINGS" get secure lock_pattern_autolock 2>/dev/null)
+  case "$_lpa" in
+    1)
+      r_hit "ロックパターンの自動ロック (lock_pattern_autolock) が有効です（画面消灯時にロックパターンで自動ロックする設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "ロックパターンの自動ロック (lock_pattern_autolock) は無効（0）です" "CAT_DEV"
+      ;;
+  esac
+
+  _cpce=$("$SETTINGS" get secure cross_profile_calendar_enabled 2>/dev/null)
+  case "$_cpce" in
+    1)
+      r_hit "クロスプロファイルカレンダーの共有 (cross_profile_calendar_enabled) が有効です（親プロファイルから管理対象プロファイルのカレンダーデータへアクセスできる設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "クロスプロファイルカレンダーの共有 (cross_profile_calendar_enabled) は無効（0）です" "CAT_DEV"
+      ;;
+  esac
+
   _kpib=$("$SETTINGS" get secure keep_profile_in_background 2>/dev/null)
   case "$_kpib" in
     1)

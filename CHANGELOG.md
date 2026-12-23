@@ -1370,6 +1370,10 @@
   - バックグラウンドプロファイルの保持（`settings get secure keep_profile_in_background`）：値が1（有効）の場合は「検出あり」に分類し、0・未設定の場合は「検出なし」（Settings.Secure のキー KEEP_PROFILE_IN_BACKGROUND = "keep_profile_in_background" を AOSP frameworks/base の Settings.java（android-14.0.0_r1、15084行目）で確認、Type: int (0 for false, 1 for true) の記載あり）
   - 小売デモモード（`settings get secure device_demo_mode`）：値が1（有効）の場合は「検出あり」に分類し、0・未設定の場合は「検出なし」（同 DEVICE_DEMO_MODE = "device_demo_mode" を確認、16392行目、Type: int (0 for false, 1 for true) の記載あり）
   - モックテストにシナリオMPを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ロックパターンの自動ロック（`settings get secure lock_pattern_autolock`）：値が1（有効）の場合は「検出あり」に分類し、0・未設定の場合は「検出なし」（Settings.Secure のキー LOCK_PATTERN_ENABLED = "lock_pattern_autolock" を AOSP frameworks/base の Settings.java（android-14.0.0_r1、7691行目）で確認、Whether autolock is enabled (0 = false, 1 = true) の記載あり。KeyguardManager への移行で @Deprecated だがキー自体は現行ファイルに定義あり）
+  - クロスプロファイルカレンダーの共有（`settings get secure cross_profile_calendar_enabled`）：値が1（有効）の場合は「検出あり」に分類し、0・未設定の場合は「検出なし」（同 CROSS_PROFILE_CALENDAR_ENABLED = "cross_profile_calendar_enabled" を確認、10584行目、Whether parent profile can access remote calendar data in managed profile の記載あり）
+  - モックテストにシナリオMQを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

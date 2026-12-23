@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMQ: ロックパターンの自動ロック／クロスプロファイルカレンダーの共有 =="
+expect_contains "MQ: clean は自動ロックが無効" "$OUT_A" "ロックパターンの自動ロック (lock_pattern_autolock) は無効（0）です"
+expect_contains "MQ: rooted は自動ロックの有効化を検出" "$OUT_B" "ロックパターンの自動ロック (lock_pattern_autolock) が有効です"
+expect_contains "MQ: clean はカレンダー共有が無効" "$OUT_A" "クロスプロファイルカレンダーの共有 (cross_profile_calendar_enabled) は無効（0）です"
+expect_contains "MQ: rooted はカレンダー共有の有効化を検出" "$OUT_B" "クロスプロファイルカレンダーの共有 (cross_profile_calendar_enabled) が有効です"
+
 echo "== シナリオMP: バックグラウンドプロファイルの保持／小売デモモード =="
 expect_contains "MP: clean はプロファイル保持が無効" "$OUT_A" "バックグラウンドプロファイルの保持 (keep_profile_in_background) は無効（0）です"
 expect_contains "MP: rooted はプロファイル保持の有効化を検出" "$OUT_B" "バックグラウンドプロファイルの保持 (keep_profile_in_background) が有効です"
