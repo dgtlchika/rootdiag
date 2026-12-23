@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMO: インストール時の圧縮ブロック解放／プロビジョニング中のDPCダウンロード =="
+expect_contains "MO: clean は圧縮ブロック解放が無効" "$OUT_A" "インストール時の圧縮ブロック解放 (release_compress_blocks_on_install) は無効（0）です"
+expect_contains "MO: rooted は圧縮ブロック解放の有効化を検出" "$OUT_B" "インストール時の圧縮ブロック解放 (release_compress_blocks_on_install) が有効です"
+expect_contains "MO: clean はDPCダウンロードが未記録" "$OUT_A" "プロビジョニング中のDPCダウンロード (managed_provisioning_dpc_downloaded) は記録されていません（0）"
+expect_contains "MO: rooted はDPCダウンロードの記録を検出" "$OUT_B" "プロビジョニング中のDPCダウンロード (managed_provisioning_dpc_downloaded) が記録されています"
+
 echo "== シナリオMN: 補聴器へのメディア音ルーティング／補聴器へのシステム音ルーティング =="
 expect_contains "MN: clean はメディア音ルーティングが既定値" "$OUT_A" "補聴器へのメディア音ルーティング (hearing_aid_media_routing) は既定値（0）です"
 expect_contains "MN: rooted はメディア音ルーティングの変更を検出" "$OUT_B" "補聴器へのメディア音ルーティング (hearing_aid_media_routing) が既定以外に設定されています"

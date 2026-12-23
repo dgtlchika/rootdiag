@@ -1362,6 +1362,10 @@
   - 補聴器へのメディア音ルーティング（`settings get secure hearing_aid_media_routing`）：値が1（補聴器へ）または2（端末スピーカーへ）の場合は「検出あり」に分類し、既定値（0）・未設定の場合は「検出なし」（Settings.Secure のキー HEARING_AID_MEDIA_ROUTING = "hearing_aid_media_routing" を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認、0=既定／1=補聴器へ／2=端末スピーカーへ、の記載あり）
   - 補聴器へのシステム音ルーティング（`settings get secure hearing_aid_system_sounds_routing`）：値が1（補聴器へ）または2（端末スピーカーへ）の場合は「検出あり」に分類し、既定値（0）・未設定の場合は「検出なし」（同 HEARING_AID_SYSTEM_SOUNDS_ROUTING = "hearing_aid_system_sounds_routing" を確認、メディア音版と同じ値の意味の記載あり）
   - モックテストにシナリオMNを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - インストール時の圧縮ブロック解放（`settings get secure release_compress_blocks_on_install`）：値が1（有効）の場合は「検出あり」に分類し、0・未設定の場合は「検出なし」（Settings.Secure のキー RELEASE_COMPRESS_BLOCKS_ON_INSTALL = "release_compress_blocks_on_install" を AOSP frameworks/base の Settings.java（android-14.0.0_r1、7441行目）で確認、Type: int (0 for false, 1 for true) の記載あり）
+  - プロビジョニング中のDPCダウンロード（`settings get secure managed_provisioning_dpc_downloaded`）：値が1（ダウンロード済み）の場合は「検出あり」に分類し、0・未設定の場合は「検出なし」（同 MANAGED_PROVISIONING_DPC_DOWNLOADED = "managed_provisioning_dpc_downloaded" を確認、7324行目、Type: int (0 for false, 1 for true) の記載あり）
+  - モックテストにシナリオMOを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

@@ -3902,6 +3902,26 @@ else
       ;;
   esac
 
+  _rcboi=$("$SETTINGS" get secure release_compress_blocks_on_install 2>/dev/null)
+  case "$_rcboi" in
+    1)
+      r_hit "インストール時の圧縮ブロック解放 (release_compress_blocks_on_install) が有効です（アプリのインストール時にファイルシステムの圧縮ブロック解放を試みる設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "インストール時の圧縮ブロック解放 (release_compress_blocks_on_install) は無効（0）です" "CAT_DEV"
+      ;;
+  esac
+
+  _mpdd=$("$SETTINGS" get secure managed_provisioning_dpc_downloaded 2>/dev/null)
+  case "$_mpdd" in
+    1)
+      r_hit "プロビジョニング中のDPCダウンロード (managed_provisioning_dpc_downloaded) が記録されています（初期設定（プロビジョニング）中にデバイス管理アプリ（DPC）がダウンロードされたことを示す記録です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "プロビジョニング中のDPCダウンロード (managed_provisioning_dpc_downloaded) は記録されていません（0）" "CAT_DEV"
+      ;;
+  esac
+
   _hamr=$("$SETTINGS" get secure hearing_aid_media_routing 2>/dev/null)
   case "$_hamr" in
     1|2)

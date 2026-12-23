@@ -191,6 +191,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         one_handed_mode_activated) echo "1" ;;
         night_display_auto_mode) echo "1" ;;
         contrast_level) echo "1" ;;
+        release_compress_blocks_on_install) echo "1" ;;
+        managed_provisioning_dpc_downloaded) echo "1" ;;
         hearing_aid_media_routing) echo "1" ;;
         hearing_aid_system_sounds_routing) echo "2" ;;
         navigation_mode) echo "2" ;;
@@ -451,6 +453,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         one_handed_mode_activated) echo "0" ;;
         night_display_auto_mode) echo "0" ;;
         contrast_level) echo "0" ;;
+        release_compress_blocks_on_install) echo "0" ;;
+        managed_provisioning_dpc_downloaded) echo "0" ;;
         hearing_aid_media_routing) echo "0" ;;
         hearing_aid_system_sounds_routing) echo "0" ;;
         navigation_mode) echo "0" ;;
