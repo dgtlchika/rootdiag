@@ -1310,6 +1310,10 @@
   - 主要な資格情報サービス（`settings get secure credential_service_primary`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1、7195行目）で Settings.Secure のキー CREDENTIAL_SERVICE_PRIMARY = "credential_service_primary"（The currently selected primary credential service flattened ComponentName）を確認）
   - 常時接続VPNアプリ（`settings get secure always_on_vpn_app`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイル7502行目で Settings.Secure のキー ALWAYS_ON_VPN_APP = "always_on_vpn_app"（Package designated as always-on VPN provider）を確認）
   - モックテストにシナリオMAを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - クイック設定タイルの並び（`settings get secure sysui_qs_tiles`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー QS_TILES = "sysui_qs_tiles"（Holds comma separated list of ordering of QS tiles）を確認）
+  - 自動追加済みクイック設定タイル（`settings get secure qs_auto_tiles`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイルで Settings.Secure のキー QS_AUTO_ADDED_TILES = "qs_auto_tiles"（Comma separated list of QS tiles that have been auto-added already）を確認）
+  - モックテストにシナリオMBを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

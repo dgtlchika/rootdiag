@@ -1774,6 +1774,12 @@ echo "== シナリオLX: 自動入力サービス検索URI／通知ポリシー�
 echo "== シナリオLY: NFC決済フォアグラウンド優先／キーガードスライスURI =="
 echo "== シナリオLZ: 会話ストリップ表示／ニアバイシェアリングスライスURI =="
 echo "== シナリオMA: 主要な資格情報サービス／常時接続VPNアプリ =="
+echo "== シナリオMB: クイック設定タイルの並び／自動追加済みクイック設定タイル =="
+expect_contains "MB: clean はクイック設定タイルの並びなし" "$OUT_A" "クイック設定タイルの並び (sysui_qs_tiles) は未設定です"
+expect_contains "MB: rooted はクイック設定タイルの並びを検出" "$OUT_B" "クイック設定タイルの並び (sysui_qs_tiles) = wifi,bt,flashlight,airplane"
+expect_contains "MB: clean は自動追加済みクイック設定タイルなし" "$OUT_A" "自動追加済みクイック設定タイル (qs_auto_tiles) は未設定です"
+expect_contains "MB: rooted は自動追加済みクイック設定タイルを検出" "$OUT_B" "自動追加済みクイック設定タイル (qs_auto_tiles) = wifi,bt"
+
 expect_contains "MA: clean は主要な資格情報サービスなし" "$OUT_A" "主要な資格情報サービス (credential_service_primary) は未設定です"
 expect_contains "MA: rooted は主要な資格情報サービスを検出" "$OUT_B" "主要な資格情報サービス (credential_service_primary) = com.example.cred/.CredentialService"
 expect_contains "MA: clean は常時接続VPNアプリなし" "$OUT_A" "常時接続VPNアプリ (always_on_vpn_app) は未設定です"

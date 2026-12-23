@@ -3822,6 +3822,26 @@ else
       ;;
   esac
 
+  _sqt=$("$SETTINGS" get secure sysui_qs_tiles 2>/dev/null)
+  case "$_sqt" in
+    ""|null)
+      r_clear "クイック設定タイルの並び (sysui_qs_tiles) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "クイック設定タイルの並び (sysui_qs_tiles) = ${_sqt}（設定されています。クイック設定タイルの並び順です）" "CAT_DEV"
+      ;;
+  esac
+
+  _qat=$("$SETTINGS" get secure qs_auto_tiles 2>/dev/null)
+  case "$_qat" in
+    ""|null)
+      r_clear "自動追加済みクイック設定タイル (qs_auto_tiles) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動追加済みクイック設定タイル (qs_auto_tiles) = ${_qat}（設定されています。自動追加済みのクイック設定タイルです）" "CAT_DEV"
+      ;;
+  esac
+
   _pst=$("$SETTINGS" get secure people_strip 2>/dev/null)
   case "$_pst" in
     1)

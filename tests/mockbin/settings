@@ -185,6 +185,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         autofill_service_search_uri) echo "https://example.com/autofill-services" ;;
         nfc_payment_foreground) echo "1" ;;
         people_strip) echo "1" ;;
+        sysui_qs_tiles) echo "wifi,bt,flashlight,airplane" ;;
+        qs_auto_tiles) echo "wifi,bt" ;;
         credential_service_primary) echo "com.example.cred/.CredentialService" ;;
         always_on_vpn_app) echo "com.example.vpn" ;;
         nearby_sharing_slice_uri) echo "content://com.example.nearby/slice" ;;
@@ -419,6 +421,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         autofill_service_search_uri) echo "" ;;
         nfc_payment_foreground) echo "0" ;;
         people_strip) echo "0" ;;
+        sysui_qs_tiles) echo "" ;;
+        qs_auto_tiles) echo "" ;;
         credential_service_primary) echo "" ;;
         always_on_vpn_app) echo "" ;;
         nearby_sharing_slice_uri) echo "" ;;
