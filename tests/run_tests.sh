@@ -1743,6 +1743,13 @@ expect_contains "LI: rooted はトラストエージェントの初期化完了�
 expect_contains "LI: clean は既知トラストエージェント一覧未初期化" "$OUT_A" "既知トラストエージェント一覧の初期化完了状態 (known_trust_agents_initialized) = 0"
 expect_contains "LI: rooted は既知トラストエージェント一覧の初期化完了を検出" "$OUT_B" "既知トラストエージェント一覧の初期化完了状態 (known_trust_agents_initialized) = 1"
 
+echo "== シナリオLJ: スリープタイムアウト／画面消灯後のロックまでの時間 =="
+expect_contains "LJ: clean はスリープタイムアウト無効" "$OUT_A" "スリープタイムアウト (sleep_timeout) = -1"
+expect_contains "LJ: rooted はスリープタイムアウトを検出" "$OUT_B" "スリープタイムアウト (sleep_timeout) = 1800000"
+expect_contains "LJ: clean は画面消灯後のロック遅延なし" "$OUT_A" "画面消灯後のロックまでの時間 (lock_screen_lock_after_timeout) = 0"
+expect_contains "LJ: rooted は画面消灯後のロック遅延を検出" "$OUT_B" "画面消灯後のロックまでの時間 (lock_screen_lock_after_timeout) = 5000"
+
+
 
 
 

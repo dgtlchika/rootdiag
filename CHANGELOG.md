@@ -1238,6 +1238,10 @@
   - トラストエージェントの初期化完了状態（`settings get secure trust_agents_initialized`）：1（初期化済み）の場合は「検出あり」に分類し、0（未初期化）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー TRUST_AGENTS_INITIALIZED = "trust_agents_initialized"（Set to 1 by the system after trust agents have been initialized、14952行目付近）を確認）
   - 既知トラストエージェント一覧の初期化完了状態（`settings get secure known_trust_agents_initialized`）：1（初期化済み）の場合は「検出あり」に分類し、0（未初期化）の場合は「検出なし」（同ファイルで Settings.Secure のキー KNOWN_TRUST_AGENTS_INITIALIZED = "known_trust_agents_initialized"（Set to 1 by the system after the list of known trust agents have been initialized、14965行目付近）を確認）
   - モックテストにシナリオLIを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - スリープタイムアウト（`settings get secure sleep_timeout`）：-1（無効）の場合は「検出なし」に分類し、それ以外の値（ミリ秒）が設定されている場合は「検出あり」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー SLEEP_TIMEOUT = "sleep_timeout"（The timeout in milliseconds before the device fully goes to sleep after a period of inactivity. Use -1 to disable this timeout、10031行目）を確認）
+  - 画面消灯後のロックまでの時間（`settings get secure lock_screen_lock_after_timeout`）：0（遅延なし）の場合は「検出なし」に分類し、それ以外の値（ミリ秒）が設定されている場合は「検出あり」（同ファイルで Settings.Secure のキー LOCK_SCREEN_LOCK_AFTER_TIMEOUT = "lock_screen_lock_after_timeout"（This preference allows the device to be locked given time after screen goes off、7725行目）を確認）
+  - モックテストにシナリオLJを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

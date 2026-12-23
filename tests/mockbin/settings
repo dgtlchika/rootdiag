@@ -165,6 +165,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         biometric_debug_enabled) echo "1" ;;
         trust_agents_initialized) echo "1" ;;
         known_trust_agents_initialized) echo "1" ;;
+        sleep_timeout) echo "1800000" ;;
+        lock_screen_lock_after_timeout) echo "5000" ;;
         wear_talkback_enabled) echo "1" ;;
         backup_provisioned) echo "1" ;;
         global_actions_panel_available) echo "1" ;;
@@ -363,6 +365,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         biometric_debug_enabled) echo "0" ;;
         trust_agents_initialized) echo "0" ;;
         known_trust_agents_initialized) echo "0" ;;
+        sleep_timeout) echo "-1" ;;
+        lock_screen_lock_after_timeout) echo "0" ;;
         wear_talkback_enabled) echo "0" ;;
         backup_provisioned) echo "0" ;;
         global_actions_panel_available) echo "0" ;;

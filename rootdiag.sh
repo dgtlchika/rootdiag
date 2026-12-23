@@ -3630,6 +3630,32 @@ else
       ;;
   esac
 
+  _slt=$("$SETTINGS" get secure sleep_timeout 2>/dev/null)
+  case "$_slt" in
+    -1)
+      r_clear "スリープタイムアウト (sleep_timeout) = -1（無効です。スリープタイムアウトは設定されていません）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "スリープタイムアウト (sleep_timeout): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "スリープタイムアウト (sleep_timeout) = $_slt（設定されています。無操作が続いた後に端末が完全にスリープするまでの上限ミリ秒です）" "CAT_DEV"
+      ;;
+  esac
+
+  _lslat=$("$SETTINGS" get secure lock_screen_lock_after_timeout 2>/dev/null)
+  case "$_lslat" in
+    0)
+      r_clear "画面消灯後のロックまでの時間 (lock_screen_lock_after_timeout) = 0（遅延なしです。画面消灯と同時にロックされます）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "画面消灯後のロックまでの時間 (lock_screen_lock_after_timeout): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "画面消灯後のロックまでの時間 (lock_screen_lock_after_timeout) = $_lslat（設定されています。画面消灯後にロックされるまでの遅延ミリ秒です）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
