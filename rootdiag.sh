@@ -3742,6 +3742,26 @@ else
       ;;
   esac
 
+  _credsvc=$("$SETTINGS" get secure credential_service 2>/dev/null)
+  case "$_credsvc" in
+    ""|null)
+      r_clear "資格情報サービス (credential_service) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "資格情報サービス (credential_service) = ${_credsvc}（設定されています。現在選択中の資格情報サービスです）" "CAT_DEV"
+      ;;
+  esac
+
+  _lsoi=$("$SETTINGS" get secure lock_screen_owner_info 2>/dev/null)
+  case "$_lsoi" in
+    ""|null)
+      r_clear "ロック画面の所有者情報 (lock_screen_owner_info) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロック画面の所有者情報 (lock_screen_owner_info) = ${_lsoi}（設定されています。ロック画面に表示する所有者情報の文字列です）" "CAT_DEV"
+      ;;
+  esac
+
   _eps=$("$SETTINGS" get secure enabled_print_services 2>/dev/null)
   case "$_eps" in
     ""|null)

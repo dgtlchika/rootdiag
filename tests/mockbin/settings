@@ -175,6 +175,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         enabled_vr_listeners) echo "com.example.vr/.VrListenerService" ;;
         enabled_print_services) echo "com.example.print/.PrintService" ;;
         nfc_payment_default_component) echo "com.example.pay/.NfcPaymentService" ;;
+        credential_service) echo "com.example.cred/.CredentialService" ;;
+        lock_screen_owner_info) echo "Example Owner" ;;
         immersive_mode_confirmations) echo "confirmed" ;;
         input_methods_subtype_history) echo "com.example.ime/.LatinIME;106" ;;
         selected_spell_checker_subtype) echo "12345" ;;
@@ -393,6 +395,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         enabled_vr_listeners) echo "" ;;
         enabled_print_services) echo "" ;;
         nfc_payment_default_component) echo "" ;;
+        credential_service) echo "" ;;
+        lock_screen_owner_info) echo "" ;;
         immersive_mode_confirmations) echo "" ;;
         input_methods_subtype_history) echo "" ;;
         selected_spell_checker_subtype) echo "" ;;
