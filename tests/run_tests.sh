@@ -1771,6 +1771,12 @@ echo "== シナリオLU: 既定のSMSアプリ／既定のダイヤラーアプ�
 echo "== シナリオLV: 既定の通話スクリーニングアプリ／緊急アシスタンスアプリ =="
 echo "== シナリオLW: 印刷サービス検索URI／決済サービス検索URI =="
 echo "== シナリオLX: 自動入力サービス検索URI／通知ポリシーアクセス許可パッケージ =="
+echo "== シナリオLY: NFC決済フォアグラウンド優先／キーガードスライスURI =="
+expect_contains "LY: clean はNFC決済フォアグラウンド優先なし" "$OUT_A" "NFC決済のフォアグラウンド優先 (nfc_payment_foreground) は無効です"
+expect_contains "LY: rooted はNFC決済フォアグラウンド優先を検出" "$OUT_B" "NFC決済のフォアグラウンド優先 (nfc_payment_foreground) が有効です"
+expect_contains "LY: clean はキーガードスライスURIなし" "$OUT_A" "キーガードスライスURI (keyguard_slice_uri) は未設定です"
+expect_contains "LY: rooted はキーガードスライスURIを検出" "$OUT_B" "キーガードスライスURI (keyguard_slice_uri) = content://com.example.keyguard/slice"
+
 expect_contains "LX: clean は自動入力サービス検索URIなし" "$OUT_A" "自動入力サービス検索URI (autofill_service_search_uri) は未設定です"
 expect_contains "LX: rooted は自動入力サービス検索URIを検出" "$OUT_B" "自動入力サービス検索URI (autofill_service_search_uri) = https://example.com/autofill-services"
 expect_contains "LX: clean は通知ポリシーアクセス許可パッケージなし" "$OUT_A" "通知ポリシーアクセス許可パッケージ (enabled_notification_policy_access_packages) は未設定です"

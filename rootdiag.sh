@@ -3802,6 +3802,26 @@ else
       ;;
   esac
 
+  _npf=$("$SETTINGS" get secure nfc_payment_foreground 2>/dev/null)
+  case "$_npf" in
+    1)
+      r_hit "NFC決済のフォアグラウンド優先 (nfc_payment_foreground) が有効です" "CAT_DEV"
+      ;;
+    *)
+      r_clear "NFC決済のフォアグラウンド優先 (nfc_payment_foreground) は無効です" "CAT_DEV"
+      ;;
+  esac
+
+  _ksu=$("$SETTINGS" get secure keyguard_slice_uri 2>/dev/null)
+  case "$_ksu" in
+    ""|null)
+      r_clear "キーガードスライスURI (keyguard_slice_uri) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キーガードスライスURI (keyguard_slice_uri) = ${_ksu}（設定されています。ロック画面に表示されるスライスのURIです）" "CAT_DEV"
+      ;;
+  esac
+
   _afsu=$("$SETTINGS" get secure autofill_service_search_uri 2>/dev/null)
   case "$_afsu" in
     ""|null)
