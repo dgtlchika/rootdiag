@@ -1770,6 +1770,12 @@ echo "== シナリオLT: 資格情報サービス／ロック画面の所有者�
 echo "== シナリオLU: 既定のSMSアプリ／既定のダイヤラーアプリ =="
 echo "== シナリオLV: 既定の通話スクリーニングアプリ／緊急アシスタンスアプリ =="
 echo "== シナリオLW: 印刷サービス検索URI／決済サービス検索URI =="
+echo "== シナリオLX: 自動入力サービス検索URI／通知ポリシーアクセス許可パッケージ =="
+expect_contains "LX: clean は自動入力サービス検索URIなし" "$OUT_A" "自動入力サービス検索URI (autofill_service_search_uri) は未設定です"
+expect_contains "LX: rooted は自動入力サービス検索URIを検出" "$OUT_B" "自動入力サービス検索URI (autofill_service_search_uri) = https://example.com/autofill-services"
+expect_contains "LX: clean は通知ポリシーアクセス許可パッケージなし" "$OUT_A" "通知ポリシーアクセス許可パッケージ (enabled_notification_policy_access_packages) は未設定です"
+expect_contains "LX: rooted は通知ポリシーアクセス許可パッケージを検出" "$OUT_B" "通知ポリシーアクセス許可パッケージ (enabled_notification_policy_access_packages) = com.example.dndapp"
+
 expect_contains "LW: clean は印刷サービス検索URIなし" "$OUT_A" "印刷サービス検索URI (print_service_search_uri) は未設定です"
 expect_contains "LW: rooted は印刷サービス検索URIを検出" "$OUT_B" "印刷サービス検索URI (print_service_search_uri) = https://example.com/print-services"
 expect_contains "LW: clean は決済サービス検索URIなし" "$OUT_A" "決済サービス検索URI (payment_service_search_uri) は未設定です"

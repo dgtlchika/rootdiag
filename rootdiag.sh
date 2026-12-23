@@ -3802,6 +3802,26 @@ else
       ;;
   esac
 
+  _afsu=$("$SETTINGS" get secure autofill_service_search_uri 2>/dev/null)
+  case "$_afsu" in
+    ""|null)
+      r_clear "自動入力サービス検索URI (autofill_service_search_uri) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動入力サービス検索URI (autofill_service_search_uri) = ${_afsu}（設定されています。自動入力サービスを探すためのクエリURIです）" "CAT_DEV"
+      ;;
+  esac
+
+  _enpap=$("$SETTINGS" get secure enabled_notification_policy_access_packages 2>/dev/null)
+  case "$_enpap" in
+    ""|null)
+      r_clear "通知ポリシーアクセス許可パッケージ (enabled_notification_policy_access_packages) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知ポリシーアクセス許可パッケージ (enabled_notification_policy_access_packages) = ${_enpap}（設定されています。おやすみモードの管理を許可されたパッケージです）" "CAT_DEV"
+      ;;
+  esac
+
   _pssu=$("$SETTINGS" get secure print_service_search_uri 2>/dev/null)
   case "$_pssu" in
     ""|null)

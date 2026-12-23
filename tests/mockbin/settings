@@ -182,6 +182,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         emergency_assistance_application) echo "com.example.emergency" ;;
         print_service_search_uri) echo "https://example.com/print-services" ;;
         payment_service_search_uri) echo "https://example.com/payment-services" ;;
+        autofill_service_search_uri) echo "https://example.com/autofill-services" ;;
+        enabled_notification_policy_access_packages) echo "com.example.dndapp" ;;
         lock_screen_owner_info) echo "Example Owner" ;;
         immersive_mode_confirmations) echo "confirmed" ;;
         input_methods_subtype_history) echo "com.example.ime/.LatinIME;106" ;;
@@ -408,6 +410,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         emergency_assistance_application) echo "" ;;
         print_service_search_uri) echo "" ;;
         payment_service_search_uri) echo "" ;;
+        autofill_service_search_uri) echo "" ;;
+        enabled_notification_policy_access_packages) echo "" ;;
         lock_screen_owner_info) echo "" ;;
         immersive_mode_confirmations) echo "" ;;
         input_methods_subtype_history) echo "" ;;
