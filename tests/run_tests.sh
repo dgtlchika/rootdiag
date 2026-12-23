@@ -1761,6 +1761,12 @@ expect_contains "LL: rooted はドック時の時計フェイスを検出" "$OUT
 
 echo "== シナリオLM: ロック画面の所有者情報表示／スクリーンセーバーのコンポーネント =="
 echo "== シナリオLN: メディアスキップジェスチャー／電源メニューのロックダウン表示 =="
+echo "== シナリオLO: スクリーンセーバーの既定コンポーネント／バックアップトランスポート =="
+expect_contains "LO: clean は既定コンポーネント未設定" "$OUT_A" "スクリーンセーバーの既定コンポーネント (screensaver_default_component) は設定されていません"
+expect_contains "LO: rooted は既定コンポーネントを検出" "$OUT_B" "スクリーンセーバーの既定コンポーネント (screensaver_default_component) = com.example.screensaver/.DefaultScreensaverService"
+expect_contains "LO: clean はバックアップトランスポート未設定" "$OUT_A" "バックアップトランスポート (backup_transport) は設定されていません"
+expect_contains "LO: rooted はバックアップトランスポートを検出" "$OUT_B" "バックアップトランスポート (backup_transport) = com.example.backup/.BackupTransportService"
+
 expect_contains "LN: clean はスキップジェスチャーが無効" "$OUT_A" "メディアスキップジェスチャー (skip_gesture) = 0"
 expect_contains "LN: rooted はスキップジェスチャーを検出" "$OUT_B" "メディアスキップジェスチャー (skip_gesture) = 1"
 expect_contains "LN: clean はロックダウン表示が無効" "$OUT_A" "電源メニューのロックダウン表示 (lockdown_in_power_menu) = 0"

@@ -1258,6 +1258,10 @@
   - メディアスキップジェスチャー（`settings get secure skip_gesture`）：値1の場合は「検出あり」に分類し、値0の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー SKIP_GESTURE = "skip_gesture"（Gesture that skips media）を確認）
   - 電源メニューのロックダウン表示（`settings get secure lockdown_in_power_menu`）：値1の場合は「検出あり」に分類し、値0の場合は「検出なし」（同ファイルで Settings.Secure のキー LOCKDOWN_IN_POWER_MENU = "lockdown_in_power_menu"（Whether the Lockdown button should be shown in the power menu）を確認）
   - モックテストにシナリオLNを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - スクリーンセーバーの既定コンポーネント（`settings get secure screensaver_default_component`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー SCREENSAVER_DEFAULT_COMPONENT = "screensaver_default_component"（If screensavers are enabled, the default screensaver component）を確認）
+  - バックアップトランスポート（`settings get secure backup_transport`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイルで Settings.Secure のキー BACKUP_TRANSPORT = "backup_transport"（Component of the transport to use for backup/restore）を確認）
+  - モックテストにシナリオLOを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

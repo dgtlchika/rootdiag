@@ -3702,6 +3702,26 @@ else
       ;;
   esac
 
+  _ssdc=$("$SETTINGS" get secure screensaver_default_component 2>/dev/null)
+  case "$_ssdc" in
+    ""|null)
+      r_clear "スクリーンセーバーの既定コンポーネント (screensaver_default_component) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "スクリーンセーバーの既定コンポーネント (screensaver_default_component) = ${_ssdc}（設定されています。スクリーンセーバーとして起動する既定のコンポーネントです）" "CAT_DEV"
+      ;;
+  esac
+
+  _btr=$("$SETTINGS" get secure backup_transport 2>/dev/null)
+  case "$_btr" in
+    ""|null)
+      r_clear "バックアップトランスポート (backup_transport) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バックアップトランスポート (backup_transport) = ${_btr}（設定されています。バックアップ／復元に使うトランスポートのコンポーネントです）" "CAT_DEV"
+      ;;
+  esac
+
   _skg=$("$SETTINGS" get secure skip_gesture 2>/dev/null)
   case "$_skg" in
     1)

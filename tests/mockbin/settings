@@ -171,6 +171,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         docked_clock_face) echo "com.example.dockedclock" ;;
         lock_screen_owner_info_enabled) echo "1" ;;
         skip_gesture) echo "1" ;;
+        screensaver_default_component) echo "com.example.screensaver/.DefaultScreensaverService" ;;
+        backup_transport) echo "com.example.backup/.BackupTransportService" ;;
         lockdown_in_power_menu) echo "1" ;;
         screensaver_components) echo "com.example.screensaver/.ScreensaverService" ;;
         accessibility_display_magnification_auto_update) echo "1" ;;
@@ -379,6 +381,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         docked_clock_face) echo "" ;;
         lock_screen_owner_info_enabled) echo "0" ;;
         skip_gesture) echo "0" ;;
+        screensaver_default_component) echo "" ;;
+        backup_transport) echo "" ;;
         lockdown_in_power_menu) echo "0" ;;
         screensaver_components) echo "" ;;
         accessibility_display_magnification_auto_update) echo "0" ;;
