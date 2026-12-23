@@ -1762,6 +1762,12 @@ expect_contains "LL: rooted はドック時の時計フェイスを検出" "$OUT
 echo "== シナリオLM: ロック画面の所有者情報表示／スクリーンセーバーのコンポーネント =="
 echo "== シナリオLN: メディアスキップジェスチャー／電源メニューのロックダウン表示 =="
 echo "== シナリオLO: スクリーンセーバーの既定コンポーネント／バックアップトランスポート =="
+echo "== シナリオLP: 有効なVRリスナー／アシスタント =="
+expect_contains "LP: clean はVRリスナー未設定" "$OUT_A" "有効なVRリスナー (enabled_vr_listeners) は設定されていません"
+expect_contains "LP: rooted はVRリスナーを検出" "$OUT_B" "有効なVRリスナー (enabled_vr_listeners) = com.example.vr/.VrListenerService"
+expect_contains "LP: clean はアシスタント未設定" "$OUT_A" "アシスタント (assistant) は設定されていません"
+expect_contains "LP: rooted はアシスタントを検出" "$OUT_B" "アシスタント (assistant) = com.example.assistant/.AssistantService"
+
 expect_contains "LO: clean は既定コンポーネント未設定" "$OUT_A" "スクリーンセーバーの既定コンポーネント (screensaver_default_component) は設定されていません"
 expect_contains "LO: rooted は既定コンポーネントを検出" "$OUT_B" "スクリーンセーバーの既定コンポーネント (screensaver_default_component) = com.example.screensaver/.DefaultScreensaverService"
 expect_contains "LO: clean はバックアップトランスポート未設定" "$OUT_A" "バックアップトランスポート (backup_transport) は設定されていません"

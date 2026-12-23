@@ -3702,6 +3702,26 @@ else
       ;;
   esac
 
+  _evl=$("$SETTINGS" get secure enabled_vr_listeners 2>/dev/null)
+  case "$_evl" in
+    ""|null)
+      r_clear "有効なVRリスナー (enabled_vr_listeners) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "有効なVRリスナー (enabled_vr_listeners) = ${_evl}（設定されています。VRモードのリスナーとして許可されたサービスコンポーネントです）" "CAT_DEV"
+      ;;
+  esac
+
+  _ast=$("$SETTINGS" get secure assistant 2>/dev/null)
+  case "$_ast" in
+    ""|null)
+      r_clear "アシスタント (assistant) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アシスタント (assistant) = ${_ast}（設定されています。現在選択されているアシスタントのコンポーネントです）" "CAT_DEV"
+      ;;
+  esac
+
   _ssdc=$("$SETTINGS" get secure screensaver_default_component 2>/dev/null)
   case "$_ssdc" in
     ""|null)
