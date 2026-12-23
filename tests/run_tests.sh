@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMG: 片手モードの起動状態／片手モードをアプリタップで終了 =="
+expect_contains "MG: clean は片手モードの起動状態が無効" "$OUT_A" "片手モードの起動状態 (one_handed_mode_activated) は無効です"
+expect_contains "MG: rooted は片手モードの起動状態の有効を検出" "$OUT_B" "片手モードの起動状態 (one_handed_mode_activated) が有効です"
+expect_contains "MG: clean は片手モードのアプリタップ終了が無効" "$OUT_A" "片手モードをアプリタップで終了 (taps_app_to_exit) は無効です"
+expect_contains "MG: rooted は片手モードのアプリタップ終了の有効を検出" "$OUT_B" "片手モードをアプリタップで終了 (taps_app_to_exit) が有効です"
+
 expect_contains "MF: clean は位置情報タイムゾーン検出が無効" "$OUT_A" "位置情報によるタイムゾーン検出 (location_time_zone_detection_enabled) は無効です"
 expect_contains "MF: rooted は位置情報タイムゾーン検出の有効を検出" "$OUT_B" "位置情報によるタイムゾーン検出 (location_time_zone_detection_enabled) が有効です"
 expect_contains "MF: clean はトラストエージェントのロック延長が無効" "$OUT_A" "トラストエージェントのロック延長 (trust_agents_extend_unlock) は無効です"

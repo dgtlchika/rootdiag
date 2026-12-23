@@ -188,6 +188,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         sysui_qs_tiles) echo "wifi,bt,flashlight,airplane" ;;
         disabled_system_input_methods) echo "com.example.disabledime/.DisabledInputMethodService" ;;
         tts_default_pitch) echo "150" ;;
+        one_handed_mode_activated) echo "1" ;;
+        taps_app_to_exit) echo "1" ;;
         location_time_zone_detection_enabled) echo "1" ;;
         trust_agents_extend_unlock) echo "1" ;;
         tts_default_rate) echo "150" ;;
@@ -432,6 +434,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         sysui_qs_tiles) echo "" ;;
         disabled_system_input_methods) echo "" ;;
         tts_default_pitch) echo "100" ;;
+        one_handed_mode_activated) echo "0" ;;
+        taps_app_to_exit) echo "0" ;;
         location_time_zone_detection_enabled) echo "0" ;;
         trust_agents_extend_unlock) echo "0" ;;
         tts_default_rate) echo "100" ;;

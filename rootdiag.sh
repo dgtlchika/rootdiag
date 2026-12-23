@@ -3862,6 +3862,26 @@ else
       ;;
   esac
 
+  _ohm=$("$SETTINGS" get secure one_handed_mode_activated 2>/dev/null)
+  case "$_ohm" in
+    1)
+      r_hit "片手モードの起動状態 (one_handed_mode_activated) が有効です（片手モードが現在起動中です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "片手モードの起動状態 (one_handed_mode_activated) は無効です" "CAT_DEV"
+      ;;
+  esac
+
+  _tae2=$("$SETTINGS" get secure taps_app_to_exit 2>/dev/null)
+  case "$_tae2" in
+    1)
+      r_hit "片手モードをアプリタップで終了 (taps_app_to_exit) が有効です（アプリをタップすると片手モードが終了する設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "片手モードをアプリタップで終了 (taps_app_to_exit) は無効です" "CAT_DEV"
+      ;;
+  esac
+
   _tdp=$("$SETTINGS" get secure tts_default_pitch 2>/dev/null)
   case "$_tdp" in
     ""|null|100)
