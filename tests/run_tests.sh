@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMK: 色のコントラストレベル／最小限のポストプロセッシングの許可 =="
+expect_contains "MK: clean はコントラストレベルが既定値" "$OUT_A" "色のコントラストレベル (contrast_level) は既定値（0）です"
+expect_contains "MK: rooted はコントラストレベルの変更を検出" "$OUT_B" "色のコントラストレベル (contrast_level) が既定値（0）から変更されています"
+expect_contains "MK: clean は最小限のポストプロセッシングが許可" "$OUT_A" "最小限のポストプロセッシングの許可 (minimal_post_processing_allowed) は許可されています"
+expect_contains "MK: rooted は最小限のポストプロセッシングの不許可を検出" "$OUT_B" "最小限のポストプロセッシングの許可 (minimal_post_processing_allowed) が許可されていません"
+
 echo "== シナリオMJ: マルチプレスのタイムアウト／システムナビゲーションキーの有効化 =="
 expect_contains "MJ: clean はマルチプレスのタイムアウトが既定値" "$OUT_A" "マルチプレスのタイムアウト (multi_press_timeout) は既定値（300ミリ秒）です"
 expect_contains "MJ: rooted はマルチプレスのタイムアウトの変更を検出" "$OUT_B" "マルチプレスのタイムアウト (multi_press_timeout) が既定値（300ミリ秒）から変更されています"

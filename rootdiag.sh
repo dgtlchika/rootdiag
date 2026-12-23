@@ -3902,6 +3902,26 @@ else
       ;;
   esac
 
+  _ctl=$("$SETTINGS" get secure contrast_level 2>/dev/null)
+  case "$_ctl" in
+    0|0.0|""|null)
+      r_clear "色のコントラストレベル (contrast_level) は既定値（0）です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "色のコントラストレベル (contrast_level) が既定値（0）から変更されています（画面の色のコントラストを -1〜1 で調整する設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _mppa=$("$SETTINGS" get secure minimal_post_processing_allowed 2>/dev/null)
+  case "$_mppa" in
+    0)
+      r_hit "最小限のポストプロセッシングの許可 (minimal_post_processing_allowed) が許可されていません（アプリが最小限の映像後処理を要求しても無視される設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "最小限のポストプロセッシングの許可 (minimal_post_processing_allowed) は許可されています" "CAT_DEV"
+      ;;
+  esac
+
   _ndam=$("$SETTINGS" get secure night_display_auto_mode 2>/dev/null)
   case "$_ndam" in
     1|2)
