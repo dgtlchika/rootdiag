@@ -5985,6 +5985,32 @@ else
       ;;
   esac
 
+  _zram=$("$SETTINGS" get global zram_enabled 2>/dev/null)
+  case "$_zram" in
+    1)
+      r_hit "ZRAMの有効状態 (zram_enabled) = 1（有効です。圧縮メモリ（ZRAM）が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ZRAMの有効状態 (zram_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ZRAMの有効状態 (zram_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _contactswal=$("$SETTINGS" get global contacts_database_wal_enabled 2>/dev/null)
+  case "$_contactswal" in
+    1)
+      r_hit "連絡先データベースのWALモード (contacts_database_wal_enabled) = 1（有効です。連絡先データベースのジャーナルモードWALが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "連絡先データベースのWALモード (contacts_database_wal_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "連絡先データベースのWALモード (contacts_database_wal_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)

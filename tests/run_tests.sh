@@ -1785,6 +1785,12 @@ expect_contains "MX: rooted はセルの有効を検出" "$OUT_B" "セルの有�
 expect_contains "MX: clean はLTEサービスの強制が無効" "$OUT_A" "LTEサービスの強制状態 (lte_service_forced) = 0"
 expect_contains "MX: rooted はLTEサービスの強制を検出" "$OUT_B" "LTEサービスの強制状態 (lte_service_forced) = 1"
 
+echo "== シナリオMY: ZRAMの有効状態／連絡先データベースのWALモード =="
+expect_contains "MY: clean はZRAMが無効" "$OUT_A" "ZRAMの有効状態 (zram_enabled) = 0"
+expect_contains "MY: rooted はZRAMの有効を検出" "$OUT_B" "ZRAMの有効状態 (zram_enabled) = 1"
+expect_contains "MY: clean は連絡先データベースのWALが無効" "$OUT_A" "連絡先データベースのWALモード (contacts_database_wal_enabled) = 0"
+expect_contains "MY: rooted は連絡先データベースのWALを検出" "$OUT_B" "連絡先データベースのWALモード (contacts_database_wal_enabled) = 1"
+
 echo "== シナリオMW: モデムスタックの有効状態／新しい連絡先アグリゲーター =="
 expect_contains "MW: clean はモデムスタックが無効" "$OUT_A" "モデムスタックの有効状態 (modem_stack_enabled_for_slot) = 0"
 expect_contains "MW: rooted はモデムスタックの有効を検出" "$OUT_B" "モデムスタックの有効状態 (modem_stack_enabled_for_slot) = 1"

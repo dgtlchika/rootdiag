@@ -677,6 +677,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         new_contact_aggregator) echo "1" ;;
         cell_on) echo "1" ;;
         lte_service_forced) echo "1" ;;
+        zram_enabled) echo "1" ;;
+        contacts_database_wal_enabled) echo "1" ;;
         app_standby_enabled) echo "1" ;;
         app_auto_restriction_enabled) echo "1" ;;
         forced_app_standby_for_small_battery_enabled) echo "1" ;;
@@ -1096,6 +1098,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         new_contact_aggregator) echo "0" ;;
         cell_on) echo "0" ;;
         lte_service_forced) echo "0" ;;
+        zram_enabled) echo "0" ;;
+        contacts_database_wal_enabled) echo "0" ;;
         app_standby_enabled) echo "0" ;;
         app_auto_restriction_enabled) echo "0" ;;
         forced_app_standby_for_small_battery_enabled) echo "0" ;;
