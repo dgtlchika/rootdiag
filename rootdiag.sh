@@ -3396,6 +3396,32 @@ else
       ;;
   esac
 
+  _lsoun=$("$SETTINGS" get secure lock_screen_show_only_unseen_notifications 2>/dev/null)
+  case "$_lsoun" in
+    1)
+      r_hit "ロック画面で確認済み通知の抑制 (lock_screen_show_only_unseen_notifications) = 1（確認済みの通知をロック画面に表示しない設定です）" "CAT_DEV"
+      ;;
+    2)
+      r_clear "ロック画面で確認済み通知の抑制 (lock_screen_show_only_unseen_notifications) = 2（確認済みの通知もロック画面に表示します）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面で確認済み通知の抑制 (lock_screen_show_only_unseen_notifications): 値が取得できませんでした"
+      ;;
+  esac
+
+  _qmr=$("$SETTINGS" get secure qs_media_resumption 2>/dev/null)
+  case "$_qmr" in
+    1)
+      r_hit "メディアコントロールの再開 (qs_media_resumption) = 1（クイック設定でメディアコントロールが再開される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "メディアコントロールの再開 (qs_media_resumption) = 0（クイック設定でメディアコントロールは再開されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "メディアコントロールの再開 (qs_media_resumption): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

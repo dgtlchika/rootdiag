@@ -1689,6 +1689,13 @@ expect_contains "KZ: rooted は音声説明トラック既定選択を検出" "$
 expect_contains "KZ: clean はグローバルアクションパネル切替不可" "$OUT_A" "グローバルアクションパネルの切替可否 (global_actions_panel_available) = 0"
 expect_contains "KZ: rooted はグローバルアクションパネル切替可を検出" "$OUT_B" "グローバルアクションパネルの切替可否 (global_actions_panel_available) = 1"
 
+echo "== シナリオLA: ロック画面で確認済み通知の抑制／メディアコントロールの再開 =="
+expect_contains "LA: clean は確認済み通知もロック画面に表示" "$OUT_A" "ロック画面で確認済み通知の抑制 (lock_screen_show_only_unseen_notifications) = 2"
+expect_contains "LA: rooted は確認済み通知の抑制を検出" "$OUT_B" "ロック画面で確認済み通知の抑制 (lock_screen_show_only_unseen_notifications) = 1"
+expect_contains "LA: clean はメディアコントロール再開なし" "$OUT_A" "メディアコントロールの再開 (qs_media_resumption) = 0"
+expect_contains "LA: rooted はメディアコントロール再開を検出" "$OUT_B" "メディアコントロールの再開 (qs_media_resumption) = 1"
+
+
 
 
 

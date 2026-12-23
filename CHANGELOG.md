@@ -1202,6 +1202,10 @@
   - ユーザー補助の音声説明トラックの既定選択（`settings get secure enabled_accessibility_audio_description_by_default`）：1（音声説明付きトラックを既定で選択）の場合は「検出あり」に分類し、0（既定では選択しない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ENABLED_ACCESSIBILITY_AUDIO_DESCRIPTION_BY_DEFAULT = "enabled_accessibility_audio_description_by_default"（Whether select sound track with audio description by default、15091行目）を確認）
   - グローバルアクションパネルの切替可否（`settings get secure global_actions_panel_available`）：1（設定でグローバルアクションパネルを切り替えられる）の場合は「検出あり」に分類し、0（切り替えられない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー GLOBAL_ACTIONS_PANEL_AVAILABLE = "global_actions_panel_available"（Whether the Global Actions Panel can be toggled on or off in Settings、15333行目）を確認）
   - モックテストにシナリオKZを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ロック画面で確認済み通知の抑制（`settings get secure lock_screen_show_only_unseen_notifications`）：1（確認済みの通知をロック画面に表示しない）の場合は「検出あり」に分類し、2（表示する）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー LOCK_SCREEN_SHOW_ONLY_UNSEEN_NOTIFICATIONS = "lock_screen_show_only_unseen_notifications"（Type: int (0 for unset, 1 for true, 2 for false)、9958行目）を確認）
+  - メディアコントロールの再開（`settings get secure qs_media_resumption`）：1（クイック設定でメディアコントロールが再開される）の場合は「検出あり」に分類し、0（再開されない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー MEDIA_CONTROLS_RESUME = "qs_media_resumption"（Whether or not to enable media resumption、11215行目）を確認）
+  - モックテストにシナリオLAを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
