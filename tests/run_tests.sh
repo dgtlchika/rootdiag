@@ -1772,6 +1772,12 @@ echo "== シナリオLV: 既定の通話スクリーニングアプリ／緊急�
 echo "== シナリオLW: 印刷サービス検索URI／決済サービス検索URI =="
 echo "== シナリオLX: 自動入力サービス検索URI／通知ポリシーアクセス許可パッケージ =="
 echo "== シナリオLY: NFC決済フォアグラウンド優先／キーガードスライスURI =="
+echo "== シナリオLZ: 会話ストリップ表示／ニアバイシェアリングスライスURI =="
+expect_contains "LZ: clean は会話ストリップ表示なし" "$OUT_A" "会話ストリップ表示 (people_strip) は無効です"
+expect_contains "LZ: rooted は会話ストリップ表示を検出" "$OUT_B" "会話ストリップ表示 (people_strip) が有効です"
+expect_contains "LZ: clean はニアバイシェアリングスライスURIなし" "$OUT_A" "ニアバイシェアリングスライスURI (nearby_sharing_slice_uri) は未設定です"
+expect_contains "LZ: rooted はニアバイシェアリングスライスURIを検出" "$OUT_B" "ニアバイシェアリングスライスURI (nearby_sharing_slice_uri) = content://com.example.nearby/slice"
+
 expect_contains "LY: clean はNFC決済フォアグラウンド優先なし" "$OUT_A" "NFC決済のフォアグラウンド優先 (nfc_payment_foreground) は無効です"
 expect_contains "LY: rooted はNFC決済フォアグラウンド優先を検出" "$OUT_B" "NFC決済のフォアグラウンド優先 (nfc_payment_foreground) が有効です"
 expect_contains "LY: clean はキーガードスライスURIなし" "$OUT_A" "キーガードスライスURI (keyguard_slice_uri) は未設定です"

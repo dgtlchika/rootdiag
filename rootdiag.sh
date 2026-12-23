@@ -3802,6 +3802,26 @@ else
       ;;
   esac
 
+  _pst=$("$SETTINGS" get secure people_strip 2>/dev/null)
+  case "$_pst" in
+    1)
+      r_hit "会話ストリップ表示 (people_strip) が有効です" "CAT_DEV"
+      ;;
+    *)
+      r_clear "会話ストリップ表示 (people_strip) は無効です" "CAT_DEV"
+      ;;
+  esac
+
+  _nssu=$("$SETTINGS" get secure nearby_sharing_slice_uri 2>/dev/null)
+  case "$_nssu" in
+    ""|null)
+      r_clear "ニアバイシェアリングスライスURI (nearby_sharing_slice_uri) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ニアバイシェアリングスライスURI (nearby_sharing_slice_uri) = ${_nssu}（設定されています。ニアバイシェアリングのスキャン結果を表示するスライスのURIです）" "CAT_DEV"
+      ;;
+  esac
+
   _npf=$("$SETTINGS" get secure nfc_payment_foreground 2>/dev/null)
   case "$_npf" in
     1)

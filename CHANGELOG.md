@@ -1302,6 +1302,10 @@
   - NFC決済のフォアグラウンド優先（`settings get secure nfc_payment_foreground`）：値1の場合は「検出あり」に分類し、それ以外の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー NFC_PAYMENT_FOREGROUND = "nfc_payment_foreground"（Whether NFC payment is handled by the foreground application or a default）を確認）
   - キーガードスライスURI（`settings get secure keyguard_slice_uri`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイルで Settings.Secure のキー KEYGUARD_SLICE_URI = "keyguard_slice_uri"（Uri of the slice that's presented on the keyguard）を確認）
   - モックテストにシナリオLYを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 会話ストリップ表示（`settings get secure people_strip`）：値1の場合は「検出あり」に分類し、それ以外の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1、11205行目）で Settings.Secure のキー PEOPLE_STRIP = "people_strip"（Controls whether the people strip is enabled）を確認）
+  - ニアバイシェアリングスライスURI（`settings get secure nearby_sharing_slice_uri`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイル11140行目で Settings.Secure のキー NEARBY_SHARING_SLICE_URI = "nearby_sharing_slice_uri"（Nearby Sharing Slice URI for the SliceProvider to read Nearby Sharing scan results and then draw the UI）を確認）
+  - モックテストにシナリオLZを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

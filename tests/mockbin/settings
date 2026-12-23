@@ -184,6 +184,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         payment_service_search_uri) echo "https://example.com/payment-services" ;;
         autofill_service_search_uri) echo "https://example.com/autofill-services" ;;
         nfc_payment_foreground) echo "1" ;;
+        people_strip) echo "1" ;;
+        nearby_sharing_slice_uri) echo "content://com.example.nearby/slice" ;;
         keyguard_slice_uri) echo "content://com.example.keyguard/slice" ;;
         enabled_notification_policy_access_packages) echo "com.example.dndapp" ;;
         lock_screen_owner_info) echo "Example Owner" ;;
@@ -414,6 +416,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         payment_service_search_uri) echo "" ;;
         autofill_service_search_uri) echo "" ;;
         nfc_payment_foreground) echo "0" ;;
+        people_strip) echo "0" ;;
+        nearby_sharing_slice_uri) echo "" ;;
         keyguard_slice_uri) echo "" ;;
         enabled_notification_policy_access_packages) echo "" ;;
         lock_screen_owner_info) echo "" ;;
