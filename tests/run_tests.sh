@@ -1713,6 +1713,13 @@ expect_contains "LD: rooted はマウント時通知音再生を検出" "$OUT_B"
 expect_contains "LD: clean はウェイク時アクティブアンロック起動なし" "$OUT_A" "ウェイク時のアクティブアンロック起動 (active_unlock_on_wake) = 0"
 expect_contains "LD: rooted はウェイク時アクティブアンロック起動を検出" "$OUT_B" "ウェイク時のアクティブアンロック起動 (active_unlock_on_wake) = 1"
 
+echo "== シナリオLE: おやすみモード設定サジェストの表示／おやすみモード設定の未更新状態 =="
+expect_contains "LE: clean はおやすみモード設定サジェスト表示なし" "$OUT_A" "おやすみモード設定サジェストの表示 (show_zen_settings_suggestion) = 0"
+expect_contains "LE: rooted はおやすみモード設定サジェスト表示を検出" "$OUT_B" "おやすみモード設定サジェストの表示 (show_zen_settings_suggestion) = 1"
+expect_contains "LE: clean はおやすみモード設定の未更新状態なし" "$OUT_A" "おやすみモード設定の未更新状態 (zen_settings_updated) = 0"
+expect_contains "LE: rooted はおやすみモード設定の未更新状態を検出" "$OUT_B" "おやすみモード設定の未更新状態 (zen_settings_updated) = 1"
+
+
 
 
 

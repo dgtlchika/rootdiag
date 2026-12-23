@@ -3500,6 +3500,32 @@ else
       ;;
   esac
 
+  _szss=$("$SETTINGS" get secure show_zen_settings_suggestion 2>/dev/null)
+  case "$_szss" in
+    1)
+      r_hit "おやすみモード設定サジェストの表示 (show_zen_settings_suggestion) = 1（おやすみモードの更新設定サジェストが表示される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "おやすみモード設定サジェストの表示 (show_zen_settings_suggestion) = 0（おやすみモードの更新設定サジェストは表示されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "おやすみモード設定サジェストの表示 (show_zen_settings_suggestion): 値が取得できませんでした"
+      ;;
+  esac
+
+  _zsu=$("$SETTINGS" get secure zen_settings_updated 2>/dev/null)
+  case "$_zsu" in
+    1)
+      r_hit "おやすみモード設定の未更新状態 (zen_settings_updated) = 1（おやすみモード設定が新しい変更を反映していない状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "おやすみモード設定の未更新状態 (zen_settings_updated) = 0（おやすみモード設定は新しい変更を反映しています）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "おやすみモード設定の未更新状態 (zen_settings_updated): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

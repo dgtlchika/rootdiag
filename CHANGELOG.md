@@ -1218,6 +1218,10 @@
   - ストレージマウント時の通知音再生（`settings get secure mount_play_not_snd`）：1（ストレージのマウント／アンマウント時に通知音が再生される）の場合は「検出あり」に分類し、0（再生されない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー MOUNT_PLAY_NOTIFICATION_SND = "mount_play_not_snd"（Whether or not alert sounds are played on StorageManagerService events. (0 = false, 1 = true)、9082行目）を確認）
   - ウェイク時のアクティブアンロック起動（`settings get secure active_unlock_on_wake`）：1（画面復帰時にアクティブアンロックが起動する）の場合は「検出あり」に分類し、0（起動しない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ACTIVE_UNLOCK_ON_WAKE = "active_unlock_on_wake"（Whether or not active unlock triggers on wake.、10311行目）を確認）
   - モックテストにシナリオLDを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - おやすみモード設定サジェストの表示（`settings get secure show_zen_settings_suggestion`）：1（おやすみモードの更新設定サジェストが表示される）の場合は「検出あり」に分類し、0（表示されない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー SHOW_ZEN_SETTINGS_SUGGESTION = "show_zen_settings_suggestion"（If nonzero, will show the zen update settings suggestion.、8095行目）を確認）
+  - おやすみモード設定の未更新状態（`settings get secure zen_settings_updated`）：1（おやすみモード設定が新しい変更を反映していない）の場合は「検出あり」に分類し、0（反映している）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー ZEN_SETTINGS_UPDATED = "zen_settings_updated"（If nonzero, zen has not been updated to reflect new changes.、8102行目）を確認）
+  - モックテストにシナリオLEを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
