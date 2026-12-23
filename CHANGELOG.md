@@ -1306,6 +1306,10 @@
   - 会話ストリップ表示（`settings get secure people_strip`）：値1の場合は「検出あり」に分類し、それ以外の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1、11205行目）で Settings.Secure のキー PEOPLE_STRIP = "people_strip"（Controls whether the people strip is enabled）を確認）
   - ニアバイシェアリングスライスURI（`settings get secure nearby_sharing_slice_uri`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイル11140行目で Settings.Secure のキー NEARBY_SHARING_SLICE_URI = "nearby_sharing_slice_uri"（Nearby Sharing Slice URI for the SliceProvider to read Nearby Sharing scan results and then draw the UI）を確認）
   - モックテストにシナリオLZを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 主要な資格情報サービス（`settings get secure credential_service_primary`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1、7195行目）で Settings.Secure のキー CREDENTIAL_SERVICE_PRIMARY = "credential_service_primary"（The currently selected primary credential service flattened ComponentName）を確認）
+  - 常時接続VPNアプリ（`settings get secure always_on_vpn_app`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイル7502行目で Settings.Secure のキー ALWAYS_ON_VPN_APP = "always_on_vpn_app"（Package designated as always-on VPN provider）を確認）
+  - モックテストにシナリオMAを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

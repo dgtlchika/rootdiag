@@ -3802,6 +3802,26 @@ else
       ;;
   esac
 
+  _csp=$("$SETTINGS" get secure credential_service_primary 2>/dev/null)
+  case "$_csp" in
+    ""|null)
+      r_clear "主要な資格情報サービス (credential_service_primary) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "主要な資格情報サービス (credential_service_primary) = ${_csp}（設定されています。現在選択されている主要な資格情報サービスです）" "CAT_DEV"
+      ;;
+  esac
+
+  _aova=$("$SETTINGS" get secure always_on_vpn_app 2>/dev/null)
+  case "$_aova" in
+    ""|null)
+      r_clear "常時接続VPNアプリ (always_on_vpn_app) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "常時接続VPNアプリ (always_on_vpn_app) = ${_aova}（設定されています。常時接続VPNの提供アプリです）" "CAT_DEV"
+      ;;
+  esac
+
   _pst=$("$SETTINGS" get secure people_strip 2>/dev/null)
   case "$_pst" in
     1)
