@@ -1194,6 +1194,10 @@
   - 顔認証の常時確認要求（`settings get secure face_unlock_always_require_confirmation`）：1（顔認証のたびにユーザー確認が常に必要）の場合は「検出あり」に分類し、0（常時確認を要求しない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー FACE_UNLOCK_ALWAYS_REQUIRE_CONFIRMATION = "face_unlock_always_require_confirmation"（Whether or not face unlock always requires user confirmation、10217行目）を確認）
   - 顔認証登録時の多様なポーズ要求（`settings get secure face_unlock_diversity_required`）：1（登録時に多様なポーズのセットを要求）の場合は「検出あり」に分類し、0（要求しない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー FACE_UNLOCK_DIVERSITY_REQUIRED = "face_unlock_diversity_required"（Whether or not face unlock requires a diverse set of poses during enrollment、10198行目）を確認）
   - モックテストにシナリオKXを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - スクリーンセーバーのコンプリケーション表示（`settings get secure screensaver_complications_enabled`）：1（スクリーンセーバー上にコンプリケーションを表示）の場合は「検出あり」に分類し、0（表示しない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー SCREENSAVER_COMPLICATIONS_ENABLED = "screensaver_complications_enabled"（Whether complications are enabled to be shown over the screensaver by the user、9609行目）を確認）
+  - 自動ストレージマネージャー（`settings get secure automatic_storage_manager_enabled`）：1（自動ストレージマネージャーが有効で実行される）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー AUTOMATIC_STORAGE_MANAGER_ENABLED = "automatic_storage_manager_enabled"（Whether or not the automatic storage manager is enabled and should run on the device、10593行目）を確認）
+  - モックテストにシナリオKYを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

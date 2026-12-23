@@ -3344,6 +3344,32 @@ else
       ;;
   esac
 
+  _ssce=$("$SETTINGS" get secure screensaver_complications_enabled 2>/dev/null)
+  case "$_ssce" in
+    1)
+      r_hit "スクリーンセーバーのコンプリケーション表示 (screensaver_complications_enabled) = 1（スクリーンセーバー上にコンプリケーションが表示される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "スクリーンセーバーのコンプリケーション表示 (screensaver_complications_enabled) = 0（コンプリケーションは表示しません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "スクリーンセーバーのコンプリケーション表示 (screensaver_complications_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _asme=$("$SETTINGS" get secure automatic_storage_manager_enabled 2>/dev/null)
+  case "$_asme" in
+    1)
+      r_hit "自動ストレージマネージャー (automatic_storage_manager_enabled) = 1（自動ストレージマネージャーが有効で実行される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "自動ストレージマネージャー (automatic_storage_manager_enabled) = 0（自動ストレージマネージャーは無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "自動ストレージマネージャー (automatic_storage_manager_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

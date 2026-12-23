@@ -1677,6 +1677,13 @@ expect_contains "KX: rooted は顔認証常時確認要求を検出" "$OUT_B" "�
 expect_contains "KX: clean は顔認証多様ポーズ要求なし" "$OUT_A" "顔認証登録時の多様なポーズ要求 (face_unlock_diversity_required) = 0"
 expect_contains "KX: rooted は顔認証多様ポーズ要求を検出" "$OUT_B" "顔認証登録時の多様なポーズ要求 (face_unlock_diversity_required) = 1"
 
+echo "== シナリオKY: スクリーンセーバーのコンプリケーション表示／自動ストレージマネージャー =="
+expect_contains "KY: clean はスクリーンセーバーコンプリケーション表示なし" "$OUT_A" "スクリーンセーバーのコンプリケーション表示 (screensaver_complications_enabled) = 0"
+expect_contains "KY: rooted はスクリーンセーバーコンプリケーション表示を検出" "$OUT_B" "スクリーンセーバーのコンプリケーション表示 (screensaver_complications_enabled) = 1"
+expect_contains "KY: clean は自動ストレージマネージャーなし" "$OUT_A" "自動ストレージマネージャー (automatic_storage_manager_enabled) = 0"
+expect_contains "KY: rooted は自動ストレージマネージャーを検出" "$OUT_B" "自動ストレージマネージャー (automatic_storage_manager_enabled) = 1"
+
+
 
 
 

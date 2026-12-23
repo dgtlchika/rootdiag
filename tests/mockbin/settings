@@ -146,6 +146,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         font_weight_adjustment) echo "300" ;;
         face_unlock_always_require_confirmation) echo "1" ;;
         face_unlock_diversity_required) echo "1" ;;
+        screensaver_complications_enabled) echo "1" ;;
+        automatic_storage_manager_enabled) echo "1" ;;
         clipboard_show_access_notifications) echo "0" ;;
         bluetooth_on_while_driving) echo "1" ;;
         game_dashboard_always_on) echo "1" ;;
@@ -322,6 +324,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         font_weight_adjustment) echo "0" ;;
         face_unlock_always_require_confirmation) echo "0" ;;
         face_unlock_diversity_required) echo "0" ;;
+        screensaver_complications_enabled) echo "0" ;;
+        automatic_storage_manager_enabled) echo "0" ;;
         clipboard_show_access_notifications) echo "1" ;;
         bluetooth_on_while_driving) echo "0" ;;
         game_dashboard_always_on) echo "0" ;;
