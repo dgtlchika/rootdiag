@@ -174,6 +174,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         screensaver_default_component) echo "com.example.screensaver/.DefaultScreensaverService" ;;
         enabled_vr_listeners) echo "com.example.vr/.VrListenerService" ;;
         enabled_print_services) echo "com.example.print/.PrintService" ;;
+        nfc_payment_default_component) echo "com.example.pay/.NfcPaymentService" ;;
+        immersive_mode_confirmations) echo "confirmed" ;;
         input_methods_subtype_history) echo "com.example.ime/.LatinIME;106" ;;
         selected_spell_checker_subtype) echo "12345" ;;
         selected_input_method_subtype) echo "106" ;;
@@ -390,6 +392,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         screensaver_default_component) echo "" ;;
         enabled_vr_listeners) echo "" ;;
         enabled_print_services) echo "" ;;
+        nfc_payment_default_component) echo "" ;;
+        immersive_mode_confirmations) echo "" ;;
         input_methods_subtype_history) echo "" ;;
         selected_spell_checker_subtype) echo "" ;;
         selected_input_method_subtype) echo "-1" ;;

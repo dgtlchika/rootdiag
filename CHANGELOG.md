@@ -1274,6 +1274,10 @@
   - 入力方法サブタイプの履歴（`settings get secure input_methods_subtype_history`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1、7142行目）で Settings.Secure のキー INPUT_METHODS_SUBTYPE_HISTORY = "input_methods_subtype_history"（Setting to record the history of input method subtype, holding the pair of ID of IME and its last used subtype）を確認）
   - 選択中のスペルチェッカーサブタイプ（`settings get secure selected_spell_checker_subtype`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイル9162行目付近で Settings.Secure のキー SELECTED_SPELL_CHECKER_SUBTYPE = "selected_spell_checker_subtype"（SpellCheckerSubtype#hashCode() of the selected subtype of the selected spell checker service）を確認）
   - モックテストにシナリオLRを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - NFC決済の既定コンポーネント（`settings get secure nfc_payment_default_component`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1、9703行目）で Settings.Secure のキー NFC_PAYMENT_DEFAULT_COMPONENT = "nfc_payment_default_component"（The default NFC payment component）を確認）
+  - 没入モードの確認（`settings get secure immersive_mode_confirmations`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイル9876行目で Settings.Secure のキー IMMERSIVE_MODE_CONFIRMATIONS = "immersive_mode_confirmations" を確認）
+  - モックテストにシナリオLSを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

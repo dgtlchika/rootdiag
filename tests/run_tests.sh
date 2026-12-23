@@ -1765,6 +1765,12 @@ echo "== シナリオLO: スクリーンセーバーの既定コンポーネン�
 echo "== シナリオLP: 有効なVRリスナー／アシスタント =="
 echo "== シナリオLQ: 有効な印刷サービス／選択中の入力方法サブタイプ =="
 echo "== シナリオLR: 入力方法サブタイプの履歴／選択中のスペルチェッカーサブタイプ =="
+echo "== シナリオLS: NFC決済の既定コンポーネント／没入モードの確認 =="
+expect_contains "LS: clean はNFC決済既定なし" "$OUT_A" "NFC決済の既定コンポーネント (nfc_payment_default_component) は未設定です"
+expect_contains "LS: rooted はNFC決済既定を検出" "$OUT_B" "NFC決済の既定コンポーネント (nfc_payment_default_component) = com.example.pay/.NfcPaymentService"
+expect_contains "LS: clean は没入モード確認なし" "$OUT_A" "没入モードの確認 (immersive_mode_confirmations) は記録されていません"
+expect_contains "LS: rooted は没入モード確認を検出" "$OUT_B" "没入モードの確認 (immersive_mode_confirmations) = confirmed"
+
 expect_contains "LR: clean はサブタイプ履歴なし" "$OUT_A" "入力方法サブタイプの履歴 (input_methods_subtype_history) は記録されていません"
 expect_contains "LR: rooted はサブタイプ履歴を検出" "$OUT_B" "入力方法サブタイプの履歴 (input_methods_subtype_history) = com.example.ime/.LatinIME;106"
 expect_contains "LR: clean はスペルチェッカーサブタイプ未選択" "$OUT_A" "選択中のスペルチェッカーサブタイプ (selected_spell_checker_subtype) は未選択です"

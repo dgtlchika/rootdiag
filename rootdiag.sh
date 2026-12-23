@@ -3722,6 +3722,26 @@ else
       ;;
   esac
 
+  _npdc=$("$SETTINGS" get secure nfc_payment_default_component 2>/dev/null)
+  case "$_npdc" in
+    ""|null)
+      r_clear "NFC決済の既定コンポーネント (nfc_payment_default_component) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "NFC決済の既定コンポーネント (nfc_payment_default_component) = ${_npdc}（設定されています。NFC決済の既定コンポーネントです）" "CAT_DEV"
+      ;;
+  esac
+
+  _imc=$("$SETTINGS" get secure immersive_mode_confirmations 2>/dev/null)
+  case "$_imc" in
+    ""|null)
+      r_clear "没入モードの確認 (immersive_mode_confirmations) は記録されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "没入モードの確認 (immersive_mode_confirmations) = ${_imc}（記録されています。没入モードの確認ダイアログへの応答状態です）" "CAT_DEV"
+      ;;
+  esac
+
   _eps=$("$SETTINGS" get secure enabled_print_services 2>/dev/null)
   case "$_eps" in
     ""|null)
