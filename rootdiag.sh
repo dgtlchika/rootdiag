@@ -3526,6 +3526,32 @@ else
       ;;
   esac
 
+  _zssv=$("$SETTINGS" get secure zen_settings_suggestion_viewed 2>/dev/null)
+  case "$_zssv" in
+    1)
+      r_hit "おやすみモード設定サジェストの表示済み状態 (zen_settings_suggestion_viewed) = 1（おやすみモード設定サジェストがユーザーに表示済みの状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "おやすみモード設定サジェストの表示済み状態 (zen_settings_suggestion_viewed) = 0（おやすみモード設定サジェストはまだ表示されていません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "おやすみモード設定サジェストの表示済み状態 (zen_settings_suggestion_viewed): 値が取得できませんでした"
+      ;;
+  esac
+
+  _gapde=$("$SETTINGS" get secure global_actions_panel_debug_enabled 2>/dev/null)
+  case "$_gapde" in
+    1)
+      r_hit "グローバルアクションパネルのデバッグモード (global_actions_panel_debug_enabled) = 1（グローバルアクションパネルのデバッグモードが有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "グローバルアクションパネルのデバッグモード (global_actions_panel_debug_enabled) = 0（グローバルアクションパネルのデバッグモードは無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "グローバルアクションパネルのデバッグモード (global_actions_panel_debug_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

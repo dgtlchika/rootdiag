@@ -1719,6 +1719,13 @@ expect_contains "LE: rooted はおやすみモード設定サジェスト表示�
 expect_contains "LE: clean はおやすみモード設定の未更新状態なし" "$OUT_A" "おやすみモード設定の未更新状態 (zen_settings_updated) = 0"
 expect_contains "LE: rooted はおやすみモード設定の未更新状態を検出" "$OUT_B" "おやすみモード設定の未更新状態 (zen_settings_updated) = 1"
 
+echo "== シナリオLF: おやすみモード設定サジェストの表示済み状態／グローバルアクションパネルのデバッグモード =="
+expect_contains "LF: clean はおやすみモード設定サジェスト未表示" "$OUT_A" "おやすみモード設定サジェストの表示済み状態 (zen_settings_suggestion_viewed) = 0"
+expect_contains "LF: rooted はおやすみモード設定サジェスト表示済みを検出" "$OUT_B" "おやすみモード設定サジェストの表示済み状態 (zen_settings_suggestion_viewed) = 1"
+expect_contains "LF: clean はグローバルアクションパネルのデバッグモードなし" "$OUT_A" "グローバルアクションパネルのデバッグモード (global_actions_panel_debug_enabled) = 0"
+expect_contains "LF: rooted はグローバルアクションパネルのデバッグモードを検出" "$OUT_B" "グローバルアクションパネルのデバッグモード (global_actions_panel_debug_enabled) = 1"
+
+
 
 
 

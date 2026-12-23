@@ -159,6 +159,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         active_unlock_on_wake) echo "1" ;;
         show_zen_settings_suggestion) echo "1" ;;
         zen_settings_updated) echo "1" ;;
+        zen_settings_suggestion_viewed) echo "1" ;;
+        global_actions_panel_debug_enabled) echo "1" ;;
         global_actions_panel_available) echo "1" ;;
         clipboard_show_access_notifications) echo "0" ;;
         bluetooth_on_while_driving) echo "1" ;;
@@ -349,6 +351,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         active_unlock_on_wake) echo "0" ;;
         show_zen_settings_suggestion) echo "0" ;;
         zen_settings_updated) echo "0" ;;
+        zen_settings_suggestion_viewed) echo "0" ;;
+        global_actions_panel_debug_enabled) echo "0" ;;
         global_actions_panel_available) echo "0" ;;
         clipboard_show_access_notifications) echo "1" ;;
         bluetooth_on_while_driving) echo "0" ;;
