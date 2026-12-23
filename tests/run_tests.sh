@@ -1759,6 +1759,13 @@ expect_contains "LL: rooted はカスタム時計フェイスを検出" "$OUT_B"
 expect_contains "LL: clean はドック時の時計フェイス未設定" "$OUT_A" "ドック時の時計フェイス (docked_clock_face) は設定されていません"
 expect_contains "LL: rooted はドック時の時計フェイスを検出" "$OUT_B" "ドック時の時計フェイス (docked_clock_face) = com.example.dockedclock"
 
+echo "== シナリオLM: ロック画面の所有者情報表示／スクリーンセーバーのコンポーネント =="
+expect_contains "LM: clean は所有者情報表示が無効" "$OUT_A" "ロック画面の所有者情報表示 (lock_screen_owner_info_enabled) = 0"
+expect_contains "LM: rooted は所有者情報表示を検出" "$OUT_B" "ロック画面の所有者情報表示 (lock_screen_owner_info_enabled) = 1"
+expect_contains "LM: clean はスクリーンセーバーのコンポーネント未設定" "$OUT_A" "スクリーンセーバーのコンポーネント (screensaver_components) は設定されていません"
+expect_contains "LM: rooted はスクリーンセーバーのコンポーネントを検出" "$OUT_B" "スクリーンセーバーのコンポーネント (screensaver_components) = com.example.screensaver/.ScreensaverService"
+
+
 
 expect_contains "LJ: clean は画面消灯後のロック遅延なし" "$OUT_A" "画面消灯後のロックまでの時間 (lock_screen_lock_after_timeout) = 0"
 expect_contains "LJ: rooted は画面消灯後のロック遅延を検出" "$OUT_B" "画面消灯後のロックまでの時間 (lock_screen_lock_after_timeout) = 5000"

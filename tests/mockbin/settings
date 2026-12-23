@@ -169,6 +169,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_display_magnification_scale) echo "2" ;;
         lock_screen_custom_clock_face) echo "com.example.clockface" ;;
         docked_clock_face) echo "com.example.dockedclock" ;;
+        lock_screen_owner_info_enabled) echo "1" ;;
+        screensaver_components) echo "com.example.screensaver/.ScreensaverService" ;;
         accessibility_display_magnification_auto_update) echo "1" ;;
         lock_screen_lock_after_timeout) echo "5000" ;;
         wear_talkback_enabled) echo "1" ;;
@@ -373,6 +375,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_display_magnification_scale) echo "1" ;;
         lock_screen_custom_clock_face) echo "" ;;
         docked_clock_face) echo "" ;;
+        lock_screen_owner_info_enabled) echo "0" ;;
+        screensaver_components) echo "" ;;
         accessibility_display_magnification_auto_update) echo "0" ;;
         lock_screen_lock_after_timeout) echo "0" ;;
         wear_talkback_enabled) echo "0" ;;

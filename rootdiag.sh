@@ -3702,6 +3702,29 @@ else
       ;;
   esac
 
+  _lsoie=$("$SETTINGS" get secure lock_screen_owner_info_enabled 2>/dev/null)
+  case "$_lsoie" in
+    1)
+      r_hit "ロック画面の所有者情報表示 (lock_screen_owner_info_enabled) = 1（有効です。ロック画面に所有者情報を表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面の所有者情報表示 (lock_screen_owner_info_enabled) = 0（無効です。ロック画面に所有者情報は表示されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面の所有者情報表示 (lock_screen_owner_info_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _ssc=$("$SETTINGS" get secure screensaver_components 2>/dev/null)
+  case "$_ssc" in
+    ""|null)
+      r_clear "スクリーンセーバーのコンポーネント (screensaver_components) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "スクリーンセーバーのコンポーネント (screensaver_components) = ${_ssc}（設定されています。スクリーンセーバーとして起動するコンポーネントです）" "CAT_DEV"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
