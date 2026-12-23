@@ -1746,6 +1746,13 @@ expect_contains "LI: rooted は既知トラストエージェント一覧の初�
 echo "== シナリオLJ: スリープタイムアウト／画面消灯後のロックまでの時間 =="
 expect_contains "LJ: clean はスリープタイムアウト無効" "$OUT_A" "スリープタイムアウト (sleep_timeout) = -1"
 expect_contains "LJ: rooted はスリープタイムアウトを検出" "$OUT_B" "スリープタイムアウト (sleep_timeout) = 1800000"
+
+echo "== シナリオLK: 画面拡大のスケール／画面拡大の自動更新 =="
+expect_contains "LK: clean は画面拡大のスケール既定" "$OUT_A" "画面拡大のスケール (accessibility_display_magnification_scale) = 1"
+expect_contains "LK: rooted は画面拡大のスケールを検出" "$OUT_B" "画面拡大のスケール (accessibility_display_magnification_scale) = 2"
+expect_contains "LK: clean は画面拡大の自動更新無効" "$OUT_A" "画面拡大の自動更新 (accessibility_display_magnification_auto_update) = 0"
+expect_contains "LK: rooted は画面拡大の自動更新を検出" "$OUT_B" "画面拡大の自動更新 (accessibility_display_magnification_auto_update) = 1"
+
 expect_contains "LJ: clean は画面消灯後のロック遅延なし" "$OUT_A" "画面消灯後のロックまでの時間 (lock_screen_lock_after_timeout) = 0"
 expect_contains "LJ: rooted は画面消灯後のロック遅延を検出" "$OUT_B" "画面消灯後のロックまでの時間 (lock_screen_lock_after_timeout) = 5000"
 

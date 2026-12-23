@@ -3656,6 +3656,32 @@ else
       ;;
   esac
 
+  _adms=$("$SETTINGS" get secure accessibility_display_magnification_scale 2>/dev/null)
+  case "$_adms" in
+    1|1.0)
+      r_clear "画面拡大のスケール (accessibility_display_magnification_scale) = $_adms（既定の倍率です。画面拡大の倍率は変更されていません）" "CAT_DEV"
+      ;;
+    ""|null)
+      r_unknown "画面拡大のスケール (accessibility_display_magnification_scale): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "画面拡大のスケール (accessibility_display_magnification_scale) = $_adms（設定されています。画面拡大の倍率です）" "CAT_DEV"
+      ;;
+  esac
+
+  _admau=$("$SETTINGS" get secure accessibility_display_magnification_auto_update 2>/dev/null)
+  case "$_admau" in
+    1)
+      r_hit "画面拡大の自動更新 (accessibility_display_magnification_auto_update) = 1（有効です。画面拡大は自動で更新されます）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "画面拡大の自動更新 (accessibility_display_magnification_auto_update) = 0（無効です。画面拡大は自動で更新されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "画面拡大の自動更新 (accessibility_display_magnification_auto_update): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
