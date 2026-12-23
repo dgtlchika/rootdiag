@@ -3370,6 +3370,32 @@ else
       ;;
   esac
 
+  _eaadb=$("$SETTINGS" get secure enabled_accessibility_audio_description_by_default 2>/dev/null)
+  case "$_eaadb" in
+    1)
+      r_hit "ユーザー補助の音声説明トラックの既定選択 (enabled_accessibility_audio_description_by_default) = 1（音声説明付きトラックを既定で選択する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ユーザー補助の音声説明トラックの既定選択 (enabled_accessibility_audio_description_by_default) = 0（音声説明付きトラックを既定では選択しません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ユーザー補助の音声説明トラックの既定選択 (enabled_accessibility_audio_description_by_default): 値が取得できませんでした"
+      ;;
+  esac
+
+  _gapa=$("$SETTINGS" get secure global_actions_panel_available 2>/dev/null)
+  case "$_gapa" in
+    1)
+      r_hit "グローバルアクションパネルの切替可否 (global_actions_panel_available) = 1（設定でグローバルアクションパネルをオン／オフできる状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "グローバルアクションパネルの切替可否 (global_actions_panel_available) = 0（設定でグローバルアクションパネルを切り替えられません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "グローバルアクションパネルの切替可否 (global_actions_panel_available): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

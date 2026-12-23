@@ -1683,6 +1683,13 @@ expect_contains "KY: rooted はスクリーンセーバーコンプリケーシ�
 expect_contains "KY: clean は自動ストレージマネージャーなし" "$OUT_A" "自動ストレージマネージャー (automatic_storage_manager_enabled) = 0"
 expect_contains "KY: rooted は自動ストレージマネージャーを検出" "$OUT_B" "自動ストレージマネージャー (automatic_storage_manager_enabled) = 1"
 
+echo "== シナリオKZ: ユーザー補助の音声説明トラックの既定選択／グローバルアクションパネルの切替可否 =="
+expect_contains "KZ: clean は音声説明トラック既定選択なし" "$OUT_A" "ユーザー補助の音声説明トラックの既定選択 (enabled_accessibility_audio_description_by_default) = 0"
+expect_contains "KZ: rooted は音声説明トラック既定選択を検出" "$OUT_B" "ユーザー補助の音声説明トラックの既定選択 (enabled_accessibility_audio_description_by_default) = 1"
+expect_contains "KZ: clean はグローバルアクションパネル切替不可" "$OUT_A" "グローバルアクションパネルの切替可否 (global_actions_panel_available) = 0"
+expect_contains "KZ: rooted はグローバルアクションパネル切替可を検出" "$OUT_B" "グローバルアクションパネルの切替可否 (global_actions_panel_available) = 1"
+
+
 
 
 

@@ -148,6 +148,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         face_unlock_diversity_required) echo "1" ;;
         screensaver_complications_enabled) echo "1" ;;
         automatic_storage_manager_enabled) echo "1" ;;
+        enabled_accessibility_audio_description_by_default) echo "1" ;;
+        global_actions_panel_available) echo "1" ;;
         clipboard_show_access_notifications) echo "0" ;;
         bluetooth_on_while_driving) echo "1" ;;
         game_dashboard_always_on) echo "1" ;;
@@ -326,6 +328,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         face_unlock_diversity_required) echo "0" ;;
         screensaver_complications_enabled) echo "0" ;;
         automatic_storage_manager_enabled) echo "0" ;;
+        enabled_accessibility_audio_description_by_default) echo "0" ;;
+        global_actions_panel_available) echo "0" ;;
         clipboard_show_access_notifications) echo "1" ;;
         bluetooth_on_while_driving) echo "0" ;;
         game_dashboard_always_on) echo "0" ;;
