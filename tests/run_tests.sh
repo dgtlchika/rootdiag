@@ -1701,6 +1701,13 @@ expect_contains "LB: rooted はUMS通知表示を検出" "$OUT_B" "USBマスス�
 expect_contains "LB: clean はzenアップグレード通知表示なし" "$OUT_A" "おやすみモード切替時のアップグレード通知表示 (show_zen_upgrade_notification) = 0"
 expect_contains "LB: rooted はzenアップグレード通知表示を検出" "$OUT_B" "おやすみモード切替時のアップグレード通知表示 (show_zen_upgrade_notification) = 1"
 
+echo "== シナリオLC: USBマスストレージの自動開始／USBマスストレージのホスト検出時通知表示 =="
+expect_contains "LC: clean はUMS自動開始なし" "$OUT_A" "USBマスストレージの自動開始 (mount_ums_autostart) = 0"
+expect_contains "LC: rooted はUMS自動開始を検出" "$OUT_B" "USBマスストレージの自動開始 (mount_ums_autostart) = 1"
+expect_contains "LC: clean はUMSホスト検出時通知表示なし" "$OUT_A" "USBマスストレージのホスト検出時通知表示 (mount_ums_prompt) = 0"
+expect_contains "LC: rooted はUMSホスト検出時通知表示を検出" "$OUT_B" "USBマスストレージのホスト検出時通知表示 (mount_ums_prompt) = 1"
+
+
 
 
 

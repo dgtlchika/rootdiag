@@ -3448,6 +3448,32 @@ else
       ;;
   esac
 
+  _muas=$("$SETTINGS" get secure mount_ums_autostart 2>/dev/null)
+  case "$_muas" in
+    1)
+      r_hit "USBマスストレージの自動開始 (mount_ums_autostart) = 1（UMSホスト検出時にUMSが自動開始される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "USBマスストレージの自動開始 (mount_ums_autostart) = 0（UMSホスト検出時にUMSは自動開始されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "USBマスストレージの自動開始 (mount_ums_autostart): 値が取得できませんでした"
+      ;;
+  esac
+
+  _mup=$("$SETTINGS" get secure mount_ums_prompt 2>/dev/null)
+  case "$_mup" in
+    1)
+      r_hit "USBマスストレージのホスト検出時通知表示 (mount_ums_prompt) = 1（UMSホスト検出時に通知が表示される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "USBマスストレージのホスト検出時通知表示 (mount_ums_prompt) = 0（UMSホスト検出時に通知は表示されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "USBマスストレージのホスト検出時通知表示 (mount_ums_prompt): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

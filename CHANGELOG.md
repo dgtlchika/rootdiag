@@ -1210,6 +1210,10 @@
   - USBマスストレージ有効時の通知表示（`settings get secure mount_ums_notify_enabled`）：1（UMS有効時に通知が表示される）の場合は「検出あり」に分類し、0（表示されない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー MOUNT_UMS_NOTIFY_ENABLED = "mount_ums_notify_enabled"（Whether or not a notification is displayed while UMS is enabled. (0 = false, 1 = true)、9103行目）を確認）
   - おやすみモード切替時のアップグレード通知表示（`settings get secure show_zen_upgrade_notification`）：1（サイレントモードのオン／オフ時にアップグレード通知が表示される）の場合は「検出あり」に分類し、0（表示されない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー SHOW_ZEN_UPGRADE_NOTIFICATION = "show_zen_upgrade_notification"（If nonzero, will show the zen upgrade notification when the user toggles DND on/off、8088行目）を確認）
   - モックテストにシナリオLBを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - USBマスストレージの自動開始（`settings get secure mount_ums_autostart`）：1（UMSホスト検出時にUMSが自動開始される）の場合は「検出あり」に分類し、0（自動開始されない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー MOUNT_UMS_AUTOSTART = "mount_ums_autostart"（Whether or not UMS auto-starts on UMS host detection. (0 = false, 1 = true)、9089行目）を確認）
+  - USBマスストレージのホスト検出時通知表示（`settings get secure mount_ums_prompt`）：1（UMSホスト検出時に通知が表示される）の場合は「検出あり」に分類し、0（表示されない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー MOUNT_UMS_PROMPT = "mount_ums_prompt"（Whether or not a notification is displayed on UMS host detection. (0 = false, 1 = true)、9096行目）を確認）
+  - モックテストにシナリオLCを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
