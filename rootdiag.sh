@@ -3604,6 +3604,32 @@ else
       ;;
   esac
 
+  _tai=$("$SETTINGS" get secure trust_agents_initialized 2>/dev/null)
+  case "$_tai" in
+    1)
+      r_hit "トラストエージェントの初期化完了状態 (trust_agents_initialized) = 1（トラストエージェントが初期化済みです）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "トラストエージェントの初期化完了状態 (trust_agents_initialized) = 0（トラストエージェントは未初期化です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "トラストエージェントの初期化完了状態 (trust_agents_initialized): 値が取得できませんでした"
+      ;;
+  esac
+
+  _ktai=$("$SETTINGS" get secure known_trust_agents_initialized 2>/dev/null)
+  case "$_ktai" in
+    1)
+      r_hit "既知トラストエージェント一覧の初期化完了状態 (known_trust_agents_initialized) = 1（既知トラストエージェント一覧が初期化済みです）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "既知トラストエージェント一覧の初期化完了状態 (known_trust_agents_initialized) = 0（既知トラストエージェント一覧は未初期化です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "既知トラストエージェント一覧の初期化完了状態 (known_trust_agents_initialized): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

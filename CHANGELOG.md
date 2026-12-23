@@ -1234,6 +1234,10 @@
   - ウェア向けTalkBackの有効状態（`settings get secure wear_talkback_enabled`）：1（TalkBackサービスが有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー WEAR_TALKBACK_ENABLED = "wear_talkback_enabled"（Is talkback service enabled or not. 0 == no, 1 == yes、8016行目）を確認）
   - バックアップのプロビジョニング完了状態（`settings get secure backup_provisioned`）：1（完全にプロビジョニング済み）の場合は「検出あり」に分類し、0（未プロビジョニング）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー BACKUP_PROVISIONED = "backup_provisioned"（Indicates whether settings backup has been fully provisioned. Type: int ( 0 = unprovisioned, 1 = fully provisioned )、8909行目）を確認）
   - モックテストにシナリオLHを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - トラストエージェントの初期化完了状態（`settings get secure trust_agents_initialized`）：1（初期化済み）の場合は「検出あり」に分類し、0（未初期化）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー TRUST_AGENTS_INITIALIZED = "trust_agents_initialized"（Set to 1 by the system after trust agents have been initialized、14952行目付近）を確認）
+  - 既知トラストエージェント一覧の初期化完了状態（`settings get secure known_trust_agents_initialized`）：1（初期化済み）の場合は「検出あり」に分類し、0（未初期化）の場合は「検出なし」（同ファイルで Settings.Secure のキー KNOWN_TRUST_AGENTS_INITIALIZED = "known_trust_agents_initialized"（Set to 1 by the system after the list of known trust agents have been initialized、14965行目付近）を確認）
+  - モックテストにシナリオLIを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

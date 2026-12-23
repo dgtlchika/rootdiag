@@ -1737,6 +1737,13 @@ expect_contains "LH: rooted はウェア向けTalkBackを検出" "$OUT_B" "ウ�
 expect_contains "LH: clean はバックアップ未プロビジョニング" "$OUT_A" "バックアップのプロビジョニング完了状態 (backup_provisioned) = 0"
 expect_contains "LH: rooted はバックアップのプロビジョニング完了を検出" "$OUT_B" "バックアップのプロビジョニング完了状態 (backup_provisioned) = 1"
 
+echo "== シナリオLI: トラストエージェントの初期化完了状態／既知トラストエージェント一覧の初期化完了状態 =="
+expect_contains "LI: clean はトラストエージェント未初期化" "$OUT_A" "トラストエージェントの初期化完了状態 (trust_agents_initialized) = 0"
+expect_contains "LI: rooted はトラストエージェントの初期化完了を検出" "$OUT_B" "トラストエージェントの初期化完了状態 (trust_agents_initialized) = 1"
+expect_contains "LI: clean は既知トラストエージェント一覧未初期化" "$OUT_A" "既知トラストエージェント一覧の初期化完了状態 (known_trust_agents_initialized) = 0"
+expect_contains "LI: rooted は既知トラストエージェント一覧の初期化完了を検出" "$OUT_B" "既知トラストエージェント一覧の初期化完了状態 (known_trust_agents_initialized) = 1"
+
+
 
 
 
