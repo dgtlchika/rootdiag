@@ -3702,6 +3702,26 @@ else
       ;;
   esac
 
+  _imsh=$("$SETTINGS" get secure input_methods_subtype_history 2>/dev/null)
+  case "$_imsh" in
+    ""|null)
+      r_clear "入力方法サブタイプの履歴 (input_methods_subtype_history) は記録されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "入力方法サブタイプの履歴 (input_methods_subtype_history) = ${_imsh}（記録されています。入力方法と最後に使ったサブタイプの組の履歴です）" "CAT_DEV"
+      ;;
+  esac
+
+  _sscst=$("$SETTINGS" get secure selected_spell_checker_subtype 2>/dev/null)
+  case "$_sscst" in
+    ""|null)
+      r_clear "選択中のスペルチェッカーサブタイプ (selected_spell_checker_subtype) は未選択です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "選択中のスペルチェッカーサブタイプ (selected_spell_checker_subtype) = ${_sscst}（選択されています。選択中のスペルチェッカーのサブタイプのハッシュコードです）" "CAT_DEV"
+      ;;
+  esac
+
   _eps=$("$SETTINGS" get secure enabled_print_services 2>/dev/null)
   case "$_eps" in
     ""|null)

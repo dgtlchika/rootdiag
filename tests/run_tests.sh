@@ -1764,6 +1764,12 @@ echo "== シナリオLN: メディアスキップジェスチャー／電源メ�
 echo "== シナリオLO: スクリーンセーバーの既定コンポーネント／バックアップトランスポート =="
 echo "== シナリオLP: 有効なVRリスナー／アシスタント =="
 echo "== シナリオLQ: 有効な印刷サービス／選択中の入力方法サブタイプ =="
+echo "== シナリオLR: 入力方法サブタイプの履歴／選択中のスペルチェッカーサブタイプ =="
+expect_contains "LR: clean はサブタイプ履歴なし" "$OUT_A" "入力方法サブタイプの履歴 (input_methods_subtype_history) は記録されていません"
+expect_contains "LR: rooted はサブタイプ履歴を検出" "$OUT_B" "入力方法サブタイプの履歴 (input_methods_subtype_history) = com.example.ime/.LatinIME;106"
+expect_contains "LR: clean はスペルチェッカーサブタイプ未選択" "$OUT_A" "選択中のスペルチェッカーサブタイプ (selected_spell_checker_subtype) は未選択です"
+expect_contains "LR: rooted はスペルチェッカーサブタイプを検出" "$OUT_B" "選択中のスペルチェッカーサブタイプ (selected_spell_checker_subtype) = 12345"
+
 expect_contains "LQ: clean は印刷サービス未設定" "$OUT_A" "有効な印刷サービス (enabled_print_services) は設定されていません"
 expect_contains "LQ: rooted は印刷サービスを検出" "$OUT_B" "有効な印刷サービス (enabled_print_services) = com.example.print/.PrintService"
 expect_contains "LQ: clean はサブタイプ未選択" "$OUT_A" "選択中の入力方法サブタイプ (selected_input_method_subtype) は未選択です"
