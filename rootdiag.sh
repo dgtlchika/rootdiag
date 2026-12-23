@@ -3702,6 +3702,32 @@ else
       ;;
   esac
 
+  _skg=$("$SETTINGS" get secure skip_gesture 2>/dev/null)
+  case "$_skg" in
+    1)
+      r_hit "メディアスキップジェスチャー (skip_gesture) = 1（有効です。メディアをスキップするジェスチャーが使える設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "メディアスキップジェスチャー (skip_gesture) = 0（無効です。メディアをスキップするジェスチャーは使えません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "メディアスキップジェスチャー (skip_gesture): 値が取得できませんでした"
+      ;;
+  esac
+
+  _ldpm=$("$SETTINGS" get secure lockdown_in_power_menu 2>/dev/null)
+  case "$_ldpm" in
+    1)
+      r_hit "電源メニューのロックダウン表示 (lockdown_in_power_menu) = 1（有効です。電源メニューにロックダウンボタンが表示される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "電源メニューのロックダウン表示 (lockdown_in_power_menu) = 0（無効です。電源メニューにロックダウンボタンは表示されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "電源メニューのロックダウン表示 (lockdown_in_power_menu): 値が取得できませんでした"
+      ;;
+  esac
+
   _lsoie=$("$SETTINGS" get secure lock_screen_owner_info_enabled 2>/dev/null)
   case "$_lsoie" in
     1)

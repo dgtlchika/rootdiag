@@ -1760,6 +1760,12 @@ expect_contains "LL: clean はドック時の時計フェイス未設定" "$OUT_
 expect_contains "LL: rooted はドック時の時計フェイスを検出" "$OUT_B" "ドック時の時計フェイス (docked_clock_face) = com.example.dockedclock"
 
 echo "== シナリオLM: ロック画面の所有者情報表示／スクリーンセーバーのコンポーネント =="
+echo "== シナリオLN: メディアスキップジェスチャー／電源メニューのロックダウン表示 =="
+expect_contains "LN: clean はスキップジェスチャーが無効" "$OUT_A" "メディアスキップジェスチャー (skip_gesture) = 0"
+expect_contains "LN: rooted はスキップジェスチャーを検出" "$OUT_B" "メディアスキップジェスチャー (skip_gesture) = 1"
+expect_contains "LN: clean はロックダウン表示が無効" "$OUT_A" "電源メニューのロックダウン表示 (lockdown_in_power_menu) = 0"
+expect_contains "LN: rooted はロックダウン表示を検出" "$OUT_B" "電源メニューのロックダウン表示 (lockdown_in_power_menu) = 1"
+
 expect_contains "LM: clean は所有者情報表示が無効" "$OUT_A" "ロック画面の所有者情報表示 (lock_screen_owner_info_enabled) = 0"
 expect_contains "LM: rooted は所有者情報表示を検出" "$OUT_B" "ロック画面の所有者情報表示 (lock_screen_owner_info_enabled) = 1"
 expect_contains "LM: clean はスクリーンセーバーのコンポーネント未設定" "$OUT_A" "スクリーンセーバーのコンポーネント (screensaver_components) は設定されていません"
