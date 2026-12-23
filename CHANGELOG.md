@@ -1338,6 +1338,10 @@
   - 夜間表示の自動モード（`settings get secure night_display_auto_mode`）：値が1（カスタム時刻）または2（日没連動）の場合は「検出あり」に分類し、それ以外（0・未設定）の場合は「検出なし」（Settings.Secure のキー NIGHT_DISPLAY_AUTO_MODE = "night_display_auto_mode" を AOSP frameworks/base の Settings.java（android-14.0.0_r1）10470行目で確認、夜間表示を自動で有効化／無効化するかどうかを制御する旨の記載あり）
   - メディアコントロールのレコメンド表示（`settings get secure qs_media_recommend`）：値が1の場合は「検出あり」に分類し、それ以外（0・未設定）の場合は「検出なし」（同 MEDIA_CONTROLS_RECOMMENDATION = "qs_media_recommend"、11228行目・メディアコントロールに文脈に応じた提案を表示できるかどうかを制御する旨を確認）
   - モックテストにシナリオMHを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - UIナイトモード（`settings get secure ui_night_mode`）：値が2（夜間モードオン）の場合は「検出あり」に分類し、それ以外（0・1・未設定）の場合は「検出なし」（Settings.Secure のキー UI_NIGHT_MODE = "ui_night_mode" を AOSP frameworks/base の Settings.java（android-14.0.0_r1）9529行目で確認、ユーザーが選択した現在の夜間モードである旨の記載あり）
+  - 親プロファイル音の同期（`settings get secure sync_parent_sounds`）：値が1の場合は「検出あり」に分類し、それ以外（0・未設定）の場合は「検出なし」（同 SYNC_PARENT_SOUNDS = "sync_parent_sounds"、9868行目・管理プロファイルの着信音を親プロファイルから同期するか（0=同期しない／1=同期する）の記載を確認）
+  - モックテストにシナリオMIを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

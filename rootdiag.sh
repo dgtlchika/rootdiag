@@ -3862,6 +3862,26 @@ else
       ;;
   esac
 
+  _unm=$("$SETTINGS" get secure ui_night_mode 2>/dev/null)
+  case "$_unm" in
+    2)
+      r_hit "UIナイトモード (ui_night_mode) が有効です（ユーザーが選択した夜間モードがオンの状態です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "UIナイトモード (ui_night_mode) は無効です" "CAT_DEV"
+      ;;
+  esac
+
+  _sps=$("$SETTINGS" get secure sync_parent_sounds 2>/dev/null)
+  case "$_sps" in
+    1)
+      r_hit "親プロファイル音の同期 (sync_parent_sounds) が有効です（管理プロファイルの着信音が親プロファイルから同期される設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "親プロファイル音の同期 (sync_parent_sounds) は無効です" "CAT_DEV"
+      ;;
+  esac
+
   _ndam=$("$SETTINGS" get secure night_display_auto_mode 2>/dev/null)
   case "$_ndam" in
     1|2)

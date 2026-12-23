@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMI: UIナイトモード／親プロファイル音の同期 =="
+expect_contains "MI: clean はUIナイトモードが無効" "$OUT_A" "UIナイトモード (ui_night_mode) は無効です"
+expect_contains "MI: rooted はUIナイトモードの有効を検出" "$OUT_B" "UIナイトモード (ui_night_mode) が有効です"
+expect_contains "MI: clean は親プロファイル音の同期が無効" "$OUT_A" "親プロファイル音の同期 (sync_parent_sounds) は無効です"
+expect_contains "MI: rooted は親プロファイル音の同期の有効を検出" "$OUT_B" "親プロファイル音の同期 (sync_parent_sounds) が有効です"
+
 echo "== シナリオMH: 夜間表示の自動モード／メディアコントロールのレコメンド表示 =="
 expect_contains "MH: clean は夜間表示の自動モードが無効" "$OUT_A" "夜間表示の自動モード (night_display_auto_mode) は無効です"
 expect_contains "MH: rooted は夜間表示の自動モードの有効を検出" "$OUT_B" "夜間表示の自動モード (night_display_auto_mode) が有効です"
