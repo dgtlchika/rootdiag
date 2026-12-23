@@ -1290,6 +1290,10 @@
   - 既定の通話スクリーニングアプリ（`settings get secure call_screening_default_component`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1、9734行目）で Settings.Secure のキー CALL_SCREENING_DEFAULT_COMPONENT = "call_screening_default_component"（Specifies the component name currently configured to be the default call screening application）を確認）
   - 緊急アシスタンスアプリ（`settings get secure emergency_assistance_application`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイル9745行目で Settings.Secure のキー EMERGENCY_ASSISTANCE_APPLICATION = "emergency_assistance_application"（Specifies the package name currently configured to be the emergency assistance application）を確認）
   - モックテストにシナリオLVを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 印刷サービス検索URI（`settings get secure print_service_search_uri`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1、9884行目）で Settings.Secure のキー PRINT_SERVICE_SEARCH_URI = "print_service_search_uri"（This is the query URI for finding a print service to install）を確認）
+  - 決済サービス検索URI（`settings get secure payment_service_search_uri`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイル9892行目で Settings.Secure のキー PAYMENT_SERVICE_SEARCH_URI = "payment_service_search_uri"（This is the query URI for finding a NFC payment service to install）を確認）
+  - モックテストにシナリオLWを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

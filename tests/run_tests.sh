@@ -1769,6 +1769,12 @@ echo "== シナリオLS: NFC決済の既定コンポーネント／没入モー�
 echo "== シナリオLT: 資格情報サービス／ロック画面の所有者情報 =="
 echo "== シナリオLU: 既定のSMSアプリ／既定のダイヤラーアプリ =="
 echo "== シナリオLV: 既定の通話スクリーニングアプリ／緊急アシスタンスアプリ =="
+echo "== シナリオLW: 印刷サービス検索URI／決済サービス検索URI =="
+expect_contains "LW: clean は印刷サービス検索URIなし" "$OUT_A" "印刷サービス検索URI (print_service_search_uri) は未設定です"
+expect_contains "LW: rooted は印刷サービス検索URIを検出" "$OUT_B" "印刷サービス検索URI (print_service_search_uri) = https://example.com/print-services"
+expect_contains "LW: clean は決済サービス検索URIなし" "$OUT_A" "決済サービス検索URI (payment_service_search_uri) は未設定です"
+expect_contains "LW: rooted は決済サービス検索URIを検出" "$OUT_B" "決済サービス検索URI (payment_service_search_uri) = https://example.com/payment-services"
+
 expect_contains "LV: clean は通話スクリーニング既定なし" "$OUT_A" "既定の通話スクリーニングアプリ (call_screening_default_component) は未設定です"
 expect_contains "LV: rooted は通話スクリーニング既定を検出" "$OUT_B" "既定の通話スクリーニングアプリ (call_screening_default_component) = com.example.dialer/.CallScreeningService"
 expect_contains "LV: clean は緊急アシスタンスなし" "$OUT_A" "緊急アシスタンスアプリ (emergency_assistance_application) は未設定です"

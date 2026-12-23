@@ -3802,6 +3802,26 @@ else
       ;;
   esac
 
+  _pssu=$("$SETTINGS" get secure print_service_search_uri 2>/dev/null)
+  case "$_pssu" in
+    ""|null)
+      r_clear "印刷サービス検索URI (print_service_search_uri) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "印刷サービス検索URI (print_service_search_uri) = ${_pssu}（設定されています。印刷サービスを探すためのクエリURIです）" "CAT_DEV"
+      ;;
+  esac
+
+  _paysu=$("$SETTINGS" get secure payment_service_search_uri 2>/dev/null)
+  case "$_paysu" in
+    ""|null)
+      r_clear "決済サービス検索URI (payment_service_search_uri) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "決済サービス検索URI (payment_service_search_uri) = ${_paysu}（設定されています。NFC決済サービスを探すためのクエリURIです）" "CAT_DEV"
+      ;;
+  esac
+
   _eps=$("$SETTINGS" get secure enabled_print_services 2>/dev/null)
   case "$_eps" in
     ""|null)
