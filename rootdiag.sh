@@ -5881,6 +5881,32 @@ else
       ;;
   esac
 
+  _pspace=$("$SETTINGS" get global show_people_space 2>/dev/null)
+  case "$_pspace" in
+    1)
+      r_hit "People Space表示 (show_people_space) = 1（有効です。People Spaceを表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "People Space表示 (show_people_space) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "People Space表示 (show_people_space): 値が取得できませんでした"
+      ;;
+  esac
+
+  _newnotifdismiss=$("$SETTINGS" get global show_new_notif_dismiss 2>/dev/null)
+  case "$_newnotifdismiss" in
+    1)
+      r_hit "新しい通知の破棄表示 (show_new_notif_dismiss) = 1（有効です。新しい通知の破棄を表示する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "新しい通知の破棄表示 (show_new_notif_dismiss) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "新しい通知の破棄表示 (show_new_notif_dismiss): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)

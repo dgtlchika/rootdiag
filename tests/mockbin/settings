@@ -669,6 +669,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_network_show_rssi) echo "1" ;;
         adaptive_charging_enabled) echo "1" ;;
         advanced_protection_mode) echo "1" ;;
+        show_people_space) echo "1" ;;
+        show_new_notif_dismiss) echo "1" ;;
         app_standby_enabled) echo "1" ;;
         app_auto_restriction_enabled) echo "1" ;;
         forced_app_standby_for_small_battery_enabled) echo "1" ;;
@@ -1080,6 +1082,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wifi_network_show_rssi) echo "0" ;;
         adaptive_charging_enabled) echo "0" ;;
         advanced_protection_mode) echo "0" ;;
+        show_people_space) echo "0" ;;
+        show_new_notif_dismiss) echo "0" ;;
         app_standby_enabled) echo "0" ;;
         app_auto_restriction_enabled) echo "0" ;;
         forced_app_standby_for_small_battery_enabled) echo "0" ;;

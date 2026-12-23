@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMU: People Space表示／新しい通知の破棄表示 =="
+expect_contains "MU: clean はPeople Space表示が無効" "$OUT_A" "People Space表示 (show_people_space) = 0"
+expect_contains "MU: rooted はPeople Space表示を検出" "$OUT_B" "People Space表示 (show_people_space) = 1"
+expect_contains "MU: clean は新しい通知の破棄表示が無効" "$OUT_A" "新しい通知の破棄表示 (show_new_notif_dismiss) = 0"
+expect_contains "MU: rooted は新しい通知の破棄表示を検出" "$OUT_B" "新しい通知の破棄表示 (show_new_notif_dismiss) = 1"
+
 echo "== シナリオMT: ナイトモードのシステム上書きオン／ナイトモードのシステム上書きオフ =="
 expect_contains "MT: clean は上書きオンが無効" "$OUT_A" "ナイトモードのシステム上書きオン (ui_night_mode_override_on) は無効（0）です"
 expect_contains "MT: rooted は上書きオンを検出" "$OUT_B" "ナイトモードのシステム上書きオン (ui_night_mode_override_on) が有効です"
