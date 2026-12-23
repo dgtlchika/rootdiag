@@ -5959,6 +5959,32 @@ else
       ;;
   esac
 
+  _cellon=$("$SETTINGS" get global cell_on 2>/dev/null)
+  case "$_cellon" in
+    1)
+      r_hit "セルの有効状態 (cell_on) = 1（有効です。モバイル回線のセル機能が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "セルの有効状態 (cell_on) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "セルの有効状態 (cell_on): 値が取得できませんでした"
+      ;;
+  esac
+
+  _lteforced=$("$SETTINGS" get global lte_service_forced 2>/dev/null)
+  case "$_lteforced" in
+    1)
+      r_hit "LTEサービスの強制状態 (lte_service_forced) = 1（有効です。LTEを優先ネットワークとして使う状態が強制される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "LTEサービスの強制状態 (lte_service_forced) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "LTEサービスの強制状態 (lte_service_forced): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)

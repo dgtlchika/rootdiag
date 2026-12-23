@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMX: セルの有効状態／LTEサービスの強制状態 =="
+expect_contains "MX: clean はセルが無効" "$OUT_A" "セルの有効状態 (cell_on) = 0"
+expect_contains "MX: rooted はセルの有効を検出" "$OUT_B" "セルの有効状態 (cell_on) = 1"
+expect_contains "MX: clean はLTEサービスの強制が無効" "$OUT_A" "LTEサービスの強制状態 (lte_service_forced) = 0"
+expect_contains "MX: rooted はLTEサービスの強制を検出" "$OUT_B" "LTEサービスの強制状態 (lte_service_forced) = 1"
+
 echo "== シナリオMW: モデムスタックの有効状態／新しい連絡先アグリゲーター =="
 expect_contains "MW: clean はモデムスタックが無効" "$OUT_A" "モデムスタックの有効状態 (modem_stack_enabled_for_slot) = 0"
 expect_contains "MW: rooted はモデムスタックの有効を検出" "$OUT_B" "モデムスタックの有効状態 (modem_stack_enabled_for_slot) = 1"

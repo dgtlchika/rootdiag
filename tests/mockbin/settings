@@ -675,6 +675,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         multi_sim_sms_prompt) echo "1" ;;
         modem_stack_enabled_for_slot) echo "1" ;;
         new_contact_aggregator) echo "1" ;;
+        cell_on) echo "1" ;;
+        lte_service_forced) echo "1" ;;
         app_standby_enabled) echo "1" ;;
         app_auto_restriction_enabled) echo "1" ;;
         forced_app_standby_for_small_battery_enabled) echo "1" ;;
@@ -1092,6 +1094,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         multi_sim_sms_prompt) echo "0" ;;
         modem_stack_enabled_for_slot) echo "0" ;;
         new_contact_aggregator) echo "0" ;;
+        cell_on) echo "0" ;;
+        lte_service_forced) echo "0" ;;
         app_standby_enabled) echo "0" ;;
         app_auto_restriction_enabled) echo "0" ;;
         forced_app_standby_for_small_battery_enabled) echo "0" ;;
