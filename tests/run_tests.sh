@@ -1768,6 +1768,12 @@ echo "== シナリオLR: 入力方法サブタイプの履歴／選択中のス�
 echo "== シナリオLS: NFC決済の既定コンポーネント／没入モードの確認 =="
 echo "== シナリオLT: 資格情報サービス／ロック画面の所有者情報 =="
 echo "== シナリオLU: 既定のSMSアプリ／既定のダイヤラーアプリ =="
+echo "== シナリオLV: 既定の通話スクリーニングアプリ／緊急アシスタンスアプリ =="
+expect_contains "LV: clean は通話スクリーニング既定なし" "$OUT_A" "既定の通話スクリーニングアプリ (call_screening_default_component) は未設定です"
+expect_contains "LV: rooted は通話スクリーニング既定を検出" "$OUT_B" "既定の通話スクリーニングアプリ (call_screening_default_component) = com.example.dialer/.CallScreeningService"
+expect_contains "LV: clean は緊急アシスタンスなし" "$OUT_A" "緊急アシスタンスアプリ (emergency_assistance_application) は未設定です"
+expect_contains "LV: rooted は緊急アシスタンスを検出" "$OUT_B" "緊急アシスタンスアプリ (emergency_assistance_application) = com.example.emergency"
+
 expect_contains "LU: clean はSMS既定なし" "$OUT_A" "既定のSMSアプリ (sms_default_application) は未設定です"
 expect_contains "LU: rooted はSMS既定を検出" "$OUT_B" "既定のSMSアプリ (sms_default_application) = com.example.messages"
 expect_contains "LU: clean はダイヤラー既定なし" "$OUT_A" "既定のダイヤラーアプリ (dialer_default_application) は未設定です"

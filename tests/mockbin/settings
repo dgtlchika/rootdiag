@@ -178,6 +178,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         credential_service) echo "com.example.cred/.CredentialService" ;;
         sms_default_application) echo "com.example.messages" ;;
         dialer_default_application) echo "com.example.dialer" ;;
+        call_screening_default_component) echo "com.example.dialer/.CallScreeningService" ;;
+        emergency_assistance_application) echo "com.example.emergency" ;;
         lock_screen_owner_info) echo "Example Owner" ;;
         immersive_mode_confirmations) echo "confirmed" ;;
         input_methods_subtype_history) echo "com.example.ime/.LatinIME;106" ;;
@@ -400,6 +402,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         credential_service) echo "" ;;
         sms_default_application) echo "" ;;
         dialer_default_application) echo "" ;;
+        call_screening_default_component) echo "" ;;
+        emergency_assistance_application) echo "" ;;
         lock_screen_owner_info) echo "" ;;
         immersive_mode_confirmations) echo "" ;;
         input_methods_subtype_history) echo "" ;;

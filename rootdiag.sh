@@ -3782,6 +3782,26 @@ else
       ;;
   esac
 
+  _csdc=$("$SETTINGS" get secure call_screening_default_component 2>/dev/null)
+  case "$_csdc" in
+    ""|null)
+      r_clear "既定の通話スクリーニングアプリ (call_screening_default_component) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "既定の通話スクリーニングアプリ (call_screening_default_component) = ${_csdc}（設定されています。既定の通話スクリーニングアプリとして構成されているコンポーネントです）" "CAT_DEV"
+      ;;
+  esac
+
+  _eaa=$("$SETTINGS" get secure emergency_assistance_application 2>/dev/null)
+  case "$_eaa" in
+    ""|null)
+      r_clear "緊急アシスタンスアプリ (emergency_assistance_application) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "緊急アシスタンスアプリ (emergency_assistance_application) = ${_eaa}（設定されています。緊急アシスタンスアプリとして構成されているパッケージです）" "CAT_DEV"
+      ;;
+  esac
+
   _eps=$("$SETTINGS" get secure enabled_print_services 2>/dev/null)
   case "$_eps" in
     ""|null)
