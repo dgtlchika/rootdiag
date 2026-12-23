@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMP: バックグラウンドプロファイルの保持／小売デモモード =="
+expect_contains "MP: clean はプロファイル保持が無効" "$OUT_A" "バックグラウンドプロファイルの保持 (keep_profile_in_background) は無効（0）です"
+expect_contains "MP: rooted はプロファイル保持の有効化を検出" "$OUT_B" "バックグラウンドプロファイルの保持 (keep_profile_in_background) が有効です"
+expect_contains "MP: clean はデモモードが無効" "$OUT_A" "小売デモモード (device_demo_mode) は無効（0）です"
+expect_contains "MP: rooted はデモモードの有効化を検出" "$OUT_B" "小売デモモード (device_demo_mode) が有効です"
+
 echo "== シナリオMO: インストール時の圧縮ブロック解放／プロビジョニング中のDPCダウンロード =="
 expect_contains "MO: clean は圧縮ブロック解放が無効" "$OUT_A" "インストール時の圧縮ブロック解放 (release_compress_blocks_on_install) は無効（0）です"
 expect_contains "MO: rooted は圧縮ブロック解放の有効化を検出" "$OUT_B" "インストール時の圧縮ブロック解放 (release_compress_blocks_on_install) が有効です"

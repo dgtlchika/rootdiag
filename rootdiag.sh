@@ -3902,6 +3902,26 @@ else
       ;;
   esac
 
+  _kpib=$("$SETTINGS" get secure keep_profile_in_background 2>/dev/null)
+  case "$_kpib" in
+    1)
+      r_hit "バックグラウンドプロファイルの保持 (keep_profile_in_background) が有効です（制限付きプロファイルを終了後もバックグラウンドで動かし続ける設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "バックグラウンドプロファイルの保持 (keep_profile_in_background) は無効（0）です" "CAT_DEV"
+      ;;
+  esac
+
+  _ddm=$("$SETTINGS" get secure device_demo_mode 2>/dev/null)
+  case "$_ddm" in
+    1)
+      r_hit "小売デモモード (device_demo_mode) が有効です（店舗展示用のデモモードで、端末の利用が大幅に制限される状態です）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "小売デモモード (device_demo_mode) は無効（0）です" "CAT_DEV"
+      ;;
+  esac
+
   _rcboi=$("$SETTINGS" get secure release_compress_blocks_on_install 2>/dev/null)
   case "$_rcboi" in
     1)
