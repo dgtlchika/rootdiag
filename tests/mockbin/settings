@@ -151,6 +151,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         enabled_accessibility_audio_description_by_default) echo "1" ;;
         lock_screen_show_only_unseen_notifications) echo "1" ;;
         qs_media_resumption) echo "1" ;;
+        mount_ums_notify_enabled) echo "1" ;;
+        show_zen_upgrade_notification) echo "1" ;;
         global_actions_panel_available) echo "1" ;;
         clipboard_show_access_notifications) echo "0" ;;
         bluetooth_on_while_driving) echo "1" ;;
@@ -333,6 +335,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         enabled_accessibility_audio_description_by_default) echo "0" ;;
         lock_screen_show_only_unseen_notifications) echo "2" ;;
         qs_media_resumption) echo "0" ;;
+        mount_ums_notify_enabled) echo "0" ;;
+        show_zen_upgrade_notification) echo "0" ;;
         global_actions_panel_available) echo "0" ;;
         clipboard_show_access_notifications) echo "1" ;;
         bluetooth_on_while_driving) echo "0" ;;

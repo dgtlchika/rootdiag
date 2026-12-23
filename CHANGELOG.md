@@ -1206,6 +1206,10 @@
   - ロック画面で確認済み通知の抑制（`settings get secure lock_screen_show_only_unseen_notifications`）：1（確認済みの通知をロック画面に表示しない）の場合は「検出あり」に分類し、2（表示する）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー LOCK_SCREEN_SHOW_ONLY_UNSEEN_NOTIFICATIONS = "lock_screen_show_only_unseen_notifications"（Type: int (0 for unset, 1 for true, 2 for false)、9958行目）を確認）
   - メディアコントロールの再開（`settings get secure qs_media_resumption`）：1（クイック設定でメディアコントロールが再開される）の場合は「検出あり」に分類し、0（再開されない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー MEDIA_CONTROLS_RESUME = "qs_media_resumption"（Whether or not to enable media resumption、11215行目）を確認）
   - モックテストにシナリオLAを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - USBマスストレージ有効時の通知表示（`settings get secure mount_ums_notify_enabled`）：1（UMS有効時に通知が表示される）の場合は「検出あり」に分類し、0（表示されない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー MOUNT_UMS_NOTIFY_ENABLED = "mount_ums_notify_enabled"（Whether or not a notification is displayed while UMS is enabled. (0 = false, 1 = true)、9103行目）を確認）
+  - おやすみモード切替時のアップグレード通知表示（`settings get secure show_zen_upgrade_notification`）：1（サイレントモードのオン／オフ時にアップグレード通知が表示される）の場合は「検出あり」に分類し、0（表示されない）の場合は「検出なし」（AOSP frameworks/base の Settings.java（android-14.0.0_r1）で Settings.Secure のキー SHOW_ZEN_UPGRADE_NOTIFICATION = "show_zen_upgrade_notification"（If nonzero, will show the zen upgrade notification when the user toggles DND on/off、8088行目）を確認）
+  - モックテストにシナリオLBを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

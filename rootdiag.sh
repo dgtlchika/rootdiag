@@ -3422,6 +3422,32 @@ else
       ;;
   esac
 
+  _mums=$("$SETTINGS" get secure mount_ums_notify_enabled 2>/dev/null)
+  case "$_mums" in
+    1)
+      r_hit "USBマスストレージ有効時の通知表示 (mount_ums_notify_enabled) = 1（UMS有効時に通知が表示される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "USBマスストレージ有効時の通知表示 (mount_ums_notify_enabled) = 0（UMS有効時に通知は表示されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "USBマスストレージ有効時の通知表示 (mount_ums_notify_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _szun=$("$SETTINGS" get secure show_zen_upgrade_notification 2>/dev/null)
+  case "$_szun" in
+    1)
+      r_hit "おやすみモード切替時のアップグレード通知表示 (show_zen_upgrade_notification) = 1（サイレントモードのオン／オフ時にアップグレード通知が表示される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "おやすみモード切替時のアップグレード通知表示 (show_zen_upgrade_notification) = 0（サイレントモードのオン／オフ時にアップグレード通知は表示されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "おやすみモード切替時のアップグレード通知表示 (show_zen_upgrade_notification): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)

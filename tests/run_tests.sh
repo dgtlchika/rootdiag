@@ -1695,6 +1695,13 @@ expect_contains "LA: rooted は確認済み通知の抑制を検出" "$OUT_B" "�
 expect_contains "LA: clean はメディアコントロール再開なし" "$OUT_A" "メディアコントロールの再開 (qs_media_resumption) = 0"
 expect_contains "LA: rooted はメディアコントロール再開を検出" "$OUT_B" "メディアコントロールの再開 (qs_media_resumption) = 1"
 
+echo "== シナリオLB: USBマスストレージ有効時の通知表示／おやすみモード切替時のアップグレード通知表示 =="
+expect_contains "LB: clean はUMS通知表示なし" "$OUT_A" "USBマスストレージ有効時の通知表示 (mount_ums_notify_enabled) = 0"
+expect_contains "LB: rooted はUMS通知表示を検出" "$OUT_B" "USBマスストレージ有効時の通知表示 (mount_ums_notify_enabled) = 1"
+expect_contains "LB: clean はzenアップグレード通知表示なし" "$OUT_A" "おやすみモード切替時のアップグレード通知表示 (show_zen_upgrade_notification) = 0"
+expect_contains "LB: rooted はzenアップグレード通知表示を検出" "$OUT_B" "おやすみモード切替時のアップグレード通知表示 (show_zen_upgrade_notification) = 1"
+
+
 
 
 
