@@ -1314,6 +1314,10 @@
   - クイック設定タイルの並び（`settings get secure sysui_qs_tiles`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー QS_TILES = "sysui_qs_tiles"（Holds comma separated list of ordering of QS tiles）を確認）
   - 自動追加済みクイック設定タイル（`settings get secure qs_auto_tiles`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイルで Settings.Secure のキー QS_AUTO_ADDED_TILES = "qs_auto_tiles"（Comma separated list of QS tiles that have been auto-added already）を確認）
   - モックテストにシナリオMBを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ステータスバーアイコンのブラックリスト（`settings get secure icon_blacklist`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（AOSP frameworks/base の Settings.java で Settings.Secure のキー ICON_BLACKLIST = "icon_blacklist"（System UI Tuner でステータスバーから非表示にするアイコンのカンマ区切り一覧）を確認）
+  - 有効な通知アシスタント（`settings get secure enabled_notification_assistant`）：値が設定されている場合は「検出あり」に分類し、未設定の場合は「検出なし」（同ファイルで Settings.Secure のキー ENABLED_NOTIFICATION_ASSISTANT = "enabled_notification_assistant"（全通知の参照と支援をユーザーが明示的に許可したサービスコンポーネントの一覧）を確認）
+  - モックテストにシナリオMCを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

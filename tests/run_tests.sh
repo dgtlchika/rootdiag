@@ -1775,6 +1775,12 @@ echo "== シナリオLY: NFC決済フォアグラウンド優先／キーガー�
 echo "== シナリオLZ: 会話ストリップ表示／ニアバイシェアリングスライスURI =="
 echo "== シナリオMA: 主要な資格情報サービス／常時接続VPNアプリ =="
 echo "== シナリオMB: クイック設定タイルの並び／自動追加済みクイック設定タイル =="
+echo "== シナリオMC: ステータスバーアイコンのブラックリスト／有効な通知アシスタント =="
+expect_contains "MC: clean はステータスバーアイコンのブラックリストなし" "$OUT_A" "ステータスバーアイコンのブラックリスト (icon_blacklist) は未設定です"
+expect_contains "MC: rooted はステータスバーアイコンのブラックリストを検出" "$OUT_B" "ステータスバーアイコンのブラックリスト (icon_blacklist) = wifi,bt,cast"
+expect_contains "MC: clean は有効な通知アシスタントなし" "$OUT_A" "有効な通知アシスタント (enabled_notification_assistant) は未設定です"
+expect_contains "MC: rooted は有効な通知アシスタントを検出" "$OUT_B" "有効な通知アシスタント (enabled_notification_assistant) = com.example.assistant/.NotificationAssistantService"
+
 expect_contains "MB: clean はクイック設定タイルの並びなし" "$OUT_A" "クイック設定タイルの並び (sysui_qs_tiles) は未設定です"
 expect_contains "MB: rooted はクイック設定タイルの並びを検出" "$OUT_B" "クイック設定タイルの並び (sysui_qs_tiles) = wifi,bt,flashlight,airplane"
 expect_contains "MB: clean は自動追加済みクイック設定タイルなし" "$OUT_A" "自動追加済みクイック設定タイル (qs_auto_tiles) は未設定です"

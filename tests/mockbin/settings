@@ -186,6 +186,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         nfc_payment_foreground) echo "1" ;;
         people_strip) echo "1" ;;
         sysui_qs_tiles) echo "wifi,bt,flashlight,airplane" ;;
+        icon_blacklist) echo "wifi,bt,cast" ;;
+        enabled_notification_assistant) echo "com.example.assistant/.NotificationAssistantService" ;;
         qs_auto_tiles) echo "wifi,bt" ;;
         credential_service_primary) echo "com.example.cred/.CredentialService" ;;
         always_on_vpn_app) echo "com.example.vpn" ;;
@@ -422,6 +424,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         nfc_payment_foreground) echo "0" ;;
         people_strip) echo "0" ;;
         sysui_qs_tiles) echo "" ;;
+        icon_blacklist) echo "" ;;
+        enabled_notification_assistant) echo "" ;;
         qs_auto_tiles) echo "" ;;
         credential_service_primary) echo "" ;;
         always_on_vpn_app) echo "" ;;

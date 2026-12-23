@@ -3822,6 +3822,26 @@ else
       ;;
   esac
 
+  _ibl=$("$SETTINGS" get secure icon_blacklist 2>/dev/null)
+  case "$_ibl" in
+    ""|null)
+      r_clear "ステータスバーアイコンのブラックリスト (icon_blacklist) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ステータスバーアイコンのブラックリスト (icon_blacklist) = ${_ibl}（設定されています。ステータスバーで非表示にするアイコンの一覧です）" "CAT_DEV"
+      ;;
+  esac
+
+  _ena=$("$SETTINGS" get secure enabled_notification_assistant 2>/dev/null)
+  case "$_ena" in
+    ""|null)
+      r_clear "有効な通知アシスタント (enabled_notification_assistant) は未設定です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "有効な通知アシスタント (enabled_notification_assistant) = ${_ena}（設定されています。全通知の参照と支援を許可されたサービスです）" "CAT_DEV"
+      ;;
+  esac
+
   _sqt=$("$SETTINGS" get secure sysui_qs_tiles 2>/dev/null)
   case "$_sqt" in
     ""|null)
