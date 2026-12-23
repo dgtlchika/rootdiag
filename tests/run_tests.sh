@@ -1763,6 +1763,12 @@ echo "== シナリオLM: ロック画面の所有者情報表示／スクリー�
 echo "== シナリオLN: メディアスキップジェスチャー／電源メニューのロックダウン表示 =="
 echo "== シナリオLO: スクリーンセーバーの既定コンポーネント／バックアップトランスポート =="
 echo "== シナリオLP: 有効なVRリスナー／アシスタント =="
+echo "== シナリオLQ: 有効な印刷サービス／選択中の入力方法サブタイプ =="
+expect_contains "LQ: clean は印刷サービス未設定" "$OUT_A" "有効な印刷サービス (enabled_print_services) は設定されていません"
+expect_contains "LQ: rooted は印刷サービスを検出" "$OUT_B" "有効な印刷サービス (enabled_print_services) = com.example.print/.PrintService"
+expect_contains "LQ: clean はサブタイプ未選択" "$OUT_A" "選択中の入力方法サブタイプ (selected_input_method_subtype) は未選択です"
+expect_contains "LQ: rooted はサブタイプを検出" "$OUT_B" "選択中の入力方法サブタイプ (selected_input_method_subtype) = 106"
+
 expect_contains "LP: clean はVRリスナー未設定" "$OUT_A" "有効なVRリスナー (enabled_vr_listeners) は設定されていません"
 expect_contains "LP: rooted はVRリスナーを検出" "$OUT_B" "有効なVRリスナー (enabled_vr_listeners) = com.example.vr/.VrListenerService"
 expect_contains "LP: clean はアシスタント未設定" "$OUT_A" "アシスタント (assistant) は設定されていません"

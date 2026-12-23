@@ -3702,6 +3702,26 @@ else
       ;;
   esac
 
+  _eps=$("$SETTINGS" get secure enabled_print_services 2>/dev/null)
+  case "$_eps" in
+    ""|null)
+      r_clear "有効な印刷サービス (enabled_print_services) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "有効な印刷サービス (enabled_print_services) = ${_eps}（設定されています。有効化されている印刷サービスのコンポーネント一覧です）" "CAT_DEV"
+      ;;
+  esac
+
+  _simst=$("$SETTINGS" get secure selected_input_method_subtype 2>/dev/null)
+  case "$_simst" in
+    ""|null|-1)
+      r_clear "選択中の入力方法サブタイプ (selected_input_method_subtype) は未選択です" "CAT_DEV"
+      ;;
+    *)
+      r_hit "選択中の入力方法サブタイプ (selected_input_method_subtype) = ${_simst}（選択されています。既定で使う入力方法サブタイプのIDです）" "CAT_DEV"
+      ;;
+  esac
+
   _evl=$("$SETTINGS" get secure enabled_vr_listeners 2>/dev/null)
   case "$_evl" in
     ""|null)
