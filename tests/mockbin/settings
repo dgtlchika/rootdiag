@@ -163,6 +163,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         global_actions_panel_debug_enabled) echo "1" ;;
         show_first_crash_dialog_dev_option) echo "1" ;;
         biometric_debug_enabled) echo "1" ;;
+        wear_talkback_enabled) echo "1" ;;
+        backup_provisioned) echo "1" ;;
         global_actions_panel_available) echo "1" ;;
         clipboard_show_access_notifications) echo "0" ;;
         bluetooth_on_while_driving) echo "1" ;;
@@ -357,6 +359,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         global_actions_panel_debug_enabled) echo "0" ;;
         show_first_crash_dialog_dev_option) echo "0" ;;
         biometric_debug_enabled) echo "0" ;;
+        wear_talkback_enabled) echo "0" ;;
+        backup_provisioned) echo "0" ;;
         global_actions_panel_available) echo "0" ;;
         clipboard_show_access_notifications) echo "1" ;;
         bluetooth_on_while_driving) echo "0" ;;

@@ -1731,6 +1731,13 @@ expect_contains "LG: rooted は初回クラッシュダイアログ表示を検�
 expect_contains "LG: clean は生体認証のデバッグモードなし" "$OUT_A" "生体認証のデバッグモード (biometric_debug_enabled) = 0"
 expect_contains "LG: rooted は生体認証のデバッグモードを検出" "$OUT_B" "生体認証のデバッグモード (biometric_debug_enabled) = 1"
 
+echo "== シナリオLH: ウェア向けTalkBackの有効状態／バックアップのプロビジョニング完了状態 =="
+expect_contains "LH: clean はウェア向けTalkBackなし" "$OUT_A" "ウェア向けTalkBackの有効状態 (wear_talkback_enabled) = 0"
+expect_contains "LH: rooted はウェア向けTalkBackを検出" "$OUT_B" "ウェア向けTalkBackの有効状態 (wear_talkback_enabled) = 1"
+expect_contains "LH: clean はバックアップ未プロビジョニング" "$OUT_A" "バックアップのプロビジョニング完了状態 (backup_provisioned) = 0"
+expect_contains "LH: rooted はバックアップのプロビジョニング完了を検出" "$OUT_B" "バックアップのプロビジョニング完了状態 (backup_provisioned) = 1"
+
+
 
 
 

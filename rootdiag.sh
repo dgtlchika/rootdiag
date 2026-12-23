@@ -3578,6 +3578,32 @@ else
       ;;
   esac
 
+  _wtbe=$("$SETTINGS" get secure wear_talkback_enabled 2>/dev/null)
+  case "$_wtbe" in
+    1)
+      r_hit "ウェア向けTalkBackの有効状態 (wear_talkback_enabled) = 1（ウェア向けTalkBackサービスが有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ウェア向けTalkBackの有効状態 (wear_talkback_enabled) = 0（ウェア向けTalkBackサービスは無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ウェア向けTalkBackの有効状態 (wear_talkback_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _bpv=$("$SETTINGS" get secure backup_provisioned 2>/dev/null)
+  case "$_bpv" in
+    1)
+      r_hit "バックアップのプロビジョニング完了状態 (backup_provisioned) = 1（設定バックアップが完全にプロビジョニング済みです）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "バックアップのプロビジョニング完了状態 (backup_provisioned) = 0（設定バックアップは未プロビジョニングです）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "バックアップのプロビジョニング完了状態 (backup_provisioned): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
