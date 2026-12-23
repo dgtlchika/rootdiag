@@ -1779,6 +1779,12 @@ echo "== シナリオMC: ステータスバーアイコンのブラックリス�
 echo "== シナリオMD: 無効化されたシステム入力メソッド／有効なTTSプラグイン =="
 echo "== シナリオME: TTSの既定ピッチ／TTSの既定速度 =="
 echo "== シナリオMF: 位置情報によるタイムゾーン検出／トラストエージェントのロック延長 =="
+echo "== シナリオMM: システムナビゲーションモード／クイック設定の明るさスライダー表示 =="
+expect_contains "MM: clean はナビゲーションモードが既定値" "$OUT_A" "システムナビゲーションモード (navigation_mode) は既定値（0＝3ボタン）です"
+expect_contains "MM: rooted はナビゲーションモードの変更を検出" "$OUT_B" "システムナビゲーションモード (navigation_mode) が既定（3ボタン）以外に設定されています"
+expect_contains "MM: clean は明るさスライダーが表示" "$OUT_A" "クイック設定の明るさスライダー表示 (qs_show_brightness) は既定値（表示）です"
+expect_contains "MM: rooted は明るさスライダー非表示を検出" "$OUT_B" "クイック設定の明るさスライダー表示 (qs_show_brightness) がオフに設定されています"
+
 echo "== シナリオML: 補聴器への着信音ルーティング／補聴器への通話ルーティング =="
 expect_contains "ML: clean は着信音ルーティングが既定値" "$OUT_A" "補聴器への着信音ルーティング (hearing_aid_ringtone_routing) は既定値（0）です"
 expect_contains "ML: rooted は着信音ルーティングの変更を検出" "$OUT_B" "補聴器への着信音ルーティング (hearing_aid_ringtone_routing) が既定以外に設定されています"

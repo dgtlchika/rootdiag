@@ -1354,6 +1354,10 @@
   - 補聴器への着信音ルーティング（`settings get secure hearing_aid_ringtone_routing`）：値が1（補聴器へ）または2（端末スピーカーへ）の場合は「検出あり」に分類し、既定値（0）・未設定の場合は「検出なし」（Settings.Secure のキー HEARING_AID_RINGTONE_ROUTING = "hearing_aid_ringtone_routing" を AOSP frameworks/base の Settings.java で確認、0=既定／1=補聴器へ／2=端末スピーカーへ、の記載あり）
   - 補聴器への通話ルーティング（`settings get secure hearing_aid_call_routing`）：値が1（補聴器へ）または2（端末スピーカーへ）の場合は「検出あり」に分類し、既定値（0）・未設定の場合は「検出なし」（同 HEARING_AID_CALL_ROUTING = "hearing_aid_call_routing" を確認、着信音版と同じ値の意味の記載と併せて照合）
   - モックテストにシナリオMLを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - システムナビゲーションモード（`settings get secure navigation_mode`）：値が1（2ボタン）または2（ジェスチャー）の場合は「検出あり」に分類し、既定値（0＝3ボタン）・未設定の場合は「検出なし」（Settings.Secure のキー NAVIGATION_MODE = "navigation_mode" を AOSP frameworks/base の Settings.java で確認、0=3ボタン／1=2ボタン／2=完全ジェスチャー、の記載あり）
+  - クイック設定の明るさスライダー表示（`settings get secure qs_show_brightness`）：値が0（非表示）の場合は「検出あり」に分類し、1・未設定（表示が既定）の場合は「検出なし」（SystemUI の QSPanel.java の QS_SHOW_BRIGHTNESS = "qs_show_brightness" を確認、値は TunerService 経由で Secure から読まれ、null または 0 以外でスライダー表示・0で非表示、の実装あり）
+  - モックテストにシナリオMMを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

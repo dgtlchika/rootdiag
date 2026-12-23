@@ -3902,6 +3902,26 @@ else
       ;;
   esac
 
+  _nvm=$("$SETTINGS" get secure navigation_mode 2>/dev/null)
+  case "$_nvm" in
+    1|2)
+      r_hit "システムナビゲーションモード (navigation_mode) が既定（3ボタン）以外に設定されています（1=2ボタン／2=ジェスチャーナビゲーションです）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "システムナビゲーションモード (navigation_mode) は既定値（0＝3ボタン）です" "CAT_DEV"
+      ;;
+  esac
+
+  _qsb=$("$SETTINGS" get secure qs_show_brightness 2>/dev/null)
+  case "$_qsb" in
+    0)
+      r_hit "クイック設定の明るさスライダー表示 (qs_show_brightness) がオフに設定されています（スライダーを隠すカスタマイズです）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "クイック設定の明るさスライダー表示 (qs_show_brightness) は既定値（表示）です" "CAT_DEV"
+      ;;
+  esac
+
   _harr=$("$SETTINGS" get secure hearing_aid_ringtone_routing 2>/dev/null)
   case "$_harr" in
     1|2)
