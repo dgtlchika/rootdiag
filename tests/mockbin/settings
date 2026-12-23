@@ -155,6 +155,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         show_zen_upgrade_notification) echo "1" ;;
         mount_ums_autostart) echo "1" ;;
         mount_ums_prompt) echo "1" ;;
+        mount_play_not_snd) echo "1" ;;
+        active_unlock_on_wake) echo "1" ;;
         global_actions_panel_available) echo "1" ;;
         clipboard_show_access_notifications) echo "0" ;;
         bluetooth_on_while_driving) echo "1" ;;
@@ -341,6 +343,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         show_zen_upgrade_notification) echo "0" ;;
         mount_ums_autostart) echo "0" ;;
         mount_ums_prompt) echo "0" ;;
+        mount_play_not_snd) echo "0" ;;
+        active_unlock_on_wake) echo "0" ;;
         global_actions_panel_available) echo "0" ;;
         clipboard_show_access_notifications) echo "1" ;;
         bluetooth_on_while_driving) echo "0" ;;

@@ -1707,6 +1707,13 @@ expect_contains "LC: rooted はUMS自動開始を検出" "$OUT_B" "USBマスス�
 expect_contains "LC: clean はUMSホスト検出時通知表示なし" "$OUT_A" "USBマスストレージのホスト検出時通知表示 (mount_ums_prompt) = 0"
 expect_contains "LC: rooted はUMSホスト検出時通知表示を検出" "$OUT_B" "USBマスストレージのホスト検出時通知表示 (mount_ums_prompt) = 1"
 
+echo "== シナリオLD: ストレージマウント時の通知音再生／ウェイク時のアクティブアンロック起動 =="
+expect_contains "LD: clean はマウント時通知音再生なし" "$OUT_A" "ストレージマウント時の通知音再生 (mount_play_not_snd) = 0"
+expect_contains "LD: rooted はマウント時通知音再生を検出" "$OUT_B" "ストレージマウント時の通知音再生 (mount_play_not_snd) = 1"
+expect_contains "LD: clean はウェイク時アクティブアンロック起動なし" "$OUT_A" "ウェイク時のアクティブアンロック起動 (active_unlock_on_wake) = 0"
+expect_contains "LD: rooted はウェイク時アクティブアンロック起動を検出" "$OUT_B" "ウェイク時のアクティブアンロック起動 (active_unlock_on_wake) = 1"
+
+
 
 
 

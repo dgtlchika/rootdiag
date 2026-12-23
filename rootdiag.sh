@@ -3474,6 +3474,32 @@ else
       ;;
   esac
 
+  _mpns=$("$SETTINGS" get secure mount_play_not_snd 2>/dev/null)
+  case "$_mpns" in
+    1)
+      r_hit "ストレージマウント時の通知音再生 (mount_play_not_snd) = 1（ストレージのマウント／アンマウント時に通知音が再生される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ストレージマウント時の通知音再生 (mount_play_not_snd) = 0（ストレージのマウント／アンマウント時に通知音は再生されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ストレージマウント時の通知音再生 (mount_play_not_snd): 値が取得できませんでした"
+      ;;
+  esac
+
+  _auow=$("$SETTINGS" get secure active_unlock_on_wake 2>/dev/null)
+  case "$_auow" in
+    1)
+      r_hit "ウェイク時のアクティブアンロック起動 (active_unlock_on_wake) = 1（画面復帰時にアクティブアンロックが起動する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ウェイク時のアクティブアンロック起動 (active_unlock_on_wake) = 0（画面復帰時にアクティブアンロックは起動しません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ウェイク時のアクティブアンロック起動 (active_unlock_on_wake): 値が取得できませんでした"
+      ;;
+  esac
+
   _cutout=$("$SETTINGS" get global emulate_display_cutout 2>/dev/null)
   case "$_cutout" in
     0)
