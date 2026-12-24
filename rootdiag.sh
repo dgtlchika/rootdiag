@@ -6999,6 +6999,26 @@ else
       ;;
   esac
 
+  _accapbgcolor=$("$SETTINGS" get secure accessibility_captioning_background_color 2>/dev/null)
+  case "$_accapbgcolor" in
+    ""|null)
+      r_clear "字幕の背景色 (accessibility_captioning_background_color) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "字幕の背景色 (accessibility_captioning_background_color) = ${_accapbgcolor}（字幕の背景色が32ビット色として保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _accapfgcolor=$("$SETTINGS" get secure accessibility_captioning_foreground_color 2>/dev/null)
+  case "$_accapfgcolor" in
+    ""|null)
+      r_clear "字幕の前景色 (accessibility_captioning_foreground_color) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "字幕の前景色 (accessibility_captioning_foreground_color) = ${_accapfgcolor}（字幕の前景色が32ビット色として保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
   case "$_pclastupd" in
     ""|null)
