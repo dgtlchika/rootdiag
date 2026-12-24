@@ -6727,6 +6727,26 @@ else
       ;;
   esac
 
+  _ndcst=$("$SETTINGS" get secure night_display_custom_start_time 2>/dev/null)
+  case "$_ndcst" in
+    ""|null)
+      r_clear "夜間表示のカスタム開始時刻 (night_display_custom_start_time) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "夜間表示のカスタム開始時刻 (night_display_custom_start_time) = ${_ndcst}（夜間表示を開始するカスタム時刻が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _dtcst=$("$SETTINGS" get secure dark_theme_custom_start_time 2>/dev/null)
+  case "$_dtcst" in
+    ""|null)
+      r_clear "ダークテーマのカスタム開始時刻 (dark_theme_custom_start_time) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ダークテーマのカスタム開始時刻 (dark_theme_custom_start_time) = ${_dtcst}（ダークテーマを開始するカスタム時刻が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)

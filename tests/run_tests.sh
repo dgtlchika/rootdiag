@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOD: 夜間表示のカスタム開始時刻／ダークテーマのカスタム開始時刻 =="
+expect_contains "OD: clean は夜間表示のカスタム開始時刻が未設定" "$OUT_A" "夜間表示のカスタム開始時刻 (night_display_custom_start_time) は設定されていません"
+expect_contains "OD: rooted は夜間表示のカスタム開始時刻を検出" "$OUT_B" "夜間表示のカスタム開始時刻 (night_display_custom_start_time) = 79200000"
+expect_contains "OD: clean はダークテーマのカスタム開始時刻が未設定" "$OUT_A" "ダークテーマのカスタム開始時刻 (dark_theme_custom_start_time) は設定されていません"
+expect_contains "OD: rooted はダークテーマのカスタム開始時刻を検出" "$OUT_B" "ダークテーマのカスタム開始時刻 (dark_theme_custom_start_time) = 79200000"
+
 echo "== シナリオOC: 安全でない音量確認後の再生時間／夜間表示のカスタム終了時刻 =="
 expect_contains "OC: clean は安全でない音量確認後の再生時間が0" "$OUT_A" "安全でない音量確認後の再生時間 (unsafe_volume_music_active_ms) = 0"
 expect_contains "OC: rooted は安全でない音量確認後の再生時間を検出" "$OUT_B" "安全でない音量確認後の再生時間 (unsafe_volume_music_active_ms) = 3600000"
