@@ -6770,6 +6770,26 @@ else
       ;;
   esac
 
+  _uinmct=$("$SETTINGS" get secure ui_night_mode_custom_type 2>/dev/null)
+  case "$_uinmct" in
+    ""|null)
+      r_clear "ナイトモードのカスタム種別 (ui_night_mode_custom_type) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ナイトモードのカスタム種別 (ui_night_mode_custom_type) = ${_uinmct}（ユーザーが選択したナイトモードのカスタム種別が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _atmo=$("$SETTINGS" get secure attentive_timeout 2>/dev/null)
+  case "$_atmo" in
+    ""|null)
+      r_clear "アテンティブタイムアウト (attentive_timeout) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アテンティブタイムアウト (attentive_timeout) = ${_atmo}（ユーザー無操作によるスリープまでのタイムアウト（ミリ秒、-1は無効）が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)

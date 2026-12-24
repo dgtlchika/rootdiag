@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOF: ナイトモードのカスタム種別／アテンティブタイムアウト =="
+expect_contains "OF: clean はナイトモードのカスタム種別が未設定" "$OUT_A" "ナイトモードのカスタム種別 (ui_night_mode_custom_type) は設定されていません"
+expect_contains "OF: rooted はナイトモードのカスタム種別を検出" "$OUT_B" "ナイトモードのカスタム種別 (ui_night_mode_custom_type) = 1"
+expect_contains "OF: clean はアテンティブタイムアウトが未設定" "$OUT_A" "アテンティブタイムアウト (attentive_timeout) は設定されていません"
+expect_contains "OF: rooted はアテンティブタイムアウトを検出" "$OUT_B" "アテンティブタイムアウト (attentive_timeout) = 30000"
+
 echo "== シナリオOE: ダークテーマのカスタム終了時刻／自動入力のフィールド分類対応 =="
 expect_contains "OE: clean はダークテーマのカスタム終了時刻が未設定" "$OUT_A" "ダークテーマのカスタム終了時刻 (dark_theme_custom_end_time) は設定されていません"
 expect_contains "OE: rooted はダークテーマのカスタム終了時刻を検出" "$OUT_B" "ダークテーマのカスタム終了時刻 (dark_theme_custom_end_time) = 21600000"
