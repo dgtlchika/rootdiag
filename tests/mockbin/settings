@@ -136,6 +136,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         tts_default_synth) echo "com.example.tts/.TtsService" ;;
         parental_control_last_update) echo "1700000000000" ;;
         accessibility_captioning_background_color) echo "4278190080" ;;
+        accessibility_captioning_edge_color) echo "4278255360" ;;
+        accessibility_captioning_window_color) echo "4286611584" ;;
         accessibility_captioning_foreground_color) echo "4294967295" ;;
         accessibility_captioning_preset) echo "1" ;;
         accessibility_captioning_font_scale) echo "1.5" ;;
@@ -476,6 +478,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         tts_default_synth) echo "" ;;
         parental_control_last_update) echo "" ;;
         accessibility_captioning_background_color) echo "" ;;
+        accessibility_captioning_edge_color) echo "" ;;
+        accessibility_captioning_window_color) echo "" ;;
         accessibility_captioning_foreground_color) echo "" ;;
         accessibility_captioning_preset) echo "" ;;
         accessibility_captioning_font_scale) echo "" ;;

@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOT: 字幕の縁色／字幕のウィンドウ色 =="
+expect_contains "OT: clean は字幕の縁色が未設定" "$OUT_A" "字幕の縁色 (accessibility_captioning_edge_color) は設定されていません"
+expect_contains "OT: rooted は字幕の縁色を検出" "$OUT_B" "字幕の縁色 (accessibility_captioning_edge_color) = 4278255360"
+expect_contains "OT: clean は字幕のウィンドウ色が未設定" "$OUT_A" "字幕のウィンドウ色 (accessibility_captioning_window_color) は設定されていません"
+expect_contains "OT: rooted は字幕のウィンドウ色を検出" "$OUT_B" "字幕のウィンドウ色 (accessibility_captioning_window_color) = 4286611584"
+
 echo "== シナリオOS: 字幕の背景色／字幕の前景色 =="
 expect_contains "OS: clean は字幕の背景色が未設定" "$OUT_A" "字幕の背景色 (accessibility_captioning_background_color) は設定されていません"
 expect_contains "OS: rooted は字幕の背景色を検出" "$OUT_B" "字幕の背景色 (accessibility_captioning_background_color) = 4278190080"

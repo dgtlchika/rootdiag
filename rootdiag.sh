@@ -7019,6 +7019,26 @@ else
       ;;
   esac
 
+  _accapedgecolor=$("$SETTINGS" get secure accessibility_captioning_edge_color 2>/dev/null)
+  case "$_accapedgecolor" in
+    ""|null)
+      r_clear "字幕の縁色 (accessibility_captioning_edge_color) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "字幕の縁色 (accessibility_captioning_edge_color) = ${_accapedgecolor}（字幕の縁色が32ビット色として保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _accapwincolor=$("$SETTINGS" get secure accessibility_captioning_window_color 2>/dev/null)
+  case "$_accapwincolor" in
+    ""|null)
+      r_clear "字幕のウィンドウ色 (accessibility_captioning_window_color) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "字幕のウィンドウ色 (accessibility_captioning_window_color) = ${_accapwincolor}（字幕のウィンドウ色が32ビット色として保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
   case "$_pclastupd" in
     ""|null)
