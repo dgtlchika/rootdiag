@@ -6011,6 +6011,32 @@ else
       ;;
   esac
 
+  _hotword=$("$SETTINGS" get global hotword_detection_enabled 2>/dev/null)
+  case "$_hotword" in
+    1)
+      r_hit "ホットワード検出の有効状態 (hotword_detection_enabled) = 1（有効です。音声ホットワード検出が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ホットワード検出の有効状態 (hotword_detection_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ホットワード検出の有効状態 (hotword_detection_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _dyncolor=$("$SETTINGS" get global dynamic_color_theme_enabled 2>/dev/null)
+  case "$_dyncolor" in
+    1)
+      r_hit "ダイナミックカラーテーマの有効状態 (dynamic_color_theme_enabled) = 1（有効です。ダイナミックカラー（Material You）テーマが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ダイナミックカラーテーマの有効状態 (dynamic_color_theme_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ダイナミックカラーテーマの有効状態 (dynamic_color_theme_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)

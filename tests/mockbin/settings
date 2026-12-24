@@ -679,6 +679,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         lte_service_forced) echo "1" ;;
         zram_enabled) echo "1" ;;
         contacts_database_wal_enabled) echo "1" ;;
+        hotword_detection_enabled) echo "1" ;;
+        dynamic_color_theme_enabled) echo "1" ;;
         app_standby_enabled) echo "1" ;;
         app_auto_restriction_enabled) echo "1" ;;
         forced_app_standby_for_small_battery_enabled) echo "1" ;;
@@ -1100,6 +1102,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         lte_service_forced) echo "0" ;;
         zram_enabled) echo "0" ;;
         contacts_database_wal_enabled) echo "0" ;;
+        hotword_detection_enabled) echo "0" ;;
+        dynamic_color_theme_enabled) echo "0" ;;
         app_standby_enabled) echo "0" ;;
         app_auto_restriction_enabled) echo "0" ;;
         forced_app_standby_for_small_battery_enabled) echo "0" ;;

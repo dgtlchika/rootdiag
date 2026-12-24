@@ -1785,6 +1785,12 @@ expect_contains "MX: rooted はセルの有効を検出" "$OUT_B" "セルの有�
 expect_contains "MX: clean はLTEサービスの強制が無効" "$OUT_A" "LTEサービスの強制状態 (lte_service_forced) = 0"
 expect_contains "MX: rooted はLTEサービスの強制を検出" "$OUT_B" "LTEサービスの強制状態 (lte_service_forced) = 1"
 
+echo "== シナリオMZ: ホットワード検出／ダイナミックカラーテーマの有効状態 =="
+expect_contains "MZ: clean はホットワード検出が無効" "$OUT_A" "ホットワード検出の有効状態 (hotword_detection_enabled) = 0"
+expect_contains "MZ: rooted はホットワード検出の有効を検出" "$OUT_B" "ホットワード検出の有効状態 (hotword_detection_enabled) = 1"
+expect_contains "MZ: clean はダイナミックカラーテーマが無効" "$OUT_A" "ダイナミックカラーテーマの有効状態 (dynamic_color_theme_enabled) = 0"
+expect_contains "MZ: rooted はダイナミックカラーテーマの有効を検出" "$OUT_B" "ダイナミックカラーテーマの有効状態 (dynamic_color_theme_enabled) = 1"
+
 echo "== シナリオMY: ZRAMの有効状態／連絡先データベースのWALモード =="
 expect_contains "MY: clean はZRAMが無効" "$OUT_A" "ZRAMの有効状態 (zram_enabled) = 0"
 expect_contains "MY: rooted はZRAMの有効を検出" "$OUT_B" "ZRAMの有効状態 (zram_enabled) = 1"
