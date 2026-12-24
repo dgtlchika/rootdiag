@@ -1917,6 +1917,12 @@ expect_contains "NY: rooted はクリア済みバイト数を検出" "$OUT_B" "�
 expect_contains "NY: clean は最終実行時刻なし" "$OUT_A" "自動ストレージマネージャーの最終実行時刻 (automatic_storage_manager_last_run) は設定されていません"
 expect_contains "NY: rooted は最終実行時刻を検出" "$OUT_B" "自動ストレージマネージャーの最終実行時刻 (automatic_storage_manager_last_run) = 1700000000000"
 
+echo "== シナリオNZ: ロック解除インテント／生体認証失敗時のアクティブアンロック起動 =="
+expect_contains "NZ: clean はロック解除インテント起動なし" "$OUT_A" "ロック解除インテントでのアクティブアンロック起動 (active_unlock_on_unlock_intent) = 0"
+expect_contains "NZ: rooted はロック解除インテント起動を検出" "$OUT_B" "ロック解除インテントでのアクティブアンロック起動 (active_unlock_on_unlock_intent) = 1"
+expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
+expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

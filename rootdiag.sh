@@ -6626,6 +6626,32 @@ else
       ;;
   esac
 
+  _auoui=$("$SETTINGS" get secure active_unlock_on_unlock_intent 2>/dev/null)
+  case "$_auoui" in
+    1)
+      r_hit "ロック解除インテントでのアクティブアンロック起動 (active_unlock_on_unlock_intent) = 1（ロック解除インテントでアクティブアンロックが起動する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック解除インテントでのアクティブアンロック起動 (active_unlock_on_unlock_intent) = 0（ロック解除インテントでアクティブアンロックは起動しません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック解除インテントでのアクティブアンロック起動 (active_unlock_on_unlock_intent): 値が取得できませんでした"
+      ;;
+  esac
+
+  _auobf=$("$SETTINGS" get secure active_unlock_on_biometric_fail 2>/dev/null)
+  case "$_auobf" in
+    1)
+      r_hit "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1（生体認証の失敗時にアクティブアンロックが起動する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0（生体認証の失敗時にアクティブアンロックは起動しません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)
