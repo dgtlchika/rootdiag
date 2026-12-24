@@ -124,6 +124,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         active_unlock_on_biometric_fail) echo "1" ;;
         show_media_when_bypassing) echo "1" ;;
         face_unlock_attention_required) echo "1" ;;
+        controls_enabled) echo "1" ;;
+        tv_app_uses_non_system_inputs) echo "1" ;;
         location_mode) echo "3" ;;
         display_density_forced) echo "420" ;;
         aware_enabled) echo "1" ;;
@@ -428,6 +430,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         active_unlock_on_biometric_fail) echo "0" ;;
         show_media_when_bypassing) echo "0" ;;
         face_unlock_attention_required) echo "0" ;;
+        controls_enabled) echo "0" ;;
+        tv_app_uses_non_system_inputs) echo "0" ;;
         location_mode) echo "0" ;;
         display_density_forced) echo "" ;;
         aware_enabled) echo "0" ;;

@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOB: クイックコントロールの有効状態／TVアプリの非システム入力使用 =="
+expect_contains "OB: clean はクイックコントロール無効" "$OUT_A" "クイックコントロールの有効状態 (controls_enabled) = 0"
+expect_contains "OB: rooted はクイックコントロール有効を検出" "$OUT_B" "クイックコントロールの有効状態 (controls_enabled) = 1"
+expect_contains "OB: clean はTVアプリの非システム入力使用なし" "$OUT_A" "TVアプリの非システム入力使用 (tv_app_uses_non_system_inputs) = 0"
+expect_contains "OB: rooted はTVアプリの非システム入力使用を検出" "$OUT_B" "TVアプリの非システム入力使用 (tv_app_uses_non_system_inputs) = 1"
+
 echo "== シナリオOA: バイパス時のメディア自動表示／顔認証の注意要求 =="
 expect_contains "OA: clean はバイパス時メディア自動表示なし" "$OUT_A" "バイパス時のメディア自動表示 (show_media_when_bypassing) = 0"
 expect_contains "OA: rooted はバイパス時メディア自動表示を検出" "$OUT_B" "バイパス時のメディア自動表示 (show_media_when_bypassing) = 1"

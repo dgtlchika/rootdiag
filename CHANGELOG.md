@@ -1486,6 +1486,10 @@
   - バイパス時のメディア自動表示（`settings get secure show_media_when_bypassing`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー SHOW_MEDIA_WHEN_BYPASSING = "show_media_when_bypassing" がバイパス時にメディアが自動表示されるかを示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
   - 顔認証の注意要求（`settings get secure face_unlock_attention_required`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー FACE_UNLOCK_ATTENTION_REQUIRED = "face_unlock_attention_required" が顔認証に注意を要求するかを示す旨を同 Settings.java で確認）
   - モックテストにシナリオOAを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - クイックコントロールの有効状態（`settings get secure controls_enabled`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー CONTROLS_ENABLED = "controls_enabled" がクイックコントロールの有効状態を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認。AOSP 側では Quick Settings への移行により非推奨とされているキーである旨も併記）
+  - TVアプリの非システム入力使用（`settings get secure tv_app_uses_non_system_inputs`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー TV_APP_USES_NON_SYSTEM_INPUTS = "tv_app_uses_non_system_inputs" が TV アプリによる非システム入力の使用可否を示す旨を同 Settings.java で確認）
+  - モックテストにシナリオOBを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

@@ -6678,6 +6678,32 @@ else
       ;;
   esac
 
+  _ctrl=$("$SETTINGS" get secure controls_enabled 2>/dev/null)
+  case "$_ctrl" in
+    1)
+      r_hit "クイックコントロールの有効状態 (controls_enabled) = 1（クイックコントロールが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "クイックコントロールの有効状態 (controls_enabled) = 0（クイックコントロールは無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "クイックコントロールの有効状態 (controls_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _tvnsi=$("$SETTINGS" get secure tv_app_uses_non_system_inputs 2>/dev/null)
+  case "$_tvnsi" in
+    1)
+      r_hit "TVアプリの非システム入力使用 (tv_app_uses_non_system_inputs) = 1（TVアプリが非システム入力を使用できる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "TVアプリの非システム入力使用 (tv_app_uses_non_system_inputs) = 0（TVアプリは非システム入力を使用できません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "TVアプリの非システム入力使用 (tv_app_uses_non_system_inputs): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)
