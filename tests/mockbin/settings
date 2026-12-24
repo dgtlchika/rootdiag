@@ -122,6 +122,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         automatic_storage_manager_last_run) echo "1700000000000" ;;
         active_unlock_on_unlock_intent) echo "1" ;;
         active_unlock_on_biometric_fail) echo "1" ;;
+        show_media_when_bypassing) echo "1" ;;
+        face_unlock_attention_required) echo "1" ;;
         location_mode) echo "3" ;;
         display_density_forced) echo "420" ;;
         aware_enabled) echo "1" ;;
@@ -424,6 +426,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         automatic_storage_manager_last_run) echo "" ;;
         active_unlock_on_unlock_intent) echo "0" ;;
         active_unlock_on_biometric_fail) echo "0" ;;
+        show_media_when_bypassing) echo "0" ;;
+        face_unlock_attention_required) echo "0" ;;
         location_mode) echo "0" ;;
         display_density_forced) echo "" ;;
         aware_enabled) echo "0" ;;

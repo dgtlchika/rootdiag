@@ -1482,6 +1482,10 @@
   - ロック解除インテントでのアクティブアンロック起動（`settings get secure active_unlock_on_unlock_intent`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー ACTIVE_UNLOCK_ON_UNLOCK_INTENT = "active_unlock_on_unlock_intent" がロック解除インテントでアクティブアンロックが起動するかを示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
   - 生体認証失敗時のアクティブアンロック起動（`settings get secure active_unlock_on_biometric_fail`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー ACTIVE_UNLOCK_ON_BIOMETRIC_FAIL = "active_unlock_on_biometric_fail" が生体認証の失敗時にアクティブアンロックが起動するかを示す旨を同 Settings.java で確認）
   - モックテストにシナリオNZを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - バイパス時のメディア自動表示（`settings get secure show_media_when_bypassing`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー SHOW_MEDIA_WHEN_BYPASSING = "show_media_when_bypassing" がバイパス時にメディアが自動表示されるかを示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
+  - 顔認証の注意要求（`settings get secure face_unlock_attention_required`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー FACE_UNLOCK_ATTENTION_REQUIRED = "face_unlock_attention_required" が顔認証に注意を要求するかを示す旨を同 Settings.java で確認）
+  - モックテストにシナリオOAを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

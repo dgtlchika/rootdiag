@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOA: バイパス時のメディア自動表示／顔認証の注意要求 =="
+expect_contains "OA: clean はバイパス時メディア自動表示なし" "$OUT_A" "バイパス時のメディア自動表示 (show_media_when_bypassing) = 0"
+expect_contains "OA: rooted はバイパス時メディア自動表示を検出" "$OUT_B" "バイパス時のメディア自動表示 (show_media_when_bypassing) = 1"
+expect_contains "OA: clean は顔認証の注意要求なし" "$OUT_A" "顔認証の注意要求 (face_unlock_attention_required) = 0"
+expect_contains "OA: rooted は顔認証の注意要求を検出" "$OUT_B" "顔認証の注意要求 (face_unlock_attention_required) = 1"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

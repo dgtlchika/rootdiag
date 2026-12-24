@@ -6652,6 +6652,32 @@ else
       ;;
   esac
 
+  _smwb=$("$SETTINGS" get secure show_media_when_bypassing 2>/dev/null)
+  case "$_smwb" in
+    1)
+      r_hit "バイパス時のメディア自動表示 (show_media_when_bypassing) = 1（ロック画面のバイパス時にメディアが自動表示される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "バイパス時のメディア自動表示 (show_media_when_bypassing) = 0（ロック画面のバイパス時にメディアは自動表示されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "バイパス時のメディア自動表示 (show_media_when_bypassing): 値が取得できませんでした"
+      ;;
+  esac
+
+  _fuar=$("$SETTINGS" get secure face_unlock_attention_required 2>/dev/null)
+  case "$_fuar" in
+    1)
+      r_hit "顔認証の注意要求 (face_unlock_attention_required) = 1（顔認証にユーザーの注意が要求される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "顔認証の注意要求 (face_unlock_attention_required) = 0（顔認証にユーザーの注意は要求されません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "顔認証の注意要求 (face_unlock_attention_required): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)
