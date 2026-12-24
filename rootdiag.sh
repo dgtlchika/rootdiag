@@ -6876,6 +6876,29 @@ else
       ;;
   esac
 
+  _wwapcount=$("$SETTINGS" get secure wifi_watchdog_ap_count 2>/dev/null)
+  case "$_wwapcount" in
+    ""|null)
+      r_clear "Wi-FiウォッチドッグのAP数 (wifi_watchdog_ap_count) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-FiウォッチドッグのAP数 (wifi_watchdog_ap_count) = ${_wwapcount}（Wi-Fiウォッチドッグが監視対象とするためのアクセスポイント数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _uinightlast=$("$SETTINGS" get secure ui_night_mode_last_computed 2>/dev/null)
+  case "$_uinightlast" in
+    1)
+      r_hit "ナイトモードの最終計算結果 (ui_night_mode_last_computed) = 1（前回電源オン時に最後に計算されたナイトモードは有効でした）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ナイトモードの最終計算結果 (ui_night_mode_last_computed) = 0（前回電源オン時に最後に計算されたナイトモードは無効でした）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ナイトモードの最終計算結果 (ui_night_mode_last_computed): 値が取得できませんでした"
+      ;;
+  esac
+
   _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
   case "$_pclastupd" in
     ""|null)

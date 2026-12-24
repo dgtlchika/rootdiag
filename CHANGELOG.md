@@ -1530,6 +1530,10 @@
   - ペアレンタルコントロールの最終更新（`settings get secure parental_control_last_update`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー PARENTAL_CONTROL_LAST_UPDATE = "parental_control_last_update" がペアレンタルコントロールの最終更新である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、7863行目）で確認。現在はサポートされていないキーだが、保存済みの値は残存設定として検出対象にする）
   - ペアレンタルコントロールのリダイレクトURL（`settings get secure parental_control_redirect_url`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（7869行目）で確認。現在はサポートされていないキーだが、保存済みの値は残存設定として検出対象にする）
   - モックテストにシナリオOLを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - Wi-FiウォッチドッグのAP数（`settings get secure wifi_watchdog_ap_count`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー WIFI_WATCHDOG_AP_COUNT = "wifi_watchdog_ap_count" がウォッチドッグの監視対象とするためのアクセスポイント数である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8699行目）で確認。現在は使用されていないキーだが、保存済みの値は残存設定として検出対象にする）
+  - ナイトモードの最終計算結果（`settings get secure ui_night_mode_last_computed`）：1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（同 Settings.java（9553行目）で確認。前回電源オン時に最後に計算されたナイトモードの真偽値）
+  - モックテストにシナリオOMを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOM: Wi-FiウォッチドッグのAP数／ナイトモードの最終計算結果 =="
+expect_contains "OM: clean はWi-FiウォッチドッグのAP数が未設定" "$OUT_A" "Wi-FiウォッチドッグのAP数 (wifi_watchdog_ap_count) は設定されていません"
+expect_contains "OM: rooted はWi-FiウォッチドッグのAP数を検出" "$OUT_B" "Wi-FiウォッチドッグのAP数 (wifi_watchdog_ap_count) = 3"
+expect_contains "OM: clean はナイトモードの最終計算結果が無効" "$OUT_A" "ナイトモードの最終計算結果 (ui_night_mode_last_computed) = 0"
+expect_contains "OM: rooted はナイトモードの最終計算結果が有効を検出" "$OUT_B" "ナイトモードの最終計算結果 (ui_night_mode_last_computed) = 1"
+
 echo "== シナリオOL: ペアレンタルコントロールの最終更新／ペアレンタルコントロールのリダイレクトURL =="
 expect_contains "OL: clean はペアレンタルコントロールの最終更新が未設定" "$OUT_A" "ペアレンタルコントロールの最終更新 (parental_control_last_update) は設定されていません"
 expect_contains "OL: rooted はペアレンタルコントロールの最終更新を検出" "$OUT_B" "ペアレンタルコントロールの最終更新 (parental_control_last_update) = 1700000000000"

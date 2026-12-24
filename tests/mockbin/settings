@@ -135,6 +135,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         bluetooth_address) echo "AA:BB:CC:DD:EE:FF" ;;
         tts_default_synth) echo "com.example.tts/.TtsService" ;;
         parental_control_last_update) echo "1700000000000" ;;
+        wifi_watchdog_ap_count) echo "3" ;;
+        ui_night_mode_last_computed) echo "1" ;;
         parental_control_redirect_url) echo "https://example.com/parental-control" ;;
         tts_default_variant) echo "FEMALE" ;;
         tts_use_defaults) echo "1" ;;
@@ -461,6 +463,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         bluetooth_address) echo "" ;;
         tts_default_synth) echo "" ;;
         parental_control_last_update) echo "" ;;
+        wifi_watchdog_ap_count) echo "" ;;
+        ui_night_mode_last_computed) echo "0" ;;
         parental_control_redirect_url) echo "" ;;
         tts_default_variant) echo "" ;;
         tts_use_defaults) echo "0" ;;
