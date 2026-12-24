@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOC: 安全でない音量確認後の再生時間／夜間表示のカスタム終了時刻 =="
+expect_contains "OC: clean は安全でない音量確認後の再生時間が0" "$OUT_A" "安全でない音量確認後の再生時間 (unsafe_volume_music_active_ms) = 0"
+expect_contains "OC: rooted は安全でない音量確認後の再生時間を検出" "$OUT_B" "安全でない音量確認後の再生時間 (unsafe_volume_music_active_ms) = 3600000"
+expect_contains "OC: clean は夜間表示のカスタム終了時刻が未設定" "$OUT_A" "夜間表示のカスタム終了時刻 (night_display_custom_end_time) は設定されていません"
+expect_contains "OC: rooted は夜間表示のカスタム終了時刻を検出" "$OUT_B" "夜間表示のカスタム終了時刻 (night_display_custom_end_time) = 21600000"
+
 echo "== シナリオOB: クイックコントロールの有効状態／TVアプリの非システム入力使用 =="
 expect_contains "OB: clean はクイックコントロール無効" "$OUT_A" "クイックコントロールの有効状態 (controls_enabled) = 0"
 expect_contains "OB: rooted はクイックコントロール有効を検出" "$OUT_B" "クイックコントロールの有効状態 (controls_enabled) = 1"

@@ -126,6 +126,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         face_unlock_attention_required) echo "1" ;;
         controls_enabled) echo "1" ;;
         tv_app_uses_non_system_inputs) echo "1" ;;
+        unsafe_volume_music_active_ms) echo "3600000" ;;
+        night_display_custom_end_time) echo "21600000" ;;
         location_mode) echo "3" ;;
         display_density_forced) echo "420" ;;
         aware_enabled) echo "1" ;;
@@ -432,6 +434,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         face_unlock_attention_required) echo "0" ;;
         controls_enabled) echo "0" ;;
         tv_app_uses_non_system_inputs) echo "0" ;;
+        unsafe_volume_music_active_ms) echo "0" ;;
+        night_display_custom_end_time) echo "" ;;
         location_mode) echo "0" ;;
         display_density_forced) echo "" ;;
         aware_enabled) echo "0" ;;

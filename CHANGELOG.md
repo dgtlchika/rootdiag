@@ -1490,6 +1490,10 @@
   - クイックコントロールの有効状態（`settings get secure controls_enabled`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー CONTROLS_ENABLED = "controls_enabled" がクイックコントロールの有効状態を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認。AOSP 側では Quick Settings への移行により非推奨とされているキーである旨も併記）
   - TVアプリの非システム入力使用（`settings get secure tv_app_uses_non_system_inputs`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー TV_APP_USES_NON_SYSTEM_INPUTS = "tv_app_uses_non_system_inputs" が TV アプリによる非システム入力の使用可否を示す旨を同 Settings.java で確認）
   - モックテストにシナリオOBを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 安全でない音量確認後の再生時間（`settings get secure unsafe_volume_music_active_ms`）：値が1以上の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー UNSAFE_VOLUME_MUSIC_ACTIVE_MS = "unsafe_volume_music_active_ms" が安全でない音量レベルを確認した後の再生時間を保存する旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
+  - 夜間表示のカスタム終了時刻（`settings get secure night_display_custom_end_time`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー NIGHT_DISPLAY_CUSTOM_END_TIME = "night_display_custom_end_time" が夜間表示を終了するカスタム時刻（深夜0時からのミリ秒）を示す旨を同 Settings.java で確認）
+  - モックテストにシナリオOCを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

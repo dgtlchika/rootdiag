@@ -6704,6 +6704,29 @@ else
       ;;
   esac
 
+  _uvma=$("$SETTINGS" get secure unsafe_volume_music_active_ms 2>/dev/null)
+  case "$_uvma" in
+    [1-9]*)
+      r_hit "安全でない音量確認後の再生時間 (unsafe_volume_music_active_ms) = ${_uvma}（安全でない音量レベルを確認した後の再生時間が保存されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "安全でない音量確認後の再生時間 (unsafe_volume_music_active_ms) = 0（安全でない音量レベルを確認した後の再生時間は保存されていません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "安全でない音量確認後の再生時間 (unsafe_volume_music_active_ms): 値が取得できませんでした"
+      ;;
+  esac
+
+  _ndcet=$("$SETTINGS" get secure night_display_custom_end_time 2>/dev/null)
+  case "$_ndcet" in
+    ""|null)
+      r_clear "夜間表示のカスタム終了時刻 (night_display_custom_end_time) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "夜間表示のカスタム終了時刻 (night_display_custom_end_time) = ${_ndcet}（夜間表示を終了するカスタム時刻が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)
