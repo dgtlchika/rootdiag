@@ -6876,6 +6876,26 @@ else
       ;;
   esac
 
+  _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
+  case "$_pclastupd" in
+    ""|null)
+      r_clear "ペアレンタルコントロールの最終更新 (parental_control_last_update) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ペアレンタルコントロールの最終更新 (parental_control_last_update) = ${_pclastupd}（ペアレンタルコントロールの最終更新時刻が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _pcredirect=$("$SETTINGS" get secure parental_control_redirect_url 2>/dev/null)
+  case "$_pcredirect" in
+    ""|null)
+      r_clear "ペアレンタルコントロールのリダイレクトURL (parental_control_redirect_url) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ペアレンタルコントロールのリダイレクトURL (parental_control_redirect_url) = ${_pcredirect}（ペアレンタルコントロールのリダイレクト先URLが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _ttssynth=$("$SETTINGS" get secure tts_default_synth 2>/dev/null)
   case "$_ttssynth" in
     ""|null)

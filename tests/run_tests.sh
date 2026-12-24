@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOL: ペアレンタルコントロールの最終更新／ペアレンタルコントロールのリダイレクトURL =="
+expect_contains "OL: clean はペアレンタルコントロールの最終更新が未設定" "$OUT_A" "ペアレンタルコントロールの最終更新 (parental_control_last_update) は設定されていません"
+expect_contains "OL: rooted はペアレンタルコントロールの最終更新を検出" "$OUT_B" "ペアレンタルコントロールの最終更新 (parental_control_last_update) = 1700000000000"
+expect_contains "OL: clean はペアレンタルコントロールのリダイレクトURLが未設定" "$OUT_A" "ペアレンタルコントロールのリダイレクトURL (parental_control_redirect_url) は設定されていません"
+expect_contains "OL: rooted はペアレンタルコントロールのリダイレクトURLを検出" "$OUT_B" "ペアレンタルコントロールのリダイレクトURL (parental_control_redirect_url) = https://example.com/parental-control"
+
 echo "== シナリオOK: TTSの既定バリアント／TTSの既定設定の使用 =="
 expect_contains "OK: clean はTTSの既定バリアントが未設定" "$OUT_A" "TTSの既定バリアント (tts_default_variant) は設定されていません"
 expect_contains "OK: rooted はTTSの既定バリアントを検出" "$OUT_B" "TTSの既定バリアント (tts_default_variant) = FEMALE"

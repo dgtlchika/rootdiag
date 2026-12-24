@@ -1526,6 +1526,10 @@
   - TTSの既定バリアント（`settings get secure tts_default_variant`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー TTS_DEFAULT_VARIANT = "tts_default_variant" が既定のテキスト読み上げロケールのバリアントである旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8628行目）で確認。ICS以降は非推奨で TTS_DEFAULT_LOCALE に置き換えられたが、保存済みの値は残存設定として検出対象にする）
   - TTSの既定設定の使用（`settings get secure tts_use_defaults`）：1の場合は「検出あり」、0の場合は「検出なし」、取得できない場合は「未確認」に分類（同 Settings.java（8574行目）で確認。アプリの設定によらず既定のテキスト読み上げ設定を常に使うかどうかを示す。ICS以降は値が尊重されなくなったが、保存済みの値は残存設定として検出対象にする）
   - モックテストにシナリオOKを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ペアレンタルコントロールの最終更新（`settings get secure parental_control_last_update`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー PARENTAL_CONTROL_LAST_UPDATE = "parental_control_last_update" がペアレンタルコントロールの最終更新である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、7863行目）で確認。現在はサポートされていないキーだが、保存済みの値は残存設定として検出対象にする）
+  - ペアレンタルコントロールのリダイレクトURL（`settings get secure parental_control_redirect_url`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（7869行目）で確認。現在はサポートされていないキーだが、保存済みの値は残存設定として検出対象にする）
+  - モックテストにシナリオOLを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
