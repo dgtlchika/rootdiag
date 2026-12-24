@@ -1423,6 +1423,10 @@
   - ナイトモード強制自動モードの利用可否（`settings get global night_display_forced_auto_mode_available`）：値が1（利用可能）の場合は「検出あり」に分類し、0（利用不可）の場合は「検出なし」、取得できない場合は「未確認」（同 NIGHT_DISPLAY_FORCED_AUTO_MODE_AVAILABLE = "night_display_forced_auto_mode_available" を確認、12740行目、0 = unavailable, 1 = available の記載あり）
   - モックテストにシナリオNCを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - アンビエント傾けブライト（`settings get global ambient_tilt_to_bright`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AMBIENT_TILT_TO_BRIGHT = "ambient_tilt_to_bright" を AOSP frameworks/base の Settings.java（android14-release、18254行目）で確認、Whether ambient tilt to bright is enabled の記載あり）
+  - ドック時アンビエント強制（`settings get global ambient_force_when_docked`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 AMBIENT_FORCE_WHEN_DOCKED = "ambient_force_when_docked" を確認、18290行目、Whether to force ambient when docked の記載あり）
+  - モックテストにシナリオNIを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - アンビエント傾けウェイク（`settings get global ambient_tilt_to_wake`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AMBIENT_TILT_TO_WAKE = "ambient_tilt_to_wake" を AOSP frameworks/base の Settings.java（android14-release、18236行目）で確認、Whether ambient tilt to wake is enabled の記載あり）
   - アンビエントタッチウェイク（`settings get global ambient_touch_to_wake`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 AMBIENT_TOUCH_TO_WAKE = "ambient_touch_to_wake" を確認、18248行目、Whether ambient touch to wake is enabled の記載あり）
   - モックテストにシナリオNHを追加

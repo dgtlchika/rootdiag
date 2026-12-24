@@ -1815,6 +1815,12 @@ expect_contains "NH: rooted はアンビエント傾けウェイクの有効を�
 expect_contains "NH: clean はアンビエントタッチウェイクが無効" "$OUT_A" "アンビエントタッチウェイク (ambient_touch_to_wake) = 0"
 expect_contains "NH: rooted はアンビエントタッチウェイクの有効を検出" "$OUT_B" "アンビエントタッチウェイク (ambient_touch_to_wake) = 1"
 
+echo "== シナリオNI: アンビエント傾けブライト／ドック時アンビエント強制 =="
+expect_contains "NI: clean はアンビエント傾けブライトが無効" "$OUT_A" "アンビエント傾けブライト (ambient_tilt_to_bright) = 0"
+expect_contains "NI: rooted はアンビエント傾けブライトの有効を検出" "$OUT_B" "アンビエント傾けブライト (ambient_tilt_to_bright) = 1"
+expect_contains "NI: clean はドック時アンビエント強制が無効" "$OUT_A" "ドック時アンビエント強制 (ambient_force_when_docked) = 0"
+expect_contains "NI: rooted はドック時アンビエント強制の有効を検出" "$OUT_B" "ドック時アンビエント強制 (ambient_force_when_docked) = 1"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

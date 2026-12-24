@@ -6245,6 +6245,32 @@ else
       ;;
   esac
 
+  _ambbright=$("$SETTINGS" get global ambient_tilt_to_bright 2>/dev/null)
+  case "$_ambbright" in
+    1)
+      r_hit "アンビエント傾けブライト (ambient_tilt_to_bright) = 1（有効です。傾けるとアンビエント表示が明るくなる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アンビエント傾けブライト (ambient_tilt_to_bright) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アンビエント傾けブライト (ambient_tilt_to_bright): 値が取得できませんでした"
+      ;;
+  esac
+
+  _ambdock=$("$SETTINGS" get global ambient_force_when_docked 2>/dev/null)
+  case "$_ambdock" in
+    1)
+      r_hit "ドック時アンビエント強制 (ambient_force_when_docked) = 1（有効です。ドック接続時にアンビエント表示を強制する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ドック時アンビエント強制 (ambient_force_when_docked) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ドック時アンビエント強制 (ambient_force_when_docked): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)
