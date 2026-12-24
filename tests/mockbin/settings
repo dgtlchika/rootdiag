@@ -701,6 +701,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         ambient_force_when_docked) echo "1" ;;
         ambient_low_bit_enabled) echo "1" ;;
         wear_activity_auto_resume_timeout_set_by_user) echo "1" ;;
+        aware_allowed) echo "1" ;;
+        enable_tare) echo "1" ;;
         app_standby_enabled) echo "1" ;;
         app_auto_restriction_enabled) echo "1" ;;
         forced_app_standby_for_small_battery_enabled) echo "1" ;;
@@ -1144,6 +1146,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         ambient_force_when_docked) echo "0" ;;
         ambient_low_bit_enabled) echo "0" ;;
         wear_activity_auto_resume_timeout_set_by_user) echo "0" ;;
+        aware_allowed) echo "0" ;;
+        enable_tare) echo "0" ;;
         app_standby_enabled) echo "0" ;;
         app_auto_restriction_enabled) echo "0" ;;
         forced_app_standby_for_small_battery_enabled) echo "0" ;;

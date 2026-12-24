@@ -6297,6 +6297,32 @@ else
       ;;
   esac
 
+  _awareallowed=$("$SETTINGS" get global aware_allowed 2>/dev/null)
+  case "$_awareallowed" in
+    1)
+      r_hit "Awareの許可 (aware_allowed) = 1（許可されています。Aware機能が許可された設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Awareの許可 (aware_allowed) = 0（許可されていません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Awareの許可 (aware_allowed): 値が取得できませんでした"
+      ;;
+  esac
+
+  _enabletare=$("$SETTINGS" get global enable_tare 2>/dev/null)
+  case "$_enabletare" in
+    1|2)
+      r_hit "TAREの有効状態 (enable_tare) = ${_enabletare}（有効です。TARE（リソース経済ポリシー）が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "TAREの有効状態 (enable_tare) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "TAREの有効状態 (enable_tare): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)

@@ -1827,6 +1827,12 @@ expect_contains "NJ: rooted はアンビエント低ビットの有効を検出"
 expect_contains "NJ: clean はWear自動再開タイムアウトのユーザー設定が未設定" "$OUT_A" "Wear自動再開タイムアウトのユーザー設定 (wear_activity_auto_resume_timeout_set_by_user) = 0"
 expect_contains "NJ: rooted はWear自動再開タイムアウトのユーザー設定済みを検出" "$OUT_B" "Wear自動再開タイムアウトのユーザー設定 (wear_activity_auto_resume_timeout_set_by_user) = 1"
 
+echo "== シナリオNK: Awareの許可／TAREの有効状態 =="
+expect_contains "NK: clean はAwareが許可されていない" "$OUT_A" "Awareの許可 (aware_allowed) = 0"
+expect_contains "NK: rooted はAwareの許可を検出" "$OUT_B" "Awareの許可 (aware_allowed) = 1"
+expect_contains "NK: clean はTAREが無効" "$OUT_A" "TAREの有効状態 (enable_tare) = 0"
+expect_contains "NK: rooted はTAREの有効を検出" "$OUT_B" "TAREの有効状態 (enable_tare) = 1"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"
