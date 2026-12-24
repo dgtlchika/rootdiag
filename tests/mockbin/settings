@@ -98,6 +98,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         dark_mode_dialog_seen) echo "1" ;;
         user_setup_personalization_state) echo "10" ;;
         location_changer) echo "1" ;;
+        managed_profile_contact_remote_search) echo "1" ;;
+        automatic_storage_manager_turned_off_by_policy) echo "1" ;;
         location_mode) echo "3" ;;
         display_density_forced) echo "420" ;;
         aware_enabled) echo "1" ;;
@@ -376,6 +378,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         dark_mode_dialog_seen) echo "0" ;;
         user_setup_personalization_state) echo "0" ;;
         location_changer) echo "0" ;;
+        managed_profile_contact_remote_search) echo "0" ;;
+        automatic_storage_manager_turned_off_by_policy) echo "0" ;;
         location_mode) echo "0" ;;
         display_density_forced) echo "" ;;
         aware_enabled) echo "0" ;;

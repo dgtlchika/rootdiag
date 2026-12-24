@@ -6349,6 +6349,32 @@ else
       ;;
   esac
 
+  _managedremote=$("$SETTINGS" get secure managed_profile_contact_remote_search 2>/dev/null)
+  case "$_managedremote" in
+    1)
+      r_hit "管理対象プロファイルの連絡先のリモート検索 (managed_profile_contact_remote_search) = 1（有効です。親ユーザーが管理対象プロファイルの連絡先へリモートアクセスできる状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "管理対象プロファイルの連絡先のリモート検索 (managed_profile_contact_remote_search) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "管理対象プロファイルの連絡先のリモート検索 (managed_profile_contact_remote_search): 値が取得できませんでした"
+      ;;
+  esac
+
+  _autostoroff=$("$SETTINGS" get secure automatic_storage_manager_turned_off_by_policy 2>/dev/null)
+  case "$_autostoroff" in
+    1)
+      r_hit "ポリシーによる自動ストレージマネージャーの無効化 (automatic_storage_manager_turned_off_by_policy) = 1（ポリシーで無効化されたことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ポリシーによる自動ストレージマネージャーの無効化 (automatic_storage_manager_turned_off_by_policy) = 0（ポリシーで無効化されたことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ポリシーによる自動ストレージマネージャーの無効化 (automatic_storage_manager_turned_off_by_policy): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)

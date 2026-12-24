@@ -1851,6 +1851,12 @@ expect_contains "NN: rooted はパーソナライズ完了を検出" "$OUT_B" "�
 expect_contains "NN: clean は位置情報モードの変更元が不明" "$OUT_A" "位置情報モードの変更元 (location_changer) = 0"
 expect_contains "NN: rooted は位置情報モードの変更元を検出" "$OUT_B" "位置情報モードの変更元 (location_changer) = 1"
 
+echo "== シナリオNO: 管理対象プロファイルの連絡先のリモート検索／ポリシーによる自動ストレージマネージャーの無効化 =="
+expect_contains "NO: clean はリモート検索が無効" "$OUT_A" "管理対象プロファイルの連絡先のリモート検索 (managed_profile_contact_remote_search) = 0"
+expect_contains "NO: rooted はリモート検索を検出" "$OUT_B" "管理対象プロファイルの連絡先のリモート検索 (managed_profile_contact_remote_search) = 1"
+expect_contains "NO: clean はポリシー無効化なし" "$OUT_A" "ポリシーによる自動ストレージマネージャーの無効化 (automatic_storage_manager_turned_off_by_policy) = 0"
+expect_contains "NO: rooted はポリシー無効化を検出" "$OUT_B" "ポリシーによる自動ストレージマネージャーの無効化 (automatic_storage_manager_turned_off_by_policy) = 1"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"
