@@ -94,6 +94,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lock_screen_when_trust_lost) echo "1" ;;
         display_white_balance_enabled) echo "1" ;;
         camera_gesture_disabled) echo "1" ;;
+        location_mode) echo "3" ;;
+        display_density_forced) echo "420" ;;
         aware_enabled) echo "1" ;;
         aware_lock_enabled) echo "1" ;;
         tap_gesture) echo "1" ;;
@@ -366,6 +368,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lock_screen_when_trust_lost) echo "0" ;;
         display_white_balance_enabled) echo "0" ;;
         camera_gesture_disabled) echo "0" ;;
+        location_mode) echo "0" ;;
+        display_density_forced) echo "" ;;
         aware_enabled) echo "0" ;;
         aware_lock_enabled) echo "0" ;;
         tap_gesture) echo "0" ;;

@@ -1833,6 +1833,12 @@ expect_contains "NK: rooted はAwareの許可を検出" "$OUT_B" "Awareの許可
 expect_contains "NK: clean はTAREが無効" "$OUT_A" "TAREの有効状態 (enable_tare) = 0"
 expect_contains "NK: rooted はTAREの有効を検出" "$OUT_B" "TAREの有効状態 (enable_tare) = 1"
 
+echo "== シナリオNL: 位置情報モード／強制ディスプレイ密度 =="
+expect_contains "NL: clean は位置情報がオフ" "$OUT_A" "位置情報モード (location_mode) = 0"
+expect_contains "NL: rooted は位置情報モードを検出" "$OUT_B" "位置情報モード (location_mode) = 3"
+expect_contains "NL: clean は強制ディスプレイ密度が未設定" "$OUT_A" "強制ディスプレイ密度 (display_density_forced) は設定されていません"
+expect_contains "NL: rooted は強制ディスプレイ密度を検出" "$OUT_B" "強制ディスプレイ密度 (display_density_forced) = 420"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

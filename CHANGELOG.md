@@ -1422,6 +1422,10 @@
   - 制限付きネットワークモード（`settings get global restricted_networking_mode`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー RESTRICTED_NETWORKING_MODE = "restricted_networking_mode" を AOSP frameworks/base の Settings.java（android14-release、17922行目）で確認、Values are: 0: disabled / 1: enabled の記載あり）
   - ナイトモード強制自動モードの利用可否（`settings get global night_display_forced_auto_mode_available`）：値が1（利用可能）の場合は「検出あり」に分類し、0（利用不可）の場合は「検出なし」、取得できない場合は「未確認」（同 NIGHT_DISPLAY_FORCED_AUTO_MODE_AVAILABLE = "night_display_forced_auto_mode_available" を確認、12740行目、0 = unavailable, 1 = available の記載あり）
   - モックテストにシナリオNCを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 位置情報モード（`settings get secure location_mode`）：値が1（センサーのみ）／2（バッテリー節約）／3（高精度）の場合は「検出あり」に分類し、0（オフ）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー LOCATION_MODE = "location_mode" と値定数 LOCATION_MODE_OFF=0／SENSORS_ONLY=1／BATTERY_SAVING=2／HIGH_ACCURACY=3 を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
+  - 強制ディスプレイ密度（`settings get secure display_density_forced`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー DISPLAY_DENSITY_FORCED = "display_density_forced" が WindowManagerService.setForcedDisplayDensity() の保存値で、未設定時は実密度を使う旨を同 Settings.java で確認）
+  - モックテストにシナリオNLを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

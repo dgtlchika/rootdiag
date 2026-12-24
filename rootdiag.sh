@@ -6297,6 +6297,29 @@ else
       ;;
   esac
 
+  _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
+  case "$_locmode" in
+    1|2|3)
+      r_hit "位置情報モード (location_mode) = ${_locmode}（有効です。位置情報がオンのモードです）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "位置情報モード (location_mode) = 0（オフです）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "位置情報モード (location_mode): 値が取得できませんでした"
+      ;;
+  esac
+
+  _densityforced=$("$SETTINGS" get secure display_density_forced 2>/dev/null)
+  case "$_densityforced" in
+    ""|null)
+      r_clear "強制ディスプレイ密度 (display_density_forced) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "強制ディスプレイ密度 (display_density_forced) = ${_densityforced}（ディスプレイ密度が実密度と異なる値に強制設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _awareallowed=$("$SETTINGS" get global aware_allowed 2>/dev/null)
   case "$_awareallowed" in
     1)
