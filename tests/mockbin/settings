@@ -693,6 +693,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         override_settings_provider_restore_any_version) echo "1" ;;
         bug_report) echo "1" ;;
         smart_illuminate_enabled) echo "1" ;;
+        auto_wifi) echo "1" ;;
+        disable_aod_while_plugged) echo "1" ;;
         app_standby_enabled) echo "1" ;;
         app_auto_restriction_enabled) echo "1" ;;
         forced_app_standby_for_small_battery_enabled) echo "1" ;;
@@ -1128,6 +1130,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         override_settings_provider_restore_any_version) echo "0" ;;
         bug_report) echo "0" ;;
         smart_illuminate_enabled) echo "0" ;;
+        auto_wifi) echo "0" ;;
+        disable_aod_while_plugged) echo "0" ;;
         app_standby_enabled) echo "0" ;;
         app_auto_restriction_enabled) echo "0" ;;
         forced_app_standby_for_small_battery_enabled) echo "0" ;;

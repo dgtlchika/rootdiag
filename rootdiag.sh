@@ -6193,6 +6193,32 @@ else
       ;;
   esac
 
+  _autowifi=$("$SETTINGS" get global auto_wifi 2>/dev/null)
+  case "$_autowifi" in
+    1)
+      r_hit "自動Wi-Fi (auto_wifi) = 1（有効です。自動Wi-Fi切り替えが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "自動Wi-Fi (auto_wifi) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "自動Wi-Fi (auto_wifi): 値が取得できませんでした"
+      ;;
+  esac
+
+  _disableaod=$("$SETTINGS" get global disable_aod_while_plugged 2>/dev/null)
+  case "$_disableaod" in
+    1)
+      r_hit "充電中の常時表示無効化 (disable_aod_while_plugged) = 1（有効です。充電中は常時表示が無効になる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "充電中の常時表示無効化 (disable_aod_while_plugged) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "充電中の常時表示無効化 (disable_aod_while_plugged): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)
