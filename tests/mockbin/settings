@@ -118,6 +118,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         one_handed_tutorial_show_count) echo "3" ;;
         one_handed_mode_timeout) echo "3" ;;
         low_power_manual_activation_count) echo "2" ;;
+        automatic_storage_manager_bytes_cleared) echo "12345" ;;
+        automatic_storage_manager_last_run) echo "1700000000000" ;;
         location_mode) echo "3" ;;
         display_density_forced) echo "420" ;;
         aware_enabled) echo "1" ;;
@@ -416,6 +418,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         one_handed_tutorial_show_count) echo "0" ;;
         one_handed_mode_timeout) echo "" ;;
         low_power_manual_activation_count) echo "0" ;;
+        automatic_storage_manager_bytes_cleared) echo "0" ;;
+        automatic_storage_manager_last_run) echo "" ;;
         location_mode) echo "0" ;;
         display_density_forced) echo "" ;;
         aware_enabled) echo "0" ;;

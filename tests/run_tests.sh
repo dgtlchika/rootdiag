@@ -1911,6 +1911,12 @@ expect_contains "NX: rooted は片手モードのタイムアウトを検出" "$
 expect_contains "NX: clean はバッテリーセーバー手動有効化なし" "$OUT_A" "バッテリーセーバーの手動有効化回数 (low_power_manual_activation_count) = 0"
 expect_contains "NX: rooted はバッテリーセーバー手動有効化を検出" "$OUT_B" "バッテリーセーバーの手動有効化回数 (low_power_manual_activation_count) = 2"
 
+echo "== シナリオNY: 自動ストレージマネージャーのクリア済みバイト数／最終実行時刻 =="
+expect_contains "NY: clean はクリア済みバイト数なし" "$OUT_A" "自動ストレージマネージャーのクリア済みバイト数 (automatic_storage_manager_bytes_cleared) = 0"
+expect_contains "NY: rooted はクリア済みバイト数を検出" "$OUT_B" "自動ストレージマネージャーのクリア済みバイト数 (automatic_storage_manager_bytes_cleared) = 12345"
+expect_contains "NY: clean は最終実行時刻なし" "$OUT_A" "自動ストレージマネージャーの最終実行時刻 (automatic_storage_manager_last_run) は設定されていません"
+expect_contains "NY: rooted は最終実行時刻を検出" "$OUT_B" "自動ストレージマネージャーの最終実行時刻 (automatic_storage_manager_last_run) = 1700000000000"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

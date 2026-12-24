@@ -6603,6 +6603,29 @@ else
       ;;
   esac
 
+  _asmbc=$("$SETTINGS" get secure automatic_storage_manager_bytes_cleared 2>/dev/null)
+  case "$_asmbc" in
+    [1-9]*)
+      r_hit "自動ストレージマネージャーのクリア済みバイト数 (automatic_storage_manager_bytes_cleared) = ${_asmbc}（自動ストレージマネージャーが容量をクリアしたことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "自動ストレージマネージャーのクリア済みバイト数 (automatic_storage_manager_bytes_cleared) = 0（自動ストレージマネージャーが容量をクリアしたことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "自動ストレージマネージャーのクリア済みバイト数 (automatic_storage_manager_bytes_cleared): 値が取得できませんでした"
+      ;;
+  esac
+
+  _asmlr=$("$SETTINGS" get secure automatic_storage_manager_last_run 2>/dev/null)
+  case "$_asmlr" in
+    ""|null)
+      r_clear "自動ストレージマネージャーの最終実行時刻 (automatic_storage_manager_last_run) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動ストレージマネージャーの最終実行時刻 (automatic_storage_manager_last_run) = ${_asmlr}（自動ストレージマネージャーが実行されたことがあります）" "CAT_DEV"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)
