@@ -6531,6 +6531,32 @@ else
       ;;
   esac
 
+  _awtg=$("$SETTINGS" get secure aware_tap_pause_gesture_count 2>/dev/null)
+  case "$_awtg" in
+    [1-9]*)
+      r_hit "Awareタップ一時停止ジェスチャーの成功回数 (aware_tap_pause_gesture_count) = ${_awtg}（メディア一時停止のAwareタップジェスチャーが行われたことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Awareタップ一時停止ジェスチャーの成功回数 (aware_tap_pause_gesture_count) = 0（メディア一時停止のAwareタップジェスチャーが行われたことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Awareタップ一時停止ジェスチャーの成功回数 (aware_tap_pause_gesture_count): 値が取得できませんでした"
+      ;;
+  esac
+
+  _awtt=$("$SETTINGS" get secure aware_tap_pause_touch_count 2>/dev/null)
+  case "$_awtt" in
+    [1-9]*)
+      r_hit "Awareタップ一時停止のタッチ操作回数 (aware_tap_pause_touch_count) = ${_awtt}（ジェスチャーで代用できた場面でタッチ操作によるメディア一時停止が行われたことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Awareタップ一時停止のタッチ操作回数 (aware_tap_pause_touch_count) = 0（ジェスチャーで代用できた場面でタッチ操作によるメディア一時停止が行われたことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Awareタップ一時停止のタッチ操作回数 (aware_tap_pause_touch_count): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)
