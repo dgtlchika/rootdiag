@@ -6115,6 +6115,32 @@ else
       ;;
   esac
 
+  _nativeflags=$("$SETTINGS" get global native_flags_health_check_enabled 2>/dev/null)
+  case "$_nativeflags" in
+    1)
+      r_hit "ネイティブフラグヘルスチェック (native_flags_health_check_enabled) = 1（有効です。再起動後に反映される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ネイティブフラグヘルスチェック (native_flags_health_check_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ネイティブフラグヘルスチェック (native_flags_health_check_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _loclink=$("$SETTINGS" get global location_settings_link_to_permissions_enabled 2>/dev/null)
+  case "$_loclink" in
+    1)
+      r_hit "位置情報設定から権限へのリンク (location_settings_link_to_permissions_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "位置情報設定から権限へのリンク (location_settings_link_to_permissions_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "位置情報設定から権限へのリンク (location_settings_link_to_permissions_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)

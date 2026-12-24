@@ -687,6 +687,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         install_carrier_app_notification_persistent) echo "1" ;;
         restricted_networking_mode) echo "1" ;;
         night_display_forced_auto_mode_available) echo "1" ;;
+        native_flags_health_check_enabled) echo "1" ;;
+        location_settings_link_to_permissions_enabled) echo "1" ;;
         app_standby_enabled) echo "1" ;;
         app_auto_restriction_enabled) echo "1" ;;
         forced_app_standby_for_small_battery_enabled) echo "1" ;;
@@ -1116,6 +1118,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         install_carrier_app_notification_persistent) echo "0" ;;
         restricted_networking_mode) echo "0" ;;
         night_display_forced_auto_mode_available) echo "0" ;;
+        native_flags_health_check_enabled) echo "0" ;;
+        location_settings_link_to_permissions_enabled) echo "0" ;;
         app_standby_enabled) echo "0" ;;
         app_auto_restriction_enabled) echo "0" ;;
         forced_app_standby_for_small_battery_enabled) echo "0" ;;

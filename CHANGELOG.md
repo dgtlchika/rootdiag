@@ -1422,6 +1422,10 @@
   - 制限付きネットワークモード（`settings get global restricted_networking_mode`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー RESTRICTED_NETWORKING_MODE = "restricted_networking_mode" を AOSP frameworks/base の Settings.java（android14-release、17922行目）で確認、Values are: 0: disabled / 1: enabled の記載あり）
   - ナイトモード強制自動モードの利用可否（`settings get global night_display_forced_auto_mode_available`）：値が1（利用可能）の場合は「検出あり」に分類し、0（利用不可）の場合は「検出なし」、取得できない場合は「未確認」（同 NIGHT_DISPLAY_FORCED_AUTO_MODE_AVAILABLE = "night_display_forced_auto_mode_available" を確認、12740行目、0 = unavailable, 1 = available の記載あり）
   - モックテストにシナリオNCを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - ネイティブフラグヘルスチェック（`settings get global native_flags_health_check_enabled`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー NATIVE_FLAGS_HEALTH_CHECK_ENABLED = "native_flags_health_check_enabled" を AOSP frameworks/base の Settings.java（android14-release、17726行目）で確認、The value "1" enables native flags health check; otherwise it's disabled の記載あり）
+  - 位置情報設定から権限へのリンク（`settings get global location_settings_link_to_permissions_enabled`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 LOCATION_SETTINGS_LINK_TO_PERMISSIONS_ENABLED = "location_settings_link_to_permissions_enabled" を確認、16431行目、Set to 0 to disable の記載あり）
+  - モックテストにシナリオNDを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）

@@ -1785,6 +1785,12 @@ expect_contains "MX: rooted はセルの有効を検出" "$OUT_B" "セルの有�
 expect_contains "MX: clean はLTEサービスの強制が無効" "$OUT_A" "LTEサービスの強制状態 (lte_service_forced) = 0"
 expect_contains "MX: rooted はLTEサービスの強制を検出" "$OUT_B" "LTEサービスの強制状態 (lte_service_forced) = 1"
 
+echo "== シナリオND: ネイティブフラグヘルスチェック／位置情報設定から権限へのリンク =="
+expect_contains "ND: clean はネイティブフラグヘルスチェックが無効" "$OUT_A" "ネイティブフラグヘルスチェック (native_flags_health_check_enabled) = 0"
+expect_contains "ND: rooted はネイティブフラグヘルスチェックの有効を検出" "$OUT_B" "ネイティブフラグヘルスチェック (native_flags_health_check_enabled) = 1"
+expect_contains "ND: clean は位置情報設定から権限へのリンクが無効" "$OUT_A" "位置情報設定から権限へのリンク (location_settings_link_to_permissions_enabled) = 0"
+expect_contains "ND: rooted は位置情報設定から権限へのリンクの有効を検出" "$OUT_B" "位置情報設定から権限へのリンク (location_settings_link_to_permissions_enabled) = 1"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"
