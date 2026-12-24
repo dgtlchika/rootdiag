@@ -6580,6 +6580,29 @@ else
       ;;
   esac
 
+  _ohmt=$("$SETTINGS" get secure one_handed_mode_timeout 2>/dev/null)
+  case "$_ohmt" in
+    ""|null)
+      r_clear "片手モードのタイムアウト (one_handed_mode_timeout) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "片手モードのタイムアウト (one_handed_mode_timeout) = ${_ohmt}（片手モードのタイムアウトが設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _lpmac=$("$SETTINGS" get secure low_power_manual_activation_count 2>/dev/null)
+  case "$_lpmac" in
+    [1-9]*)
+      r_hit "バッテリーセーバーの手動有効化回数 (low_power_manual_activation_count) = ${_lpmac}（バッテリーセーバーを手動で有効化したことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "バッテリーセーバーの手動有効化回数 (low_power_manual_activation_count) = 0（バッテリーセーバーを手動で有効化したことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "バッテリーセーバーの手動有効化回数 (low_power_manual_activation_count): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)

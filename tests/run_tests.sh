@@ -1905,6 +1905,12 @@ expect_contains "NW: rooted はスキップジェスチャーの方向を検出"
 expect_contains "NW: clean は片手モードチュートリアル表示なし" "$OUT_A" "片手モードチュートリアルの表示回数 (one_handed_tutorial_show_count) = 0"
 expect_contains "NW: rooted は片手モードチュートリアル表示を検出" "$OUT_B" "片手モードチュートリアルの表示回数 (one_handed_tutorial_show_count) = 3"
 
+echo "== シナリオNX: 片手モードのタイムアウト／バッテリーセーバーの手動有効化回数 =="
+expect_contains "NX: clean は片手モードのタイムアウトなし" "$OUT_A" "片手モードのタイムアウト (one_handed_mode_timeout) は設定されていません"
+expect_contains "NX: rooted は片手モードのタイムアウトを検出" "$OUT_B" "片手モードのタイムアウト (one_handed_mode_timeout) = 3"
+expect_contains "NX: clean はバッテリーセーバー手動有効化なし" "$OUT_A" "バッテリーセーバーの手動有効化回数 (low_power_manual_activation_count) = 0"
+expect_contains "NX: rooted はバッテリーセーバー手動有効化を検出" "$OUT_B" "バッテリーセーバーの手動有効化回数 (low_power_manual_activation_count) = 2"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"
