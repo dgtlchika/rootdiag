@@ -1791,6 +1791,12 @@ expect_contains "ND: rooted はネイティブフラグヘルスチェックの�
 expect_contains "ND: clean は位置情報設定から権限へのリンクが無効" "$OUT_A" "位置情報設定から権限へのリンク (location_settings_link_to_permissions_enabled) = 0"
 expect_contains "ND: rooted は位置情報設定から権限へのリンクの有効を検出" "$OUT_B" "位置情報設定から権限へのリンク (location_settings_link_to_permissions_enabled) = 1"
 
+echo "== シナリオNE: プロキシ切断時のWi-Fiオン／設定プロバイダの旧バージョン復元スキップ上書き =="
+expect_contains "NE: clean はプロキシ切断時のWi-Fiオンが無効" "$OUT_A" "プロキシ切断時のWi-Fiオン (wifi_on_when_proxy_disconnected) = 0"
+expect_contains "NE: rooted はプロキシ切断時のWi-Fiオンの有効を検出" "$OUT_B" "プロキシ切断時のWi-Fiオン (wifi_on_when_proxy_disconnected) = 1"
+expect_contains "NE: clean は設定プロバイダの旧バージョン復元スキップ上書きが無効" "$OUT_A" "設定プロバイダの旧バージョン復元スキップ上書き (override_settings_provider_restore_any_version) = 0"
+expect_contains "NE: rooted は設定プロバイダの旧バージョン復元スキップ上書きの有効を検出" "$OUT_B" "設定プロバイダの旧バージョン復元スキップ上書き (override_settings_provider_restore_any_version) = 1"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

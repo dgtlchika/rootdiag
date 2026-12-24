@@ -689,6 +689,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         night_display_forced_auto_mode_available) echo "1" ;;
         native_flags_health_check_enabled) echo "1" ;;
         location_settings_link_to_permissions_enabled) echo "1" ;;
+        wifi_on_when_proxy_disconnected) echo "1" ;;
+        override_settings_provider_restore_any_version) echo "1" ;;
         app_standby_enabled) echo "1" ;;
         app_auto_restriction_enabled) echo "1" ;;
         forced_app_standby_for_small_battery_enabled) echo "1" ;;
@@ -1120,6 +1122,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         night_display_forced_auto_mode_available) echo "0" ;;
         native_flags_health_check_enabled) echo "0" ;;
         location_settings_link_to_permissions_enabled) echo "0" ;;
+        wifi_on_when_proxy_disconnected) echo "0" ;;
+        override_settings_provider_restore_any_version) echo "0" ;;
         app_standby_enabled) echo "0" ;;
         app_auto_restriction_enabled) echo "0" ;;
         forced_app_standby_for_small_battery_enabled) echo "0" ;;

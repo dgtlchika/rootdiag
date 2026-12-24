@@ -1423,6 +1423,10 @@
   - ナイトモード強制自動モードの利用可否（`settings get global night_display_forced_auto_mode_available`）：値が1（利用可能）の場合は「検出あり」に分類し、0（利用不可）の場合は「検出なし」、取得できない場合は「未確認」（同 NIGHT_DISPLAY_FORCED_AUTO_MODE_AVAILABLE = "night_display_forced_auto_mode_available" を確認、12740行目、0 = unavailable, 1 = available の記載あり）
   - モックテストにシナリオNCを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - プロキシ切断時のWi-Fiオン（`settings get global wifi_on_when_proxy_disconnected`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー WIFI_ON_WHEN_PROXY_DISCONNECTED = "wifi_on_when_proxy_disconnected" を AOSP frameworks/base の Settings.java（android14-release、15013行目）で確認、Type: int (0 for false, 1 for true) Default: 1 の記載あり）
+  - 設定プロバイダの旧バージョン復元スキップ上書き（`settings get global override_settings_provider_restore_any_version`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 OVERRIDE_SETTINGS_PROVIDER_RESTORE_ANY_VERSION = "override_settings_provider_restore_any_version" を確認、16491行目、If set to 1, SettingsProvider's restoreAnyVersion attribute will be ignored の記載あり）
+  - モックテストにシナリオNEを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - ネイティブフラグヘルスチェック（`settings get global native_flags_health_check_enabled`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー NATIVE_FLAGS_HEALTH_CHECK_ENABLED = "native_flags_health_check_enabled" を AOSP frameworks/base の Settings.java（android14-release、17726行目）で確認、The value "1" enables native flags health check; otherwise it's disabled の記載あり）
   - 位置情報設定から権限へのリンク（`settings get global location_settings_link_to_permissions_enabled`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 LOCATION_SETTINGS_LINK_TO_PERMISSIONS_ENABLED = "location_settings_link_to_permissions_enabled" を確認、16431行目、Set to 0 to disable の記載あり）
   - モックテストにシナリオNDを追加

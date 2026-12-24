@@ -6141,6 +6141,32 @@ else
       ;;
   esac
 
+  _wifiproxy=$("$SETTINGS" get global wifi_on_when_proxy_disconnected 2>/dev/null)
+  case "$_wifiproxy" in
+    1)
+      r_hit "プロキシ切断時のWi-Fiオン (wifi_on_when_proxy_disconnected) = 1（有効です。プロキシが切断された時にWi-Fiをオンにする設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "プロキシ切断時のWi-Fiオン (wifi_on_when_proxy_disconnected) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "プロキシ切断時のWi-Fiオン (wifi_on_when_proxy_disconnected): 値が取得できませんでした"
+      ;;
+  esac
+
+  _restoreoverride=$("$SETTINGS" get global override_settings_provider_restore_any_version 2>/dev/null)
+  case "$_restoreoverride" in
+    1)
+      r_hit "設定プロバイダの旧バージョン復元スキップ上書き (override_settings_provider_restore_any_version) = 1（有効です。旧バージョンへの復元がスキップされる設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "設定プロバイダの旧バージョン復元スキップ上書き (override_settings_provider_restore_any_version) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "設定プロバイダの旧バージョン復元スキップ上書き (override_settings_provider_restore_any_version): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)
