@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOR: 字幕のプリセット／字幕のフォントスケール =="
+expect_contains "OR: clean は字幕のプリセットが未設定" "$OUT_A" "字幕のプリセット (accessibility_captioning_preset) は設定されていません"
+expect_contains "OR: rooted は字幕のプリセットを検出" "$OUT_B" "字幕のプリセット (accessibility_captioning_preset) = 1（字幕のプリセットスタイルが保存されています）"
+expect_contains "OR: clean は字幕のフォントスケールが未設定" "$OUT_A" "字幕のフォントスケール (accessibility_captioning_font_scale) は設定されていません"
+expect_contains "OR: rooted は字幕のフォントスケールを検出" "$OUT_B" "字幕のフォントスケール (accessibility_captioning_font_scale) = 1.5"
+
 echo "== シナリオOQ: 字幕のロケール／字幕の書体 =="
 expect_contains "OQ: clean は字幕のロケールが未設定" "$OUT_A" "字幕のロケール (accessibility_captioning_locale) は設定されていません"
 expect_contains "OQ: rooted は字幕のロケールを検出" "$OUT_B" "字幕のロケール (accessibility_captioning_locale) = ja_JP（字幕の言語がロケール文字列で保存されています）"

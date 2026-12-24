@@ -6979,6 +6979,26 @@ else
       ;;
   esac
 
+  _accappreset=$("$SETTINGS" get secure accessibility_captioning_preset 2>/dev/null)
+  case "$_accappreset" in
+    ""|null)
+      r_clear "字幕のプリセット (accessibility_captioning_preset) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "字幕のプリセット (accessibility_captioning_preset) = ${_accappreset}（字幕のプリセットスタイルが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _accapfontscale=$("$SETTINGS" get secure accessibility_captioning_font_scale 2>/dev/null)
+  case "$_accapfontscale" in
+    ""|null)
+      r_clear "字幕のフォントスケール (accessibility_captioning_font_scale) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "字幕のフォントスケール (accessibility_captioning_font_scale) = ${_accapfontscale}（字幕のフォントスケーリングが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
   case "$_pclastupd" in
     ""|null)
