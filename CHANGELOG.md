@@ -1423,6 +1423,10 @@
   - ナイトモード強制自動モードの利用可否（`settings get global night_display_forced_auto_mode_available`）：値が1（利用可能）の場合は「検出あり」に分類し、0（利用不可）の場合は「検出なし」、取得できない場合は「未確認」（同 NIGHT_DISPLAY_FORCED_AUTO_MODE_AVAILABLE = "night_display_forced_auto_mode_available" を確認、12740行目、0 = unavailable, 1 = available の記載あり）
   - モックテストにシナリオNCを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - バグレポート（`settings get global bug_report`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー BUG_REPORT = "bug_report" を AOSP frameworks/base の Settings.java（android14-release、18042行目）で確認、Whether the bug report is enabled の記載と BUG_REPORT_ENABLED = 1／BUG_REPORT_DISABLED = 0 の定義あり）
+  - スマートイルミネート（`settings get global smart_illuminate_enabled`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 SMART_ILLUMINATE_ENABLED = "smart_illuminate_enabled" を確認、18054行目、The enabled/disabled state of the SmartIlluminate の記載あり）
+  - モックテストにシナリオNFを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - プロキシ切断時のWi-Fiオン（`settings get global wifi_on_when_proxy_disconnected`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー WIFI_ON_WHEN_PROXY_DISCONNECTED = "wifi_on_when_proxy_disconnected" を AOSP frameworks/base の Settings.java（android14-release、15013行目）で確認、Type: int (0 for false, 1 for true) Default: 1 の記載あり）
   - 設定プロバイダの旧バージョン復元スキップ上書き（`settings get global override_settings_provider_restore_any_version`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 OVERRIDE_SETTINGS_PROVIDER_RESTORE_ANY_VERSION = "override_settings_provider_restore_any_version" を確認、16491行目、If set to 1, SettingsProvider's restoreAnyVersion attribute will be ignored の記載あり）
   - モックテストにシナリオNEを追加

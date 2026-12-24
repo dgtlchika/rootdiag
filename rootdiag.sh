@@ -6167,6 +6167,32 @@ else
       ;;
   esac
 
+  _bugreport=$("$SETTINGS" get global bug_report 2>/dev/null)
+  case "$_bugreport" in
+    1)
+      r_hit "バグレポート (bug_report) = 1（有効です。バグレポート機能が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "バグレポート (bug_report) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "バグレポート (bug_report): 値が取得できませんでした"
+      ;;
+  esac
+
+  _smartilluminate=$("$SETTINGS" get global smart_illuminate_enabled 2>/dev/null)
+  case "$_smartilluminate" in
+    1)
+      r_hit "スマートイルミネート (smart_illuminate_enabled) = 1（有効です。SmartIlluminateが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "スマートイルミネート (smart_illuminate_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "スマートイルミネート (smart_illuminate_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)

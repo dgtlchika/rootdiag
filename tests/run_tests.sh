@@ -1797,6 +1797,12 @@ expect_contains "NE: rooted はプロキシ切断時のWi-Fiオンの有効を�
 expect_contains "NE: clean は設定プロバイダの旧バージョン復元スキップ上書きが無効" "$OUT_A" "設定プロバイダの旧バージョン復元スキップ上書き (override_settings_provider_restore_any_version) = 0"
 expect_contains "NE: rooted は設定プロバイダの旧バージョン復元スキップ上書きの有効を検出" "$OUT_B" "設定プロバイダの旧バージョン復元スキップ上書き (override_settings_provider_restore_any_version) = 1"
 
+echo "== シナリオNF: バグレポート／スマートイルミネート =="
+expect_contains "NF: clean はバグレポートが無効" "$OUT_A" "バグレポート (bug_report) = 0"
+expect_contains "NF: rooted はバグレポートの有効を検出" "$OUT_B" "バグレポート (bug_report) = 1"
+expect_contains "NF: clean はスマートイルミネートが無効" "$OUT_A" "スマートイルミネート (smart_illuminate_enabled) = 0"
+expect_contains "NF: rooted はスマートイルミネートの有効を検出" "$OUT_B" "スマートイルミネート (smart_illuminate_enabled) = 1"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"
