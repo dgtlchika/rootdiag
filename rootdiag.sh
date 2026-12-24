@@ -6427,6 +6427,32 @@ else
       ;;
   esac
 
+  _skipg=$("$SETTINGS" get secure skip_gesture_count 2>/dev/null)
+  case "$_skipg" in
+    [1-9]*)
+      r_hit "メディアスキップジェスチャーの成功回数 (skip_gesture_count) = ${_skipg}（メディアスキップジェスチャーが成功したことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "メディアスキップジェスチャーの成功回数 (skip_gesture_count) = 0（メディアスキップジェスチャーが成功したことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "メディアスキップジェスチャーの成功回数 (skip_gesture_count): 値が取得できませんでした"
+      ;;
+  esac
+
+  _skipt=$("$SETTINGS" get secure skip_touch_count 2>/dev/null)
+  case "$_skipt" in
+    [1-9]*)
+      r_hit "メディアスキップの非ジェスチャー操作回数 (skip_touch_count) = ${_skipt}（ジェスチャー以外でメディアスキップを操作したことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "メディアスキップの非ジェスチャー操作回数 (skip_touch_count) = 0（ジェスチャー以外でメディアスキップを操作したことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "メディアスキップの非ジェスチャー操作回数 (skip_touch_count): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)

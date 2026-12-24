@@ -1869,6 +1869,12 @@ expect_contains "NQ: rooted はペアレンタルコントロール有効を検�
 expect_contains "NQ: clean は着信音トグルの手動操作なし" "$OUT_A" "着信音トグルの手動操作回数 (manual_ringer_toggle_count) = 0"
 expect_contains "NQ: rooted は着信音トグルの手動操作を検出" "$OUT_B" "着信音トグルの手動操作回数 (manual_ringer_toggle_count) = 3"
 
+echo "== シナリオNR: メディアスキップジェスチャーの成功回数／非ジェスチャー操作回数 =="
+expect_contains "NR: clean はメディアスキップジェスチャーの成功なし" "$OUT_A" "メディアスキップジェスチャーの成功回数 (skip_gesture_count) = 0"
+expect_contains "NR: rooted はメディアスキップジェスチャーの成功を検出" "$OUT_B" "メディアスキップジェスチャーの成功回数 (skip_gesture_count) = 5"
+expect_contains "NR: clean はメディアスキップの非ジェスチャー操作なし" "$OUT_A" "メディアスキップの非ジェスチャー操作回数 (skip_touch_count) = 0"
+expect_contains "NR: rooted はメディアスキップの非ジェスチャー操作を検出" "$OUT_B" "メディアスキップの非ジェスチャー操作回数 (skip_touch_count) = 7"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

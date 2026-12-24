@@ -104,6 +104,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         num_rotation_suggestions_accepted) echo "3" ;;
         parental_control_enabled) echo "1" ;;
         manual_ringer_toggle_count) echo "3" ;;
+        skip_gesture_count) echo "5" ;;
+        skip_touch_count) echo "7" ;;
         location_mode) echo "3" ;;
         display_density_forced) echo "420" ;;
         aware_enabled) echo "1" ;;
@@ -388,6 +390,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         num_rotation_suggestions_accepted) echo "0" ;;
         parental_control_enabled) echo "0" ;;
         manual_ringer_toggle_count) echo "0" ;;
+        skip_gesture_count) echo "0" ;;
+        skip_touch_count) echo "0" ;;
         location_mode) echo "0" ;;
         display_density_forced) echo "" ;;
         aware_enabled) echo "0" ;;
