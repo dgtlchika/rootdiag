@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOP: 夜間表示の色温度／夜間表示の最終有効化時刻 =="
+expect_contains "OP: clean は夜間表示の色温度が未設定" "$OUT_A" "夜間表示の色温度 (night_display_color_temperature) は設定されていません"
+expect_contains "OP: rooted は夜間表示の色温度を検出" "$OUT_B" "夜間表示の色温度 (night_display_color_temperature) = 4500（夜間表示の色温度がケルビンで保存されています）"
+expect_contains "OP: clean は夜間表示の最終有効化時刻が未設定" "$OUT_A" "夜間表示の最終有効化時刻 (night_display_last_activated_time) は設定されていません"
+expect_contains "OP: rooted は夜間表示の最終有効化時刻を検出" "$OUT_B" "夜間表示の最終有効化時刻 (night_display_last_activated_time) = 2025-12-24T22:00:00"
+
 echo "== シナリオOO: カスタムバグレポートハンドラアプリ／Bluetooth LEブロードキャストのアプリソース名 =="
 expect_contains "OO: clean はカスタムバグレポートハンドラアプリが未設定" "$OUT_A" "カスタムバグレポートハンドラアプリ (custom_bugreport_handler_app) は設定されていません"
 expect_contains "OO: rooted はカスタムバグレポートハンドラアプリを検出" "$OUT_B" "カスタムバグレポートハンドラアプリ (custom_bugreport_handler_app) = com.example.bugreport（電源メニューのショートプレスで使われるカスタムバグレポートハンドラアプリのパッケージ名が保存されています）"

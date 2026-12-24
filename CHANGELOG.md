@@ -1542,6 +1542,10 @@
   - カスタムバグレポートハンドラアプリ（`settings get secure custom_bugreport_handler_app`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー CUSTOM_BUGREPORT_HANDLER_APP = "custom_bugreport_handler_app" がカスタムバグレポートハンドラアプリのパッケージ名である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、6903行目）で確認。電源メニューのショートプレスでのみ使われる。なお同キーは Settings.Global 側でも別途チェック済みで、本項目は Secure 側の保存値を対象とする）
   - Bluetooth LEブロードキャストのアプリソース名（`settings get secure bluetooth_le_broadcast_app_source_name`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（6974行目）で確認。定数名と値が2行に分かれて定義され、LocalBluetoothLeBroadcast がアプリソース名の保存に使う）
   - モックテストにシナリオOOを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 夜間表示の色温度（`settings get secure night_display_color_temperature`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー NIGHT_DISPLAY_COLOR_TEMPERATURE = "night_display_color_temperature" が夜間表示の色温度（ケルビン）である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、10477行目）で確認。定数名と値が2行に分かれて定義される）
+  - 夜間表示の最終有効化時刻（`settings get secure night_display_last_activated_time`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（10504行目）で確認。定数名と値が2行に分かれて定義され、夜間表示が最後に有効化された日時（LocalDateTime の文字列表現、レガシーケースではエポックミリ秒）を保持し、再起動やユーザー切替後に現在の有効状態を適用するか判断するために使う）
+  - モックテストにシナリオOPを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

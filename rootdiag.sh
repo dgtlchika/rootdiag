@@ -6939,6 +6939,26 @@ else
       ;;
   esac
 
+  _ndcolortemp=$("$SETTINGS" get secure night_display_color_temperature 2>/dev/null)
+  case "$_ndcolortemp" in
+    ""|null)
+      r_clear "夜間表示の色温度 (night_display_color_temperature) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "夜間表示の色温度 (night_display_color_temperature) = ${_ndcolortemp}（夜間表示の色温度がケルビンで保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _ndlastact=$("$SETTINGS" get secure night_display_last_activated_time 2>/dev/null)
+  case "$_ndlastact" in
+    ""|null)
+      r_clear "夜間表示の最終有効化時刻 (night_display_last_activated_time) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "夜間表示の最終有効化時刻 (night_display_last_activated_time) = ${_ndlastact}（夜間表示が最後に有効化された日時が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
   case "$_pclastupd" in
     ""|null)
