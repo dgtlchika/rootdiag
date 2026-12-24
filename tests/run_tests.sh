@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオON: Bluetooth LEブロードキャストの番組情報／自動ストレージマネージャーの保持日数 =="
+expect_contains "ON: clean はBluetooth LEブロードキャストの番組情報が未設定" "$OUT_A" "Bluetooth LEブロードキャストの番組情報 (bluetooth_le_broadcast_program_info) は設定されていません"
+expect_contains "ON: rooted はBluetooth LEブロードキャストの番組情報を検出" "$OUT_B" "Bluetooth LEブロードキャストの番組情報 (bluetooth_le_broadcast_program_info) = fixture-broadcast-program"
+expect_contains "ON: clean は自動ストレージマネージャーの保持日数が未設定" "$OUT_A" "自動ストレージマネージャーの保持日数 (automatic_storage_manager_days_to_retain) は設定されていません"
+expect_contains "ON: rooted は自動ストレージマネージャーの保持日数を検出" "$OUT_B" "自動ストレージマネージャーの保持日数 (automatic_storage_manager_days_to_retain) = 90"
+
 echo "== シナリオOM: Wi-FiウォッチドッグのAP数／ナイトモードの最終計算結果 =="
 expect_contains "OM: clean はWi-FiウォッチドッグのAP数が未設定" "$OUT_A" "Wi-FiウォッチドッグのAP数 (wifi_watchdog_ap_count) は設定されていません"
 expect_contains "OM: rooted はWi-FiウォッチドッグのAP数を検出" "$OUT_B" "Wi-FiウォッチドッグのAP数 (wifi_watchdog_ap_count) = 3"

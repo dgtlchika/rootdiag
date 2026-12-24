@@ -6899,6 +6899,26 @@ else
       ;;
   esac
 
+  _bleprog=$("$SETTINGS" get secure bluetooth_le_broadcast_program_info 2>/dev/null)
+  case "$_bleprog" in
+    ""|null)
+      r_clear "Bluetooth LEブロードキャストの番組情報 (bluetooth_le_broadcast_program_info) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetooth LEブロードキャストの番組情報 (bluetooth_le_broadcast_program_info) = ${_bleprog}（Bluetooth LEブロードキャストの番組情報が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _asmdays=$("$SETTINGS" get secure automatic_storage_manager_days_to_retain 2>/dev/null)
+  case "$_asmdays" in
+    ""|null)
+      r_clear "自動ストレージマネージャーの保持日数 (automatic_storage_manager_days_to_retain) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動ストレージマネージャーの保持日数 (automatic_storage_manager_days_to_retain) = ${_asmdays}（自動ストレージマネージャーが端末上に情報を保持する日数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
   case "$_pclastupd" in
     ""|null)
