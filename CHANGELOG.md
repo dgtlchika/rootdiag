@@ -1423,6 +1423,10 @@
   - ナイトモード強制自動モードの利用可否（`settings get global night_display_forced_auto_mode_available`）：値が1（利用可能）の場合は「検出あり」に分類し、0（利用不可）の場合は「検出なし」、取得できない場合は「未確認」（同 NIGHT_DISPLAY_FORCED_AUTO_MODE_AVAILABLE = "night_display_forced_auto_mode_available" を確認、12740行目、0 = unavailable, 1 = available の記載あり）
   - モックテストにシナリオNCを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - アンビエント傾けウェイク（`settings get global ambient_tilt_to_wake`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AMBIENT_TILT_TO_WAKE = "ambient_tilt_to_wake" を AOSP frameworks/base の Settings.java（android14-release、18236行目）で確認、Whether ambient tilt to wake is enabled の記載あり）
+  - アンビエントタッチウェイク（`settings get global ambient_touch_to_wake`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 AMBIENT_TOUCH_TO_WAKE = "ambient_touch_to_wake" を確認、18248行目、Whether ambient touch to wake is enabled の記載あり）
+  - モックテストにシナリオNHを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - 自動Wi-Fi（`settings get global auto_wifi`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AUTO_WIFI = "auto_wifi" を AOSP frameworks/base の Settings.java（android14-release、18099行目）で確認、Whether the auto wifi toggle setting is enabled の記載と AUTO_WIFI_ENABLED = 1／AUTO_WIFI_DISABLED = 0 の定義あり）
   - 充電中の常時表示無効化（`settings get global disable_aod_while_plugged`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 DISABLE_AOD_WHILE_PLUGGED = "disable_aod_while_plugged" を確認、18712行目、Whether to disable AOD while plugged (0 = false, 1 = true) の記載あり）
   - モックテストにシナリオNGを追加

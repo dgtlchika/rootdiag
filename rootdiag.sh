@@ -6219,6 +6219,32 @@ else
       ;;
   esac
 
+  _ambtilt=$("$SETTINGS" get global ambient_tilt_to_wake 2>/dev/null)
+  case "$_ambtilt" in
+    1)
+      r_hit "アンビエント傾けウェイク (ambient_tilt_to_wake) = 1（有効です。傾けるとアンビエント表示が起動する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アンビエント傾けウェイク (ambient_tilt_to_wake) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アンビエント傾けウェイク (ambient_tilt_to_wake): 値が取得できませんでした"
+      ;;
+  esac
+
+  _ambtouch=$("$SETTINGS" get global ambient_touch_to_wake 2>/dev/null)
+  case "$_ambtouch" in
+    1)
+      r_hit "アンビエントタッチウェイク (ambient_touch_to_wake) = 1（有効です。タッチでアンビエント表示が起動する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アンビエントタッチウェイク (ambient_touch_to_wake) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アンビエントタッチウェイク (ambient_touch_to_wake): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)

@@ -1809,6 +1809,12 @@ expect_contains "NG: rooted は自動Wi-Fiの有効を検出" "$OUT_B" "自動Wi
 expect_contains "NG: clean は充電中の常時表示無効化が無効" "$OUT_A" "充電中の常時表示無効化 (disable_aod_while_plugged) = 0"
 expect_contains "NG: rooted は充電中の常時表示無効化の有効を検出" "$OUT_B" "充電中の常時表示無効化 (disable_aod_while_plugged) = 1"
 
+echo "== シナリオNH: アンビエント傾けウェイク／アンビエントタッチウェイク =="
+expect_contains "NH: clean はアンビエント傾けウェイクが無効" "$OUT_A" "アンビエント傾けウェイク (ambient_tilt_to_wake) = 0"
+expect_contains "NH: rooted はアンビエント傾けウェイクの有効を検出" "$OUT_B" "アンビエント傾けウェイク (ambient_tilt_to_wake) = 1"
+expect_contains "NH: clean はアンビエントタッチウェイクが無効" "$OUT_A" "アンビエントタッチウェイク (ambient_touch_to_wake) = 0"
+expect_contains "NH: rooted はアンビエントタッチウェイクの有効を検出" "$OUT_B" "アンビエントタッチウェイク (ambient_touch_to_wake) = 1"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"
