@@ -6505,6 +6505,32 @@ else
       ;;
   esac
 
+  _siltit=$("$SETTINGS" get secure silence_timer_touch_count 2>/dev/null)
+  case "$_siltit" in
+    [1-9]*)
+      r_hit "タイマー消音の非ジェスチャー操作回数 (silence_timer_touch_count) = ${_siltit}（タイマー消音の非ジェスチャー操作が行われたことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "タイマー消音の非ジェスチャー操作回数 (silence_timer_touch_count) = 0（タイマー消音の非ジェスチャー操作が行われたことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "タイマー消音の非ジェスチャー操作回数 (silence_timer_touch_count): 値が取得できませんでした"
+      ;;
+  esac
+
+  _silct=$("$SETTINGS" get secure silence_call_touch_count 2>/dev/null)
+  case "$_silct" in
+    [1-9]*)
+      r_hit "通話消音の非ジェスチャー操作回数 (silence_call_touch_count) = ${_silct}（通話消音の非ジェスチャー操作が行われたことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "通話消音の非ジェスチャー操作回数 (silence_call_touch_count) = 0（通話消音の非ジェスチャー操作が行われたことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通話消音の非ジェスチャー操作回数 (silence_call_touch_count): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)
