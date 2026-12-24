@@ -1899,6 +1899,12 @@ expect_contains "NV: rooted はAwareタップ一時停止ジェスチャーを�
 expect_contains "NV: clean はAwareタップ一時停止のタッチ操作なし" "$OUT_A" "Awareタップ一時停止のタッチ操作回数 (aware_tap_pause_touch_count) = 0"
 expect_contains "NV: rooted はAwareタップ一時停止のタッチ操作を検出" "$OUT_B" "Awareタップ一時停止のタッチ操作回数 (aware_tap_pause_touch_count) = 5"
 
+echo "== シナリオNW: メディアスキップジェスチャーの方向／片手モードチュートリアルの表示回数 =="
+expect_contains "NW: clean はスキップジェスチャーの方向なし" "$OUT_A" "メディアスキップジェスチャーの方向 (skip_gesture_direction) は設定されていません"
+expect_contains "NW: rooted はスキップジェスチャーの方向を検出" "$OUT_B" "メディアスキップジェスチャーの方向 (skip_gesture_direction) = 1"
+expect_contains "NW: clean は片手モードチュートリアル表示なし" "$OUT_A" "片手モードチュートリアルの表示回数 (one_handed_tutorial_show_count) = 0"
+expect_contains "NW: rooted は片手モードチュートリアル表示を検出" "$OUT_B" "片手モードチュートリアルの表示回数 (one_handed_tutorial_show_count) = 3"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

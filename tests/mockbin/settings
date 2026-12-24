@@ -114,6 +114,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         silence_call_touch_count) echo "6" ;;
         aware_tap_pause_gesture_count) echo "2" ;;
         aware_tap_pause_touch_count) echo "5" ;;
+        skip_gesture_direction) echo "1" ;;
+        one_handed_tutorial_show_count) echo "3" ;;
         location_mode) echo "3" ;;
         display_density_forced) echo "420" ;;
         aware_enabled) echo "1" ;;
@@ -408,6 +410,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         silence_call_touch_count) echo "0" ;;
         aware_tap_pause_gesture_count) echo "0" ;;
         aware_tap_pause_touch_count) echo "0" ;;
+        skip_gesture_direction) echo "" ;;
+        one_handed_tutorial_show_count) echo "0" ;;
         location_mode) echo "0" ;;
         display_density_forced) echo "" ;;
         aware_enabled) echo "0" ;;

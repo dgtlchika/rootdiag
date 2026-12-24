@@ -1466,6 +1466,10 @@
   - Awareタップ一時停止ジェスチャーの成功回数（`settings get secure aware_tap_pause_gesture_count`）：値が1以上の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー AWARE_TAP_PAUSE_GESTURE_COUNT = "aware_tap_pause_gesture_count" がメディアを一時停止するMotion Senseタップジェスチャーの成功回数を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
   - Awareタップ一時停止のタッチ操作回数（`settings get secure aware_tap_pause_touch_count`）：値が1以上の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー AWARE_TAP_PAUSE_TOUCH_COUNT = "aware_tap_pause_touch_count" がジェスチャーで代用できた場面でのタッチ操作によるメディア一時停止の回数を示す旨を同 Settings.java で確認）
   - モックテストにシナリオNVを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - メディアスキップジェスチャーの方向（`settings get secure skip_gesture_direction`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SKIP_DIRECTION = "skip_gesture_direction" がメディアを進めるスキップジェスチャーの方向を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
+  - 片手モードチュートリアルの表示回数（`settings get secure one_handed_tutorial_show_count`）：値が1以上の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー ONE_HANDED_TUTORIAL_SHOW_COUNT = "one_handed_tutorial_show_count" が片手モードチュートリアルの表示回数を示す旨を同 Settings.java で確認）
+  - モックテストにシナリオNWを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

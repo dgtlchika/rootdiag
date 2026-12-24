@@ -6557,6 +6557,29 @@ else
       ;;
   esac
 
+  _skipdir=$("$SETTINGS" get secure skip_gesture_direction 2>/dev/null)
+  case "$_skipdir" in
+    ""|null)
+      r_clear "メディアスキップジェスチャーの方向 (skip_gesture_direction) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "メディアスキップジェスチャーの方向 (skip_gesture_direction) = ${_skipdir}（メディアを進めるスキップジェスチャーの方向が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _ohmts=$("$SETTINGS" get secure one_handed_tutorial_show_count 2>/dev/null)
+  case "$_ohmts" in
+    [1-9]*)
+      r_hit "片手モードチュートリアルの表示回数 (one_handed_tutorial_show_count) = ${_ohmts}（片手モードのチュートリアルが表示されたことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "片手モードチュートリアルの表示回数 (one_handed_tutorial_show_count) = 0（片手モードのチュートリアルが表示されたことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "片手モードチュートリアルの表示回数 (one_handed_tutorial_show_count): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)
