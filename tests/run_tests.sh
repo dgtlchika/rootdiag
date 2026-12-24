@@ -1821,6 +1821,12 @@ expect_contains "NI: rooted はアンビエント傾けブライトの有効を�
 expect_contains "NI: clean はドック時アンビエント強制が無効" "$OUT_A" "ドック時アンビエント強制 (ambient_force_when_docked) = 0"
 expect_contains "NI: rooted はドック時アンビエント強制の有効を検出" "$OUT_B" "ドック時アンビエント強制 (ambient_force_when_docked) = 1"
 
+echo "== シナリオNJ: アンビエント低ビット／Wear自動再開タイムアウトのユーザー設定 =="
+expect_contains "NJ: clean はアンビエント低ビットが無効" "$OUT_A" "アンビエント低ビット (ambient_low_bit_enabled) = 0"
+expect_contains "NJ: rooted はアンビエント低ビットの有効を検出" "$OUT_B" "アンビエント低ビット (ambient_low_bit_enabled) = 1"
+expect_contains "NJ: clean はWear自動再開タイムアウトのユーザー設定が未設定" "$OUT_A" "Wear自動再開タイムアウトのユーザー設定 (wear_activity_auto_resume_timeout_set_by_user) = 0"
+expect_contains "NJ: rooted はWear自動再開タイムアウトのユーザー設定済みを検出" "$OUT_B" "Wear自動再開タイムアウトのユーザー設定 (wear_activity_auto_resume_timeout_set_by_user) = 1"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

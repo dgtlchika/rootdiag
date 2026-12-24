@@ -6271,6 +6271,32 @@ else
       ;;
   esac
 
+  _amblowbit=$("$SETTINGS" get global ambient_low_bit_enabled 2>/dev/null)
+  case "$_amblowbit" in
+    1)
+      r_hit "アンビエント低ビット (ambient_low_bit_enabled) = 1（有効です。アンビエント表示の低ビットモードが有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アンビエント低ビット (ambient_low_bit_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アンビエント低ビット (ambient_low_bit_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _wearresume=$("$SETTINGS" get global wear_activity_auto_resume_timeout_set_by_user 2>/dev/null)
+  case "$_wearresume" in
+    1)
+      r_hit "Wear自動再開タイムアウトのユーザー設定 (wear_activity_auto_resume_timeout_set_by_user) = 1（設定済みです。アンビエントの自動再開タイムアウトがユーザーの設定によるものです）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wear自動再開タイムアウトのユーザー設定 (wear_activity_auto_resume_timeout_set_by_user) = 0（未設定です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wear自動再開タイムアウトのユーザー設定 (wear_activity_auto_resume_timeout_set_by_user): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)
