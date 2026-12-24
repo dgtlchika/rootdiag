@@ -1450,6 +1450,10 @@
   - メディアスキップジェスチャーの成功回数（`settings get secure skip_gesture_count`）：値が1以上の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー SKIP_GESTURE_COUNT = "skip_gesture_count" が成功したジェスチャーの回数を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
   - メディアスキップの非ジェスチャー操作回数（`settings get secure skip_touch_count`）：値が1以上の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー SKIP_TOUCH_COUNT = "skip_touch_count" がジェスチャー以外の操作の回数を示す旨を同 Settings.java で確認）
   - モックテストにシナリオNRを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - アラーム消音ジェスチャーの成功回数（`settings get secure silence_alarms_gesture_count`）：値が1以上の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー SILENCE_ALARMS_GESTURE_COUNT = "silence_alarms_gesture_count" が成功したアラーム消音ジェスチャーの回数を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
+  - タイマー消音ジェスチャーの成功回数（`settings get secure silence_timer_gesture_count`）：値が1以上の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー SILENCE_TIMER_GESTURE_COUNT = "silence_timer_gesture_count" が成功したタイマー消音ジェスチャーの回数を示す旨を同 Settings.java で確認）
+  - モックテストにシナリオNSを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
