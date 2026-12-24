@@ -6323,6 +6323,32 @@ else
       ;;
   esac
 
+  _setuppersonalization=$("$SETTINGS" get secure user_setup_personalization_state 2>/dev/null)
+  case "$_setuppersonalization" in
+    10)
+      r_hit "セットアップのパーソナライズ状態 (user_setup_personalization_state) = 10（完了です。セットアップ時のパーソナライズが完了した状態です）" "CAT_DEV"
+      ;;
+    0|1|2)
+      r_clear "セットアップのパーソナライズ状態 (user_setup_personalization_state) = ${_setuppersonalization}（0=未開始／1=開始済み／2=一時停止で、完了していません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "セットアップのパーソナライズ状態 (user_setup_personalization_state): 値が取得できませんでした"
+      ;;
+  esac
+
+  _locchanger=$("$SETTINGS" get secure location_changer 2>/dev/null)
+  case "$_locchanger" in
+    1|2)
+      r_hit "位置情報モードの変更元 (location_changer) = ${_locchanger}（1=システム設定／2=クイック設定で、位置情報モードを変更した元が記録されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "位置情報モードの変更元 (location_changer) = 0（不明です。変更元は記録されていません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "位置情報モードの変更元 (location_changer): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)

@@ -1845,6 +1845,12 @@ expect_contains "NM: rooted は常時フレームレート切り替えを検出"
 expect_contains "NM: clean はダークモードダイアログが未表示" "$OUT_A" "ダークモードダイアログ表示済み (dark_mode_dialog_seen) = 0"
 expect_contains "NM: rooted はダークモードダイアログ表示済みを検出" "$OUT_B" "ダークモードダイアログ表示済み (dark_mode_dialog_seen) = 1"
 
+echo "== シナリオNN: セットアップのパーソナライズ状態／位置情報モードの変更元 =="
+expect_contains "NN: clean はパーソナライズ未開始" "$OUT_A" "セットアップのパーソナライズ状態 (user_setup_personalization_state) = 0"
+expect_contains "NN: rooted はパーソナライズ完了を検出" "$OUT_B" "セットアップのパーソナライズ状態 (user_setup_personalization_state) = 10"
+expect_contains "NN: clean は位置情報モードの変更元が不明" "$OUT_A" "位置情報モードの変更元 (location_changer) = 0"
+expect_contains "NN: rooted は位置情報モードの変更元を検出" "$OUT_B" "位置情報モードの変更元 (location_changer) = 1"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

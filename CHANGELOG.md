@@ -1430,6 +1430,10 @@
   - コンテンツフレームレート一致（`settings get secure match_content_frame_rate`）：値が2（常に切り替え）の場合は「検出あり」に分類し、0（切り替えなし）／1（シームレス時のみ切り替え）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー MATCH_CONTENT_FRAME_RATE = "match_content_frame_rate" と値定数 MATCH_CONTENT_FRAMERATE_NEVER=0／SEAMLESSS_ONLY=1／ALWAYS=2 を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
   - ダークモードダイアログ表示済み（`settings get secure dark_mode_dialog_seen`）：値が1（表示済み）の場合は「検出あり」に分類し、0（未表示）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー DARK_MODE_DIALOG_SEEN = "dark_mode_dialog_seen" がダークモード初回切り替え時のダイアログ表示済みかを示す Boolean である旨を同 Settings.java で確認）
   - モックテストにシナリオNMを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - セットアップのパーソナライズ状態（`settings get secure user_setup_personalization_state`）：値が10（完了）の場合は「検出あり」に分類し、0（未開始）／1（開始済み）／2（一時停止）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー USER_SETUP_PERSONALIZATION_STATE = "user_setup_personalization_state" と値定数 USER_SETUP_PERSONALIZATION_NOT_STARTED=0／STARTED=1／PAUSED=2／COMPLETE=10 を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
+  - 位置情報モードの変更元（`settings get secure location_changer`）：値が1（システム設定）／2（クイック設定）の場合は「検出あり」に分類し、0（不明）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー LOCATION_CHANGER = "location_changer" が位置情報モードを変更するアプリ／モジュールを示し、値定数 LOCATION_CHANGER_UNKNOWN=0／SYSTEM_SETTINGS=1／QUICK_SETTINGS=2 である旨を同 Settings.java で確認）
+  - モックテストにシナリオNNを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
