@@ -6063,6 +6063,32 @@ else
       ;;
   esac
 
+  _explaudio=$("$SETTINGS" get global receive_explicit_user_interaction_audio_enabled 2>/dev/null)
+  case "$_explaudio" in
+    1)
+      r_hit "明示的ユーザー操作オーディオ受信の有効状態 (receive_explicit_user_interaction_audio_enabled) = 1（有効です。近距離マイクからの録音が許可される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "明示的ユーザー操作オーディオ受信の有効状態 (receive_explicit_user_interaction_audio_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "明示的ユーザー操作オーディオ受信の有効状態 (receive_explicit_user_interaction_audio_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _carrierpersist=$("$SETTINGS" get global install_carrier_app_notification_persistent 2>/dev/null)
+  case "$_carrierpersist" in
+    1)
+      r_hit "キャリアアプリインストール通知の常駐状態 (install_carrier_app_notification_persistent) = 1（有効です。キャリアアプリのインストール通知が常駐する設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "キャリアアプリインストール通知の常駐状態 (install_carrier_app_notification_persistent) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "キャリアアプリインストール通知の常駐状態 (install_carrier_app_notification_persistent): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)

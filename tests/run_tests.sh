@@ -1785,6 +1785,12 @@ expect_contains "MX: rooted はセルの有効を検出" "$OUT_B" "セルの有�
 expect_contains "MX: clean はLTEサービスの強制が無効" "$OUT_A" "LTEサービスの強制状態 (lte_service_forced) = 0"
 expect_contains "MX: rooted はLTEサービスの強制を検出" "$OUT_B" "LTEサービスの強制状態 (lte_service_forced) = 1"
 
+echo "== シナリオNB: 明示的ユーザー操作オーディオ受信／キャリアアプリインストール通知の常駐状態 =="
+expect_contains "NB: clean は明示的ユーザー操作オーディオ受信が無効" "$OUT_A" "明示的ユーザー操作オーディオ受信の有効状態 (receive_explicit_user_interaction_audio_enabled) = 0"
+expect_contains "NB: rooted は明示的ユーザー操作オーディオ受信の有効を検出" "$OUT_B" "明示的ユーザー操作オーディオ受信の有効状態 (receive_explicit_user_interaction_audio_enabled) = 1"
+expect_contains "NB: clean はキャリアアプリインストール通知の常駐が無効" "$OUT_A" "キャリアアプリインストール通知の常駐状態 (install_carrier_app_notification_persistent) = 0"
+expect_contains "NB: rooted はキャリアアプリインストール通知の常駐を検出" "$OUT_B" "キャリアアプリインストール通知の常駐状態 (install_carrier_app_notification_persistent) = 1"
+
 echo "== シナリオNA: 視線外しスリープ／新規アプリインストール通知の有効状態 =="
 expect_contains "NA: clean は視線外しスリープが無効" "$OUT_A" "視線外しスリープの有効状態 (ungaze_sleep_enabled) = 0"
 expect_contains "NA: rooted は視線外しスリープの有効を検出" "$OUT_B" "視線外しスリープの有効状態 (ungaze_sleep_enabled) = 1"

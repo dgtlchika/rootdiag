@@ -683,6 +683,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         dynamic_color_theme_enabled) echo "1" ;;
         ungaze_sleep_enabled) echo "1" ;;
         show_new_app_installed_notification_enabled) echo "1" ;;
+        receive_explicit_user_interaction_audio_enabled) echo "1" ;;
+        install_carrier_app_notification_persistent) echo "1" ;;
         app_standby_enabled) echo "1" ;;
         app_auto_restriction_enabled) echo "1" ;;
         forced_app_standby_for_small_battery_enabled) echo "1" ;;
@@ -1108,6 +1110,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         dynamic_color_theme_enabled) echo "0" ;;
         ungaze_sleep_enabled) echo "0" ;;
         show_new_app_installed_notification_enabled) echo "0" ;;
+        receive_explicit_user_interaction_audio_enabled) echo "0" ;;
+        install_carrier_app_notification_persistent) echo "0" ;;
         app_standby_enabled) echo "0" ;;
         app_auto_restriction_enabled) echo "0" ;;
         forced_app_standby_for_small_battery_enabled) echo "0" ;;
