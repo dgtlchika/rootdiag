@@ -6833,6 +6833,26 @@ else
       ;;
   esac
 
+  _ttssynth=$("$SETTINGS" get secure tts_default_synth 2>/dev/null)
+  case "$_ttssynth" in
+    ""|null)
+      r_clear "TTSの既定エンジン (tts_default_synth) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TTSの既定エンジン (tts_default_synth) = ${_ttssynth}（既定のテキスト読み上げエンジンが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _ttslocale=$("$SETTINGS" get secure tts_default_locale 2>/dev/null)
+  case "$_ttslocale" in
+    ""|null)
+      r_clear "TTSの既定ロケール (tts_default_locale) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TTSの既定ロケール (tts_default_locale) = ${_ttslocale}（エンジン別の既定TTSロケールが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)

@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOI: TTSの既定エンジン／TTSの既定ロケール =="
+expect_contains "OI: clean はTTSの既定エンジンが未設定" "$OUT_A" "TTSの既定エンジン (tts_default_synth) は設定されていません"
+expect_contains "OI: rooted はTTSの既定エンジンを検出" "$OUT_B" "TTSの既定エンジン (tts_default_synth) = com.example.tts/.TtsService"
+expect_contains "OI: clean はTTSの既定ロケールが未設定" "$OUT_A" "TTSの既定ロケール (tts_default_locale) は設定されていません"
+expect_contains "OI: rooted はTTSの既定ロケールを検出" "$OUT_B" "TTSの既定ロケール (tts_default_locale) = com.example.tts:eng-USA"
+
 echo "== シナリオOH: Bluetooth名／Bluetooth LEブロードキャストコード =="
 expect_contains "OH: clean はBluetooth名が未設定" "$OUT_A" "Bluetooth名 (bluetooth_name) は設定されていません"
 expect_contains "OH: rooted はBluetooth名を検出" "$OUT_B" "Bluetooth名 (bluetooth_name) = MyDevice"
