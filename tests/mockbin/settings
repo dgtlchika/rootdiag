@@ -135,6 +135,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         bluetooth_address) echo "AA:BB:CC:DD:EE:FF" ;;
         tts_default_synth) echo "com.example.tts/.TtsService" ;;
         parental_control_last_update) echo "1700000000000" ;;
+        custom_bugreport_handler_app) echo "com.example.bugreport" ;;
+        bluetooth_le_broadcast_app_source_name) echo "fixture-broadcast-source" ;;
         bluetooth_le_broadcast_program_info) echo "fixture-broadcast-program" ;;
         automatic_storage_manager_days_to_retain) echo "90" ;;
         wifi_watchdog_ap_count) echo "3" ;;
@@ -465,6 +467,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         bluetooth_address) echo "" ;;
         tts_default_synth) echo "" ;;
         parental_control_last_update) echo "" ;;
+        custom_bugreport_handler_app) echo "" ;;
+        bluetooth_le_broadcast_app_source_name) echo "" ;;
         bluetooth_le_broadcast_program_info) echo "" ;;
         automatic_storage_manager_days_to_retain) echo "" ;;
         wifi_watchdog_ap_count) echo "" ;;

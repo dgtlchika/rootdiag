@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOO: カスタムバグレポートハンドラアプリ／Bluetooth LEブロードキャストのアプリソース名 =="
+expect_contains "OO: clean はカスタムバグレポートハンドラアプリが未設定" "$OUT_A" "カスタムバグレポートハンドラアプリ (custom_bugreport_handler_app) は設定されていません"
+expect_contains "OO: rooted はカスタムバグレポートハンドラアプリを検出" "$OUT_B" "カスタムバグレポートハンドラアプリ (custom_bugreport_handler_app) = com.example.bugreport（電源メニューのショートプレスで使われるカスタムバグレポートハンドラアプリのパッケージ名が保存されています）"
+expect_contains "OO: clean はBluetooth LEブロードキャストのアプリソース名が未設定" "$OUT_A" "Bluetooth LEブロードキャストのアプリソース名 (bluetooth_le_broadcast_app_source_name) は設定されていません"
+expect_contains "OO: rooted はBluetooth LEブロードキャストのアプリソース名を検出" "$OUT_B" "Bluetooth LEブロードキャストのアプリソース名 (bluetooth_le_broadcast_app_source_name) = fixture-broadcast-source"
+
 echo "== シナリオON: Bluetooth LEブロードキャストの番組情報／自動ストレージマネージャーの保持日数 =="
 expect_contains "ON: clean はBluetooth LEブロードキャストの番組情報が未設定" "$OUT_A" "Bluetooth LEブロードキャストの番組情報 (bluetooth_le_broadcast_program_info) は設定されていません"
 expect_contains "ON: rooted はBluetooth LEブロードキャストの番組情報を検出" "$OUT_B" "Bluetooth LEブロードキャストの番組情報 (bluetooth_le_broadcast_program_info) = fixture-broadcast-program"

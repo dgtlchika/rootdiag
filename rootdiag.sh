@@ -6919,6 +6919,26 @@ else
       ;;
   esac
 
+  _custbugapp=$("$SETTINGS" get secure custom_bugreport_handler_app 2>/dev/null)
+  case "$_custbugapp" in
+    ""|null)
+      r_clear "カスタムバグレポートハンドラアプリ (custom_bugreport_handler_app) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "カスタムバグレポートハンドラアプリ (custom_bugreport_handler_app) = ${_custbugapp}（電源メニューのショートプレスで使われるカスタムバグレポートハンドラアプリのパッケージ名が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _bleappsrc=$("$SETTINGS" get secure bluetooth_le_broadcast_app_source_name 2>/dev/null)
+  case "$_bleappsrc" in
+    ""|null)
+      r_clear "Bluetooth LEブロードキャストのアプリソース名 (bluetooth_le_broadcast_app_source_name) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetooth LEブロードキャストのアプリソース名 (bluetooth_le_broadcast_app_source_name) = ${_bleappsrc}（Bluetooth LEブロードキャストのアプリソース名が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
   case "$_pclastupd" in
     ""|null)
