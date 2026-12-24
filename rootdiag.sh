@@ -6747,6 +6747,29 @@ else
       ;;
   esac
 
+  _dtcet=$("$SETTINGS" get secure dark_theme_custom_end_time 2>/dev/null)
+  case "$_dtcet" in
+    ""|null)
+      r_clear "ダークテーマのカスタム終了時刻 (dark_theme_custom_end_time) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ダークテーマのカスタム終了時刻 (dark_theme_custom_end_time) = ${_dtcet}（ダークテーマを終了するカスタム時刻が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _affc=$("$SETTINGS" get secure autofill_field_classification 2>/dev/null)
+  case "$_affc" in
+    1)
+      r_hit "自動入力のフィールド分類対応 (autofill_field_classification) = 1（対応しています。自動入力サービスがフィールド分類に対応している状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "自動入力のフィールド分類対応 (autofill_field_classification) = 0（対応していません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "自動入力のフィールド分類対応 (autofill_field_classification): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)

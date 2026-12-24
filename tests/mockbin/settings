@@ -130,6 +130,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         night_display_custom_end_time) echo "21600000" ;;
         night_display_custom_start_time) echo "79200000" ;;
         dark_theme_custom_start_time) echo "79200000" ;;
+        dark_theme_custom_end_time) echo "21600000" ;;
+        autofill_field_classification) echo "1" ;;
         location_mode) echo "3" ;;
         display_density_forced) echo "420" ;;
         aware_enabled) echo "1" ;;
@@ -440,6 +442,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         night_display_custom_end_time) echo "" ;;
         night_display_custom_start_time) echo "" ;;
         dark_theme_custom_start_time) echo "" ;;
+        dark_theme_custom_end_time) echo "" ;;
+        autofill_field_classification) echo "0" ;;
         location_mode) echo "0" ;;
         display_density_forced) echo "" ;;
         aware_enabled) echo "0" ;;
