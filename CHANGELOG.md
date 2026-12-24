@@ -1442,6 +1442,10 @@
   - ユーザー補助ボタンのモード（`settings get secure accessibility_button_mode`）：値が1（フローティング表示）または2（ジェスチャー）の場合は「検出あり」に分類し、0（ナビゲーションバー表示）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー ACCESSIBILITY_BUTTON_MODE = "accessibility_button_mode" の値の意味を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
   - 回転提案の承認回数（`settings get secure num_rotation_suggestions_accepted`）：値が1以上の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー NUM_ROTATION_SUGGESTIONS_ACCEPTED = "num_rotation_suggestions_accepted" が回転提案を承認した回数を示す旨を同 Settings.java で確認）
   - モックテストにシナリオNPを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ペアレンタルコントロールの有効状態（`settings get secure parental_control_enabled`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー PARENTAL_CONTROL_ENABLED = "parental_control_enabled" を AOSP frameworks/base の Settings.java（android-14.0.0_r1）で確認）
+  - 着信音トグルの手動操作回数（`settings get secure manual_ringer_toggle_count`）：値が1以上の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー MANUAL_RINGER_TOGGLE_COUNT = "manual_ringer_toggle_count" が着信音トグルを手動でクリックした回数を示す旨を同 Settings.java で確認）
+  - モックテストにシナリオNQを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

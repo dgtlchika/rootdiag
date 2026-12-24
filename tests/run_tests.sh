@@ -1863,6 +1863,12 @@ expect_contains "NP: rooted はフローティング表示を検出" "$OUT_B" "�
 expect_contains "NP: clean は回転提案の承認なし" "$OUT_A" "回転提案の承認回数 (num_rotation_suggestions_accepted) = 0"
 expect_contains "NP: rooted は回転提案の承認を検出" "$OUT_B" "回転提案の承認回数 (num_rotation_suggestions_accepted) = 3"
 
+echo "== シナリオNQ: ペアレンタルコントロールの有効状態／着信音トグルの手動操作回数 =="
+expect_contains "NQ: clean はペアレンタルコントロール無効" "$OUT_A" "ペアレンタルコントロールの有効状態 (parental_control_enabled) = 0"
+expect_contains "NQ: rooted はペアレンタルコントロール有効を検出" "$OUT_B" "ペアレンタルコントロールの有効状態 (parental_control_enabled) = 1"
+expect_contains "NQ: clean は着信音トグルの手動操作なし" "$OUT_A" "着信音トグルの手動操作回数 (manual_ringer_toggle_count) = 0"
+expect_contains "NQ: rooted は着信音トグルの手動操作を検出" "$OUT_B" "着信音トグルの手動操作回数 (manual_ringer_toggle_count) = 3"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

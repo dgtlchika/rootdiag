@@ -6401,6 +6401,32 @@ else
       ;;
   esac
 
+  _parctl=$("$SETTINGS" get secure parental_control_enabled 2>/dev/null)
+  case "$_parctl" in
+    1)
+      r_hit "ペアレンタルコントロールの有効状態 (parental_control_enabled) = 1（有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ペアレンタルコントロールの有効状態 (parental_control_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ペアレンタルコントロールの有効状態 (parental_control_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _ringcnt=$("$SETTINGS" get secure manual_ringer_toggle_count 2>/dev/null)
+  case "$_ringcnt" in
+    [1-9]*)
+      r_hit "着信音トグルの手動操作回数 (manual_ringer_toggle_count) = ${_ringcnt}（着信音トグルを手動で操作したことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "着信音トグルの手動操作回数 (manual_ringer_toggle_count) = 0（着信音トグルを手動で操作したことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "着信音トグルの手動操作回数 (manual_ringer_toggle_count): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)
