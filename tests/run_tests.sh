@@ -1839,6 +1839,12 @@ expect_contains "NL: rooted は位置情報モードを検出" "$OUT_B" "位置�
 expect_contains "NL: clean は強制ディスプレイ密度が未設定" "$OUT_A" "強制ディスプレイ密度 (display_density_forced) は設定されていません"
 expect_contains "NL: rooted は強制ディスプレイ密度を検出" "$OUT_B" "強制ディスプレイ密度 (display_density_forced) = 420"
 
+echo "== シナリオNM: コンテンツフレームレート一致／ダークモードダイアログ表示済み =="
+expect_contains "NM: clean はフレームレート切り替えなし" "$OUT_A" "コンテンツフレームレート一致 (match_content_frame_rate) = 0"
+expect_contains "NM: rooted は常時フレームレート切り替えを検出" "$OUT_B" "コンテンツフレームレート一致 (match_content_frame_rate) = 2"
+expect_contains "NM: clean はダークモードダイアログが未表示" "$OUT_A" "ダークモードダイアログ表示済み (dark_mode_dialog_seen) = 0"
+expect_contains "NM: rooted はダークモードダイアログ表示済みを検出" "$OUT_B" "ダークモードダイアログ表示済み (dark_mode_dialog_seen) = 1"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

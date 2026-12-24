@@ -6297,6 +6297,32 @@ else
       ;;
   esac
 
+  _matchframerate=$("$SETTINGS" get secure match_content_frame_rate 2>/dev/null)
+  case "$_matchframerate" in
+    2)
+      r_hit "コンテンツフレームレート一致 (match_content_frame_rate) = 2（常に切り替えです。視覚的な中断があってもリフレッシュレート切り替えを優先する設定です）" "CAT_DEV"
+      ;;
+    0|1)
+      r_clear "コンテンツフレームレート一致 (match_content_frame_rate) = ${_matchframerate}（0=切り替えなし／1=シームレス時のみ切り替えです）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "コンテンツフレームレート一致 (match_content_frame_rate): 値が取得できませんでした"
+      ;;
+  esac
+
+  _darkdialogseen=$("$SETTINGS" get secure dark_mode_dialog_seen 2>/dev/null)
+  case "$_darkdialogseen" in
+    1)
+      r_hit "ダークモードダイアログ表示済み (dark_mode_dialog_seen) = 1（表示済みです。ダークモード初回切り替え時のダイアログが表示された設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ダークモードダイアログ表示済み (dark_mode_dialog_seen) = 0（未表示です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ダークモードダイアログ表示済み (dark_mode_dialog_seen): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)
