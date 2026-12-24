@@ -6813,6 +6813,26 @@ else
       ;;
   esac
 
+  _btname=$("$SETTINGS" get secure bluetooth_name 2>/dev/null)
+  case "$_btname" in
+    ""|null)
+      r_clear "Bluetooth名 (bluetooth_name) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetooth名 (bluetooth_name) = ${_btname}（Bluetooth Managerがアダプタ名を保存しています）" "CAT_DEV"
+      ;;
+  esac
+
+  _btlebcc=$("$SETTINGS" get secure bluetooth_le_broadcast_code 2>/dev/null)
+  case "$_btlebcc" in
+    ""|null)
+      r_clear "Bluetooth LEブロードキャストコード (bluetooth_le_broadcast_code) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetooth LEブロードキャストコード (bluetooth_le_broadcast_code) = ${_btlebcc}（LocalBluetoothLeBroadcastがブロードキャストコードを保存しています）" "CAT_DEV"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)

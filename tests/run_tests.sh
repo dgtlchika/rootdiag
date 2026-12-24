@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOH: Bluetooth名／Bluetooth LEブロードキャストコード =="
+expect_contains "OH: clean はBluetooth名が未設定" "$OUT_A" "Bluetooth名 (bluetooth_name) は設定されていません"
+expect_contains "OH: rooted はBluetooth名を検出" "$OUT_B" "Bluetooth名 (bluetooth_name) = MyDevice"
+expect_contains "OH: clean はBluetooth LEブロードキャストコードが未設定" "$OUT_A" "Bluetooth LEブロードキャストコード (bluetooth_le_broadcast_code) は設定されていません"
+expect_contains "OH: rooted はBluetooth LEブロードキャストコードを検出" "$OUT_B" "Bluetooth LEブロードキャストコード (bluetooth_le_broadcast_code) = 123456"
+
 echo "== シナリオOG: Bluetoothアドレス／Bluetoothアドレスの有効状態 =="
 expect_contains "OG: clean はBluetoothアドレスが未設定" "$OUT_A" "Bluetoothアドレス (bluetooth_address) は設定されていません"
 expect_contains "OG: rooted はBluetoothアドレスを検出" "$OUT_B" "Bluetoothアドレス (bluetooth_address) = AA:BB:CC:DD:EE:FF"
