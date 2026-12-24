@@ -137,6 +137,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         parental_control_last_update) echo "1700000000000" ;;
         accessibility_captioning_background_color) echo "4278190080" ;;
         accessibility_captioning_edge_color) echo "4278255360" ;;
+        accessibility_captioning_edge_type) echo "2" ;;
+        accessibility_autoclick_delay) echo "600" ;;
         accessibility_captioning_window_color) echo "4286611584" ;;
         accessibility_captioning_foreground_color) echo "4294967295" ;;
         accessibility_captioning_preset) echo "1" ;;
@@ -479,6 +481,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         parental_control_last_update) echo "" ;;
         accessibility_captioning_background_color) echo "" ;;
         accessibility_captioning_edge_color) echo "" ;;
+        accessibility_captioning_edge_type) echo "" ;;
+        accessibility_autoclick_delay) echo "" ;;
         accessibility_captioning_window_color) echo "" ;;
         accessibility_captioning_foreground_color) echo "" ;;
         accessibility_captioning_preset) echo "" ;;

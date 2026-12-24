@@ -7039,6 +7039,26 @@ else
       ;;
   esac
 
+  _accapedgetype=$("$SETTINGS" get secure accessibility_captioning_edge_type 2>/dev/null)
+  case "$_accapedgetype" in
+    ""|null)
+      r_clear "字幕の縁タイプ (accessibility_captioning_edge_type) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "字幕の縁タイプ (accessibility_captioning_edge_type) = ${_accapedgetype}（字幕の縁タイプが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _acautoclickdelay=$("$SETTINGS" get secure accessibility_autoclick_delay 2>/dev/null)
+  case "$_acautoclickdelay" in
+    ""|null)
+      r_clear "自動クリックの遅延 (accessibility_autoclick_delay) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動クリックの遅延 (accessibility_autoclick_delay) = ${_acautoclickdelay}（自動クリックまでの遅延ミリ秒が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
   case "$_pclastupd" in
     ""|null)
