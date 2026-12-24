@@ -1518,6 +1518,10 @@
   - TTSの既定エンジン（`settings get secure tts_default_synth`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー TTS_DEFAULT_SYNTH = "tts_default_synth" が既定のテキスト読み上げエンジンである旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8592行目）で確認）
   - TTSの既定ロケール（`settings get secure tts_default_locale`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー TTS_DEFAULT_LOCALE = "tts_default_locale" がエンジン別の既定TTSロケールをカンマ区切りで保存する用途である旨を同 Settings.java（8643行目）で確認）
   - モックテストにシナリオOIを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - TTSの既定言語（`settings get secure tts_default_lang`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー TTS_DEFAULT_LANG = "tts_default_lang" が既定のテキスト読み上げ言語である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8604行目）で確認。ICS以降は非推奨で TTS_DEFAULT_LOCALE に置き換えられたが、保存済みの値は残存設定として検出対象にする）
+  - TTSの既定国（`settings get secure tts_default_country`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（8616行目）で確認）
+  - モックテストにシナリオOJを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

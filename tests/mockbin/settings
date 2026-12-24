@@ -134,6 +134,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         ui_night_mode_custom_type) echo "1" ;;
         bluetooth_address) echo "AA:BB:CC:DD:EE:FF" ;;
         tts_default_synth) echo "com.example.tts/.TtsService" ;;
+        tts_default_lang) echo "jpn" ;;
+        tts_default_country) echo "JPN" ;;
         tts_default_locale) echo "com.example.tts:eng-USA" ;;
         bluetooth_name) echo "MyDevice" ;;
         bluetooth_le_broadcast_code) echo "123456" ;;
@@ -454,6 +456,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         ui_night_mode_custom_type) echo "" ;;
         bluetooth_address) echo "" ;;
         tts_default_synth) echo "" ;;
+        tts_default_lang) echo "" ;;
+        tts_default_country) echo "" ;;
         tts_default_locale) echo "" ;;
         bluetooth_name) echo "" ;;
         bluetooth_le_broadcast_code) echo "" ;;

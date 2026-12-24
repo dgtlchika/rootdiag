@@ -6833,6 +6833,26 @@ else
       ;;
   esac
 
+  _ttslang=$("$SETTINGS" get secure tts_default_lang 2>/dev/null)
+  case "$_ttslang" in
+    ""|null)
+      r_clear "TTSの既定言語 (tts_default_lang) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TTSの既定言語 (tts_default_lang) = ${_ttslang}（既定のテキスト読み上げ言語が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _ttscountry=$("$SETTINGS" get secure tts_default_country 2>/dev/null)
+  case "$_ttscountry" in
+    ""|null)
+      r_clear "TTSの既定国 (tts_default_country) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TTSの既定国 (tts_default_country) = ${_ttscountry}（既定のテキスト読み上げ国が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _ttssynth=$("$SETTINGS" get secure tts_default_synth 2>/dev/null)
   case "$_ttssynth" in
     ""|null)
