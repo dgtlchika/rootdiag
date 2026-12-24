@@ -1546,6 +1546,10 @@
   - 夜間表示の色温度（`settings get secure night_display_color_temperature`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー NIGHT_DISPLAY_COLOR_TEMPERATURE = "night_display_color_temperature" が夜間表示の色温度（ケルビン）である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、10477行目）で確認。定数名と値が2行に分かれて定義される）
   - 夜間表示の最終有効化時刻（`settings get secure night_display_last_activated_time`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（10504行目）で確認。定数名と値が2行に分かれて定義され、夜間表示が最後に有効化された日時（LocalDateTime の文字列表現、レガシーケースではエポックミリ秒）を保持し、再起動やユーザー切替後に現在の有効状態を適用するか判断するために使う）
   - モックテストにシナリオOPを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 字幕のロケール（`settings get secure accessibility_captioning_locale`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー ACCESSIBILITY_CAPTIONING_LOCALE = "accessibility_captioning_locale" が字幕の言語をロケール文字列（例：en_US）で指定する旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8286行目）で確認。定数名と値が2行に分かれて定義される）
+  - 字幕の書体（`settings get secure accessibility_captioning_typeface`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（8378行目）で確認。定数名と値が2行に分かれて定義され、字幕の書体（DEFAULT／MONOSPACE／SANS_SERIF／SERIF のいずれか）を保持する）
+  - モックテストにシナリオOQを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

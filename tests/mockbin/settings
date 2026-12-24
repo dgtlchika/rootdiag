@@ -135,6 +135,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         bluetooth_address) echo "AA:BB:CC:DD:EE:FF" ;;
         tts_default_synth) echo "com.example.tts/.TtsService" ;;
         parental_control_last_update) echo "1700000000000" ;;
+        accessibility_captioning_locale) echo "ja_JP" ;;
+        accessibility_captioning_typeface) echo "SANS_SERIF" ;;
         night_display_color_temperature) echo "4500" ;;
         night_display_last_activated_time) echo "2025-12-24T22:00:00" ;;
         custom_bugreport_handler_app) echo "com.example.bugreport" ;;
@@ -469,6 +471,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         bluetooth_address) echo "" ;;
         tts_default_synth) echo "" ;;
         parental_control_last_update) echo "" ;;
+        accessibility_captioning_locale) echo "" ;;
+        accessibility_captioning_typeface) echo "" ;;
         night_display_color_temperature) echo "" ;;
         night_display_last_activated_time) echo "" ;;
         custom_bugreport_handler_app) echo "" ;;

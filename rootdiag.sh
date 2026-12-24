@@ -6959,6 +6959,26 @@ else
       ;;
   esac
 
+  _accaplocale=$("$SETTINGS" get secure accessibility_captioning_locale 2>/dev/null)
+  case "$_accaplocale" in
+    ""|null)
+      r_clear "字幕のロケール (accessibility_captioning_locale) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "字幕のロケール (accessibility_captioning_locale) = ${_accaplocale}（字幕の言語がロケール文字列で保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _accaptypeface=$("$SETTINGS" get secure accessibility_captioning_typeface 2>/dev/null)
+  case "$_accaptypeface" in
+    ""|null)
+      r_clear "字幕の書体 (accessibility_captioning_typeface) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "字幕の書体 (accessibility_captioning_typeface) = ${_accaptypeface}（字幕の書体が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
   case "$_pclastupd" in
     ""|null)

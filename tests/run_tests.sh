@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOQ: 字幕のロケール／字幕の書体 =="
+expect_contains "OQ: clean は字幕のロケールが未設定" "$OUT_A" "字幕のロケール (accessibility_captioning_locale) は設定されていません"
+expect_contains "OQ: rooted は字幕のロケールを検出" "$OUT_B" "字幕のロケール (accessibility_captioning_locale) = ja_JP（字幕の言語がロケール文字列で保存されています）"
+expect_contains "OQ: clean は字幕の書体が未設定" "$OUT_A" "字幕の書体 (accessibility_captioning_typeface) は設定されていません"
+expect_contains "OQ: rooted は字幕の書体を検出" "$OUT_B" "字幕の書体 (accessibility_captioning_typeface) = SANS_SERIF"
+
 echo "== シナリオOP: 夜間表示の色温度／夜間表示の最終有効化時刻 =="
 expect_contains "OP: clean は夜間表示の色温度が未設定" "$OUT_A" "夜間表示の色温度 (night_display_color_temperature) は設定されていません"
 expect_contains "OP: rooted は夜間表示の色温度を検出" "$OUT_B" "夜間表示の色温度 (night_display_color_temperature) = 4500（夜間表示の色温度がケルビンで保存されています）"
