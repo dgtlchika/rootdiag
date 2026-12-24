@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOK: TTSの既定バリアント／TTSの既定設定の使用 =="
+expect_contains "OK: clean はTTSの既定バリアントが未設定" "$OUT_A" "TTSの既定バリアント (tts_default_variant) は設定されていません"
+expect_contains "OK: rooted はTTSの既定バリアントを検出" "$OUT_B" "TTSの既定バリアント (tts_default_variant) = FEMALE"
+expect_contains "OK: clean はTTSの既定設定の使用が0" "$OUT_A" "TTSの既定設定の使用 (tts_use_defaults) = 0"
+expect_contains "OK: rooted はTTSの既定設定の使用を検出" "$OUT_B" "TTSの既定設定の使用 (tts_use_defaults) = 1"
+
 echo "== シナリオOJ: TTSの既定言語／TTSの既定国 =="
 expect_contains "OJ: clean はTTSの既定言語が未設定" "$OUT_A" "TTSの既定言語 (tts_default_lang) は設定されていません"
 expect_contains "OJ: rooted はTTSの既定言語を検出" "$OUT_B" "TTSの既定言語 (tts_default_lang) = jpn"

@@ -6853,6 +6853,29 @@ else
       ;;
   esac
 
+  _ttsvariant=$("$SETTINGS" get secure tts_default_variant 2>/dev/null)
+  case "$_ttsvariant" in
+    ""|null)
+      r_clear "TTSの既定バリアント (tts_default_variant) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TTSの既定バリアント (tts_default_variant) = ${_ttsvariant}（既定のテキスト読み上げロケールのバリアントが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _ttsusedef=$("$SETTINGS" get secure tts_use_defaults 2>/dev/null)
+  case "$_ttsusedef" in
+    1)
+      r_hit "TTSの既定設定の使用 (tts_use_defaults) = 1（アプリの設定によらず既定のテキスト読み上げ設定を使う設定が保存されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "TTSの既定設定の使用 (tts_use_defaults) = 0（アプリの設定を使います）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "TTSの既定設定の使用 (tts_use_defaults): 値が取得できませんでした"
+      ;;
+  esac
+
   _ttssynth=$("$SETTINGS" get secure tts_default_synth 2>/dev/null)
   case "$_ttssynth" in
     ""|null)
