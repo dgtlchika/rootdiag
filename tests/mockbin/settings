@@ -108,6 +108,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         skip_touch_count) echo "7" ;;
         silence_alarms_gesture_count) echo "4" ;;
         silence_timer_gesture_count) echo "6" ;;
+        silence_call_gesture_count) echo "3" ;;
+        silence_alarms_touch_count) echo "5" ;;
         location_mode) echo "3" ;;
         display_density_forced) echo "420" ;;
         aware_enabled) echo "1" ;;
@@ -396,6 +398,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         skip_touch_count) echo "0" ;;
         silence_alarms_gesture_count) echo "0" ;;
         silence_timer_gesture_count) echo "0" ;;
+        silence_call_gesture_count) echo "0" ;;
+        silence_alarms_touch_count) echo "0" ;;
         location_mode) echo "0" ;;
         display_density_forced) echo "" ;;
         aware_enabled) echo "0" ;;

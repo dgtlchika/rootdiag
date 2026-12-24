@@ -6479,6 +6479,32 @@ else
       ;;
   esac
 
+  _silcg=$("$SETTINGS" get secure silence_call_gesture_count 2>/dev/null)
+  case "$_silcg" in
+    [1-9]*)
+      r_hit "通話消音ジェスチャーの成功回数 (silence_call_gesture_count) = ${_silcg}（通話消音ジェスチャーが成功したことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "通話消音ジェスチャーの成功回数 (silence_call_gesture_count) = 0（通話消音ジェスチャーが成功したことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "通話消音ジェスチャーの成功回数 (silence_call_gesture_count): 値が取得できませんでした"
+      ;;
+  esac
+
+  _silat=$("$SETTINGS" get secure silence_alarms_touch_count 2>/dev/null)
+  case "$_silat" in
+    [1-9]*)
+      r_hit "アラーム消音の非ジェスチャー操作回数 (silence_alarms_touch_count) = ${_silat}（アラーム消音の非ジェスチャー操作が行われたことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アラーム消音の非ジェスチャー操作回数 (silence_alarms_touch_count) = 0（アラーム消音の非ジェスチャー操作が行われたことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アラーム消音の非ジェスチャー操作回数 (silence_alarms_touch_count): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)

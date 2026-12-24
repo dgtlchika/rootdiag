@@ -1881,6 +1881,12 @@ expect_contains "NS: rooted はアラーム消音ジェスチャーの成功を�
 expect_contains "NS: clean はタイマー消音ジェスチャーの成功なし" "$OUT_A" "タイマー消音ジェスチャーの成功回数 (silence_timer_gesture_count) = 0"
 expect_contains "NS: rooted はタイマー消音ジェスチャーの成功を検出" "$OUT_B" "タイマー消音ジェスチャーの成功回数 (silence_timer_gesture_count) = 6"
 
+echo "== シナリオNT: 通話消音ジェスチャーの成功回数／アラーム消音の非ジェスチャー操作回数 =="
+expect_contains "NT: clean は通話消音ジェスチャーの成功なし" "$OUT_A" "通話消音ジェスチャーの成功回数 (silence_call_gesture_count) = 0"
+expect_contains "NT: rooted は通話消音ジェスチャーの成功を検出" "$OUT_B" "通話消音ジェスチャーの成功回数 (silence_call_gesture_count) = 3"
+expect_contains "NT: clean はアラーム消音の非ジェスチャー操作なし" "$OUT_A" "アラーム消音の非ジェスチャー操作回数 (silence_alarms_touch_count) = 0"
+expect_contains "NT: rooted はアラーム消音の非ジェスチャー操作を検出" "$OUT_B" "アラーム消音の非ジェスチャー操作回数 (silence_alarms_touch_count) = 5"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"
