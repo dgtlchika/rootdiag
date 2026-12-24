@@ -1785,6 +1785,12 @@ expect_contains "MX: rooted はセルの有効を検出" "$OUT_B" "セルの有�
 expect_contains "MX: clean はLTEサービスの強制が無効" "$OUT_A" "LTEサービスの強制状態 (lte_service_forced) = 0"
 expect_contains "MX: rooted はLTEサービスの強制を検出" "$OUT_B" "LTEサービスの強制状態 (lte_service_forced) = 1"
 
+echo "== シナリオNA: 視線外しスリープ／新規アプリインストール通知の有効状態 =="
+expect_contains "NA: clean は視線外しスリープが無効" "$OUT_A" "視線外しスリープの有効状態 (ungaze_sleep_enabled) = 0"
+expect_contains "NA: rooted は視線外しスリープの有効を検出" "$OUT_B" "視線外しスリープの有効状態 (ungaze_sleep_enabled) = 1"
+expect_contains "NA: clean は新規アプリインストール通知が無効" "$OUT_A" "新規アプリインストール通知の有効状態 (show_new_app_installed_notification_enabled) = 0"
+expect_contains "NA: rooted は新規アプリインストール通知の有効を検出" "$OUT_B" "新規アプリインストール通知の有効状態 (show_new_app_installed_notification_enabled) = 1"
+
 echo "== シナリオMZ: ホットワード検出／ダイナミックカラーテーマの有効状態 =="
 expect_contains "MZ: clean はホットワード検出が無効" "$OUT_A" "ホットワード検出の有効状態 (hotword_detection_enabled) = 0"
 expect_contains "MZ: rooted はホットワード検出の有効を検出" "$OUT_B" "ホットワード検出の有効状態 (hotword_detection_enabled) = 1"

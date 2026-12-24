@@ -6037,6 +6037,32 @@ else
       ;;
   esac
 
+  _ungaze=$("$SETTINGS" get global ungaze_sleep_enabled 2>/dev/null)
+  case "$_ungaze" in
+    1)
+      r_hit "視線外しスリープの有効状態 (ungaze_sleep_enabled) = 1（有効です。視線を外した時にスリープする設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "視線外しスリープの有効状態 (ungaze_sleep_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "視線外しスリープの有効状態 (ungaze_sleep_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _newappnotif=$("$SETTINGS" get global show_new_app_installed_notification_enabled 2>/dev/null)
+  case "$_newappnotif" in
+    1)
+      r_hit "新規アプリインストール通知の有効状態 (show_new_app_installed_notification_enabled) = 1（有効です。新規インストール時の通知が有効な設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "新規アプリインストール通知の有効状態 (show_new_app_installed_notification_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "新規アプリインストール通知の有効状態 (show_new_app_installed_notification_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)

@@ -1410,6 +1410,10 @@
   - ホットワード検出の有効状態（`settings get global hotword_detection_enabled`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー HOTWORD_DETECTION_ENABLED = "hotword_detection_enabled" を AOSP frameworks/base の Settings.java（android14-release、18002行目）で確認、If hotword detection should be enabled の記載あり）
   - ダイナミックカラーテーマの有効状態（`settings get global dynamic_color_theme_enabled`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 DYNAMIC_COLOR_THEME_ENABLED = "dynamic_color_theme_enabled" を確認、18586行目、Whether dynamic color theming (e.g. Material You) is enabled の記載あり）
   - モックテストにシナリオMZを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - 視線外しスリープの有効状態（`settings get global ungaze_sleep_enabled`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー UNGAZE_SLEEP_ENABLED = "ungaze_sleep_enabled" を AOSP frameworks/base の Settings.java（android14-release、15042行目）で確認、Type: int (0 for false, 1 for true) の記載あり）
+  - 新規アプリインストール通知の有効状態（`settings get global show_new_app_installed_notification_enabled`）：値が1（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（同 SHOW_NEW_APP_INSTALLED_NOTIFICATION_ENABLED = "show_new_app_installed_notification_enabled" を確認、15070行目、Type: int (0 for false, 1 for true) の記載あり）
+  - モックテストにシナリオNAを追加
 - シェル版のセクション5（開発者向け設定）にさらに2項目を追加
   - アクティビティのサイズ変更を強制（`settings get global force_resizable_activities`）：有効（1）の場合は全てのアクティビティがマルチウィンドウ用にサイズ変更可能になる設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（AOSP の Settings.java で Settings.Global のキー名を確認、13658行目）
   - フリーフォームウィンドウサポート（`settings get global enable_freeform_support`）：有効（1）の場合は実験的なフリーフォームウィンドウが有効な設定として「検出あり」に分類し、無効（0）の場合は「検出なし」（同上、13666行目）
