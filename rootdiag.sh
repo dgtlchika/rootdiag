@@ -6375,6 +6375,32 @@ else
       ;;
   esac
 
+  _accbtnmode=$("$SETTINGS" get secure accessibility_button_mode 2>/dev/null)
+  case "$_accbtnmode" in
+    1|2)
+      r_hit "ユーザー補助ボタンのモード (accessibility_button_mode) = ${_accbtnmode}（ナビゲーションバー以外の表示モードです）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ユーザー補助ボタンのモード (accessibility_button_mode) = 0（ナビゲーションバー表示です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ユーザー補助ボタンのモード (accessibility_button_mode): 値が取得できませんでした"
+      ;;
+  esac
+
+  _numrot=$("$SETTINGS" get secure num_rotation_suggestions_accepted 2>/dev/null)
+  case "$_numrot" in
+    [1-9]*)
+      r_hit "回転提案の承認回数 (num_rotation_suggestions_accepted) = ${_numrot}（回転提案を承認したことがあります）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "回転提案の承認回数 (num_rotation_suggestions_accepted) = 0（回転提案を承認したことはありません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "回転提案の承認回数 (num_rotation_suggestions_accepted): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)

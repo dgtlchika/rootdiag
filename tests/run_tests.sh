@@ -1857,6 +1857,12 @@ expect_contains "NO: rooted はリモート検索を検出" "$OUT_B" "管理対�
 expect_contains "NO: clean はポリシー無効化なし" "$OUT_A" "ポリシーによる自動ストレージマネージャーの無効化 (automatic_storage_manager_turned_off_by_policy) = 0"
 expect_contains "NO: rooted はポリシー無効化を検出" "$OUT_B" "ポリシーによる自動ストレージマネージャーの無効化 (automatic_storage_manager_turned_off_by_policy) = 1"
 
+echo "== シナリオNP: ユーザー補助ボタンのモード／回転提案の承認回数 =="
+expect_contains "NP: clean はボタンがナビゲーションバー表示" "$OUT_A" "ユーザー補助ボタンのモード (accessibility_button_mode) = 0"
+expect_contains "NP: rooted はフローティング表示を検出" "$OUT_B" "ユーザー補助ボタンのモード (accessibility_button_mode) = 1"
+expect_contains "NP: clean は回転提案の承認なし" "$OUT_A" "回転提案の承認回数 (num_rotation_suggestions_accepted) = 0"
+expect_contains "NP: rooted は回転提案の承認を検出" "$OUT_B" "回転提案の承認回数 (num_rotation_suggestions_accepted) = 3"
+
 echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
 expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
 expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"

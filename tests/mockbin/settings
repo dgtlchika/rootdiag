@@ -100,6 +100,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         location_changer) echo "1" ;;
         managed_profile_contact_remote_search) echo "1" ;;
         automatic_storage_manager_turned_off_by_policy) echo "1" ;;
+        accessibility_button_mode) echo "1" ;;
+        num_rotation_suggestions_accepted) echo "3" ;;
         location_mode) echo "3" ;;
         display_density_forced) echo "420" ;;
         aware_enabled) echo "1" ;;
@@ -380,6 +382,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         location_changer) echo "0" ;;
         managed_profile_contact_remote_search) echo "0" ;;
         automatic_storage_manager_turned_off_by_policy) echo "0" ;;
+        accessibility_button_mode) echo "0" ;;
+        num_rotation_suggestions_accepted) echo "0" ;;
         location_mode) echo "0" ;;
         display_density_forced) echo "" ;;
         aware_enabled) echo "0" ;;
