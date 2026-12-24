@@ -6089,6 +6089,32 @@ else
       ;;
   esac
 
+  _restrictednet=$("$SETTINGS" get global restricted_networking_mode 2>/dev/null)
+  case "$_restrictednet" in
+    1)
+      r_hit "制限付きネットワークモード (restricted_networking_mode) = 1（有効です。ネットワークアクセスが制限される設定です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "制限付きネットワークモード (restricted_networking_mode) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "制限付きネットワークモード (restricted_networking_mode): 値が取得できませんでした"
+      ;;
+  esac
+
+  _nightforced=$("$SETTINGS" get global night_display_forced_auto_mode_available 2>/dev/null)
+  case "$_nightforced" in
+    1)
+      r_hit "ナイトモード強制自動モードの利用可否 (night_display_forced_auto_mode_available) = 1（利用可能です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ナイトモード強制自動モードの利用可否 (night_display_forced_auto_mode_available) = 0（利用できません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ナイトモード強制自動モードの利用可否 (night_display_forced_auto_mode_available): 値が取得できませんでした"
+      ;;
+  esac
+
   _appstandby=$("$SETTINGS" get global app_standby_enabled 2>/dev/null)
   case "$_appstandby" in
     1)

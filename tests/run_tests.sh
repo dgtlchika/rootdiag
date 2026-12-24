@@ -1785,6 +1785,12 @@ expect_contains "MX: rooted はセルの有効を検出" "$OUT_B" "セルの有�
 expect_contains "MX: clean はLTEサービスの強制が無効" "$OUT_A" "LTEサービスの強制状態 (lte_service_forced) = 0"
 expect_contains "MX: rooted はLTEサービスの強制を検出" "$OUT_B" "LTEサービスの強制状態 (lte_service_forced) = 1"
 
+echo "== シナリオNC: 制限付きネットワークモード／ナイトモード強制自動モードの利用可否 =="
+expect_contains "NC: clean は制限付きネットワークモードが無効" "$OUT_A" "制限付きネットワークモード (restricted_networking_mode) = 0"
+expect_contains "NC: rooted は制限付きネットワークモードの有効を検出" "$OUT_B" "制限付きネットワークモード (restricted_networking_mode) = 1"
+expect_contains "NC: clean はナイトモード強制自動モードが利用不可" "$OUT_A" "ナイトモード強制自動モードの利用可否 (night_display_forced_auto_mode_available) = 0"
+expect_contains "NC: rooted はナイトモード強制自動モードの利用可を検出" "$OUT_B" "ナイトモード強制自動モードの利用可否 (night_display_forced_auto_mode_available) = 1"
+
 echo "== シナリオNB: 明示的ユーザー操作オーディオ受信／キャリアアプリインストール通知の常駐状態 =="
 expect_contains "NB: clean は明示的ユーザー操作オーディオ受信が無効" "$OUT_A" "明示的ユーザー操作オーディオ受信の有効状態 (receive_explicit_user_interaction_audio_enabled) = 0"
 expect_contains "NB: rooted は明示的ユーザー操作オーディオ受信の有効を検出" "$OUT_B" "明示的ユーザー操作オーディオ受信の有効状態 (receive_explicit_user_interaction_audio_enabled) = 1"
