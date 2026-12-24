@@ -1506,6 +1506,10 @@
   - ナイトモードのカスタム種別（`settings get secure ui_night_mode_custom_type`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー UI_NIGHT_MODE_CUSTOM_TYPE = "ui_night_mode_custom_type" がユーザーが選択したナイトモードのカスタム種別を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、9538行目）で確認）
   - アテンティブタイムアウト（`settings get secure attentive_timeout`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー ATTENTIVE_TIMEOUT = "attentive_timeout" がユーザー無操作によるスリープまでのタイムアウト（ミリ秒、-1で無効）を示す旨を同 Settings.java（10046行目）で確認）
   - モックテストにシナリオOFを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - Bluetoothアドレス（`settings get secure bluetooth_address`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー BLUETOOTH_ADDRESS = "bluetooth_address" が Bluetooth Manager がアダプタアドレスを保存する用途である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、6946行目）で確認）
+  - Bluetoothアドレスの有効状態（`settings get secure bluetooth_addr_valid`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー BLUETOOTH_ADDR_VALID = "bluetooth_addr_valid" がアダプタアドレスが有効かどうかを保存する用途である旨を同 Settings.java（6955行目）で確認）
+  - モックテストにシナリオOGを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

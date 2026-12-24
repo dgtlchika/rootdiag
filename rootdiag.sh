@@ -6790,6 +6790,29 @@ else
       ;;
   esac
 
+  _btaddr=$("$SETTINGS" get secure bluetooth_address 2>/dev/null)
+  case "$_btaddr" in
+    ""|null)
+      r_clear "Bluetoothアドレス (bluetooth_address) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetoothアドレス (bluetooth_address) = ${_btaddr}（Bluetooth Managerがアダプタアドレスを保存しています）" "CAT_DEV"
+      ;;
+  esac
+
+  _btvalid=$("$SETTINGS" get secure bluetooth_addr_valid 2>/dev/null)
+  case "$_btvalid" in
+    1)
+      r_hit "Bluetoothアドレスの有効状態 (bluetooth_addr_valid) = 1（有効です。アダプタアドレスが有効であることが保存されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Bluetoothアドレスの有効状態 (bluetooth_addr_valid) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Bluetoothアドレスの有効状態 (bluetooth_addr_valid): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)

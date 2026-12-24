@@ -132,6 +132,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         dark_theme_custom_start_time) echo "79200000" ;;
         dark_theme_custom_end_time) echo "21600000" ;;
         ui_night_mode_custom_type) echo "1" ;;
+        bluetooth_address) echo "AA:BB:CC:DD:EE:FF" ;;
+        bluetooth_addr_valid) echo "1" ;;
         attentive_timeout) echo "30000" ;;
         autofill_field_classification) echo "1" ;;
         location_mode) echo "3" ;;
@@ -446,6 +448,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         dark_theme_custom_start_time) echo "" ;;
         dark_theme_custom_end_time) echo "" ;;
         ui_night_mode_custom_type) echo "" ;;
+        bluetooth_address) echo "" ;;
+        bluetooth_addr_valid) echo "0" ;;
         attentive_timeout) echo "" ;;
         autofill_field_classification) echo "0" ;;
         location_mode) echo "0" ;;

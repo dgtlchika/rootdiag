@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOG: Bluetoothアドレス／Bluetoothアドレスの有効状態 =="
+expect_contains "OG: clean はBluetoothアドレスが未設定" "$OUT_A" "Bluetoothアドレス (bluetooth_address) は設定されていません"
+expect_contains "OG: rooted はBluetoothアドレスを検出" "$OUT_B" "Bluetoothアドレス (bluetooth_address) = AA:BB:CC:DD:EE:FF"
+expect_contains "OG: clean はBluetoothアドレスの有効状態が無効" "$OUT_A" "Bluetoothアドレスの有効状態 (bluetooth_addr_valid) = 0"
+expect_contains "OG: rooted はBluetoothアドレスの有効状態を検出" "$OUT_B" "Bluetoothアドレスの有効状態 (bluetooth_addr_valid) = 1"
+
 echo "== シナリオOF: ナイトモードのカスタム種別／アテンティブタイムアウト =="
 expect_contains "OF: clean はナイトモードのカスタム種別が未設定" "$OUT_A" "ナイトモードのカスタム種別 (ui_night_mode_custom_type) は設定されていません"
 expect_contains "OF: rooted はナイトモードのカスタム種別を検出" "$OUT_B" "ナイトモードのカスタム種別 (ui_night_mode_custom_type) = 1"
