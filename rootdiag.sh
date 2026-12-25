@@ -7219,6 +7219,32 @@ else
       ;;
   esac
 
+  _wwbgcheck=$("$SETTINGS" get secure wifi_watchdog_background_check_enabled 2>/dev/null)
+  case "$_wwbgcheck" in
+    1)
+      r_hit "Wi-Fiウォッチドッグのバックグラウンドチェック (wifi_watchdog_background_check_enabled) = 1（有効です。良好なアクセスポイントへ接続済みと判断した後もバックグラウンドチェックを行う設定が保存されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wi-Fiウォッチドッグのバックグラウンドチェック (wifi_watchdog_background_check_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wi-Fiウォッチドッグのバックグラウンドチェック (wifi_watchdog_background_check_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _taskbaredushow=$("$SETTINGS" get secure launcher_taskbar_education_showing 2>/dev/null)
+  case "$_taskbaredushow" in
+    1)
+      r_hit "タスクバーの説明表示状態 (launcher_taskbar_education_showing) = 1（表示中です。タスクバーの使い方の説明が表示されようとしている、または表示されている状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "タスクバーの説明表示状態 (launcher_taskbar_education_showing) = 0（表示されていません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "タスクバーの説明表示状態 (launcher_taskbar_education_showing): 値が取得できませんでした"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

@@ -176,6 +176,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         autofill_field_classification) echo "1" ;;
         show_qr_code_scanner_setting) echo "1" ;;
         power_button_long_press_duration_ms) echo "500" ;;
+        wifi_watchdog_background_check_enabled) echo "1" ;;
+        launcher_taskbar_education_showing) echo "1" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -534,6 +536,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         autofill_field_classification) echo "0" ;;
         show_qr_code_scanner_setting) echo "" ;;
         power_button_long_press_duration_ms) echo "" ;;
+        wifi_watchdog_background_check_enabled) echo "0" ;;
+        launcher_taskbar_education_showing) echo "0" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;

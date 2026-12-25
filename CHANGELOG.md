@@ -1594,6 +1594,10 @@
   - QRコードスキャナー設定の表示（`settings get secure show_qr_code_scanner_setting`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SHOW_QR_CODE_SCANNER_SETTING = "show_qr_code_scanner_setting" がロック画面のQRコードスキャナー入口を有効化する設定の表示可否を示し、null以外の値があれば有効化が必要である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、10741行目）で確認）
   - 電源ボタン長押しの判定時間（`settings get secure power_button_long_press_duration_ms`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（16672行目）で確認。電源ボタンの長押しと判定されるまでの時間（ミリ秒）の内部設定値の上書きを記録する）
   - モックテストにシナリオPBを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - Wi-Fiウォッチドッグのバックグラウンドチェック（`settings get secure wifi_watchdog_background_check_enabled`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー WIFI_WATCHDOG_BACKGROUND_CHECK_ENABLED = "wifi_watchdog_background_check_enabled" が、良好なアクセスポイントへ接続済みと判断した後もWi-Fiウォッチドッグのバックグラウンドチェックを行うかどうかを示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8717行目）で確認。非推奨化され現在は使われていないが、保存済みの値は残存設定として検出対象とする）
+  - タスクバーの説明表示状態（`settings get secure launcher_taskbar_education_showing`）：表示中（1）の場合は「検出あり」に分類し、非表示（0）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー LAUNCHER_TASKBAR_EDUCATION_SHOWING = "launcher_taskbar_education_showing" がタスクバーの使い方の説明が表示されようとしている、または表示されている状態かどうかを示し、真の場合は1、そうでない場合は0または未設定である旨を同 Settings.java（11602行目）で確認）
+  - モックテストにシナリオPCを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

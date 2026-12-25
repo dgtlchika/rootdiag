@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオPC: Wi-Fiウォッチドッグのバックグラウンドチェック／タスクバーの説明表示状態 =="
+expect_contains "PC: clean はWi-Fiウォッチドッグのバックグラウンドチェックが無効" "$OUT_A" "Wi-Fiウォッチドッグのバックグラウンドチェック (wifi_watchdog_background_check_enabled) = 0"
+expect_contains "PC: rooted はWi-Fiウォッチドッグのバックグラウンドチェックを検出" "$OUT_B" "Wi-Fiウォッチドッグのバックグラウンドチェック (wifi_watchdog_background_check_enabled) = 1"
+expect_contains "PC: clean はタスクバーの説明が非表示" "$OUT_A" "タスクバーの説明表示状態 (launcher_taskbar_education_showing) = 0"
+expect_contains "PC: rooted はタスクバーの説明表示を検出" "$OUT_B" "タスクバーの説明表示状態 (launcher_taskbar_education_showing) = 1"
+
 echo "== シナリオPB: QRコードスキャナー設定の表示／電源ボタン長押しの判定時間 =="
 expect_contains "PB: clean はQRコードスキャナー設定の表示が未設定" "$OUT_A" "QRコードスキャナー設定の表示 (show_qr_code_scanner_setting) は設定されていません"
 expect_contains "PB: rooted はQRコードスキャナー設定の表示を検出" "$OUT_B" "QRコードスキャナー設定の表示 (show_qr_code_scanner_setting) = 1"
