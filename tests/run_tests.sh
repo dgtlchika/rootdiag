@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオPB: QRコードスキャナー設定の表示／電源ボタン長押しの判定時間 =="
+expect_contains "PB: clean はQRコードスキャナー設定の表示が未設定" "$OUT_A" "QRコードスキャナー設定の表示 (show_qr_code_scanner_setting) は設定されていません"
+expect_contains "PB: rooted はQRコードスキャナー設定の表示を検出" "$OUT_B" "QRコードスキャナー設定の表示 (show_qr_code_scanner_setting) = 1"
+expect_contains "PB: clean は電源ボタン長押しの判定時間が未設定" "$OUT_A" "電源ボタン長押しの判定時間 (power_button_long_press_duration_ms) は設定されていません"
+expect_contains "PB: rooted は電源ボタン長押しの判定時間を検出" "$OUT_B" "電源ボタン長押しの判定時間 (power_button_long_press_duration_ms) = 500"
+
 echo "== シナリオPA: 懐中電灯の利用可否／緊急ジェスチャーUIの表示状態 =="
 expect_contains "PA: clean は懐中電灯が利用不可" "$OUT_A" "懐中電灯の利用可否 (flashlight_available) = 0"
 expect_contains "PA: rooted は懐中電灯の利用可を検出" "$OUT_B" "懐中電灯の利用可否 (flashlight_available) = 1"

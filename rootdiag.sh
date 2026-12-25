@@ -7199,6 +7199,26 @@ else
       ;;
   esac
 
+  _showqrscanner=$("$SETTINGS" get secure show_qr_code_scanner_setting 2>/dev/null)
+  case "$_showqrscanner" in
+    ""|null)
+      r_clear "QRコードスキャナー設定の表示 (show_qr_code_scanner_setting) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "QRコードスキャナー設定の表示 (show_qr_code_scanner_setting) = ${_showqrscanner}（ロック画面のQRコードスキャナー入口を有効化する設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _powerbtnlongpressdur=$("$SETTINGS" get secure power_button_long_press_duration_ms 2>/dev/null)
+  case "$_powerbtnlongpressdur" in
+    ""|null)
+      r_clear "電源ボタン長押しの判定時間 (power_button_long_press_duration_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電源ボタン長押しの判定時間 (power_button_long_press_duration_ms) = ${_powerbtnlongpressdur}（電源ボタンの長押しと判定されるまでの時間（ミリ秒）の上書き値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)
