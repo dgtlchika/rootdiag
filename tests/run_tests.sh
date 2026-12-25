@@ -2007,6 +2007,12 @@ expect_contains "PX: rooted はアダプティブ接続を検出" "$OUT_B" "ア�
 expect_contains "PX: clean は継続時間が未取得" "$OUT_A" "サイレントモード（おやすみモード）の手動有効化の継続時間 (zen_duration): 値が取得できませんでした"
 expect_contains "PX: rooted は継続時間を検出" "$OUT_B" "サイレントモード（おやすみモード）の手動有効化の継続時間 (zen_duration) = 60"
 
+echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
+expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
+expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"
+expect_contains "QA: clean は電話機能許可が未取得" "$OUT_A" "非DPMロール保持者への仕事用プロファイル電話機能の許可 (allow_work_profile_telephony_for_non_dpm_role_holders): 値が取得できませんでした"
+expect_contains "QA: rooted は電話機能許可を検出" "$OUT_B" "非DPMロール保持者への仕事用プロファイル電話機能の許可 (allow_work_profile_telephony_for_non_dpm_role_holders) = 1"
+
 echo "== シナリオPZ: 制限付きセキュアFRPモード／アクセシビリティモードでのパスワード読み上げ =="
 expect_contains "PZ: clean はFRPモードが未取得" "$OUT_A" "制限付きセキュアFRPモード (secure_frp_mode): 値が取得できませんでした"
 expect_contains "PZ: rooted はFRPモードを検出" "$OUT_B" "制限付きセキュアFRPモード (secure_frp_mode) = 1"

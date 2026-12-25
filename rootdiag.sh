@@ -7450,6 +7450,32 @@ else
       ;;
   esac
 
+  _bypassdpm=$("$SETTINGS" get secure bypass_device_policy_management_role_qualifications 2>/dev/null)
+  case "$_bypassdpm" in
+    1)
+      r_hit "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1（端末ポリシー管理ロールの資格要件のバイパスが許可されている状態として記録されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 0（バイパスが許可されていない状態として記録されています）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
+      ;;
+  esac
+
+  _worktele=$("$SETTINGS" get secure allow_work_profile_telephony_for_non_dpm_role_holders 2>/dev/null)
+  case "$_worktele" in
+    1)
+      r_hit "非DPMロール保持者への仕事用プロファイル電話機能の許可 (allow_work_profile_telephony_for_non_dpm_role_holders) = 1（端末ポリシー管理ロール保持者以外にも仕事用プロファイルの電話機能が有効な状態として記録されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "非DPMロール保持者への仕事用プロファイル電話機能の許可 (allow_work_profile_telephony_for_non_dpm_role_holders) = 0（有効でない状態として記録されています）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "非DPMロール保持者への仕事用プロファイル電話機能の許可 (allow_work_profile_telephony_for_non_dpm_role_holders): 値が取得できませんでした"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
