@@ -200,6 +200,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         search_web_results_override_limit) echo "20" ;;
         search_promoted_source_deadline_millis) echo "1000" ;;
         search_source_timeout_millis) echo "5000" ;;
+        search_prefill_millis) echo "250" ;;
+        search_max_stat_age_millis) echo "86400000" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -582,6 +584,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         search_web_results_override_limit) echo "" ;;
         search_promoted_source_deadline_millis) echo "" ;;
         search_source_timeout_millis) echo "" ;;
+        search_prefill_millis) echo "" ;;
+        search_max_stat_age_millis) echo "" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;

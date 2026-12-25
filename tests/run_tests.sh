@@ -1959,6 +1959,12 @@ expect_contains "PN: rooted はプロモートソース応答待機期限を検�
 expect_contains "PN: clean は検索候補クエリ中止タイムアウトが未設定" "$OUT_A" "グローバル検索の検索候補クエリ中止タイムアウト (search_source_timeout_millis) は設定されていません"
 expect_contains "PN: rooted は検索候補クエリ中止タイムアウトを検出" "$OUT_B" "グローバル検索の検索候補クエリ中止タイムアウト (search_source_timeout_millis) = 5000"
 
+echo "== シナリオPO: グローバル検索の前回結果表示の最大時間／ショートカット用ログデータの最大保持期間 =="
+expect_contains "PO: clean は前回結果表示の最大時間が未設定" "$OUT_A" "グローバル検索の前回結果表示の最大時間 (search_prefill_millis) は設定されていません"
+expect_contains "PO: rooted は前回結果表示の最大時間を検出" "$OUT_B" "グローバル検索の前回結果表示の最大時間 (search_prefill_millis) = 250"
+expect_contains "PO: clean はショートカット用ログデータの最大保持期間が未設定" "$OUT_A" "グローバル検索のショートカット用ログデータの最大保持期間 (search_max_stat_age_millis) は設定されていません"
+expect_contains "PO: rooted はショートカット用ログデータの最大保持期間を検出" "$OUT_B" "グローバル検索のショートカット用ログデータの最大保持期間 (search_max_stat_age_millis) = 86400000"
+
 echo "== シナリオPH: ロック画面のアプリウィジェットID／無効化された印刷サービス =="
 expect_contains "PH: clean はロック画面ウィジェットIDが未設定" "$OUT_A" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません"
 expect_contains "PH: rooted はロック画面ウィジェットIDを検出" "$OUT_B" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = 12345"

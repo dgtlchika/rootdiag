@@ -7465,6 +7465,26 @@ else
       ;;
   esac
 
+  _srchprefill=$("$SETTINGS" get secure search_prefill_millis 2>/dev/null)
+  case "$_srchprefill" in
+    ""|null)
+      r_clear "グローバル検索の前回結果表示の最大時間 (search_prefill_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索の前回結果表示の最大時間 (search_prefill_millis) = ${_srchprefill}（グローバル検索が新しいクエリを受け取った後に前回の結果を表示する最大時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _srchmaxstatage=$("$SETTINGS" get secure search_max_stat_age_millis 2>/dev/null)
+  case "$_srchmaxstatage" in
+    ""|null)
+      r_clear "グローバル検索のショートカット用ログデータの最大保持期間 (search_max_stat_age_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索のショートカット用ログデータの最大保持期間 (search_max_stat_age_millis) = ${_srchmaxstatage}（グローバル検索のショートカットに使うログデータの最大経過時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)
