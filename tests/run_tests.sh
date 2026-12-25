@@ -2001,6 +2001,12 @@ expect_contains "PU: rooted は最終表示バージョンを検出" "$OUT_B" "�
 expect_contains "PU: clean はグローバル検索プロバイダが未設定" "$OUT_A" "ユーザーが選択したグローバル検索プロバイダ (search_global_search_activity) は設定されていません"
 expect_contains "PU: rooted はグローバル検索プロバイダを検出" "$OUT_B" "ユーザーが選択したグローバル検索プロバイダ (search_global_search_activity) = com.android.quicksearchbox/.SearchActivity"
 
+echo "== シナリオPV: ロック画面のフォールバックアプリウィジェットID／復元するロック画面アプリウィジェットのインデックス =="
+expect_contains "PV: clean はフォールバックウィジェットIDが未設定" "$OUT_A" "ロック画面のフォールバックアプリウィジェットID (lock_screen_fallback_appwidget_id) は設定されていません"
+expect_contains "PV: rooted はフォールバックウィジェットIDを検出" "$OUT_B" "ロック画面のフォールバックアプリウィジェットID (lock_screen_fallback_appwidget_id) = 67890"
+expect_contains "PV: clean は復元ウィジェットインデックスが未設定" "$OUT_A" "復元するロック画面アプリウィジェットのインデックス (lock_screen_sticky_appwidget) は設定されていません"
+expect_contains "PV: rooted は復元ウィジェットインデックスを検出" "$OUT_B" "復元するロック画面アプリウィジェットのインデックス (lock_screen_sticky_appwidget) = 2"
+
 echo "== シナリオPH: ロック画面のアプリウィジェットID／無効化された印刷サービス =="
 expect_contains "PH: clean はロック画面ウィジェットIDが未設定" "$OUT_A" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません"
 expect_contains "PH: rooted はロック画面ウィジェットIDを検出" "$OUT_B" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = 12345"

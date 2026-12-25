@@ -7335,6 +7335,26 @@ else
       ;;
   esac
 
+  _lockfallbackwidget=$("$SETTINGS" get secure lock_screen_fallback_appwidget_id 2>/dev/null)
+  case "$_lockfallbackwidget" in
+    ""|null)
+      r_clear "ロック画面のフォールバックアプリウィジェットID (lock_screen_fallback_appwidget_id) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロック画面のフォールバックアプリウィジェットID (lock_screen_fallback_appwidget_id) = ${_lockfallbackwidget}（アプリウィジェットが無効化されている時にロック画面に表示されるアプリウィジェットのIDが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _lockstickywidget=$("$SETTINGS" get secure lock_screen_sticky_appwidget 2>/dev/null)
+  case "$_lockstickywidget" in
+    ""|null)
+      r_clear "復元するロック画面アプリウィジェットのインデックス (lock_screen_sticky_appwidget) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "復元するロック画面アプリウィジェットのインデックス (lock_screen_sticky_appwidget) = ${_lockstickywidget}（復元するロック画面アプリウィジェットのインデックスが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
