@@ -7355,6 +7355,29 @@ else
       ;;
   esac
 
+  _shownotehiding=$("$SETTINGS" get secure show_note_about_notification_hiding 2>/dev/null)
+  case "$_shownotehiding" in
+    1)
+      r_hit "ロック画面の通知非表示に関する注意表示の必要状態 (show_note_about_notification_hiding) = 1（ロック画面の通知ポリシーに関する案内をユーザーがまだ見る必要がある状態として記録されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ロック画面の通知非表示に関する注意表示の必要状態 (show_note_about_notification_hiding) = 0（案内表示の必要はない状態として記録されています）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ロック画面の通知非表示に関する注意表示の必要状態 (show_note_about_notification_hiding): 値が取得できませんでした"
+      ;;
+  esac
+
+  _devrotationlock=$("$SETTINGS" get secure device_state_rotation_lock 2>/dev/null)
+  case "$_devrotationlock" in
+    ""|null)
+      r_clear "端末の状態ごとの画面回転ロック設定 (device_state_rotation_lock) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "端末の状態ごとの画面回転ロック設定 (device_state_rotation_lock) = ${_devrotationlock}（端末の姿勢ごとの画面回転ロック設定が直列化されたマップとして保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

@@ -2001,6 +2001,12 @@ expect_contains "PU: rooted は最終表示バージョンを検出" "$OUT_B" "�
 expect_contains "PU: clean はグローバル検索プロバイダが未設定" "$OUT_A" "ユーザーが選択したグローバル検索プロバイダ (search_global_search_activity) は設定されていません"
 expect_contains "PU: rooted はグローバル検索プロバイダを検出" "$OUT_B" "ユーザーが選択したグローバル検索プロバイダ (search_global_search_activity) = com.android.quicksearchbox/.SearchActivity"
 
+echo "== シナリオPW: ロック画面の通知非表示に関する注意表示の必要状態／端末の状態ごとの画面回転ロック設定 =="
+expect_contains "PW: clean は注意表示の必要状態が未取得" "$OUT_A" "ロック画面の通知非表示に関する注意表示の必要状態 (show_note_about_notification_hiding): 値が取得できませんでした"
+expect_contains "PW: rooted は注意表示の必要状態を検出" "$OUT_B" "ロック画面の通知非表示に関する注意表示の必要状態 (show_note_about_notification_hiding) = 1"
+expect_contains "PW: clean は回転ロック設定が未設定" "$OUT_A" "端末の状態ごとの画面回転ロック設定 (device_state_rotation_lock) は設定されていません"
+expect_contains "PW: rooted は回転ロック設定を検出" "$OUT_B" "端末の状態ごとの画面回転ロック設定 (device_state_rotation_lock) = 0:1:1:2:2:1"
+
 echo "== シナリオPV: ロック画面のフォールバックアプリウィジェットID／復元するロック画面アプリウィジェットのインデックス =="
 expect_contains "PV: clean はフォールバックウィジェットIDが未設定" "$OUT_A" "ロック画面のフォールバックアプリウィジェットID (lock_screen_fallback_appwidget_id) は設定されていません"
 expect_contains "PV: rooted はフォールバックウィジェットIDを検出" "$OUT_B" "ロック画面のフォールバックアプリウィジェットID (lock_screen_fallback_appwidget_id) = 67890"
