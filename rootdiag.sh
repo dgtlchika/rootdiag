@@ -7565,6 +7565,26 @@ else
       ;;
   esac
 
+  _srchkeepalive=$("$SETTINGS" get secure search_thread_keepalive_seconds 2>/dev/null)
+  case "$_srchkeepalive" in
+    ""|null)
+      r_clear "グローバル検索のスレッドプールの余剰スレッド保持時間 (search_thread_keepalive_seconds) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索のスレッドプールの余剰スレッド保持時間 (search_thread_keepalive_seconds) = ${_srchkeepalive}（グローバル検索のスレッドプールの余剰スレッド保持時間が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _srchpersrclimit=$("$SETTINGS" get secure search_per_source_concurrent_query_limit 2>/dev/null)
+  case "$_srchpersrclimit" in
+    ""|null)
+      r_clear "グローバル検索のソース別同時候補クエリ上限 (search_per_source_concurrent_query_limit) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索のソース別同時候補クエリ上限 (search_per_source_concurrent_query_limit) = ${_srchpersrclimit}（グローバル検索のソース別同時候補クエリ上限が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)
