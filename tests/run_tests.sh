@@ -2061,6 +2061,12 @@ expect_contains "QJ: rooted は自動入力ユーザーデータの最大ユー�
 expect_contains "QJ: clean は自動入力ユーザーデータの最小値長なし" "$OUT_A" "自動入力ユーザーデータの最小値長 (autofill_user_data_min_value_length) は設定されていません"
 expect_contains "QJ: rooted は自動入力ユーザーデータの最小値長を検出" "$OUT_B" "自動入力ユーザーデータの最小値長 (autofill_user_data_min_value_length) = 3"
 
+echo "== シナリオQK: 生体認証（弱）のフラグ／ドック設定の状態 =="
+expect_contains "QK: clean は生体認証（弱）のフラグなし" "$OUT_A" "生体認証（弱）のフラグ (lock_biometric_weak_flags) は設定されていません"
+expect_contains "QK: rooted は生体認証（弱）のフラグを検出" "$OUT_B" "生体認証（弱）のフラグ (lock_biometric_weak_flags) = 1"
+expect_contains "QK: clean はドック設定の状態なし" "$OUT_A" "ドック設定の状態 (dock_setup_state) は設定されていません"
+expect_contains "QK: rooted はドック設定の状態を検出" "$OUT_B" "ドック設定の状態 (dock_setup_state) = 2"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

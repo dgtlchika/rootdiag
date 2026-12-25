@@ -213,6 +213,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         autofill_user_data_max_value_length) echo "1000" ;;
         autofill_user_data_max_user_data_size) echo "500" ;;
         autofill_user_data_min_value_length) echo "3" ;;
+        lock_biometric_weak_flags) echo "1" ;;
+        dock_setup_state) echo "2" ;;
         bypass_device_policy_management_role_qualifications) echo "1" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "1" ;;
         speak_password) echo "1" ;;
@@ -639,6 +641,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         autofill_user_data_max_value_length) echo "" ;;
         autofill_user_data_max_user_data_size) echo "" ;;
         autofill_user_data_min_value_length) echo "" ;;
+        lock_biometric_weak_flags) echo "" ;;
+        dock_setup_state) echo "" ;;
         bypass_device_policy_management_role_qualifications) echo "" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "" ;;
         speak_password) echo "" ;;

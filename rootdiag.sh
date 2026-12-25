@@ -7662,6 +7662,26 @@ else
       ;;
   esac
 
+  _lockbiometricweakflags=$("$SETTINGS" get secure lock_biometric_weak_flags 2>/dev/null)
+  case "$_lockbiometricweakflags" in
+    ""|null)
+      r_clear "生体認証（弱）のフラグ (lock_biometric_weak_flags) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "生体認証（弱）のフラグ (lock_biometric_weak_flags) = ${_lockbiometricweakflags}（生体認証（弱）に関する設定フラグが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _docksetupstate=$("$SETTINGS" get secure dock_setup_state 2>/dev/null)
+  case "$_docksetupstate" in
+    ""|null)
+      r_clear "ドック設定の状態 (dock_setup_state) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ドック設定の状態 (dock_setup_state) = ${_docksetupstate}（ドック設定の現在の状態を定義する値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
