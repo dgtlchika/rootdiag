@@ -139,6 +139,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_captioning_edge_color) echo "4278255360" ;;
         accessibility_captioning_edge_type) echo "2" ;;
         accessibility_soft_keyboard_mode) echo "1" ;;
+        assist_gesture_sensitivity) echo "1" ;;
+        vr_display_mode) echo "0" ;;
         reduce_bright_colors_level) echo "50" ;;
         input_method_selector_visibility) echo "1" ;;
         accessibility_floating_menu_opacity) echo "0.5" ;;
@@ -487,6 +489,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_captioning_edge_color) echo "" ;;
         accessibility_captioning_edge_type) echo "" ;;
         accessibility_soft_keyboard_mode) echo "" ;;
+        assist_gesture_sensitivity) echo "" ;;
+        vr_display_mode) echo "" ;;
         reduce_bright_colors_level) echo "" ;;
         input_method_selector_visibility) echo "" ;;
         accessibility_floating_menu_opacity) echo "" ;;

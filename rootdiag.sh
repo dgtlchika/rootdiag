@@ -7099,6 +7099,26 @@ else
       ;;
   esac
 
+  _assistgesturesens=$("$SETTINGS" get secure assist_gesture_sensitivity 2>/dev/null)
+  case "$_assistgesturesens" in
+    ""|null)
+      r_clear "アシストジェスチャーの感度 (assist_gesture_sensitivity) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アシストジェスチャーの感度 (assist_gesture_sensitivity) = ${_assistgesturesens}（アシストジェスチャーの感度が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _vrdisplaymode=$("$SETTINGS" get secure vr_display_mode 2>/dev/null)
+  case "$_vrdisplaymode" in
+    ""|null)
+      r_clear "VRモード時の表示動作 (vr_display_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "VRモード時の表示動作 (vr_display_mode) = ${_vrdisplaymode}（VRモード時の表示動作が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
   case "$_pclastupd" in
     ""|null)

@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOX: アシストジェスチャーの感度／VRモード時の表示動作 =="
+expect_contains "OX: clean はアシストジェスチャーの感度が未設定" "$OUT_A" "アシストジェスチャーの感度 (assist_gesture_sensitivity) は設定されていません"
+expect_contains "OX: rooted はアシストジェスチャーの感度を検出" "$OUT_B" "アシストジェスチャーの感度 (assist_gesture_sensitivity) = 1"
+expect_contains "OX: clean はVRモード時の表示動作が未設定" "$OUT_A" "VRモード時の表示動作 (vr_display_mode) は設定されていません"
+expect_contains "OX: rooted はVRモード時の表示動作を検出" "$OUT_B" "VRモード時の表示動作 (vr_display_mode) = 0"
+
 echo "== シナリオOW: 明るさ低減の強度レベル／入力方法セレクタの表示状態 =="
 expect_contains "OW: clean は明るさ低減の強度レベルが未設定" "$OUT_A" "明るさ低減の強度レベル (reduce_bright_colors_level) は設定されていません"
 expect_contains "OW: rooted は明るさ低減の強度レベルを検出" "$OUT_B" "明るさ低減の強度レベル (reduce_bright_colors_level) = 50"
