@@ -2025,6 +2025,12 @@ expect_contains "QD: rooted はユーザー補助ボタン対象コンポーネ�
 expect_contains "QD: clean はFast Pair提供コンポーネントなし" "$OUT_A" "Fast Pair保存済みデバイスページの提供コンポーネント (nearby_fast_pair_settings_devices_component) は設定されていません"
 expect_contains "QD: rooted はFast Pair提供コンポーネントを検出" "$OUT_B" "Fast Pair保存済みデバイスページの提供コンポーネント (nearby_fast_pair_settings_devices_component) = com.example.fastpair/.FastPairDevicesService"
 
+echo "== シナリオQE: 設定アプリのクラス名／アンビエントコンテキスト同意要求コンポーネント =="
+expect_contains "QE: clean は設定アプリクラス名なし" "$OUT_A" "設定アプリのクラス名 (settings_classname) は設定されていません"
+expect_contains "QE: rooted は設定アプリクラス名を検出" "$OUT_B" "設定アプリのクラス名 (settings_classname) = com.example.settings/.SettingsActivity"
+expect_contains "QE: clean はアンビエントコンテキスト同意要求コンポーネントなし" "$OUT_A" "アンビエントコンテキスト同意要求コンポーネント (ambient_context_consent_component) は設定されていません"
+expect_contains "QE: rooted はアンビエントコンテキスト同意要求コンポーネントを検出" "$OUT_B" "アンビエントコンテキスト同意要求コンポーネント (ambient_context_consent_component) = com.example.ambient/.AmbientContextConsentService"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

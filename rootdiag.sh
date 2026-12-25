@@ -7542,6 +7542,26 @@ else
       ;;
   esac
 
+  _settingsclassname=$("$SETTINGS" get secure settings_classname 2>/dev/null)
+  case "$_settingsclassname" in
+    ""|null)
+      r_clear "設定アプリのクラス名 (settings_classname) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "設定アプリのクラス名 (settings_classname) = ${_settingsclassname}（すべてのアプリ画面から設定をクリックした時に起動する設定アプリのクラス名が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _ambientconsentcomp=$("$SETTINGS" get secure ambient_context_consent_component 2>/dev/null)
+  case "$_ambientconsentcomp" in
+    ""|null)
+      r_clear "アンビエントコンテキスト同意要求コンポーネント (ambient_context_consent_component) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アンビエントコンテキスト同意要求コンポーネント (ambient_context_consent_component) = ${_ambientconsentcomp}（アンビエントコンテキストの同意要求を行うコンポーネントの現在の提供元が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
