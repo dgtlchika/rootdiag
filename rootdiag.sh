@@ -7378,6 +7378,29 @@ else
       ;;
   esac
 
+  _adaptiveconn=$("$SETTINGS" get secure adaptive_connectivity_enabled 2>/dev/null)
+  case "$_adaptiveconn" in
+    1)
+      r_hit "アダプティブ接続（ネットワーク自動切替）の有効状態 (adaptive_connectivity_enabled) = 1（アダプティブ接続が有効な状態として記録されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アダプティブ接続（ネットワーク自動切替）の有効状態 (adaptive_connectivity_enabled) = 0（アダプティブ接続が無効な状態として記録されています）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アダプティブ接続（ネットワーク自動切替）の有効状態 (adaptive_connectivity_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _zenduration=$("$SETTINGS" get secure zen_duration 2>/dev/null)
+  case "$_zenduration" in
+    ""|null)
+      r_unknown "サイレントモード（おやすみモード）の手動有効化の継続時間 (zen_duration): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "サイレントモード（おやすみモード）の手動有効化の継続時間 (zen_duration) = ${_zenduration}（0は無期限、正の値はその分数だけ継続、負の値は都度ダイアログで指定する設定として記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

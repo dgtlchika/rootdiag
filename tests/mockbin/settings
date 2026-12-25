@@ -191,6 +191,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lock_screen_sticky_appwidget) echo "2" ;;
         show_note_about_notification_hiding) echo "1" ;;
         device_state_rotation_lock) echo "0:1:1:2:2:1" ;;
+        adaptive_connectivity_enabled) echo "1" ;;
+        zen_duration) echo "60" ;;
         disabled_print_services) echo "com.example.print/.PrintService" ;;
         tv_input_hidden_inputs) echo "com.example.tv/.TvInputService" ;;
         tv_input_custom_labels) echo "com.example.tv/.TvInputService,MyLabel" ;;
@@ -591,6 +593,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lock_screen_sticky_appwidget) echo "" ;;
         show_note_about_notification_hiding) echo "" ;;
         device_state_rotation_lock) echo "" ;;
+        adaptive_connectivity_enabled) echo "" ;;
+        zen_duration) echo "" ;;
         disabled_print_services) echo "" ;;
         tv_input_hidden_inputs) echo "" ;;
         tv_input_custom_labels) echo "" ;;

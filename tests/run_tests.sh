@@ -2001,6 +2001,12 @@ expect_contains "PU: rooted は最終表示バージョンを検出" "$OUT_B" "�
 expect_contains "PU: clean はグローバル検索プロバイダが未設定" "$OUT_A" "ユーザーが選択したグローバル検索プロバイダ (search_global_search_activity) は設定されていません"
 expect_contains "PU: rooted はグローバル検索プロバイダを検出" "$OUT_B" "ユーザーが選択したグローバル検索プロバイダ (search_global_search_activity) = com.android.quicksearchbox/.SearchActivity"
 
+echo "== シナリオPX: アダプティブ接続の有効状態／サイレントモードの手動有効化の継続時間 =="
+expect_contains "PX: clean はアダプティブ接続が未取得" "$OUT_A" "アダプティブ接続（ネットワーク自動切替）の有効状態 (adaptive_connectivity_enabled): 値が取得できませんでした"
+expect_contains "PX: rooted はアダプティブ接続を検出" "$OUT_B" "アダプティブ接続（ネットワーク自動切替）の有効状態 (adaptive_connectivity_enabled) = 1"
+expect_contains "PX: clean は継続時間が未取得" "$OUT_A" "サイレントモード（おやすみモード）の手動有効化の継続時間 (zen_duration): 値が取得できませんでした"
+expect_contains "PX: rooted は継続時間を検出" "$OUT_B" "サイレントモード（おやすみモード）の手動有効化の継続時間 (zen_duration) = 60"
+
 echo "== シナリオPW: ロック画面の通知非表示に関する注意表示の必要状態／端末の状態ごとの画面回転ロック設定 =="
 expect_contains "PW: clean は注意表示の必要状態が未取得" "$OUT_A" "ロック画面の通知非表示に関する注意表示の必要状態 (show_note_about_notification_hiding): 値が取得できませんでした"
 expect_contains "PW: rooted は注意表示の必要状態を検出" "$OUT_B" "ロック画面の通知非表示に関する注意表示の必要状態 (show_note_about_notification_hiding) = 1"

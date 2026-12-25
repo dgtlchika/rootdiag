@@ -1678,6 +1678,10 @@
   - ロック画面の通知非表示に関する注意表示の必要状態（`settings get secure show_note_about_notification_hiding`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー SHOW_NOTE_ABOUT_NOTIFICATION_HIDING = "show_note_about_notification_hiding" がロック画面の通知ポリシーに関する案内をユーザーが見る必要があるかをシステムが記録する旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、7819-7820行目）で確認）
   - 端末の状態ごとの画面回転ロック設定（`settings get secure device_state_rotation_lock`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー DEVICE_STATE_ROTATION_LOCK = "device_state_rotation_lock" が端末の姿勢ごとの画面回転ロック設定を直列化されたマップとして保持する旨を同 Settings.java（11564-11565行目）で確認）
   - モックテストにシナリオPWを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - アダプティブ接続（ネットワーク自動切替）の有効状態（`settings get secure adaptive_connectivity_enabled`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー ADAPTIVE_CONNECTIVITY_ENABLED = "adaptive_connectivity_enabled" がアダプティブ接続オプションの有効可否である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、11418行目）で確認）
+  - サイレントモード（おやすみモード）の手動有効化の継続時間（`settings get secure zen_duration`）：値が設定されている場合は「検出あり」に分類し、取得できない場合は「未確認」（Settings.Secure のキー ZEN_DURATION = "zen_duration" について、0は無期限、正の値はその分数だけ継続、負の値は都度ダイアログで指定する旨を同 Settings.java（8078行目）で確認）
+  - モックテストにシナリオPXを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
