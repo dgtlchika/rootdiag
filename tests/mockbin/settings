@@ -188,6 +188,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         preferred_tty_mode) echo "1" ;;
         lock_screen_appwidget_ids) echo "12345" ;;
         disabled_print_services) echo "com.example.print/.PrintService" ;;
+        tv_input_hidden_inputs) echo "com.example.tv/.TvInputService" ;;
+        tv_input_custom_labels) echo "com.example.tv/.TvInputService,MyLabel" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -558,6 +560,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         preferred_tty_mode) echo "" ;;
         lock_screen_appwidget_ids) echo "" ;;
         disabled_print_services) echo "" ;;
+        tv_input_hidden_inputs) echo "" ;;
+        tv_input_custom_labels) echo "" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;

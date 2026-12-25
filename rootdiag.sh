@@ -7345,6 +7345,26 @@ else
       ;;
   esac
 
+  _tvhidden=$("$SETTINGS" get secure tv_input_hidden_inputs 2>/dev/null)
+  case "$_tvhidden" in
+    ""|null)
+      r_clear "非表示のTV入力 (tv_input_hidden_inputs) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "非表示のTV入力 (tv_input_hidden_inputs) = ${_tvhidden}（現在非表示にされているTV入力のID一覧が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _tvlabels=$("$SETTINGS" get secure tv_input_custom_labels 2>/dev/null)
+  case "$_tvlabels" in
+    ""|null)
+      r_clear "TV入力のカスタムラベル (tv_input_custom_labels) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TV入力のカスタムラベル (tv_input_custom_labels) = ${_tvlabels}（TV入力IDとカスタム名のペア一覧が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

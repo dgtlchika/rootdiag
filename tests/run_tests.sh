@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオPI: 非表示のTV入力／TV入力のカスタムラベル =="
+expect_contains "PI: clean は非表示TV入力が未設定" "$OUT_A" "非表示のTV入力 (tv_input_hidden_inputs) は設定されていません"
+expect_contains "PI: rooted は非表示TV入力を検出" "$OUT_B" "非表示のTV入力 (tv_input_hidden_inputs) = com.example.tv/.TvInputService"
+expect_contains "PI: clean はTV入力カスタムラベルが未設定" "$OUT_A" "TV入力のカスタムラベル (tv_input_custom_labels) は設定されていません"
+expect_contains "PI: rooted はTV入力カスタムラベルを検出" "$OUT_B" "TV入力のカスタムラベル (tv_input_custom_labels) = com.example.tv/.TvInputService,MyLabel"
+
 echo "== シナリオPH: ロック画面のアプリウィジェットID／無効化された印刷サービス =="
 expect_contains "PH: clean はロック画面ウィジェットIDが未設定" "$OUT_A" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません"
 expect_contains "PH: rooted はロック画面ウィジェットIDを検出" "$OUT_B" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = 12345"
