@@ -7405,6 +7405,26 @@ else
       ;;
   esac
 
+  _srchnumprom=$("$SETTINGS" get secure search_num_promoted_sources 2>/dev/null)
+  case "$_srchnumprom" in
+    ""|null)
+      r_clear "グローバル検索のプロモート対象ソース数 (search_num_promoted_sources) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索のプロモート対象ソース数 (search_num_promoted_sources) = ${_srchnumprom}（グローバル検索で優先表示されるソースの数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _srchmaxdisp=$("$SETTINGS" get secure search_max_results_to_display 2>/dev/null)
+  case "$_srchmaxdisp" in
+    ""|null)
+      r_clear "グローバル検索の最大表示結果数 (search_max_results_to_display) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索の最大表示結果数 (search_max_results_to_display) = ${_srchmaxdisp}（グローバル検索が返す候補の最大数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

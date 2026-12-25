@@ -1941,6 +1941,12 @@ expect_contains "PK: rooted は登録タップウィンドウを検出" "$OUT_B"
 expect_contains "PK: clean は認証ダウンタイムが未設定" "$OUT_A" "側面指紋の認証ダウンタイム (fingerprint_side_fps_auth_downtime) は設定されていません"
 expect_contains "PK: rooted は認証ダウンタイムを検出" "$OUT_B" "側面指紋の認証ダウンタイム (fingerprint_side_fps_auth_downtime) = 800"
 
+echo "== シナリオPL: グローバル検索のプロモート対象ソース数／最大表示結果数 =="
+expect_contains "PL: clean はプロモート対象ソース数が未設定" "$OUT_A" "グローバル検索のプロモート対象ソース数 (search_num_promoted_sources) は設定されていません"
+expect_contains "PL: rooted はプロモート対象ソース数を検出" "$OUT_B" "グローバル検索のプロモート対象ソース数 (search_num_promoted_sources) = 3"
+expect_contains "PL: clean は最大表示結果数が未設定" "$OUT_A" "グローバル検索の最大表示結果数 (search_max_results_to_display) は設定されていません"
+expect_contains "PL: rooted は最大表示結果数を検出" "$OUT_B" "グローバル検索の最大表示結果数 (search_max_results_to_display) = 30"
+
 echo "== シナリオPH: ロック画面のアプリウィジェットID／無効化された印刷サービス =="
 expect_contains "PH: clean はロック画面ウィジェットIDが未設定" "$OUT_A" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません"
 expect_contains "PH: rooted はロック画面ウィジェットIDを検出" "$OUT_B" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = 12345"
