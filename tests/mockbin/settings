@@ -206,6 +206,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         search_min_impressions_for_source_ranking) echo "5" ;;
         search_min_clicks_for_source_ranking) echo "3" ;;
         search_max_shortcuts_returned) echo "10" ;;
+        search_query_thread_core_pool_size) echo "4" ;;
+        search_query_thread_max_pool_size) echo "8" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -594,6 +596,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         search_min_impressions_for_source_ranking) echo "" ;;
         search_min_clicks_for_source_ranking) echo "" ;;
         search_max_shortcuts_returned) echo "" ;;
+        search_query_thread_core_pool_size) echo "" ;;
+        search_query_thread_max_pool_size) echo "" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;

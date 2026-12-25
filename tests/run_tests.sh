@@ -1977,6 +1977,12 @@ expect_contains "PQ: rooted はソースランキングに必要な最小クリ�
 expect_contains "PQ: clean は表示するショートカットの最大数が未設定" "$OUT_A" "グローバル検索で表示するショートカットの最大数 (search_max_shortcuts_returned) は設定されていません"
 expect_contains "PQ: rooted は表示するショートカットの最大数を検出" "$OUT_B" "グローバル検索で表示するショートカットの最大数 (search_max_shortcuts_returned) = 10"
 
+echo "== シナリオPR: グローバル検索の候補クエリ用スレッドプールのコアサイズ／最大サイズ =="
+expect_contains "PR: clean は候補クエリ用スレッドプールのコアサイズが未設定" "$OUT_A" "グローバル検索の候補クエリ用スレッドプールのコアサイズ (search_query_thread_core_pool_size) は設定されていません"
+expect_contains "PR: rooted は候補クエリ用スレッドプールのコアサイズを検出" "$OUT_B" "グローバル検索の候補クエリ用スレッドプールのコアサイズ (search_query_thread_core_pool_size) = 4"
+expect_contains "PR: clean は候補クエリ用スレッドプールの最大サイズが未設定" "$OUT_A" "グローバル検索の候補クエリ用スレッドプールの最大サイズ (search_query_thread_max_pool_size) は設定されていません"
+expect_contains "PR: rooted は候補クエリ用スレッドプールの最大サイズを検出" "$OUT_B" "グローバル検索の候補クエリ用スレッドプールの最大サイズ (search_query_thread_max_pool_size) = 8"
+
 echo "== シナリオPH: ロック画面のアプリウィジェットID／無効化された印刷サービス =="
 expect_contains "PH: clean はロック画面ウィジェットIDが未設定" "$OUT_A" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません"
 expect_contains "PH: rooted はロック画面ウィジェットIDを検出" "$OUT_B" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = 12345"

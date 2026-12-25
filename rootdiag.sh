@@ -7525,6 +7525,26 @@ else
       ;;
   esac
 
+  _srchquerycorepool=$("$SETTINGS" get secure search_query_thread_core_pool_size 2>/dev/null)
+  case "$_srchquerycorepool" in
+    ""|null)
+      r_clear "グローバル検索の候補クエリ用スレッドプールのコアサイズ (search_query_thread_core_pool_size) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索の候補クエリ用スレッドプールのコアサイズ (search_query_thread_core_pool_size) = ${_srchquerycorepool}（グローバル検索の候補クエリ用スレッドプールのコアサイズが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _srchquerymaxpool=$("$SETTINGS" get secure search_query_thread_max_pool_size 2>/dev/null)
+  case "$_srchquerymaxpool" in
+    ""|null)
+      r_clear "グローバル検索の候補クエリ用スレッドプールの最大サイズ (search_query_thread_max_pool_size) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索の候補クエリ用スレッドプールの最大サイズ (search_query_thread_max_pool_size) = ${_srchquerymaxpool}（グローバル検索の候補クエリ用スレッドプールの最大サイズが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

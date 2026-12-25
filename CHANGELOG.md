@@ -1654,6 +1654,10 @@
   - グローバル検索のソースランキングに必要な最小クリック数（`settings get secure search_min_clicks_for_source_ranking`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_MIN_CLICKS_FOR_SOURCE_RANKING = "search_min_clicks_for_source_ranking" がグローバル検索でソースをランキングするために必要な最小クリック数を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、9024-9025行目）で確認）
   - グローバル検索で表示するショートカットの最大数（`settings get secure search_max_shortcuts_returned`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_MAX_SHORTCUTS_RETURNED = "search_max_shortcuts_returned" がグローバル検索で表示するショートカットの最大数を示す旨を同 Settings.java（9031行目）で確認）
   - モックテストにシナリオPQを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - グローバル検索の候補クエリ用スレッドプールのコアサイズ（`settings get secure search_query_thread_core_pool_size`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_QUERY_THREAD_CORE_POOL_SIZE = "search_query_thread_core_pool_size" がグローバル検索の候補クエリ用スレッドプールのコアサイズを示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、9037-9038行目）で確認）
+  - グローバル検索の候補クエリ用スレッドプールの最大サイズ（`settings get secure search_query_thread_max_pool_size`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_QUERY_THREAD_MAX_POOL_SIZE = "search_query_thread_max_pool_size" がグローバル検索の候補クエリ用スレッドプールの最大サイズを示す旨を同 Settings.java（9044-9045行目）で確認）
+  - モックテストにシナリオPRを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
