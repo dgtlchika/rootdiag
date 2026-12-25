@@ -7365,6 +7365,26 @@ else
       ;;
   esac
 
+  _fpskgwin=$("$SETTINGS" get secure fingerprint_side_fps_kg_power_window 2>/dev/null)
+  case "$_fpskgwin" in
+    ""|null)
+      r_clear "側面指紋のキガード電源ウィンドウ (fingerprint_side_fps_kg_power_window) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "側面指紋のキガード電源ウィンドウ (fingerprint_side_fps_kg_power_window) = ${_fpskgwin}（側面指紋センサーで認証成功後にキガードへ送るまで電源ボタンを待つ時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _fpsbpwin=$("$SETTINGS" get secure fingerprint_side_fps_bp_power_window 2>/dev/null)
+  case "$_fpsbpwin" in
+    ""|null)
+      r_clear "側面指紋の生体認証プロンプト電源ウィンドウ (fingerprint_side_fps_bp_power_window) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "側面指紋の生体認証プロンプト電源ウィンドウ (fingerprint_side_fps_bp_power_window) = ${_fpsbpwin}（側面指紋センサーで認証成功後に生体認証プロンプトへ送るまで電源ボタンを待つ時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

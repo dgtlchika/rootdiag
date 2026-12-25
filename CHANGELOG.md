@@ -1622,6 +1622,10 @@
   - 非表示のTV入力（`settings get secure tv_input_hidden_inputs`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー TV_INPUT_HIDDEN_INPUTS = "tv_input_hidden_inputs" が現在非表示にされているTV入力のID一覧を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、9978行目）で確認）
   - TV入力のカスタムラベル（`settings get secure tv_input_custom_labels`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー TV_INPUT_CUSTOM_LABELS = "tv_input_custom_labels" がTV入力IDとカスタム名のペア一覧を示す旨を同 Settings.java（9987行目）で確認）
   - モックテストにシナリオPIを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 側面指紋のキガード電源ウィンドウ（`settings get secure fingerprint_side_fps_kg_power_window`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー FINGERPRINT_SIDE_FPS_KG_POWER_WINDOW = "fingerprint_side_fps_kg_power_window" が側面指紋センサーで認証成功後にキガードへ送るまで電源ボタンを待つ時間（ミリ秒）を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、10238行目）で確認）
+  - 側面指紋の生体認証プロンプト電源ウィンドウ（`settings get secure fingerprint_side_fps_bp_power_window`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー FINGERPRINT_SIDE_FPS_BP_POWER_WINDOW = "fingerprint_side_fps_bp_power_window" が側面指紋センサーで認証成功後に生体認証プロンプトへ送るまで電源ボタンを待つ時間（ミリ秒）を示す旨を同 Settings.java（10247行目）で確認）
+  - モックテストにシナリオPJを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

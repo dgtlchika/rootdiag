@@ -190,6 +190,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         disabled_print_services) echo "com.example.print/.PrintService" ;;
         tv_input_hidden_inputs) echo "com.example.tv/.TvInputService" ;;
         tv_input_custom_labels) echo "com.example.tv/.TvInputService,MyLabel" ;;
+        fingerprint_side_fps_kg_power_window) echo "500" ;;
+        fingerprint_side_fps_bp_power_window) echo "600" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -562,6 +564,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         disabled_print_services) echo "" ;;
         tv_input_hidden_inputs) echo "" ;;
         tv_input_custom_labels) echo "" ;;
+        fingerprint_side_fps_kg_power_window) echo "" ;;
+        fingerprint_side_fps_bp_power_window) echo "" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;

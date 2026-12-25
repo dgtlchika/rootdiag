@@ -1929,6 +1929,12 @@ expect_contains "PI: rooted は非表示TV入力を検出" "$OUT_B" "非表示�
 expect_contains "PI: clean はTV入力カスタムラベルが未設定" "$OUT_A" "TV入力のカスタムラベル (tv_input_custom_labels) は設定されていません"
 expect_contains "PI: rooted はTV入力カスタムラベルを検出" "$OUT_B" "TV入力のカスタムラベル (tv_input_custom_labels) = com.example.tv/.TvInputService,MyLabel"
 
+echo "== シナリオPJ: 側面指紋のキガード電源ウィンドウ／生体認証プロンプト電源ウィンドウ =="
+expect_contains "PJ: clean はキガード電源ウィンドウが未設定" "$OUT_A" "側面指紋のキガード電源ウィンドウ (fingerprint_side_fps_kg_power_window) は設定されていません"
+expect_contains "PJ: rooted はキガード電源ウィンドウを検出" "$OUT_B" "側面指紋のキガード電源ウィンドウ (fingerprint_side_fps_kg_power_window) = 500"
+expect_contains "PJ: clean は生体認証プロンプト電源ウィンドウが未設定" "$OUT_A" "側面指紋の生体認証プロンプト電源ウィンドウ (fingerprint_side_fps_bp_power_window) は設定されていません"
+expect_contains "PJ: rooted は生体認証プロンプト電源ウィンドウを検出" "$OUT_B" "側面指紋の生体認証プロンプト電源ウィンドウ (fingerprint_side_fps_bp_power_window) = 600"
+
 echo "== シナリオPH: ロック画面のアプリウィジェットID／無効化された印刷サービス =="
 expect_contains "PH: clean はロック画面ウィジェットIDが未設定" "$OUT_A" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません"
 expect_contains "PH: rooted はロック画面ウィジェットIDを検出" "$OUT_B" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = 12345"
