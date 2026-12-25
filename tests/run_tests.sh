@@ -1947,6 +1947,12 @@ expect_contains "PL: rooted はプロモート対象ソース数を検出" "$OUT
 expect_contains "PL: clean は最大表示結果数が未設定" "$OUT_A" "グローバル検索の最大表示結果数 (search_max_results_to_display) は設定されていません"
 expect_contains "PL: rooted は最大表示結果数を検出" "$OUT_B" "グローバル検索の最大表示結果数 (search_max_results_to_display) = 30"
 
+echo "== シナリオPM: グローバル検索のソース別最大結果数／Web検索結果上書き上限数 =="
+expect_contains "PM: clean はソース別最大結果数が未設定" "$OUT_A" "グローバル検索のソース別最大結果数 (search_max_results_per_source) は設定されていません"
+expect_contains "PM: rooted はソース別最大結果数を検出" "$OUT_B" "グローバル検索のソース別最大結果数 (search_max_results_per_source) = 10"
+expect_contains "PM: clean はWeb検索結果上書き上限数が未設定" "$OUT_A" "グローバル検索のWeb検索結果上書き上限数 (search_web_results_override_limit) は設定されていません"
+expect_contains "PM: rooted はWeb検索結果上書き上限数を検出" "$OUT_B" "グローバル検索のWeb検索結果上書き上限数 (search_web_results_override_limit) = 20"
+
 echo "== シナリオPH: ロック画面のアプリウィジェットID／無効化された印刷サービス =="
 expect_contains "PH: clean はロック画面ウィジェットIDが未設定" "$OUT_A" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません"
 expect_contains "PH: rooted はロック画面ウィジェットIDを検出" "$OUT_B" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = 12345"

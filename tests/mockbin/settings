@@ -196,6 +196,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         fingerprint_side_fps_auth_downtime) echo "800" ;;
         search_num_promoted_sources) echo "3" ;;
         search_max_results_to_display) echo "30" ;;
+        search_max_results_per_source) echo "10" ;;
+        search_web_results_override_limit) echo "20" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -574,6 +576,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         fingerprint_side_fps_auth_downtime) echo "" ;;
         search_num_promoted_sources) echo "" ;;
         search_max_results_to_display) echo "" ;;
+        search_max_results_per_source) echo "" ;;
+        search_web_results_override_limit) echo "" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;

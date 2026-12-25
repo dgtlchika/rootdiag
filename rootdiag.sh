@@ -7425,6 +7425,26 @@ else
       ;;
   esac
 
+  _srchmaxsrc=$("$SETTINGS" get secure search_max_results_per_source 2>/dev/null)
+  case "$_srchmaxsrc" in
+    ""|null)
+      r_clear "グローバル検索のソース別最大結果数 (search_max_results_per_source) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索のソース別最大結果数 (search_max_results_per_source) = ${_srchmaxsrc}（グローバル検索が各非Web検索ソースへ要求する候補の最大数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _srchweblimit=$("$SETTINGS" get secure search_web_results_override_limit 2>/dev/null)
+  case "$_srchweblimit" in
+    ""|null)
+      r_clear "グローバル検索のWeb検索結果上書き上限数 (search_web_results_override_limit) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索のWeb検索結果上書き上限数 (search_web_results_override_limit) = ${_srchweblimit}（グローバル検索がWeb検索ソースへ要求する候補数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)
