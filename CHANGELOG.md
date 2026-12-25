@@ -1698,6 +1698,10 @@
   - お気に入り会話のバブル化（`settings get secure bubble_important_conversations`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー BUBBLE_IMPORTANT_CONVERSATIONS が、お気に入りに登録された会話をバブル表示するか（1=有効／0=無効）を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、10785行目）で確認）
   - 追加バッテリーセーバー警告の確認済み状態（`settings get secure extra_low_power_warning_acknowledged`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー EXTRA_LOW_POWER_WARNING_ACKNOWLEDGED が、追加のバッテリーセーバー警告ダイアログの表示が必要か（0=表示が必要（既定）／1=不要）を示す旨を同 Settings.java（10922行目）で確認）
   - モックテストにシナリオQBを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - テーマカスタマイズのオーバーレイパッケージ指定（`settings get secure theme_customization_overlay_packages`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー THEME_CUSTOMIZATION_OVERLAY_PACKAGES が、テーマカスタマイズの仕様（JSON）を保持する旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、11037行目）で確認）
+  - ニアバイシェアリングの提供コンポーネント（`settings get secure nearby_sharing_component`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー NEARBY_SHARING_COMPONENT が、近接共有サービスの現在の提供コンポーネントを示す旨を同 Settings.java（11133行目）で確認。既存の nearby_sharing_slice_uri とは別のキー）
+  - モックテストにシナリオQCを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

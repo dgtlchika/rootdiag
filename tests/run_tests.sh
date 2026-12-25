@@ -2013,6 +2013,12 @@ expect_contains "QB: rooted はバブル化を検出" "$OUT_B" "お気に入り�
 expect_contains "QB: clean は警告確認済み状態が未取得" "$OUT_A" "追加バッテリーセーバー警告の確認済み状態 (extra_low_power_warning_acknowledged): 値が取得できませんでした"
 expect_contains "QB: rooted は警告確認済み状態を検出" "$OUT_B" "追加バッテリーセーバー警告の確認済み状態 (extra_low_power_warning_acknowledged) = 1"
 
+echo "== シナリオQC: テーマカスタマイズのオーバーレイパッケージ指定／ニアバイシェアリングの提供コンポーネント =="
+expect_contains "QC: clean はテーマカスタマイズ指定なし" "$OUT_A" "テーマカスタマイズのオーバーレイパッケージ指定 (theme_customization_overlay_packages) は設定されていません"
+expect_contains "QC: rooted はテーマカスタマイズ指定を検出" "$OUT_B" "テーマカスタマイズのオーバーレイパッケージ指定 (theme_customization_overlay_packages) = {theme_style:EXPRESSIVE}"
+expect_contains "QC: clean はニアバイシェアリング提供コンポーネントなし" "$OUT_A" "ニアバイシェアリングの提供コンポーネント (nearby_sharing_component) は設定されていません"
+expect_contains "QC: rooted はニアバイシェアリング提供コンポーネントを検出" "$OUT_B" "ニアバイシェアリングの提供コンポーネント (nearby_sharing_component) = com.example.nearby/.NearbySharingService"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

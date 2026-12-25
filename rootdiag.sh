@@ -7502,6 +7502,26 @@ else
       ;;
   esac
 
+  _themecust=$("$SETTINGS" get secure theme_customization_overlay_packages 2>/dev/null)
+  case "$_themecust" in
+    ""|null)
+      r_clear "テーマカスタマイズのオーバーレイパッケージ指定 (theme_customization_overlay_packages) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "テーマカスタマイズのオーバーレイパッケージ指定 (theme_customization_overlay_packages) = ${_themecust}（テーマカスタマイズの仕様が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _nearbycomp=$("$SETTINGS" get secure nearby_sharing_component 2>/dev/null)
+  case "$_nearbycomp" in
+    ""|null)
+      r_clear "ニアバイシェアリングの提供コンポーネント (nearby_sharing_component) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ニアバイシェアリングの提供コンポーネント (nearby_sharing_component) = ${_nearbycomp}（近接共有サービスの現在の提供コンポーネントが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

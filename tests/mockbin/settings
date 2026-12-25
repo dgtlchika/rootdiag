@@ -197,6 +197,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         secure_frp_mode) echo "1" ;;
         bubble_important_conversations) echo "1" ;;
         extra_low_power_warning_acknowledged) echo "1" ;;
+        theme_customization_overlay_packages) echo "{theme_style:EXPRESSIVE}" ;;
+        nearby_sharing_component) echo "com.example.nearby/.NearbySharingService" ;;
         bypass_device_policy_management_role_qualifications) echo "1" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "1" ;;
         speak_password) echo "1" ;;
@@ -607,6 +609,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         secure_frp_mode) echo "" ;;
         bubble_important_conversations) echo "" ;;
         extra_low_power_warning_acknowledged) echo "" ;;
+        theme_customization_overlay_packages) echo "" ;;
+        nearby_sharing_component) echo "" ;;
         bypass_device_policy_management_role_qualifications) echo "" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "" ;;
         speak_password) echo "" ;;
