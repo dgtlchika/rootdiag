@@ -2067,6 +2067,12 @@ expect_contains "QK: rooted は生体認証（弱）のフラグを検出" "$OUT
 expect_contains "QK: clean はドック設定の状態なし" "$OUT_A" "ドック設定の状態 (dock_setup_state) は設定されていません"
 expect_contains "QK: rooted はドック設定の状態を検出" "$OUT_B" "ドック設定の状態 (dock_setup_state) = 2"
 
+echo "== シナリオQL: キャリアアプリ処理済みSDKバージョン／バックアップマネージャーの定数 =="
+expect_contains "QL: clean はキャリアアプリ処理済みSDKバージョンなし" "$OUT_A" "キャリアアプリ処理済みSDKバージョン (carrier_apps_handled) は設定されていません"
+expect_contains "QL: rooted はキャリアアプリ処理済みSDKバージョンを検出" "$OUT_B" "キャリアアプリ処理済みSDKバージョン (carrier_apps_handled) = 36"
+expect_contains "QL: clean はバックアップマネージャーの定数なし" "$OUT_A" "バックアップマネージャーの定数 (backup_manager_constants) は設定されていません"
+expect_contains "QL: rooted はバックアップマネージャーの定数を検出" "$OUT_B" "バックアップマネージャーの定数 (backup_manager_constants) = key_value_backup_required_network_type=1"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

@@ -215,6 +215,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         autofill_user_data_min_value_length) echo "3" ;;
         lock_biometric_weak_flags) echo "1" ;;
         dock_setup_state) echo "2" ;;
+        carrier_apps_handled) echo "36" ;;
+        backup_manager_constants) echo "key_value_backup_required_network_type=1" ;;
         bypass_device_policy_management_role_qualifications) echo "1" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "1" ;;
         speak_password) echo "1" ;;
@@ -643,6 +645,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         autofill_user_data_min_value_length) echo "" ;;
         lock_biometric_weak_flags) echo "" ;;
         dock_setup_state) echo "" ;;
+        carrier_apps_handled) echo "" ;;
+        backup_manager_constants) echo "" ;;
         bypass_device_policy_management_role_qualifications) echo "" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "" ;;
         speak_password) echo "" ;;

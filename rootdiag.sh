@@ -7682,6 +7682,26 @@ else
       ;;
   esac
 
+  _carrierappshandled=$("$SETTINGS" get secure carrier_apps_handled 2>/dev/null)
+  case "$_carrierappshandled" in
+    ""|null)
+      r_clear "キャリアアプリ処理済みSDKバージョン (carrier_apps_handled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャリアアプリ処理済みSDKバージョン (carrier_apps_handled) = ${_carrierappshandled}（キャリアアプリの特権化まで無効化する処理が実行されたSDKバージョンが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _backupmanagerconstants=$("$SETTINGS" get secure backup_manager_constants 2>/dev/null)
+  case "$_backupmanagerconstants" in
+    ""|null)
+      r_clear "バックアップマネージャーの定数 (backup_manager_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バックアップマネージャーの定数 (backup_manager_constants) = ${_backupmanagerconstants}（バックアップマネージャー向けのキー／値の定数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
