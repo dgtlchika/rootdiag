@@ -7445,6 +7445,26 @@ else
       ;;
   esac
 
+  _srchpromodl=$("$SETTINGS" get secure search_promoted_source_deadline_millis 2>/dev/null)
+  case "$_srchpromodl" in
+    ""|null)
+      r_clear "グローバル検索のプロモートソース応答待機期限 (search_promoted_source_deadline_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索のプロモートソース応答待機期限 (search_promoted_source_deadline_millis) = ${_srchpromodl}（グローバル検索がプロモートソースからの候補を待ってから他の全ソースへ進むまでの時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _srchtimeout=$("$SETTINGS" get secure search_source_timeout_millis 2>/dev/null)
+  case "$_srchtimeout" in
+    ""|null)
+      r_clear "グローバル検索の検索候補クエリ中止タイムアウト (search_source_timeout_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索の検索候補クエリ中止タイムアウト (search_source_timeout_millis) = ${_srchtimeout}（グローバル検索が検索候補クエリを中止するまでの時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

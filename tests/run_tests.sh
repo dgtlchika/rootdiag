@@ -1953,6 +1953,12 @@ expect_contains "PM: rooted はソース別最大結果数を検出" "$OUT_B" "�
 expect_contains "PM: clean はWeb検索結果上書き上限数が未設定" "$OUT_A" "グローバル検索のWeb検索結果上書き上限数 (search_web_results_override_limit) は設定されていません"
 expect_contains "PM: rooted はWeb検索結果上書き上限数を検出" "$OUT_B" "グローバル検索のWeb検索結果上書き上限数 (search_web_results_override_limit) = 20"
 
+echo "== シナリオPN: グローバル検索のプロモートソース応答待機期限／検索候補クエリ中止タイムアウト =="
+expect_contains "PN: clean はプロモートソース応答待機期限が未設定" "$OUT_A" "グローバル検索のプロモートソース応答待機期限 (search_promoted_source_deadline_millis) は設定されていません"
+expect_contains "PN: rooted はプロモートソース応答待機期限を検出" "$OUT_B" "グローバル検索のプロモートソース応答待機期限 (search_promoted_source_deadline_millis) = 1000"
+expect_contains "PN: clean は検索候補クエリ中止タイムアウトが未設定" "$OUT_A" "グローバル検索の検索候補クエリ中止タイムアウト (search_source_timeout_millis) は設定されていません"
+expect_contains "PN: rooted は検索候補クエリ中止タイムアウトを検出" "$OUT_B" "グローバル検索の検索候補クエリ中止タイムアウト (search_source_timeout_millis) = 5000"
+
 echo "== シナリオPH: ロック画面のアプリウィジェットID／無効化された印刷サービス =="
 expect_contains "PH: clean はロック画面ウィジェットIDが未設定" "$OUT_A" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません"
 expect_contains "PH: rooted はロック画面ウィジェットIDを検出" "$OUT_B" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = 12345"

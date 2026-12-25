@@ -1638,6 +1638,10 @@
   - グローバル検索のソース別最大結果数（`settings get secure search_max_results_per_source`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_MAX_RESULTS_PER_SOURCE = "search_max_results_per_source" がグローバル検索が各非Web検索ソースへ要求する候補の最大数を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8970行目）で確認）
   - グローバル検索のWeb検索結果上書き上限数（`settings get secure search_web_results_override_limit`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_WEB_RESULTS_OVERRIDE_LIMIT = "search_web_results_override_limit" がグローバル検索がWeb検索ソースへ要求する候補数を示す旨を同 Settings.java（8976行目）で確認）
   - モックテストにシナリオPMを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - グローバル検索のプロモートソース応答待機期限（`settings get secure search_promoted_source_deadline_millis`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_PROMOTED_SOURCE_DEADLINE_MILLIS = "search_promoted_source_deadline_millis" がグローバル検索がプロモートソースからの候補を待ってから他の全ソースへ進むまでの時間（ミリ秒）を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8984行目）で確認）
+  - グローバル検索の検索候補クエリ中止タイムアウト（`settings get secure search_source_timeout_millis`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_SOURCE_TIMEOUT_MILLIS = "search_source_timeout_millis" がグローバル検索が検索候補クエリを中止するまでの時間（ミリ秒）を示す旨を同 Settings.java（8991行目）で確認）
+  - モックテストにシナリオPNを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
