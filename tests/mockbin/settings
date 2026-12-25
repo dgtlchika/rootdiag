@@ -204,6 +204,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         search_max_stat_age_millis) echo "86400000" ;;
         search_max_source_event_age_millis) echo "604800000" ;;
         search_min_impressions_for_source_ranking) echo "5" ;;
+        search_min_clicks_for_source_ranking) echo "3" ;;
+        search_max_shortcuts_returned) echo "10" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -590,6 +592,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         search_max_stat_age_millis) echo "" ;;
         search_max_source_event_age_millis) echo "" ;;
         search_min_impressions_for_source_ranking) echo "" ;;
+        search_min_clicks_for_source_ranking) echo "" ;;
+        search_max_shortcuts_returned) echo "" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;

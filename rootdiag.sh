@@ -7505,6 +7505,26 @@ else
       ;;
   esac
 
+  _srchminclicks=$("$SETTINGS" get secure search_min_clicks_for_source_ranking 2>/dev/null)
+  case "$_srchminclicks" in
+    ""|null)
+      r_clear "グローバル検索のソースランキングに必要な最小クリック数 (search_min_clicks_for_source_ranking) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索のソースランキングに必要な最小クリック数 (search_min_clicks_for_source_ranking) = ${_srchminclicks}（グローバル検索でソースをランキングするために必要な最小クリック数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _srchmaxshortcuts=$("$SETTINGS" get secure search_max_shortcuts_returned 2>/dev/null)
+  case "$_srchmaxshortcuts" in
+    ""|null)
+      r_clear "グローバル検索で表示するショートカットの最大数 (search_max_shortcuts_returned) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索で表示するショートカットの最大数 (search_max_shortcuts_returned) = ${_srchmaxshortcuts}（グローバル検索が表示するショートカットの最大数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

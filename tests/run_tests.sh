@@ -1971,6 +1971,12 @@ expect_contains "PP: rooted はソースランキング用ログデータの最�
 expect_contains "PP: clean はソースランキングに必要な最小表示回数が未設定" "$OUT_A" "グローバル検索のソースランキングに必要な最小表示回数 (search_min_impressions_for_source_ranking) は設定されていません"
 expect_contains "PP: rooted はソースランキングに必要な最小表示回数を検出" "$OUT_B" "グローバル検索のソースランキングに必要な最小表示回数 (search_min_impressions_for_source_ranking) = 5"
 
+echo "== シナリオPQ: グローバル検索のソースランキングに必要な最小クリック数／表示するショートカットの最大数 =="
+expect_contains "PQ: clean はソースランキングに必要な最小クリック数が未設定" "$OUT_A" "グローバル検索のソースランキングに必要な最小クリック数 (search_min_clicks_for_source_ranking) は設定されていません"
+expect_contains "PQ: rooted はソースランキングに必要な最小クリック数を検出" "$OUT_B" "グローバル検索のソースランキングに必要な最小クリック数 (search_min_clicks_for_source_ranking) = 3"
+expect_contains "PQ: clean は表示するショートカットの最大数が未設定" "$OUT_A" "グローバル検索で表示するショートカットの最大数 (search_max_shortcuts_returned) は設定されていません"
+expect_contains "PQ: rooted は表示するショートカットの最大数を検出" "$OUT_B" "グローバル検索で表示するショートカットの最大数 (search_max_shortcuts_returned) = 10"
+
 echo "== シナリオPH: ロック画面のアプリウィジェットID／無効化された印刷サービス =="
 expect_contains "PH: clean はロック画面ウィジェットIDが未設定" "$OUT_A" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません"
 expect_contains "PH: rooted はロック画面ウィジェットIDを検出" "$OUT_B" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = 12345"
