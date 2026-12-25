@@ -1666,6 +1666,10 @@
   - グローバル検索のスレッドプールの余剰スレッド保持時間（`settings get secure search_thread_keepalive_seconds`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_THREAD_KEEPALIVE_SECONDS = "search_thread_keepalive_seconds" がグローバル検索のスレッドプールの余剰スレッドが終了前に待つ最大時間を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、9066-9067行目）で確認）
   - グローバル検索のソース別同時候補クエリ上限（`settings get secure search_per_source_concurrent_query_limit`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_PER_SOURCE_CONCURRENT_QUERY_LIMIT = "search_per_source_concurrent_query_limit" が各ソースへの同時候補クエリの最大数を示す旨を同 Settings.java（9073-9074行目）で確認）
   - モックテストにシナリオPTを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - セットアップウィザードの最終表示バージョン（`settings get secure last_setup_shown`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー LAST_SETUP_SHOWN = "last_setup_shown" がセットアップウィザードが最後に表示されたバージョンを示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8927行目）で確認）
+  - ユーザーが選択したグローバル検索プロバイダ（`settings get secure search_global_search_activity`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_GLOBAL_SEARCH_ACTIVITY = "search_global_search_activity" がユーザーが選択したグローバル検索プロバイダを平坦化されたコンポーネント名で示す旨を同 Settings.java（8950-8951行目）で確認）
+  - モックテストにシナリオPUを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

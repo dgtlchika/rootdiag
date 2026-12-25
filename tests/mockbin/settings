@@ -212,6 +212,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         search_shortcut_refresh_max_pool_size) echo "6" ;;
         search_thread_keepalive_seconds) echo "60" ;;
         search_per_source_concurrent_query_limit) echo "4" ;;
+        last_setup_shown) echo "3" ;;
+        search_global_search_activity) echo "com.android.quicksearchbox/.SearchActivity" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -606,6 +608,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         search_shortcut_refresh_max_pool_size) echo "" ;;
         search_thread_keepalive_seconds) echo "" ;;
         search_per_source_concurrent_query_limit) echo "" ;;
+        last_setup_shown) echo "" ;;
+        search_global_search_activity) echo "" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;

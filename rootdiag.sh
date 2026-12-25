@@ -7585,6 +7585,26 @@ else
       ;;
   esac
 
+  _lastsetupshown=$("$SETTINGS" get secure last_setup_shown 2>/dev/null)
+  case "$_lastsetupshown" in
+    ""|null)
+      r_clear "セットアップウィザードの最終表示バージョン (last_setup_shown) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "セットアップウィザードの最終表示バージョン (last_setup_shown) = ${_lastsetupshown}（セットアップウィザードが最後に表示されたバージョンが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _srchglobalact=$("$SETTINGS" get secure search_global_search_activity 2>/dev/null)
+  case "$_srchglobalact" in
+    ""|null)
+      r_clear "ユーザーが選択したグローバル検索プロバイダ (search_global_search_activity) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザーが選択したグローバル検索プロバイダ (search_global_search_activity) = ${_srchglobalact}（ユーザーが選択したグローバル検索プロバイダが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

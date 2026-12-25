@@ -1995,6 +1995,12 @@ expect_contains "PT: rooted は余剰スレッド保持時間を検出" "$OUT_B"
 expect_contains "PT: clean はソース別同時候補クエリ上限が未設定" "$OUT_A" "グローバル検索のソース別同時候補クエリ上限 (search_per_source_concurrent_query_limit) は設定されていません"
 expect_contains "PT: rooted はソース別同時候補クエリ上限を検出" "$OUT_B" "グローバル検索のソース別同時候補クエリ上限 (search_per_source_concurrent_query_limit) = 4"
 
+echo "== シナリオPU: セットアップウィザードの最終表示バージョン／ユーザーが選択したグローバル検索プロバイダ =="
+expect_contains "PU: clean は最終表示バージョンが未設定" "$OUT_A" "セットアップウィザードの最終表示バージョン (last_setup_shown) は設定されていません"
+expect_contains "PU: rooted は最終表示バージョンを検出" "$OUT_B" "セットアップウィザードの最終表示バージョン (last_setup_shown) = 3"
+expect_contains "PU: clean はグローバル検索プロバイダが未設定" "$OUT_A" "ユーザーが選択したグローバル検索プロバイダ (search_global_search_activity) は設定されていません"
+expect_contains "PU: rooted はグローバル検索プロバイダを検出" "$OUT_B" "ユーザーが選択したグローバル検索プロバイダ (search_global_search_activity) = com.android.quicksearchbox/.SearchActivity"
+
 echo "== シナリオPH: ロック画面のアプリウィジェットID／無効化された印刷サービス =="
 expect_contains "PH: clean はロック画面ウィジェットIDが未設定" "$OUT_A" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません"
 expect_contains "PH: rooted はロック画面ウィジェットIDを検出" "$OUT_B" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = 12345"
