@@ -7622,6 +7622,26 @@ else
       ;;
   esac
 
+  _autofilluserdatamaxcategorycount=$("$SETTINGS" get secure autofill_user_data_max_category_count 2>/dev/null)
+  case "$_autofilluserdatamaxcategorycount" in
+    ""|null)
+      r_clear "自動入力ユーザーデータの最大カテゴリ数 (autofill_user_data_max_category_count) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動入力ユーザーデータの最大カテゴリ数 (autofill_user_data_max_category_count) = ${_autofilluserdatamaxcategorycount}（自動入力（Autofill）のユーザーデータの最大カテゴリ数を定義する値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _autofilluserdatamaxvaluelength=$("$SETTINGS" get secure autofill_user_data_max_value_length 2>/dev/null)
+  case "$_autofilluserdatamaxvaluelength" in
+    ""|null)
+      r_clear "自動入力ユーザーデータの最大値長 (autofill_user_data_max_value_length) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動入力ユーザーデータの最大値長 (autofill_user_data_max_value_length) = ${_autofilluserdatamaxvaluelength}（自動入力（Autofill）のユーザーデータの値の最大長を定義する値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

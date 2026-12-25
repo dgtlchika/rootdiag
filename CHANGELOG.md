@@ -1722,6 +1722,10 @@
   - 常時接続VPNロックダウンの許可リスト（`settings get secure always_on_vpn_lockdown_whitelist`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー ALWAYS_ON_VPN_LOCKDOWN_WHITELIST が、VPNロックダウンモード時にネットワークアクセスが許可されたパッケージのカンマ区切りリストを示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、7521行目）で確認）
   - フル復元前にデータを消去するパッケージ（`settings get secure packages_to_clear_data_before_full_restore`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー PACKAGES_TO_CLEAR_DATA_BEFORE_FULL_RESTORE が、フル復元前にデータを無条件に消去するパッケージのリスト（文字列型）を示す旨を同 Settings.java（10940行目）で確認）
   - モックテストにシナリオQHを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 自動入力ユーザーデータの最大カテゴリ数（`settings get secure autofill_user_data_max_category_count`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー AUTOFILL_USER_DATA_MAX_CATEGORY_COUNT が、自動入力（Autofill）の UserData#getMaxCategoryCount() が返す値を定義する旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、7273行目）で確認）
+  - 自動入力ユーザーデータの最大値長（`settings get secure autofill_user_data_max_value_length`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー AUTOFILL_USER_DATA_MAX_VALUE_LENGTH が、UserData#getMaxValueLength() が返す値を定義する旨を同 Settings.java（7283行目）で確認）
+  - モックテストにシナリオQIを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

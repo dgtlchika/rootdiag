@@ -2049,6 +2049,12 @@ expect_contains "QH: rooted は常時接続VPNロックダウンの許可リス�
 expect_contains "QH: clean はフル復元前にデータを消去するパッケージなし" "$OUT_A" "フル復元前にデータを消去するパッケージ (packages_to_clear_data_before_full_restore) は設定されていません"
 expect_contains "QH: rooted はフル復元前にデータを消去するパッケージを検出" "$OUT_B" "フル復元前にデータを消去するパッケージ (packages_to_clear_data_before_full_restore) = com.example.clearpkg"
 
+echo "== シナリオQI: 自動入力ユーザーデータの最大カテゴリ数／最大値長 =="
+expect_contains "QI: clean は自動入力ユーザーデータの最大カテゴリ数なし" "$OUT_A" "自動入力ユーザーデータの最大カテゴリ数 (autofill_user_data_max_category_count) は設定されていません"
+expect_contains "QI: rooted は自動入力ユーザーデータの最大カテゴリ数を検出" "$OUT_B" "自動入力ユーザーデータの最大カテゴリ数 (autofill_user_data_max_category_count) = 10"
+expect_contains "QI: clean は自動入力ユーザーデータの最大値長なし" "$OUT_A" "自動入力ユーザーデータの最大値長 (autofill_user_data_max_value_length) は設定されていません"
+expect_contains "QI: rooted は自動入力ユーザーデータの最大値長を検出" "$OUT_B" "自動入力ユーザーデータの最大値長 (autofill_user_data_max_value_length) = 1000"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"
