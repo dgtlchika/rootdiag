@@ -7485,6 +7485,26 @@ else
       ;;
   esac
 
+  _srchmaxsrcevage=$("$SETTINGS" get secure search_max_source_event_age_millis 2>/dev/null)
+  case "$_srchmaxsrcevage" in
+    ""|null)
+      r_clear "グローバル検索のソースランキング用ログデータの最大保持期間 (search_max_source_event_age_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索のソースランキング用ログデータの最大保持期間 (search_max_source_event_age_millis) = ${_srchmaxsrcevage}（グローバル検索のソースランキングに使うログデータの最大経過時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _srchminimpr=$("$SETTINGS" get secure search_min_impressions_for_source_ranking 2>/dev/null)
+  case "$_srchminimpr" in
+    ""|null)
+      r_clear "グローバル検索のソースランキングに必要な最小表示回数 (search_min_impressions_for_source_ranking) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索のソースランキングに必要な最小表示回数 (search_min_impressions_for_source_ranking) = ${_srchminimpr}（グローバル検索でソースをランキングするために必要な最小表示回数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

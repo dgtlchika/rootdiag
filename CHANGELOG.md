@@ -1646,6 +1646,10 @@
   - グローバル検索の前回結果表示の最大時間（`settings get secure search_prefill_millis`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_PREFILL_MILLIS = "search_prefill_millis" がグローバル検索が新しいクエリを受け取った後に前回の結果を表示する最大時間（ミリ秒）を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8998行目）で確認）
   - グローバル検索のショートカット用ログデータの最大保持期間（`settings get secure search_max_stat_age_millis`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_MAX_STAT_AGE_MILLIS = "search_max_stat_age_millis" がグローバル検索のショートカットに使うログデータの最大経過時間（ミリ秒）を示す旨を同 Settings.java（9004行目）で確認）
   - モックテストにシナリオPOを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - グローバル検索のソースランキング用ログデータの最大保持期間（`settings get secure search_max_source_event_age_millis`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_MAX_SOURCE_EVENT_AGE_MILLIS = "search_max_source_event_age_millis" がグローバル検索のソースランキングに使うログデータの最大経過時間（ミリ秒）を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、9010-9011行目）で確認）
+  - グローバル検索のソースランキングに必要な最小表示回数（`settings get secure search_min_impressions_for_source_ranking`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー SEARCH_MIN_IMPRESSIONS_FOR_SOURCE_RANKING = "search_min_impressions_for_source_ranking" がグローバル検索でソースをランキングするために必要な最小表示回数を示す旨を同 Settings.java（9017-9018行目）で確認）
+  - モックテストにシナリオPPを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
