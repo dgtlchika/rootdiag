@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOZ: Wi-Fiウォッチドッグの最大APチェック数／ping間隔 =="
+expect_contains "OZ: clean はWi-Fiウォッチドッグの最大APチェック数が未設定" "$OUT_A" "Wi-Fiウォッチドッグの最大APチェック数 (wifi_watchdog_max_ap_checks) は設定されていません"
+expect_contains "OZ: rooted はWi-Fiウォッチドッグの最大APチェック数を検出" "$OUT_B" "Wi-Fiウォッチドッグの最大APチェック数 (wifi_watchdog_max_ap_checks) = 3"
+expect_contains "OZ: clean はWi-Fiウォッチドッグのping間隔が未設定" "$OUT_A" "Wi-Fiウォッチドッグのping間隔 (wifi_watchdog_ping_delay_ms) は設定されていません"
+expect_contains "OZ: rooted はWi-Fiウォッチドッグのping間隔を検出" "$OUT_B" "Wi-Fiウォッチドッグのping間隔 (wifi_watchdog_ping_delay_ms) = 1000"
+
 echo "== シナリオOY: Wi-Fiウォッチドッグのping回数／pingタイムアウト =="
 expect_contains "OY: clean はWi-Fiウォッチドッグのping回数が未設定" "$OUT_A" "Wi-Fiウォッチドッグのping回数 (wifi_watchdog_ping_count) は設定されていません"
 expect_contains "OY: rooted はWi-Fiウォッチドッグのping回数を検出" "$OUT_B" "Wi-Fiウォッチドッグのping回数 (wifi_watchdog_ping_count) = 5"

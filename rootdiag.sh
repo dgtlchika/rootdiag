@@ -7099,6 +7099,26 @@ else
       ;;
   esac
 
+  _wwmaxapchecks=$("$SETTINGS" get secure wifi_watchdog_max_ap_checks 2>/dev/null)
+  case "$_wwmaxapchecks" in
+    ""|null)
+      r_clear "Wi-Fiウォッチドッグの最大APチェック数 (wifi_watchdog_max_ap_checks) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiウォッチドッグの最大APチェック数 (wifi_watchdog_max_ap_checks) = ${_wwmaxapchecks}（ネットワークごとにテストを試みるアクセスポイントの最大数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wwpingdelay=$("$SETTINGS" get secure wifi_watchdog_ping_delay_ms 2>/dev/null)
+  case "$_wwpingdelay" in
+    ""|null)
+      r_clear "Wi-Fiウォッチドッグのping間隔 (wifi_watchdog_ping_delay_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiウォッチドッグのping間隔 (wifi_watchdog_ping_delay_ms) = ${_wwpingdelay}（ping同士の間隔（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _wwpingcount=$("$SETTINGS" get secure wifi_watchdog_ping_count 2>/dev/null)
   case "$_wwpingcount" in
     ""|null)
