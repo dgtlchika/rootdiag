@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオPD: Wi-Fiウォッチドッグのバックグラウンドチェック間隔／バックグラウンドpingタイムアウト =="
+expect_contains "PD: clean はWi-Fiウォッチドッグのバックグラウンドチェック間隔が未設定" "$OUT_A" "Wi-Fiウォッチドッグのバックグラウンドチェック間隔 (wifi_watchdog_background_check_delay_ms) は設定されていません"
+expect_contains "PD: rooted はWi-Fiウォッチドッグのバックグラウンドチェック間隔を検出" "$OUT_B" "Wi-Fiウォッチドッグのバックグラウンドチェック間隔 (wifi_watchdog_background_check_delay_ms) = 30000"
+expect_contains "PD: clean はWi-Fiウォッチドッグのバックグラウンドpingタイムアウトが未設定" "$OUT_A" "Wi-Fiウォッチドッグのバックグラウンドpingタイムアウト (wifi_watchdog_background_check_timeout_ms) は設定されていません"
+expect_contains "PD: rooted はWi-Fiウォッチドッグのバックグラウンドpingタイムアウトを検出" "$OUT_B" "Wi-Fiウォッチドッグのバックグラウンドpingタイムアウト (wifi_watchdog_background_check_timeout_ms) = 10000"
+
 echo "== シナリオPC: Wi-Fiウォッチドッグのバックグラウンドチェック／タスクバーの説明表示状態 =="
 expect_contains "PC: clean はWi-Fiウォッチドッグのバックグラウンドチェックが無効" "$OUT_A" "Wi-Fiウォッチドッグのバックグラウンドチェック (wifi_watchdog_background_check_enabled) = 0"
 expect_contains "PC: rooted はWi-Fiウォッチドッグのバックグラウンドチェックを検出" "$OUT_B" "Wi-Fiウォッチドッグのバックグラウンドチェック (wifi_watchdog_background_check_enabled) = 1"

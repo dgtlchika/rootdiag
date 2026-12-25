@@ -7245,6 +7245,26 @@ else
       ;;
   esac
 
+  _wwbgdelay=$("$SETTINGS" get secure wifi_watchdog_background_check_delay_ms 2>/dev/null)
+  case "$_wwbgdelay" in
+    ""|null)
+      r_clear "Wi-Fiウォッチドッグのバックグラウンドチェック間隔 (wifi_watchdog_background_check_delay_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiウォッチドッグのバックグラウンドチェック間隔 (wifi_watchdog_background_check_delay_ms) = ${_wwbgdelay}（バックグラウンドチェックの間隔（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wwbgtimeout=$("$SETTINGS" get secure wifi_watchdog_background_check_timeout_ms 2>/dev/null)
+  case "$_wwbgtimeout" in
+    ""|null)
+      r_clear "Wi-Fiウォッチドッグのバックグラウンドpingタイムアウト (wifi_watchdog_background_check_timeout_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiウォッチドッグのバックグラウンドpingタイムアウト (wifi_watchdog_background_check_timeout_ms) = ${_wwbgtimeout}（バックグラウンドpingのタイムアウト（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)
