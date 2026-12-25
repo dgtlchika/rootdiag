@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオPH: ロック画面のアプリウィジェットID／無効化された印刷サービス =="
+expect_contains "PH: clean はロック画面ウィジェットIDが未設定" "$OUT_A" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません"
+expect_contains "PH: rooted はロック画面ウィジェットIDを検出" "$OUT_B" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = 12345"
+expect_contains "PH: clean は無効化印刷サービスが未設定" "$OUT_A" "無効化された印刷サービス (disabled_print_services) は設定されていません"
+expect_contains "PH: rooted は無効化印刷サービスを検出" "$OUT_B" "無効化された印刷サービス (disabled_print_services) = com.example.print/.PrintService"
+
 echo "== シナリオPG: ブラウザの位置情報を既定で許可するオリジン／優先TTYモード =="
 expect_contains "PG: clean は位置情報許可オリジンが未設定" "$OUT_A" "ブラウザの位置情報を既定で許可するオリジン (allowed_geolocation_origins) は設定されていません"
 expect_contains "PG: rooted は位置情報許可オリジンを検出" "$OUT_B" "ブラウザの位置情報を既定で許可するオリジン (allowed_geolocation_origins) = https://maps.example.com"

@@ -7325,6 +7325,26 @@ else
       ;;
   esac
 
+  _lockwidgets=$("$SETTINGS" get secure lock_screen_appwidget_ids 2>/dev/null)
+  case "$_lockwidgets" in
+    ""|null)
+      r_clear "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = ${_lockwidgets}（ユーザーがロック画面に選択したアプリウィジェットのID一覧（カンマ区切り）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
+  case "$_disabledprint" in
+    ""|null)
+      r_clear "無効化された印刷サービス (disabled_print_services) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "無効化された印刷サービス (disabled_print_services) = ${_disabledprint}（無効化された印刷サービスの一覧が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

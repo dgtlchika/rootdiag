@@ -186,6 +186,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         connectivity_release_pending_intent_delay_ms) echo "1000" ;;
         allowed_geolocation_origins) echo "https://maps.example.com" ;;
         preferred_tty_mode) echo "1" ;;
+        lock_screen_appwidget_ids) echo "12345" ;;
+        disabled_print_services) echo "com.example.print/.PrintService" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -554,6 +556,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         connectivity_release_pending_intent_delay_ms) echo "" ;;
         allowed_geolocation_origins) echo "" ;;
         preferred_tty_mode) echo "" ;;
+        lock_screen_appwidget_ids) echo "" ;;
+        disabled_print_services) echo "" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;
