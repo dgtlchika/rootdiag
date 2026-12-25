@@ -2055,6 +2055,12 @@ expect_contains "QI: rooted は自動入力ユーザーデータの最大カテ�
 expect_contains "QI: clean は自動入力ユーザーデータの最大値長なし" "$OUT_A" "自動入力ユーザーデータの最大値長 (autofill_user_data_max_value_length) は設定されていません"
 expect_contains "QI: rooted は自動入力ユーザーデータの最大値長を検出" "$OUT_B" "自動入力ユーザーデータの最大値長 (autofill_user_data_max_value_length) = 1000"
 
+echo "== シナリオQJ: 自動入力ユーザーデータの最大ユーザーデータサイズ／最小値長 =="
+expect_contains "QJ: clean は自動入力ユーザーデータの最大ユーザーデータサイズなし" "$OUT_A" "自動入力ユーザーデータの最大ユーザーデータサイズ (autofill_user_data_max_user_data_size) は設定されていません"
+expect_contains "QJ: rooted は自動入力ユーザーデータの最大ユーザーデータサイズを検出" "$OUT_B" "自動入力ユーザーデータの最大ユーザーデータサイズ (autofill_user_data_max_user_data_size) = 500"
+expect_contains "QJ: clean は自動入力ユーザーデータの最小値長なし" "$OUT_A" "自動入力ユーザーデータの最小値長 (autofill_user_data_min_value_length) は設定されていません"
+expect_contains "QJ: rooted は自動入力ユーザーデータの最小値長を検出" "$OUT_B" "自動入力ユーザーデータの最小値長 (autofill_user_data_min_value_length) = 3"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

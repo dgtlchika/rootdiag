@@ -7642,6 +7642,26 @@ else
       ;;
   esac
 
+  _autofilluserdatamaxuserdatasize=$("$SETTINGS" get secure autofill_user_data_max_user_data_size 2>/dev/null)
+  case "$_autofilluserdatamaxuserdatasize" in
+    ""|null)
+      r_clear "自動入力ユーザーデータの最大ユーザーデータサイズ (autofill_user_data_max_user_data_size) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動入力ユーザーデータの最大ユーザーデータサイズ (autofill_user_data_max_user_data_size) = ${_autofilluserdatamaxuserdatasize}（自動入力（Autofill）のユーザーデータの最大サイズを定義する値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _autofilluserdataminvaluelength=$("$SETTINGS" get secure autofill_user_data_min_value_length 2>/dev/null)
+  case "$_autofilluserdataminvaluelength" in
+    ""|null)
+      r_clear "自動入力ユーザーデータの最小値長 (autofill_user_data_min_value_length) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動入力ユーザーデータの最小値長 (autofill_user_data_min_value_length) = ${_autofilluserdataminvaluelength}（自動入力（Autofill）のユーザーデータの値の最小長を定義する値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

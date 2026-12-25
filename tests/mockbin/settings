@@ -211,6 +211,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         packages_to_clear_data_before_full_restore) echo "com.example.clearpkg" ;;
         autofill_user_data_max_category_count) echo "10" ;;
         autofill_user_data_max_value_length) echo "1000" ;;
+        autofill_user_data_max_user_data_size) echo "500" ;;
+        autofill_user_data_min_value_length) echo "3" ;;
         bypass_device_policy_management_role_qualifications) echo "1" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "1" ;;
         speak_password) echo "1" ;;
@@ -635,6 +637,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         packages_to_clear_data_before_full_restore) echo "" ;;
         autofill_user_data_max_category_count) echo "" ;;
         autofill_user_data_max_value_length) echo "" ;;
+        autofill_user_data_max_user_data_size) echo "" ;;
+        autofill_user_data_min_value_length) echo "" ;;
         bypass_device_policy_management_role_qualifications) echo "" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "" ;;
         speak_password) echo "" ;;
