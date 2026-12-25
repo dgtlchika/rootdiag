@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOW: 明るさ低減の強度レベル／入力方法セレクタの表示状態 =="
+expect_contains "OW: clean は明るさ低減の強度レベルが未設定" "$OUT_A" "明るさ低減の強度レベル (reduce_bright_colors_level) は設定されていません"
+expect_contains "OW: rooted は明るさ低減の強度レベルを検出" "$OUT_B" "明るさ低減の強度レベル (reduce_bright_colors_level) = 50"
+expect_contains "OW: clean は入力方法セレクタの表示状態が未設定" "$OUT_A" "入力方法セレクタの表示状態 (input_method_selector_visibility) は設定されていません"
+expect_contains "OW: rooted は入力方法セレクタの表示状態を検出" "$OUT_B" "入力方法セレクタの表示状態 (input_method_selector_visibility) = 1"
+
 echo "== シナリオOV: ソフトキーボードのモード／フローティングメニューの不透明度 =="
 expect_contains "OV: clean はソフトキーボードのモードが未設定" "$OUT_A" "ソフトキーボードのモード (accessibility_soft_keyboard_mode) は設定されていません"
 expect_contains "OV: rooted はソフトキーボードのモードを検出" "$OUT_B" "ソフトキーボードのモード (accessibility_soft_keyboard_mode) = 1"

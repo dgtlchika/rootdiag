@@ -7079,6 +7079,26 @@ else
       ;;
   esac
 
+  _redbrightlevel=$("$SETTINGS" get secure reduce_bright_colors_level 2>/dev/null)
+  case "$_redbrightlevel" in
+    ""|null)
+      r_clear "明るさ低減の強度レベル (reduce_bright_colors_level) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "明るさ低減の強度レベル (reduce_bright_colors_level) = ${_redbrightlevel}（明るさ低減の強度レベル（0〜100）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _imselectvis=$("$SETTINGS" get secure input_method_selector_visibility 2>/dev/null)
+  case "$_imselectvis" in
+    ""|null)
+      r_clear "入力方法セレクタの表示状態 (input_method_selector_visibility) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "入力方法セレクタの表示状態 (input_method_selector_visibility) = ${_imselectvis}（入力方法セレクタの表示状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
   case "$_pclastupd" in
     ""|null)
