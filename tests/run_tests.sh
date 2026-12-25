@@ -2007,6 +2007,12 @@ expect_contains "PX: rooted はアダプティブ接続を検出" "$OUT_B" "ア�
 expect_contains "PX: clean は継続時間が未取得" "$OUT_A" "サイレントモード（おやすみモード）の手動有効化の継続時間 (zen_duration): 値が取得できませんでした"
 expect_contains "PX: rooted は継続時間を検出" "$OUT_B" "サイレントモード（おやすみモード）の手動有効化の継続時間 (zen_duration) = 60"
 
+echo "== シナリオPY: 提供元不明アプリのインストール既定値の反転フラグ／端末の Android ID =="
+expect_contains "PY: clean は反転フラグが未取得" "$OUT_A" "提供元不明アプリのインストール既定値の反転フラグ (unknown_sources_default_reversed): 値が取得できませんでした"
+expect_contains "PY: rooted は反転フラグを検出" "$OUT_B" "提供元不明アプリのインストール既定値の反転フラグ (unknown_sources_default_reversed) = 1"
+expect_contains "PY: clean は Android ID が未取得" "$OUT_A" "端末の Android ID (android_id): 値が取得できませんでした"
+expect_contains "PY: rooted は Android ID を検出" "$OUT_B" "端末の Android ID (android_id) = a1b2c3d4e5f60718"
+
 echo "== シナリオPW: ロック画面の通知非表示に関する注意表示の必要状態／端末の状態ごとの画面回転ロック設定 =="
 expect_contains "PW: clean は注意表示の必要状態が未取得" "$OUT_A" "ロック画面の通知非表示に関する注意表示の必要状態 (show_note_about_notification_hiding): 値が取得できませんでした"
 expect_contains "PW: rooted は注意表示の必要状態を検出" "$OUT_B" "ロック画面の通知非表示に関する注意表示の必要状態 (show_note_about_notification_hiding) = 1"

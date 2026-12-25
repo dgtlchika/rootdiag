@@ -7401,6 +7401,29 @@ else
       ;;
   esac
 
+  _unknownsrc=$("$SETTINGS" get secure unknown_sources_default_reversed 2>/dev/null)
+  case "$_unknownsrc" in
+    1)
+      r_hit "提供元不明アプリのインストール既定値の反転フラグ (unknown_sources_default_reversed) = 1（提供元不明アプリのインストール可否の既定値が反転している状態として記録されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "提供元不明アプリのインストール既定値の反転フラグ (unknown_sources_default_reversed) = 0（提供元不明アプリのインストール可否の既定値が反転していない状態として記録されています）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "提供元不明アプリのインストール既定値の反転フラグ (unknown_sources_default_reversed): 値が取得できませんでした"
+      ;;
+  esac
+
+  _androidid=$("$SETTINGS" get secure android_id 2>/dev/null)
+  case "$_androidid" in
+    ""|null)
+      r_unknown "端末の Android ID (android_id): 値が取得できませんでした"
+      ;;
+    *)
+      r_hit "端末の Android ID (android_id) = ${_androidid}（アプリ署名キー・ユーザー・端末の組み合わせごとに固有の64ビット16進文字列として記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

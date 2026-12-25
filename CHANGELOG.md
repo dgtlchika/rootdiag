@@ -1682,6 +1682,10 @@
   - アダプティブ接続（ネットワーク自動切替）の有効状態（`settings get secure adaptive_connectivity_enabled`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー ADAPTIVE_CONNECTIVITY_ENABLED = "adaptive_connectivity_enabled" がアダプティブ接続オプションの有効可否である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、11418行目）で確認）
   - サイレントモード（おやすみモード）の手動有効化の継続時間（`settings get secure zen_duration`）：値が設定されている場合は「検出あり」に分類し、取得できない場合は「未確認」（Settings.Secure のキー ZEN_DURATION = "zen_duration" について、0は無期限、正の値はその分数だけ継続、負の値は都度ダイアログで指定する旨を同 Settings.java（8078行目）で確認）
   - モックテストにシナリオPXを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 提供元不明アプリのインストール既定値の反転フラグ（`settings get secure unknown_sources_default_reversed`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー UNKNOWN_SOURCES_DEFAULT_REVERSED = "unknown_sources_default_reversed" が、提供元不明アプリのインストール可否（INSTALL_NON_MARKET_APPS）の既定値が OTA で反転したことを DevicePolicyManagerService へ伝えるフラグである旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、7548-7549行目）で確認）
+  - 端末の Android ID（`settings get secure android_id`）：値が設定されている場合は「検出あり」に分類し、取得できない場合は「未確認」（Settings.Secure のキー ANDROID_ID = "android_id" が、Android 8.0以降ではアプリ署名キー・ユーザー・端末の組み合わせごとに固有の64ビット16進文字列である旨を同 Settings.java（7086行目）で確認）
+  - モックテストにシナリオPYを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
