@@ -7424,6 +7424,32 @@ else
       ;;
   esac
 
+  _securefrp=$("$SETTINGS" get secure secure_frp_mode 2>/dev/null)
+  case "$_securefrp" in
+    1)
+      r_hit "制限付きセキュアFRPモード (secure_frp_mode) = 1（端末がFRP（端末リセット保護）の制限モード下にある状態として記録されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "制限付きセキュアFRPモード (secure_frp_mode) = 0（端末がFRPの制限モード下にない状態として記録されています）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "制限付きセキュアFRPモード (secure_frp_mode): 値が取得できませんでした"
+      ;;
+  esac
+
+  _speakpw=$("$SETTINGS" get secure speak_password 2>/dev/null)
+  case "$_speakpw" in
+    1)
+      r_hit "アクセシビリティモードでのパスワード読み上げ (speak_password) = 1（アクセシビリティ利用時にパスワードを読み上げる設定として記録されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "アクセシビリティモードでのパスワード読み上げ (speak_password) = 0（アクセシビリティ利用時にパスワードを読み上げない設定として記録されています）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "アクセシビリティモードでのパスワード読み上げ (speak_password): 値が取得できませんでした"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

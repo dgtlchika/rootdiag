@@ -2007,6 +2007,12 @@ expect_contains "PX: rooted はアダプティブ接続を検出" "$OUT_B" "ア�
 expect_contains "PX: clean は継続時間が未取得" "$OUT_A" "サイレントモード（おやすみモード）の手動有効化の継続時間 (zen_duration): 値が取得できませんでした"
 expect_contains "PX: rooted は継続時間を検出" "$OUT_B" "サイレントモード（おやすみモード）の手動有効化の継続時間 (zen_duration) = 60"
 
+echo "== シナリオPZ: 制限付きセキュアFRPモード／アクセシビリティモードでのパスワード読み上げ =="
+expect_contains "PZ: clean はFRPモードが未取得" "$OUT_A" "制限付きセキュアFRPモード (secure_frp_mode): 値が取得できませんでした"
+expect_contains "PZ: rooted はFRPモードを検出" "$OUT_B" "制限付きセキュアFRPモード (secure_frp_mode) = 1"
+expect_contains "PZ: clean はパスワード読み上げが未取得" "$OUT_A" "アクセシビリティモードでのパスワード読み上げ (speak_password): 値が取得できませんでした"
+expect_contains "PZ: rooted はパスワード読み上げを検出" "$OUT_B" "アクセシビリティモードでのパスワード読み上げ (speak_password) = 1"
+
 echo "== シナリオPY: 提供元不明アプリのインストール既定値の反転フラグ／端末の Android ID =="
 expect_contains "PY: clean は反転フラグが未取得" "$OUT_A" "提供元不明アプリのインストール既定値の反転フラグ (unknown_sources_default_reversed): 値が取得できませんでした"
 expect_contains "PY: rooted は反転フラグを検出" "$OUT_B" "提供元不明アプリのインストール既定値の反転フラグ (unknown_sources_default_reversed) = 1"

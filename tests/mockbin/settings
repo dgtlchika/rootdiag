@@ -194,6 +194,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         adaptive_connectivity_enabled) echo "1" ;;
         zen_duration) echo "60" ;;
         unknown_sources_default_reversed) echo "1" ;;
+        secure_frp_mode) echo "1" ;;
+        speak_password) echo "1" ;;
         android_id) echo "a1b2c3d4e5f60718" ;;
         disabled_print_services) echo "com.example.print/.PrintService" ;;
         tv_input_hidden_inputs) echo "com.example.tv/.TvInputService" ;;
@@ -598,6 +600,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         adaptive_connectivity_enabled) echo "" ;;
         zen_duration) echo "" ;;
         unknown_sources_default_reversed) echo "" ;;
+        secure_frp_mode) echo "" ;;
+        speak_password) echo "" ;;
         android_id) echo "" ;;
         disabled_print_services) echo "" ;;
         tv_input_hidden_inputs) echo "" ;;
