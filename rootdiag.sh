@@ -7582,6 +7582,26 @@ else
       ;;
   esac
 
+  _locationprovidersallowed=$("$SETTINGS" get secure location_providers_allowed 2>/dev/null)
+  case "$_locationprovidersallowed" in
+    ""|null)
+      r_clear "有効な位置情報プロバイダー (location_providers_allowed) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "有効な位置情報プロバイダー (location_providers_allowed) = ${_locationprovidersallowed}（有効な位置情報プロバイダーのカンマ区切りリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _loggingid=$("$SETTINGS" get secure logging_id 2>/dev/null)
+  case "$_loggingid" in
+    ""|null)
+      r_clear "ロギングID (logging_id) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロギングID (logging_id) = ${_loggingid}（ロギング用の疑似匿名識別子（16進文字列の64ビット値）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

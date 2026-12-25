@@ -205,6 +205,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         ambient_context_consent_component) echo "com.example.ambient/.AmbientContextConsentService" ;;
         default_voice_input_method) echo "com.example.voiceime/.VoiceInputService" ;;
         cmas_additional_broadcast_pkg) echo "com.example.cmas" ;;
+        location_providers_allowed) echo "gps,network" ;;
+        logging_id) echo "0123456789abcdef" ;;
         bypass_device_policy_management_role_qualifications) echo "1" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "1" ;;
         speak_password) echo "1" ;;
@@ -623,6 +625,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         ambient_context_consent_component) echo "" ;;
         default_voice_input_method) echo "" ;;
         cmas_additional_broadcast_pkg) echo "" ;;
+        location_providers_allowed) echo "" ;;
+        logging_id) echo "" ;;
         bypass_device_policy_management_role_qualifications) echo "" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "" ;;
         speak_password) echo "" ;;

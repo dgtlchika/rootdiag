@@ -2037,6 +2037,12 @@ expect_contains "QF: rooted は既定の音声入力方法を検出" "$OUT_B" "�
 expect_contains "QF: clean はCMASメッセージ配信先の追加パッケージなし" "$OUT_A" "CMASメッセージ配信先の追加パッケージ (cmas_additional_broadcast_pkg) は設定されていません"
 expect_contains "QF: rooted はCMASメッセージ配信先の追加パッケージを検出" "$OUT_B" "CMASメッセージ配信先の追加パッケージ (cmas_additional_broadcast_pkg) = com.example.cmas"
 
+echo "== シナリオQG: 有効な位置情報プロバイダー／ロギングID =="
+expect_contains "QG: clean は有効な位置情報プロバイダーなし" "$OUT_A" "有効な位置情報プロバイダー (location_providers_allowed) は設定されていません"
+expect_contains "QG: rooted は有効な位置情報プロバイダーを検出" "$OUT_B" "有効な位置情報プロバイダー (location_providers_allowed) = gps,network"
+expect_contains "QG: clean はロギングIDなし" "$OUT_A" "ロギングID (logging_id) は設定されていません"
+expect_contains "QG: rooted はロギングIDを検出" "$OUT_B" "ロギングID (logging_id) = 0123456789abcdef"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"
