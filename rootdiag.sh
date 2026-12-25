@@ -7305,6 +7305,26 @@ else
       ;;
   esac
 
+  _geolocorigins=$("$SETTINGS" get secure allowed_geolocation_origins 2>/dev/null)
+  case "$_geolocorigins" in
+    ""|null)
+      r_clear "ブラウザの位置情報を既定で許可するオリジン (allowed_geolocation_origins) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ブラウザの位置情報を既定で許可するオリジン (allowed_geolocation_origins) = ${_geolocorigins}（ブラウザが位置情報を既定で許可するオリジンのスペース区切りリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _preftty=$("$SETTINGS" get secure preferred_tty_mode 2>/dev/null)
+  case "$_preftty" in
+    ""|null)
+      r_clear "優先TTYモード (preferred_tty_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "優先TTYモード (preferred_tty_mode) = ${_preftty}（TTYモードの優先設定（0=オフ／1=Full／2=HCO／3=VCO）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

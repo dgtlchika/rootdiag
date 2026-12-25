@@ -184,6 +184,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         wifi_watchdog_initial_ignored_ping_count) echo "3" ;;
         wifi_watchdog_watch_list) echo "HomeWiFi" ;;
         connectivity_release_pending_intent_delay_ms) echo "1000" ;;
+        allowed_geolocation_origins) echo "https://maps.example.com" ;;
+        preferred_tty_mode) echo "1" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -550,6 +552,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         wifi_watchdog_initial_ignored_ping_count) echo "" ;;
         wifi_watchdog_watch_list) echo "" ;;
         connectivity_release_pending_intent_delay_ms) echo "" ;;
+        allowed_geolocation_origins) echo "" ;;
+        preferred_tty_mode) echo "" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;

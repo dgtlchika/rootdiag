@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオPG: ブラウザの位置情報を既定で許可するオリジン／優先TTYモード =="
+expect_contains "PG: clean は位置情報許可オリジンが未設定" "$OUT_A" "ブラウザの位置情報を既定で許可するオリジン (allowed_geolocation_origins) は設定されていません"
+expect_contains "PG: rooted は位置情報許可オリジンを検出" "$OUT_B" "ブラウザの位置情報を既定で許可するオリジン (allowed_geolocation_origins) = https://maps.example.com"
+expect_contains "PG: clean は優先TTYモードが未設定" "$OUT_A" "優先TTYモード (preferred_tty_mode) は設定されていません"
+expect_contains "PG: rooted は優先TTYモードを検出" "$OUT_B" "優先TTYモード (preferred_tty_mode) = 1"
+
 echo "== シナリオPF: Wi-Fiウォッチドッグの監視対象リスト／接続解放PendingIntentの保持時間 =="
 expect_contains "PF: clean はWi-Fiウォッチドッグの監視対象リストが未設定" "$OUT_A" "Wi-Fiウォッチドッグの監視対象リスト (wifi_watchdog_watch_list) は設定されていません"
 expect_contains "PF: rooted はWi-Fiウォッチドッグの監視対象リストを検出" "$OUT_B" "Wi-Fiウォッチドッグの監視対象リスト (wifi_watchdog_watch_list) = HomeWiFi"

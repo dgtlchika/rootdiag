@@ -1610,6 +1610,10 @@
   - Wi-Fiウォッチドッグの監視対象リスト（`settings get secure wifi_watchdog_watch_list`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー WIFI_WATCHDOG_WATCH_LIST = "wifi_watchdog_watch_list" がウォッチドッグを有効にするSSIDのカンマ区切りリストを示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8765行目）で確認。非推奨化され現在は使われていないが、保存済みの値は残存設定として検出対象とする）
   - 接続解放PendingIntentの保持時間（`settings get secure connectivity_release_pending_intent_delay_ms`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー CONNECTIVITY_RELEASE_PENDING_INTENT_DELAY_MS = "connectivity_release_pending_intent_delay_ms" がPendingIntentベースのリクエストを保持する時間（ミリ秒）を示す旨を同 Settings.java（8814行目）で確認）
   - モックテストにシナリオPFを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ブラウザの位置情報を既定で許可するオリジン（`settings get secure allowed_geolocation_origins`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー ALLOWED_GEOLOCATION_ORIGINS = "allowed_geolocation_origins" がブラウザが位置情報を既定で許可するオリジンのスペース区切りリストを示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8835行目）で確認）
+  - 優先TTYモード（`settings get secure preferred_tty_mode`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー PREFERRED_TTY_MODE = "preferred_tty_mode" がTTYモードの優先設定（0=オフ／1=Full／2=HCO／3=VCO）を示す旨を同 Settings.java（8846行目）で確認）
+  - モックテストにシナリオPGを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
