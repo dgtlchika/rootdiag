@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOY: Wi-Fiウォッチドッグのping回数／pingタイムアウト =="
+expect_contains "OY: clean はWi-Fiウォッチドッグのping回数が未設定" "$OUT_A" "Wi-Fiウォッチドッグのping回数 (wifi_watchdog_ping_count) は設定されていません"
+expect_contains "OY: rooted はWi-Fiウォッチドッグのping回数を検出" "$OUT_B" "Wi-Fiウォッチドッグのping回数 (wifi_watchdog_ping_count) = 5"
+expect_contains "OY: clean はWi-Fiウォッチドッグのpingタイムアウトが未設定" "$OUT_A" "Wi-Fiウォッチドッグのpingタイムアウト (wifi_watchdog_ping_timeout_ms) は設定されていません"
+expect_contains "OY: rooted はWi-Fiウォッチドッグのpingタイムアウトを検出" "$OUT_B" "Wi-Fiウォッチドッグのpingタイムアウト (wifi_watchdog_ping_timeout_ms) = 2000"
+
 echo "== シナリオOX: アシストジェスチャーの感度／VRモード時の表示動作 =="
 expect_contains "OX: clean はアシストジェスチャーの感度が未設定" "$OUT_A" "アシストジェスチャーの感度 (assist_gesture_sensitivity) は設定されていません"
 expect_contains "OX: rooted はアシストジェスチャーの感度を検出" "$OUT_B" "アシストジェスチャーの感度 (assist_gesture_sensitivity) = 1"

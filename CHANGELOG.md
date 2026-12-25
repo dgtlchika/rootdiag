@@ -1578,6 +1578,10 @@
   - アシストジェスチャーの感度（`settings get secure assist_gesture_sensitivity`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー ASSIST_GESTURE_SENSITIVITY = "assist_gesture_sensitivity" がアシストジェスチャーの感度調整である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、10397行目）で確認）
   - VRモード時の表示動作（`settings get secure vr_display_mode`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（10533行目）で確認。VRモード時の表示動作（低持続モード／オフ）を記録する）
   - モックテストにシナリオOXを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - Wi-Fiウォッチドッグのping回数（`settings get secure wifi_watchdog_ping_count`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー WIFI_WATCHDOG_PING_COUNT = "wifi_watchdog_ping_count" がアクセスポイントの接続品質を判定するためのping回数である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8773行目）で確認。非推奨化され現在は使われていないが、保存済みの値は残存設定として検出対象とする）
+  - Wi-Fiウォッチドッグのpingタイムアウト（`settings get secure wifi_watchdog_ping_timeout_ms`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（8789行目）で確認。pingごとのタイムアウト（ミリ秒）を記録する。同じく非推奨だが保存済みの値は残存設定として検出対象とする）
+  - モックテストにシナリオOYを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

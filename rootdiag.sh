@@ -7099,6 +7099,26 @@ else
       ;;
   esac
 
+  _wwpingcount=$("$SETTINGS" get secure wifi_watchdog_ping_count 2>/dev/null)
+  case "$_wwpingcount" in
+    ""|null)
+      r_clear "Wi-Fiウォッチドッグのping回数 (wifi_watchdog_ping_count) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiウォッチドッグのping回数 (wifi_watchdog_ping_count) = ${_wwpingcount}（アクセスポイントの接続品質を判定するためのping回数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wwpingtimeout=$("$SETTINGS" get secure wifi_watchdog_ping_timeout_ms 2>/dev/null)
+  case "$_wwpingtimeout" in
+    ""|null)
+      r_clear "Wi-Fiウォッチドッグのpingタイムアウト (wifi_watchdog_ping_timeout_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiウォッチドッグのpingタイムアウト (wifi_watchdog_ping_timeout_ms) = ${_wwpingtimeout}（pingごとのタイムアウト（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _assistgesturesens=$("$SETTINGS" get secure assist_gesture_sensitivity 2>/dev/null)
   case "$_assistgesturesens" in
     ""|null)

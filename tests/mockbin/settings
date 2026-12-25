@@ -140,6 +140,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_captioning_edge_type) echo "2" ;;
         accessibility_soft_keyboard_mode) echo "1" ;;
         assist_gesture_sensitivity) echo "1" ;;
+        wifi_watchdog_ping_count) echo "5" ;;
+        wifi_watchdog_ping_timeout_ms) echo "2000" ;;
         vr_display_mode) echo "0" ;;
         reduce_bright_colors_level) echo "50" ;;
         input_method_selector_visibility) echo "1" ;;
@@ -490,6 +492,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_captioning_edge_type) echo "" ;;
         accessibility_soft_keyboard_mode) echo "" ;;
         assist_gesture_sensitivity) echo "" ;;
+        wifi_watchdog_ping_count) echo "" ;;
+        wifi_watchdog_ping_timeout_ms) echo "" ;;
         vr_display_mode) echo "" ;;
         reduce_bright_colors_level) echo "" ;;
         input_method_selector_visibility) echo "" ;;
