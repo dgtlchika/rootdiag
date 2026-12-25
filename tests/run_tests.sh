@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオPA: 懐中電灯の利用可否／緊急ジェスチャーUIの表示状態 =="
+expect_contains "PA: clean は懐中電灯が利用不可" "$OUT_A" "懐中電灯の利用可否 (flashlight_available) = 0"
+expect_contains "PA: rooted は懐中電灯の利用可を検出" "$OUT_B" "懐中電灯の利用可否 (flashlight_available) = 1"
+expect_contains "PA: clean は緊急ジェスチャーUIが非表示" "$OUT_A" "緊急ジェスチャーUIの表示状態 (emergency_gesture_ui_showing) = 0"
+expect_contains "PA: rooted は緊急ジェスチャーUIの表示を検出" "$OUT_B" "緊急ジェスチャーUIの表示状態 (emergency_gesture_ui_showing) = 1"
+
 echo "== シナリオOZ: Wi-Fiウォッチドッグの最大APチェック数／ping間隔 =="
 expect_contains "OZ: clean はWi-Fiウォッチドッグの最大APチェック数が未設定" "$OUT_A" "Wi-Fiウォッチドッグの最大APチェック数 (wifi_watchdog_max_ap_checks) は設定されていません"
 expect_contains "OZ: rooted はWi-Fiウォッチドッグの最大APチェック数を検出" "$OUT_B" "Wi-Fiウォッチドッグの最大APチェック数 (wifi_watchdog_max_ap_checks) = 3"

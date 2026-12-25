@@ -1586,6 +1586,10 @@
   - Wi-Fiウォッチドッグの最大APチェック数（`settings get secure wifi_watchdog_max_ap_checks`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー WIFI_WATCHDOG_MAX_AP_CHECKS = "wifi_watchdog_max_ap_checks" がネットワークごとにテストを試みるアクセスポイントの最大数である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8750行目）で確認。非推奨化され現在は使われていないが、保存済みの値は残存設定として検出対象とする）
   - Wi-Fiウォッチドッグのping間隔（`settings get secure wifi_watchdog_ping_delay_ms`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（8781行目）で確認。ping同士の間隔（ミリ秒）を記録する。同じく非推奨だが保存済みの値は残存設定として検出対象とする）
   - モックテストにシナリオOZを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 懐中電灯の利用可否（`settings get secure flashlight_available`）：有効（1）の場合は「検出あり」に分類し、無効（0）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー FLASHLIGHT_AVAILABLE = "flashlight_available" がカメラのトーチモードである懐中電灯の利用可否を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、10150行目）で確認）
+  - 緊急ジェスチャーUIの表示状態（`settings get secure emergency_gesture_ui_showing`）：表示中（1）の場合は「検出あり」に分類し、非表示（0）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー EMERGENCY_GESTURE_UI_SHOWING = "emergency_gesture_ui_showing" が緊急ジェスチャーUIの表示中かどうかを示す旨を同 Settings.java（10097行目）で確認）
+  - モックテストにシナリオPAを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

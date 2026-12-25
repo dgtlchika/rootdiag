@@ -7199,6 +7199,32 @@ else
       ;;
   esac
 
+  _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
+  case "$_flashavail" in
+    1)
+      r_hit "懐中電灯の利用可否 (flashlight_available) = 1（利用可能です。カメラのトーチモードである懐中電灯が利用できる状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "懐中電灯の利用可否 (flashlight_available) = 0（利用できません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "懐中電灯の利用可否 (flashlight_available): 値が取得できませんでした"
+      ;;
+  esac
+
+  _emerguishow=$("$SETTINGS" get secure emergency_gesture_ui_showing 2>/dev/null)
+  case "$_emerguishow" in
+    1)
+      r_hit "緊急ジェスチャーUIの表示状態 (emergency_gesture_ui_showing) = 1（表示中です。緊急ジェスチャーのUIが現在表示されている状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "緊急ジェスチャーUIの表示状態 (emergency_gesture_ui_showing) = 0（表示されていません）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "緊急ジェスチャーUIの表示状態 (emergency_gesture_ui_showing): 値が取得できませんでした"
+      ;;
+  esac
+
   _locmode=$("$SETTINGS" get secure location_mode 2>/dev/null)
   case "$_locmode" in
     1|2|3)
