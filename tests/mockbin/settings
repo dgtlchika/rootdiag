@@ -182,6 +182,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         wifi_watchdog_background_check_timeout_ms) echo "10000" ;;
         wifi_watchdog_acceptable_packet_loss_percentage) echo "5" ;;
         wifi_watchdog_initial_ignored_ping_count) echo "3" ;;
+        wifi_watchdog_watch_list) echo "HomeWiFi" ;;
+        connectivity_release_pending_intent_delay_ms) echo "1000" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -546,6 +548,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         wifi_watchdog_background_check_timeout_ms) echo "" ;;
         wifi_watchdog_acceptable_packet_loss_percentage) echo "" ;;
         wifi_watchdog_initial_ignored_ping_count) echo "" ;;
+        wifi_watchdog_watch_list) echo "" ;;
+        connectivity_release_pending_intent_delay_ms) echo "" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;

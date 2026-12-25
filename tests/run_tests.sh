@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオPF: Wi-Fiウォッチドッグの監視対象リスト／接続解放PendingIntentの保持時間 =="
+expect_contains "PF: clean はWi-Fiウォッチドッグの監視対象リストが未設定" "$OUT_A" "Wi-Fiウォッチドッグの監視対象リスト (wifi_watchdog_watch_list) は設定されていません"
+expect_contains "PF: rooted はWi-Fiウォッチドッグの監視対象リストを検出" "$OUT_B" "Wi-Fiウォッチドッグの監視対象リスト (wifi_watchdog_watch_list) = HomeWiFi"
+expect_contains "PF: clean は接続解放PendingIntentの保持時間が未設定" "$OUT_A" "接続解放PendingIntentの保持時間 (connectivity_release_pending_intent_delay_ms) は設定されていません"
+expect_contains "PF: rooted は接続解放PendingIntentの保持時間を検出" "$OUT_B" "接続解放PendingIntentの保持時間 (connectivity_release_pending_intent_delay_ms) = 1000"
+
 echo "== シナリオPE: Wi-Fiウォッチドッグの許容パケットロス率／初期無視ping回数 =="
 expect_contains "PE: clean はWi-Fiウォッチドッグの許容パケットロス率が未設定" "$OUT_A" "Wi-Fiウォッチドッグの許容パケットロス率 (wifi_watchdog_acceptable_packet_loss_percentage) は設定されていません"
 expect_contains "PE: rooted はWi-Fiウォッチドッグの許容パケットロス率を検出" "$OUT_B" "Wi-Fiウォッチドッグの許容パケットロス率 (wifi_watchdog_acceptable_packet_loss_percentage) = 5"

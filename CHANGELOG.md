@@ -1606,6 +1606,10 @@
   - Wi-Fiウォッチドッグの許容パケットロス率（`settings get secure wifi_watchdog_acceptable_packet_loss_percentage`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー WIFI_WATCHDOG_ACCEPTABLE_PACKET_LOSS_PERCENTAGE = "wifi_watchdog_acceptable_packet_loss_percentage" が別APへの切替を試みる前の許容パケットロス率（0〜100）を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8689行目）で確認。非推奨化され現在は使われていないが、保存済みの値は残存設定として検出対象とする）
   - Wi-Fiウォッチドッグの初期無視ping回数（`settings get secure wifi_watchdog_initial_ignored_ping_count`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー WIFI_WATCHDOG_INITIAL_IGNORED_PING_COUNT = "wifi_watchdog_initial_ignored_ping_count" が失敗しても無視できる初期pingの回数を示す旨を同 Settings.java（8739行目）で確認。非推奨化され現在は使われていないが、保存済みの値は残存設定として検出対象とする）
   - モックテストにシナリオPEを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - Wi-Fiウォッチドッグの監視対象リスト（`settings get secure wifi_watchdog_watch_list`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー WIFI_WATCHDOG_WATCH_LIST = "wifi_watchdog_watch_list" がウォッチドッグを有効にするSSIDのカンマ区切りリストを示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8765行目）で確認。非推奨化され現在は使われていないが、保存済みの値は残存設定として検出対象とする）
+  - 接続解放PendingIntentの保持時間（`settings get secure connectivity_release_pending_intent_delay_ms`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー CONNECTIVITY_RELEASE_PENDING_INTENT_DELAY_MS = "connectivity_release_pending_intent_delay_ms" がPendingIntentベースのリクエストを保持する時間（ミリ秒）を示す旨を同 Settings.java（8814行目）で確認）
+  - モックテストにシナリオPFを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

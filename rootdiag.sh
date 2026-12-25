@@ -7285,6 +7285,26 @@ else
       ;;
   esac
 
+  _wwwatch=$("$SETTINGS" get secure wifi_watchdog_watch_list 2>/dev/null)
+  case "$_wwwatch" in
+    ""|null)
+      r_clear "Wi-Fiウォッチドッグの監視対象リスト (wifi_watchdog_watch_list) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiウォッチドッグの監視対象リスト (wifi_watchdog_watch_list) = ${_wwwatch}（ウォッチドッグを有効にするSSIDのカンマ区切りリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _connpidelay=$("$SETTINGS" get secure connectivity_release_pending_intent_delay_ms 2>/dev/null)
+  case "$_connpidelay" in
+    ""|null)
+      r_clear "接続解放PendingIntentの保持時間 (connectivity_release_pending_intent_delay_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "接続解放PendingIntentの保持時間 (connectivity_release_pending_intent_delay_ms) = ${_connpidelay}（PendingIntentベースのリクエストを保持する時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)
