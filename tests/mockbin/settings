@@ -138,6 +138,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_captioning_background_color) echo "4278190080" ;;
         accessibility_captioning_edge_color) echo "4278255360" ;;
         accessibility_captioning_edge_type) echo "2" ;;
+        accessibility_soft_keyboard_mode) echo "1" ;;
+        accessibility_floating_menu_opacity) echo "0.5" ;;
         accessibility_autoclick_delay) echo "600" ;;
         accessibility_captioning_window_color) echo "4286611584" ;;
         accessibility_captioning_foreground_color) echo "4294967295" ;;
@@ -482,6 +484,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_captioning_background_color) echo "" ;;
         accessibility_captioning_edge_color) echo "" ;;
         accessibility_captioning_edge_type) echo "" ;;
+        accessibility_soft_keyboard_mode) echo "" ;;
+        accessibility_floating_menu_opacity) echo "" ;;
         accessibility_autoclick_delay) echo "" ;;
         accessibility_captioning_window_color) echo "" ;;
         accessibility_captioning_foreground_color) echo "" ;;

@@ -7059,6 +7059,26 @@ else
       ;;
   esac
 
+  _accsoftkbmode=$("$SETTINGS" get secure accessibility_soft_keyboard_mode 2>/dev/null)
+  case "$_accsoftkbmode" in
+    ""|null)
+      r_clear "ソフトキーボードのモード (accessibility_soft_keyboard_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ソフトキーボードのモード (accessibility_soft_keyboard_mode) = ${_accsoftkbmode}（ソフトキーボードの表示モードが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _accfloatmenuopacity=$("$SETTINGS" get secure accessibility_floating_menu_opacity 2>/dev/null)
+  case "$_accfloatmenuopacity" in
+    ""|null)
+      r_clear "フローティングメニューの不透明度 (accessibility_floating_menu_opacity) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "フローティングメニューの不透明度 (accessibility_floating_menu_opacity) = ${_accfloatmenuopacity}（フローティングメニューのフェードアウト不透明度が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _pclastupd=$("$SETTINGS" get secure parental_control_last_update 2>/dev/null)
   case "$_pclastupd" in
     ""|null)

@@ -1566,6 +1566,10 @@
   - 字幕の縁タイプ（`settings get secure accessibility_captioning_edge_type`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー ACCESSIBILITY_CAPTIONING_EDGE_TYPE = "accessibility_captioning_edge_type" が字幕の縁タイプ（なし／輪郭／ドロップシャドウ）を指定する旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8338行目）で確認。定数名と値が2行に分かれて定義される）
   - 自動クリックの遅延（`settings get secure accessibility_autoclick_delay`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（8453行目）で確認。自動クリック有効時にポインタが静止してからクリックするまでの遅延ミリ秒を指定する）
   - モックテストにシナリオOUを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ソフトキーボードのモード（`settings get secure accessibility_soft_keyboard_mode`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（Settings.Secure のキー ACCESSIBILITY_SOFT_KEYBOARD_MODE = "accessibility_soft_keyboard_mode" がソフトキーボードのモード（既定／非表示）を指定する旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、8241行目）で確認。定数名と値が2行に分かれて定義される）
+  - フローティングメニューの不透明度（`settings get secure accessibility_floating_menu_opacity`）：値が設定されている場合は「検出あり」に分類し、空・nullの場合は「検出なし」（同 Settings.java（11398行目）で確認。ユーザー補助フローティングメニューのフェードアウト効果の不透明度（0.0=透明〜1.0=不透明）を保持する）
+  - モックテストにシナリオOVを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

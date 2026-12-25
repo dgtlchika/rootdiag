@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオOV: ソフトキーボードのモード／フローティングメニューの不透明度 =="
+expect_contains "OV: clean はソフトキーボードのモードが未設定" "$OUT_A" "ソフトキーボードのモード (accessibility_soft_keyboard_mode) は設定されていません"
+expect_contains "OV: rooted はソフトキーボードのモードを検出" "$OUT_B" "ソフトキーボードのモード (accessibility_soft_keyboard_mode) = 1"
+expect_contains "OV: clean はフローティングメニューの不透明度が未設定" "$OUT_A" "フローティングメニューの不透明度 (accessibility_floating_menu_opacity) は設定されていません"
+expect_contains "OV: rooted はフローティングメニューの不透明度を検出" "$OUT_B" "フローティングメニューの不透明度 (accessibility_floating_menu_opacity) = 0.5"
+
 echo "== シナリオOU: 字幕の縁タイプ／自動クリックの遅延 =="
 expect_contains "OU: clean は字幕の縁タイプが未設定" "$OUT_A" "字幕の縁タイプ (accessibility_captioning_edge_type) は設定されていません"
 expect_contains "OU: rooted は字幕の縁タイプを検出" "$OUT_B" "字幕の縁タイプ (accessibility_captioning_edge_type) = 2"
