@@ -1710,6 +1710,10 @@
   - 設定アプリのクラス名（`settings get secure settings_classname`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー SETTINGS_CLASSNAME が、すべてのアプリ画面から設定をクリックした時に起動する設定アプリのクラス名を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、7878行目）で確認）
   - アンビエントコンテキスト同意要求コンポーネント（`settings get secure ambient_context_consent_component`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー AMBIENT_CONTEXT_CONSENT_COMPONENT が、アンビエントコンテキストの同意要求を行うコンポーネントの現在の提供元を示す旨を同 Settings.java（11157行目）で確認）
   - モックテストにシナリオQEを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - 既定の音声入力方法（`settings get secure default_voice_input_method`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー DEFAULT_VOICE_INPUT_METHOD が、既定の音声入力方法（音声IME）のIDを示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、7134行目）で確認。既存の default_input_method とは別のキー）
+  - CMASメッセージ配信先の追加パッケージ（`settings get secure cmas_additional_broadcast_pkg`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー CMAS_ADDITIONAL_BROADCAST_PKG が、CMASメッセージを配信する追加のパッケージ名を示す旨を同 Settings.java（10756行目）で確認）
+  - モックテストにシナリオQFを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

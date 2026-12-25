@@ -2031,6 +2031,12 @@ expect_contains "QE: rooted は設定アプリクラス名を検出" "$OUT_B" "�
 expect_contains "QE: clean はアンビエントコンテキスト同意要求コンポーネントなし" "$OUT_A" "アンビエントコンテキスト同意要求コンポーネント (ambient_context_consent_component) は設定されていません"
 expect_contains "QE: rooted はアンビエントコンテキスト同意要求コンポーネントを検出" "$OUT_B" "アンビエントコンテキスト同意要求コンポーネント (ambient_context_consent_component) = com.example.ambient/.AmbientContextConsentService"
 
+echo "== シナリオQF: 既定の音声入力方法／CMASメッセージ配信先の追加パッケージ =="
+expect_contains "QF: clean は既定の音声入力方法なし" "$OUT_A" "既定の音声入力方法 (default_voice_input_method) は設定されていません"
+expect_contains "QF: rooted は既定の音声入力方法を検出" "$OUT_B" "既定の音声入力方法 (default_voice_input_method) = com.example.voiceime/.VoiceInputService"
+expect_contains "QF: clean はCMASメッセージ配信先の追加パッケージなし" "$OUT_A" "CMASメッセージ配信先の追加パッケージ (cmas_additional_broadcast_pkg) は設定されていません"
+expect_contains "QF: rooted はCMASメッセージ配信先の追加パッケージを検出" "$OUT_B" "CMASメッセージ配信先の追加パッケージ (cmas_additional_broadcast_pkg) = com.example.cmas"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

@@ -7562,6 +7562,26 @@ else
       ;;
   esac
 
+  _defaultvoiceinput=$("$SETTINGS" get secure default_voice_input_method 2>/dev/null)
+  case "$_defaultvoiceinput" in
+    ""|null)
+      r_clear "既定の音声入力方法 (default_voice_input_method) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "既定の音声入力方法 (default_voice_input_method) = ${_defaultvoiceinput}（既定の音声入力方法（音声IME）のIDが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _cmasadditionalpkg=$("$SETTINGS" get secure cmas_additional_broadcast_pkg 2>/dev/null)
+  case "$_cmasadditionalpkg" in
+    ""|null)
+      r_clear "CMASメッセージ配信先の追加パッケージ (cmas_additional_broadcast_pkg) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "CMASメッセージ配信先の追加パッケージ (cmas_additional_broadcast_pkg) = ${_cmasadditionalpkg}（CMASメッセージを配信する追加のパッケージ名が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

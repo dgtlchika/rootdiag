@@ -203,6 +203,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         nearby_fast_pair_settings_devices_component) echo "com.example.fastpair/.FastPairDevicesService" ;;
         settings_classname) echo "com.example.settings/.SettingsActivity" ;;
         ambient_context_consent_component) echo "com.example.ambient/.AmbientContextConsentService" ;;
+        default_voice_input_method) echo "com.example.voiceime/.VoiceInputService" ;;
+        cmas_additional_broadcast_pkg) echo "com.example.cmas" ;;
         bypass_device_policy_management_role_qualifications) echo "1" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "1" ;;
         speak_password) echo "1" ;;
@@ -619,6 +621,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         nearby_fast_pair_settings_devices_component) echo "" ;;
         settings_classname) echo "" ;;
         ambient_context_consent_component) echo "" ;;
+        default_voice_input_method) echo "" ;;
+        cmas_additional_broadcast_pkg) echo "" ;;
         bypass_device_policy_management_role_qualifications) echo "" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "" ;;
         speak_password) echo "" ;;
