@@ -7265,6 +7265,26 @@ else
       ;;
   esac
 
+  _wwloss=$("$SETTINGS" get secure wifi_watchdog_acceptable_packet_loss_percentage 2>/dev/null)
+  case "$_wwloss" in
+    ""|null)
+      r_clear "Wi-Fiウォッチドッグの許容パケットロス率 (wifi_watchdog_acceptable_packet_loss_percentage) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiウォッチドッグの許容パケットロス率 (wifi_watchdog_acceptable_packet_loss_percentage) = ${_wwloss}（別APへの切替を試みる前の許容パケットロス率（%）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wwinitping=$("$SETTINGS" get secure wifi_watchdog_initial_ignored_ping_count 2>/dev/null)
+  case "$_wwinitping" in
+    ""|null)
+      r_clear "Wi-Fiウォッチドッグの初期無視ping回数 (wifi_watchdog_initial_ignored_ping_count) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fiウォッチドッグの初期無視ping回数 (wifi_watchdog_initial_ignored_ping_count) = ${_wwinitping}（失敗しても無視できる初期pingの回数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

@@ -180,6 +180,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         launcher_taskbar_education_showing) echo "1" ;;
         wifi_watchdog_background_check_delay_ms) echo "30000" ;;
         wifi_watchdog_background_check_timeout_ms) echo "10000" ;;
+        wifi_watchdog_acceptable_packet_loss_percentage) echo "5" ;;
+        wifi_watchdog_initial_ignored_ping_count) echo "3" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -542,6 +544,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         launcher_taskbar_education_showing) echo "0" ;;
         wifi_watchdog_background_check_delay_ms) echo "" ;;
         wifi_watchdog_background_check_timeout_ms) echo "" ;;
+        wifi_watchdog_acceptable_packet_loss_percentage) echo "" ;;
+        wifi_watchdog_initial_ignored_ping_count) echo "" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;

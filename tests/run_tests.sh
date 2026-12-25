@@ -1923,6 +1923,12 @@ expect_contains "NZ: rooted はロック解除インテント起動を検出" "$
 expect_contains "NZ: clean は生体認証失敗時起動なし" "$OUT_A" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 0"
 expect_contains "NZ: rooted は生体認証失敗時起動を検出" "$OUT_B" "生体認証失敗時のアクティブアンロック起動 (active_unlock_on_biometric_fail) = 1"
 
+echo "== シナリオPE: Wi-Fiウォッチドッグの許容パケットロス率／初期無視ping回数 =="
+expect_contains "PE: clean はWi-Fiウォッチドッグの許容パケットロス率が未設定" "$OUT_A" "Wi-Fiウォッチドッグの許容パケットロス率 (wifi_watchdog_acceptable_packet_loss_percentage) は設定されていません"
+expect_contains "PE: rooted はWi-Fiウォッチドッグの許容パケットロス率を検出" "$OUT_B" "Wi-Fiウォッチドッグの許容パケットロス率 (wifi_watchdog_acceptable_packet_loss_percentage) = 5"
+expect_contains "PE: clean はWi-Fiウォッチドッグの初期無視ping回数が未設定" "$OUT_A" "Wi-Fiウォッチドッグの初期無視ping回数 (wifi_watchdog_initial_ignored_ping_count) は設定されていません"
+expect_contains "PE: rooted はWi-Fiウォッチドッグの初期無視ping回数を検出" "$OUT_B" "Wi-Fiウォッチドッグの初期無視ping回数 (wifi_watchdog_initial_ignored_ping_count) = 3"
+
 echo "== シナリオPD: Wi-Fiウォッチドッグのバックグラウンドチェック間隔／バックグラウンドpingタイムアウト =="
 expect_contains "PD: clean はWi-Fiウォッチドッグのバックグラウンドチェック間隔が未設定" "$OUT_A" "Wi-Fiウォッチドッグのバックグラウンドチェック間隔 (wifi_watchdog_background_check_delay_ms) は設定されていません"
 expect_contains "PD: rooted はWi-Fiウォッチドッグのバックグラウンドチェック間隔を検出" "$OUT_B" "Wi-Fiウォッチドッグのバックグラウンドチェック間隔 (wifi_watchdog_background_check_delay_ms) = 30000"
