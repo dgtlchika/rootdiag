@@ -2043,6 +2043,12 @@ expect_contains "QG: rooted は有効な位置情報プロバイダーを検出"
 expect_contains "QG: clean はロギングIDなし" "$OUT_A" "ロギングID (logging_id) は設定されていません"
 expect_contains "QG: rooted はロギングIDを検出" "$OUT_B" "ロギングID (logging_id) = 0123456789abcdef"
 
+echo "== シナリオQH: 常時接続VPNロックダウンの許可リスト／フル復元前にデータを消去するパッケージ =="
+expect_contains "QH: clean は常時接続VPNロックダウンの許可リストなし" "$OUT_A" "常時接続VPNロックダウンの許可リスト (always_on_vpn_lockdown_whitelist) は設定されていません"
+expect_contains "QH: rooted は常時接続VPNロックダウンの許可リストを検出" "$OUT_B" "常時接続VPNロックダウンの許可リスト (always_on_vpn_lockdown_whitelist) = com.example.vpnallowed"
+expect_contains "QH: clean はフル復元前にデータを消去するパッケージなし" "$OUT_A" "フル復元前にデータを消去するパッケージ (packages_to_clear_data_before_full_restore) は設定されていません"
+expect_contains "QH: rooted はフル復元前にデータを消去するパッケージを検出" "$OUT_B" "フル復元前にデータを消去するパッケージ (packages_to_clear_data_before_full_restore) = com.example.clearpkg"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

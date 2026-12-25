@@ -7602,6 +7602,26 @@ else
       ;;
   esac
 
+  _alwaysonvpnlockdownwhitelist=$("$SETTINGS" get secure always_on_vpn_lockdown_whitelist 2>/dev/null)
+  case "$_alwaysonvpnlockdownwhitelist" in
+    ""|null)
+      r_clear "常時接続VPNロックダウンの許可リスト (always_on_vpn_lockdown_whitelist) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "常時接続VPNロックダウンの許可リスト (always_on_vpn_lockdown_whitelist) = ${_alwaysonvpnlockdownwhitelist}（VPNロックダウンモード時にネットワークアクセスが許可されたパッケージのカンマ区切りリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _packagestocleardatabeforefullrestore=$("$SETTINGS" get secure packages_to_clear_data_before_full_restore 2>/dev/null)
+  case "$_packagestocleardatabeforefullrestore" in
+    ""|null)
+      r_clear "フル復元前にデータを消去するパッケージ (packages_to_clear_data_before_full_restore) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "フル復元前にデータを消去するパッケージ (packages_to_clear_data_before_full_restore) = ${_packagestocleardatabeforefullrestore}（フル復元前にデータを無条件に消去するパッケージのリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

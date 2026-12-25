@@ -207,6 +207,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         cmas_additional_broadcast_pkg) echo "com.example.cmas" ;;
         location_providers_allowed) echo "gps,network" ;;
         logging_id) echo "0123456789abcdef" ;;
+        always_on_vpn_lockdown_whitelist) echo "com.example.vpnallowed" ;;
+        packages_to_clear_data_before_full_restore) echo "com.example.clearpkg" ;;
         bypass_device_policy_management_role_qualifications) echo "1" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "1" ;;
         speak_password) echo "1" ;;
@@ -627,6 +629,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         cmas_additional_broadcast_pkg) echo "" ;;
         location_providers_allowed) echo "" ;;
         logging_id) echo "" ;;
+        always_on_vpn_lockdown_whitelist) echo "" ;;
+        packages_to_clear_data_before_full_restore) echo "" ;;
         bypass_device_policy_management_role_qualifications) echo "" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "" ;;
         speak_password) echo "" ;;
