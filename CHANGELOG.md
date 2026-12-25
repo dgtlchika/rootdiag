@@ -1702,6 +1702,10 @@
   - テーマカスタマイズのオーバーレイパッケージ指定（`settings get secure theme_customization_overlay_packages`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー THEME_CUSTOMIZATION_OVERLAY_PACKAGES が、テーマカスタマイズの仕様（JSON）を保持する旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、11037行目）で確認）
   - ニアバイシェアリングの提供コンポーネント（`settings get secure nearby_sharing_component`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー NEARBY_SHARING_COMPONENT が、近接共有サービスの現在の提供コンポーネントを示す旨を同 Settings.java（11133行目）で確認。既存の nearby_sharing_slice_uri とは別のキー）
   - モックテストにシナリオQCを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - ユーザー補助ボタンの対象コンポーネント（`settings get secure accessibility_button_target_component`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー ACCESSIBILITY_BUTTON_TARGET_COMPONENT が、ナビゲーションバーのユーザー補助ボタンで切り替えるユーザー補助サービス／機能（フラット化された ComponentName またはクラス名）を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、7954行目）で確認。既存の accessibility_button_targets とは別のキー）
+  - Fast Pair保存済みデバイスページの提供コンポーネント（`settings get secure nearby_fast_pair_settings_devices_component`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー NEARBY_FAST_PAIR_SETTINGS_DEVICES_COMPONENT が、Fast Pair保存済みデバイスページの現在の提供コンポーネントを示す旨を同 Settings.java（11148行目）で確認）
+  - モックテストにシナリオQDを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）

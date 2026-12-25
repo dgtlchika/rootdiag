@@ -2019,6 +2019,12 @@ expect_contains "QC: rooted はテーマカスタマイズ指定を検出" "$OUT
 expect_contains "QC: clean はニアバイシェアリング提供コンポーネントなし" "$OUT_A" "ニアバイシェアリングの提供コンポーネント (nearby_sharing_component) は設定されていません"
 expect_contains "QC: rooted はニアバイシェアリング提供コンポーネントを検出" "$OUT_B" "ニアバイシェアリングの提供コンポーネント (nearby_sharing_component) = com.example.nearby/.NearbySharingService"
 
+echo "== シナリオQD: ユーザー補助ボタンの対象コンポーネント／Fast Pair保存済みデバイスページの提供コンポーネント =="
+expect_contains "QD: clean はユーザー補助ボタン対象コンポーネントなし" "$OUT_A" "ユーザー補助ボタンの対象コンポーネント (accessibility_button_target_component) は設定されていません"
+expect_contains "QD: rooted はユーザー補助ボタン対象コンポーネントを検出" "$OUT_B" "ユーザー補助ボタンの対象コンポーネント (accessibility_button_target_component) = com.example.a11y/.AccessibilityButtonService"
+expect_contains "QD: clean はFast Pair提供コンポーネントなし" "$OUT_A" "Fast Pair保存済みデバイスページの提供コンポーネント (nearby_fast_pair_settings_devices_component) は設定されていません"
+expect_contains "QD: rooted はFast Pair提供コンポーネントを検出" "$OUT_B" "Fast Pair保存済みデバイスページの提供コンポーネント (nearby_fast_pair_settings_devices_component) = com.example.fastpair/.FastPairDevicesService"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

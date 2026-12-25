@@ -7522,6 +7522,26 @@ else
       ;;
   esac
 
+  _a11ybtncomp=$("$SETTINGS" get secure accessibility_button_target_component 2>/dev/null)
+  case "$_a11ybtncomp" in
+    ""|null)
+      r_clear "ユーザー補助ボタンの対象コンポーネント (accessibility_button_target_component) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザー補助ボタンの対象コンポーネント (accessibility_button_target_component) = ${_a11ybtncomp}（ナビゲーションバーのユーザー補助ボタンで切り替えるサービス／機能が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _nearbyfpcomp=$("$SETTINGS" get secure nearby_fast_pair_settings_devices_component 2>/dev/null)
+  case "$_nearbyfpcomp" in
+    ""|null)
+      r_clear "Fast Pair保存済みデバイスページの提供コンポーネント (nearby_fast_pair_settings_devices_component) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Fast Pair保存済みデバイスページの提供コンポーネント (nearby_fast_pair_settings_devices_component) = ${_nearbyfpcomp}（Fast Pair保存済みデバイスページの現在の提供コンポーネントが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
