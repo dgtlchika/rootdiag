@@ -7476,6 +7476,32 @@ else
       ;;
   esac
 
+  _bubbleconv=$("$SETTINGS" get secure bubble_important_conversations 2>/dev/null)
+  case "$_bubbleconv" in
+    1)
+      r_hit "お気に入り会話のバブル化 (bubble_important_conversations) = 1（お気に入りに登録された会話がバブル表示される状態として記録されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "お気に入り会話のバブル化 (bubble_important_conversations) = 0（バブル表示されない状態として記録されています）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "お気に入り会話のバブル化 (bubble_important_conversations): 値が取得できませんでした"
+      ;;
+  esac
+
+  _extralowpwr=$("$SETTINGS" get secure extra_low_power_warning_acknowledged 2>/dev/null)
+  case "$_extralowpwr" in
+    1)
+      r_hit "追加バッテリーセーバー警告の確認済み状態 (extra_low_power_warning_acknowledged) = 1（追加のバッテリーセーバー警告ダイアログを表示する必要がない状態として記録されています）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "追加バッテリーセーバー警告の確認済み状態 (extra_low_power_warning_acknowledged) = 0（警告ダイアログの表示が必要な状態として記録されています）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "追加バッテリーセーバー警告の確認済み状態 (extra_low_power_warning_acknowledged): 値が取得できませんでした"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

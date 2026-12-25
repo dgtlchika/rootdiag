@@ -2007,6 +2007,12 @@ expect_contains "PX: rooted はアダプティブ接続を検出" "$OUT_B" "ア�
 expect_contains "PX: clean は継続時間が未取得" "$OUT_A" "サイレントモード（おやすみモード）の手動有効化の継続時間 (zen_duration): 値が取得できませんでした"
 expect_contains "PX: rooted は継続時間を検出" "$OUT_B" "サイレントモード（おやすみモード）の手動有効化の継続時間 (zen_duration) = 60"
 
+echo "== シナリオQB: お気に入り会話のバブル化／追加バッテリーセーバー警告の確認済み状態 =="
+expect_contains "QB: clean はバブル化が未取得" "$OUT_A" "お気に入り会話のバブル化 (bubble_important_conversations): 値が取得できませんでした"
+expect_contains "QB: rooted はバブル化を検出" "$OUT_B" "お気に入り会話のバブル化 (bubble_important_conversations) = 1"
+expect_contains "QB: clean は警告確認済み状態が未取得" "$OUT_A" "追加バッテリーセーバー警告の確認済み状態 (extra_low_power_warning_acknowledged): 値が取得できませんでした"
+expect_contains "QB: rooted は警告確認済み状態を検出" "$OUT_B" "追加バッテリーセーバー警告の確認済み状態 (extra_low_power_warning_acknowledged) = 1"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

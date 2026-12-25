@@ -1694,6 +1694,10 @@
   - 端末ポリシー管理ロール資格のバイパス許可（`settings get secure bypass_device_policy_management_role_qualifications`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー BYPASS_DEVICE_POLICY_MANAGEMENT_ROLE_QUALIFICATIONS が、端末ポリシー管理ロールの資格要件のバイパスが許可されているか（0=false／1=true）を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、12447行目）で確認）
   - 非DPMロール保持者への仕事用プロファイル電話機能の許可（`settings get secure allow_work_profile_telephony_for_non_dpm_role_holders`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー ALLOW_WORK_PROFILE_TELEPHONY_FOR_NON_DPM_ROLE_HOLDERS が、端末ポリシー管理ロール保持者以外への仕事用プロファイル電話機能の有効可否（0=false／1=true）を示す旨を同 Settings.java（12458行目）で確認）
   - モックテストにシナリオQAを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Secure）
+  - お気に入り会話のバブル化（`settings get secure bubble_important_conversations`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー BUBBLE_IMPORTANT_CONVERSATIONS が、お気に入りに登録された会話をバブル表示するか（1=有効／0=無効）を示す旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、10785行目）で確認）
+  - 追加バッテリーセーバー警告の確認済み状態（`settings get secure extra_low_power_warning_acknowledged`）：値が1の場合は「検出あり」に分類し、0の場合は「検出なし」、取得できない場合は「未確認」（Settings.Secure のキー EXTRA_LOW_POWER_WARNING_ACKNOWLEDGED が、追加のバッテリーセーバー警告ダイアログの表示が必要か（0=表示が必要（既定）／1=不要）を示す旨を同 Settings.java（10922行目）で確認）
+  - モックテストにシナリオQBを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
