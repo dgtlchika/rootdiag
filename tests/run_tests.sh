@@ -1935,6 +1935,12 @@ expect_contains "PJ: rooted はキガード電源ウィンドウを検出" "$OUT
 expect_contains "PJ: clean は生体認証プロンプト電源ウィンドウが未設定" "$OUT_A" "側面指紋の生体認証プロンプト電源ウィンドウ (fingerprint_side_fps_bp_power_window) は設定されていません"
 expect_contains "PJ: rooted は生体認証プロンプト電源ウィンドウを検出" "$OUT_B" "側面指紋の生体認証プロンプト電源ウィンドウ (fingerprint_side_fps_bp_power_window) = 600"
 
+echo "== シナリオPK: 側面指紋の登録タップウィンドウ／認証ダウンタイム =="
+expect_contains "PK: clean は登録タップウィンドウが未設定" "$OUT_A" "側面指紋の登録タップウィンドウ (fingerprint_side_fps_enroll_tap_window) は設定されていません"
+expect_contains "PK: rooted は登録タップウィンドウを検出" "$OUT_B" "側面指紋の登録タップウィンドウ (fingerprint_side_fps_enroll_tap_window) = 700"
+expect_contains "PK: clean は認証ダウンタイムが未設定" "$OUT_A" "側面指紋の認証ダウンタイム (fingerprint_side_fps_auth_downtime) は設定されていません"
+expect_contains "PK: rooted は認証ダウンタイムを検出" "$OUT_B" "側面指紋の認証ダウンタイム (fingerprint_side_fps_auth_downtime) = 800"
+
 echo "== シナリオPH: ロック画面のアプリウィジェットID／無効化された印刷サービス =="
 expect_contains "PH: clean はロック画面ウィジェットIDが未設定" "$OUT_A" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) は設定されていません"
 expect_contains "PH: rooted はロック画面ウィジェットIDを検出" "$OUT_B" "ロック画面のアプリウィジェットID (lock_screen_appwidget_ids) = 12345"

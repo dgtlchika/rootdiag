@@ -7385,6 +7385,26 @@ else
       ;;
   esac
 
+  _fpsenrollwin=$("$SETTINGS" get secure fingerprint_side_fps_enroll_tap_window 2>/dev/null)
+  case "$_fpsenrollwin" in
+    ""|null)
+      r_clear "側面指紋の登録タップウィンドウ (fingerprint_side_fps_enroll_tap_window) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "側面指紋の登録タップウィンドウ (fingerprint_side_fps_enroll_tap_window) = ${_fpsenrollwin}（側面指紋センサーの登録中に指のタップが電源ダイアログを閉じるまで電源ボタンを待つ時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _fpsauthdown=$("$SETTINGS" get secure fingerprint_side_fps_auth_downtime 2>/dev/null)
+  case "$_fpsauthdown" in
+    ""|null)
+      r_clear "側面指紋の認証ダウンタイム (fingerprint_side_fps_auth_downtime) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "側面指紋の認証ダウンタイム (fingerprint_side_fps_auth_downtime) = ${_fpsauthdown}（側面指紋センサーで電源イベント後に後続の認証を無視する時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)

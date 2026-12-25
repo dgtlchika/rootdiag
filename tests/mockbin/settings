@@ -192,6 +192,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         tv_input_custom_labels) echo "com.example.tv/.TvInputService,MyLabel" ;;
         fingerprint_side_fps_kg_power_window) echo "500" ;;
         fingerprint_side_fps_bp_power_window) echo "600" ;;
+        fingerprint_side_fps_enroll_tap_window) echo "700" ;;
+        fingerprint_side_fps_auth_downtime) echo "800" ;;
         flashlight_available) echo "1" ;;
         emergency_gesture_ui_showing) echo "1" ;;
         location_mode) echo "3" ;;
@@ -566,6 +568,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         tv_input_custom_labels) echo "" ;;
         fingerprint_side_fps_kg_power_window) echo "" ;;
         fingerprint_side_fps_bp_power_window) echo "" ;;
+        fingerprint_side_fps_enroll_tap_window) echo "" ;;
+        fingerprint_side_fps_auth_downtime) echo "" ;;
         flashlight_available) echo "0" ;;
         emergency_gesture_ui_showing) echo "0" ;;
         location_mode) echo "0" ;;
