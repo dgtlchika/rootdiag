@@ -7545,6 +7545,26 @@ else
       ;;
   esac
 
+  _srchshortcutcorepool=$("$SETTINGS" get secure search_shortcut_refresh_core_pool_size 2>/dev/null)
+  case "$_srchshortcutcorepool" in
+    ""|null)
+      r_clear "グローバル検索のショートカット更新用スレッドプールのコアサイズ (search_shortcut_refresh_core_pool_size) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索のショートカット更新用スレッドプールのコアサイズ (search_shortcut_refresh_core_pool_size) = ${_srchshortcutcorepool}（グローバル検索のショートカット更新用スレッドプールのコアサイズが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _srchshortcutmaxpool=$("$SETTINGS" get secure search_shortcut_refresh_max_pool_size 2>/dev/null)
+  case "$_srchshortcutmaxpool" in
+    ""|null)
+      r_clear "グローバル検索のショートカット更新用スレッドプールの最大サイズ (search_shortcut_refresh_max_pool_size) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバル検索のショートカット更新用スレッドプールの最大サイズ (search_shortcut_refresh_max_pool_size) = ${_srchshortcutmaxpool}（グローバル検索のショートカット更新用スレッドプールの最大サイズが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _flashavail=$("$SETTINGS" get secure flashlight_available 2>/dev/null)
   case "$_flashavail" in
     1)
