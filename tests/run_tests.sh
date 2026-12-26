@@ -2133,6 +2133,12 @@ expect_contains "QW: rooted は平均放電時間を検出" "$OUT_B" "平均放�
 expect_contains "QW: clean はネットワーク位置情報への同意なし" "$OUT_A" "ネットワーク位置情報への同意 (network_location_opt_in) は設定されていません"
 expect_contains "QW: rooted はネットワーク位置情報への同意を検出" "$OUT_B" "ネットワーク位置情報への同意 (network_location_opt_in) = 1"
 
+echo "== シナリオQX: 放電サイクル記録の放電時間しきい値／充電状態更新の遅延 =="
+expect_contains "QX: clean は放電時間しきい値なし" "$OUT_A" "放電サイクル記録の放電時間しきい値 (battery_discharge_duration_threshold) は設定されていません"
+expect_contains "QX: rooted は放電時間しきい値を検出" "$OUT_B" "放電サイクル記録の放電時間しきい値 (battery_discharge_duration_threshold) = 3600"
+expect_contains "QX: clean は充電状態更新の遅延なし" "$OUT_A" "充電状態更新の遅延 (battery_charging_state_update_delay) は設定されていません"
+expect_contains "QX: rooted は充電状態更新の遅延を検出" "$OUT_B" "充電状態更新の遅延 (battery_charging_state_update_delay) = 60000"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

@@ -7902,6 +7902,26 @@ else
       ;;
   esac
 
+  _battdischdth=$("$SETTINGS" get global battery_discharge_duration_threshold 2>/dev/null)
+  case "$_battdischdth" in
+    ""|null)
+      r_clear "放電サイクル記録の放電時間しきい値 (battery_discharge_duration_threshold) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "放電サイクル記録の放電時間しきい値 (battery_discharge_duration_threshold) = ${_battdischdth}（放電サイクル情報を記録する放電時間のしきい値が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _battchgdelay=$("$SETTINGS" get global battery_charging_state_update_delay 2>/dev/null)
+  case "$_battchgdelay" in
+    ""|null)
+      r_clear "充電状態更新の遅延 (battery_charging_state_update_delay) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "充電状態更新の遅延 (battery_charging_state_update_delay) = ${_battchgdelay}（充電状態の更新遅延が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

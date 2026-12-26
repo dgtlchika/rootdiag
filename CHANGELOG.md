@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：放電サイクル記録の放電時間しきい値 (battery_discharge_duration_threshold) と充電状態更新の遅延 (battery_charging_state_update_delay)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、13856-13857行目／17807-17808行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオQXで検証。
+
 ### Added
 
 - シェル版にカスタムROM / aftermarket build の痕跡チェックを追加
