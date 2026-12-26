@@ -8342,6 +8342,26 @@ else
       ;;
   esac
 
+  _oemsetupversion=$("$SETTINGS" get global oem_setup_version 2>/dev/null)
+  case "$_oemsetupversion" in
+    ""|null)
+      r_clear "OEMセットアップのバージョン (oem_setup_version) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "OEMセットアップのバージョン (oem_setup_version) = ${_oemsetupversion}（OEMセットアップのバージョンが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _oemsetupcompleted=$("$SETTINGS" get global oem_setup_completed_status 2>/dev/null)
+  case "$_oemsetupcompleted" in
+    ""|null)
+      r_clear "OEMセットアップ完了状態 (oem_setup_completed_status) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "OEMセットアップ完了状態 (oem_setup_completed_status) = ${_oemsetupcompleted}（Wear ServicesのOEMセットアップ完了状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

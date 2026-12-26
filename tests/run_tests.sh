@@ -2265,6 +2265,12 @@ expect_contains "RS: rooted はメディアコントロールUIパッケージ�
 expect_contains "RS: clean はメディアセッションパッケージ名なし" "$OUT_A" "メディアセッションパッケージ名 (wear_media_sessions_package) は設定されていません"
 expect_contains "RS: rooted はメディアセッションパッケージ名を検出" "$OUT_B" "メディアセッションパッケージ名 (wear_media_sessions_package) = com.example.mediasessions"
 
+echo "== シナリオRT: OEMセットアップのバージョン／OEMセットアップ完了状態 =="
+expect_contains "RT: clean はOEMセットアップのバージョンなし" "$OUT_A" "OEMセットアップのバージョン (oem_setup_version) は設定されていません"
+expect_contains "RT: rooted はOEMセットアップのバージョンを検出" "$OUT_B" "OEMセットアップのバージョン (oem_setup_version) = 2"
+expect_contains "RT: clean はOEMセットアップ完了状態なし" "$OUT_A" "OEMセットアップ完了状態 (oem_setup_completed_status) は設定されていません"
+expect_contains "RT: rooted はOEMセットアップ完了状態を検出" "$OUT_B" "OEMセットアップ完了状態 (oem_setup_completed_status) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

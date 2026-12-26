@@ -1398,6 +1398,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wear_companion_app_name) echo "WearOS" ;;
         wear_media_controls_package) echo "com.example.mediacontrols" ;;
         wear_media_sessions_package) echo "com.example.mediasessions" ;;
+        oem_setup_version) echo "2" ;;
+        oem_setup_completed_status) echo "1" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;
