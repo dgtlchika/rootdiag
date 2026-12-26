@@ -7982,6 +7982,26 @@ else
       ;;
   esac
 
+  _openwifipkg=$("$SETTINGS" get global use_open_wifi_package 2>/dev/null)
+  case "$_openwifipkg" in
+    ""|null)
+      r_clear "オープンWi-Fi接続アプリ (use_open_wifi_package) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "オープンWi-Fi接続アプリ (use_open_wifi_package) = ${_openwifipkg}（オープンWi-Fiへ自動接続・保護するアプリが設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wifipowersave=$("$SETTINGS" get global wifi_power_save 2>/dev/null)
+  case "$_wifipowersave" in
+    ""|null)
+      r_clear "Wi-Fi省電力モードまでの時間 (wifi_power_save) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi省電力モードまでの時間 (wifi_power_save) = ${_wifipowersave}（Wi-Fiが省電力モードへ入るまでの時間（分）が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

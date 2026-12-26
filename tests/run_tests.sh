@@ -2157,6 +2157,12 @@ expect_contains "RA: rooted は支払いトークンを検出" "$OUT_B" "支払�
 expect_contains "RA: clean はスマートリプライなし" "$OUT_A" "スマートリプライの有効状態 (smart_replies_enabled) は設定されていません"
 expect_contains "RA: rooted はスマートリプライを検出" "$OUT_B" "スマートリプライの有効状態 (smart_replies_enabled) = 1"
 
+echo "== シナリオRB: オープンWi-Fi接続アプリ／Wi-Fi省電力モードまでの時間 =="
+expect_contains "RB: clean はオープンWi-Fi接続アプリなし" "$OUT_A" "オープンWi-Fi接続アプリ (use_open_wifi_package) は設定されていません"
+expect_contains "RB: rooted はオープンWi-Fi接続アプリを検出" "$OUT_B" "オープンWi-Fi接続アプリ (use_open_wifi_package) = com.example.openwifi"
+expect_contains "RB: clean はWi-Fi省電力時間なし" "$OUT_A" "Wi-Fi省電力モードまでの時間 (wifi_power_save) は設定されていません"
+expect_contains "RB: rooted はWi-Fi省電力時間を検出" "$OUT_B" "Wi-Fi省電力モードまでの時間 (wifi_power_save) = 5"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
