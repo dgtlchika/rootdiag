@@ -8082,6 +8082,26 @@ else
       ;;
   esac
 
+  _wetmode=$("$SETTINGS" get global wet_mode_on 2>/dev/null)
+  case "$_wetmode" in
+    ""|null)
+      r_clear "ウェットモードの有効状態 (wet_mode_on) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウェットモードの有効状態 (wet_mode_on) = ${_wetmode}（ウェットモード（タッチロックモード）の有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _rsbwake=$("$SETTINGS" get global rsb_wake_enabled 2>/dev/null)
+  case "$_rsbwake" in
+    ""|null)
+      r_clear "RSBウェイク機能の有効状態 (rsb_wake_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "RSBウェイク機能の有効状態 (rsb_wake_enabled) = ${_rsbwake}（RSBウェイク機能の有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

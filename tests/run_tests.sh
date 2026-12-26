@@ -2187,6 +2187,12 @@ expect_contains "RF: rooted はロック画面の状態を検出" "$OUT_B" "ロ�
 expect_contains "RF: clean は画面ロック解除音の有効状態なし" "$OUT_A" "画面ロック解除音の有効状態 (screen_unlock_sound_enabled) は設定されていません"
 expect_contains "RF: rooted は画面ロック解除音の有効状態を検出" "$OUT_B" "画面ロック解除音の有効状態 (screen_unlock_sound_enabled) = 1"
 
+echo "== シナリオRG: ウェットモード／RSBウェイク機能 =="
+expect_contains "RG: clean はウェットモードの有効状態なし" "$OUT_A" "ウェットモードの有効状態 (wet_mode_on) は設定されていません"
+expect_contains "RG: rooted はウェットモードの有効状態を検出" "$OUT_B" "ウェットモードの有効状態 (wet_mode_on) = 1"
+expect_contains "RG: clean はRSBウェイク機能の有効状態なし" "$OUT_A" "RSBウェイク機能の有効状態 (rsb_wake_enabled) は設定されていません"
+expect_contains "RG: rooted はRSBウェイク機能の有効状態を検出" "$OUT_B" "RSBウェイク機能の有効状態 (rsb_wake_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
