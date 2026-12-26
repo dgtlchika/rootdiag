@@ -8182,6 +8182,26 @@ else
       ;;
   esac
 
+  _clockworkautotime=$("$SETTINGS" get global clockwork_auto_time 2>/dev/null)
+  case "$_clockworkautotime" in
+    ""|null)
+      r_clear "ウォッチの自動時刻設定 (clockwork_auto_time) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウォッチの自動時刻設定 (clockwork_auto_time) = ${_clockworkautotime}（ウォッチの自動時刻設定の状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _clockworkautotimezone=$("$SETTINGS" get global clockwork_auto_time_zone 2>/dev/null)
+  case "$_clockworkautotimezone" in
+    ""|null)
+      r_clear "ウォッチの自動タイムゾーン設定 (clockwork_auto_time_zone) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウォッチの自動タイムゾーン設定 (clockwork_auto_time_zone) = ${_clockworkautotimezone}（ウォッチの自動タイムゾーン設定の状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

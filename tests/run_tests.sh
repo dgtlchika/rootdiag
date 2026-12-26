@@ -2217,6 +2217,12 @@ expect_contains "RK: rooted はアンビエント表示の有効状態を検出"
 expect_contains "RK: clean はモバイル信号検出の設定なし" "$OUT_A" "モバイル信号検出の設定 (mobile_signal_detector) は設定されていません"
 expect_contains "RK: rooted はモバイル信号検出の設定を検出" "$OUT_B" "モバイル信号検出の設定 (mobile_signal_detector) = 1"
 
+echo "== シナリオRL: ウォッチの自動時刻／自動タイムゾーン =="
+expect_contains "RL: clean はウォッチの自動時刻設定なし" "$OUT_A" "ウォッチの自動時刻設定 (clockwork_auto_time) は設定されていません"
+expect_contains "RL: rooted はウォッチの自動時刻設定を検出" "$OUT_B" "ウォッチの自動時刻設定 (clockwork_auto_time) = 1"
+expect_contains "RL: clean はウォッチの自動タイムゾーン設定なし" "$OUT_A" "ウォッチの自動タイムゾーン設定 (clockwork_auto_time_zone) は設定されていません"
+expect_contains "RL: rooted はウォッチの自動タイムゾーン設定を検出" "$OUT_B" "ウォッチの自動タイムゾーン設定 (clockwork_auto_time_zone) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
