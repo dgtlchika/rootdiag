@@ -2223,6 +2223,12 @@ expect_contains "RL: rooted はウォッチの自動時刻設定を検出" "$OUT
 expect_contains "RL: clean はウォッチの自動タイムゾーン設定なし" "$OUT_A" "ウォッチの自動タイムゾーン設定 (clockwork_auto_time_zone) は設定されていません"
 expect_contains "RL: rooted はウォッチの自動タイムゾーン設定を検出" "$OUT_B" "ウォッチの自動タイムゾーン設定 (clockwork_auto_time_zone) = 1"
 
+echo "== シナリオRM: ウォッチのホーム準備状態／24時間表示設定 =="
+expect_contains "RM: clean はウォッチのホーム準備状態なし" "$OUT_A" "ウォッチのホーム準備状態 (clockwork_home_ready) は設定されていません"
+expect_contains "RM: rooted はウォッチのホーム準備状態を検出" "$OUT_B" "ウォッチのホーム準備状態 (clockwork_home_ready) = 1"
+expect_contains "RM: clean はウォッチの24時間表示設定なし" "$OUT_A" "ウォッチの24時間表示設定 (clockwork_24hr_time) は設定されていません"
+expect_contains "RM: rooted はウォッチの24時間表示設定を検出" "$OUT_B" "ウォッチの24時間表示設定 (clockwork_24hr_time) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

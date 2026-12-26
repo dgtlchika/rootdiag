@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：ウォッチのホーム準備状態 (clockwork_home_ready) とウォッチの24時間表示設定 (clockwork_24hr_time)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、16646行目／18093行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRMで検証（シナリオRLの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：ウォッチの自動時刻設定 (clockwork_auto_time) とウォッチの自動タイムゾーン設定 (clockwork_auto_time_zone)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18060行目／18077行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRLで検証（シナリオRKの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：アンビエント表示の有効状態 (ambient_enabled) とモバイル信号検出の設定 (mobile_signal_detector)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18230行目／18223行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRKで検証（シナリオRJの続き）。

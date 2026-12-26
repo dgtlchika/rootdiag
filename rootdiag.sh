@@ -8202,6 +8202,26 @@ else
       ;;
   esac
 
+  _clockworkhomeready=$("$SETTINGS" get global clockwork_home_ready 2>/dev/null)
+  case "$_clockworkhomeready" in
+    ""|null)
+      r_clear "ウォッチのホーム準備状態 (clockwork_home_ready) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウォッチのホーム準備状態 (clockwork_home_ready) = ${_clockworkhomeready}（ウォッチのホームアプリの準備状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _clockwork24hrtime=$("$SETTINGS" get global clockwork_24hr_time 2>/dev/null)
+  case "$_clockwork24hrtime" in
+    ""|null)
+      r_clear "ウォッチの24時間表示設定 (clockwork_24hr_time) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウォッチの24時間表示設定 (clockwork_24hr_time) = ${_clockwork24hrtime}（ウォッチの24時間表示設定の状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
