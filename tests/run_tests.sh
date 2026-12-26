@@ -2295,6 +2295,12 @@ expect_contains "RX: rooted はバッテリーセーバーモードを検出" "$
 expect_contains "RX: clean は充電サウンドの有効状態なし" "$OUT_A" "充電サウンドの有効状態 (wear_charging_sounds_enabled) は設定されていません"
 expect_contains "RX: rooted は充電サウンドの有効状態を検出" "$OUT_B" "充電サウンドの有効状態 (wear_charging_sounds_enabled) = 1"
 
+echo "== シナリオRY: Google Mail表記への切替／片手モード時のキーガード表示側 =="
+expect_contains "RY: clean はGoogle Mail表記への切替なし" "$OUT_A" "Google Mail表記への切替 (use_google_mail) は設定されていません"
+expect_contains "RY: rooted はGoogle Mail表記への切替を検出" "$OUT_B" "Google Mail表記への切替 (use_google_mail) = 1"
+expect_contains "RY: clean は片手モード時のキーガード表示側なし" "$OUT_A" "片手モード時のキーガード表示側 (one_handed_keyguard_side) は設定されていません"
+expect_contains "RY: rooted は片手モード時のキーガード表示側を検出" "$OUT_B" "片手モード時のキーガード表示側 (one_handed_keyguard_side) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

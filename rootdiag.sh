@@ -8422,6 +8422,26 @@ else
       ;;
   esac
 
+  _usegooglemail=$("$SETTINGS" get global use_google_mail 2>/dev/null)
+  case "$_usegooglemail" in
+    ""|null)
+      r_clear "Google Mail表記への切替 (use_google_mail) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Google Mail表記への切替 (use_google_mail) = ${_usegooglemail}（Gmail表記をGoogle Mailへ切り替える設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _onehandedkeyguardside=$("$SETTINGS" get global one_handed_keyguard_side 2>/dev/null)
+  case "$_onehandedkeyguardside" in
+    ""|null)
+      r_clear "片手モード時のキーガード表示側 (one_handed_keyguard_side) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "片手モード時のキーガード表示側 (one_handed_keyguard_side) = ${_onehandedkeyguardside}（片手モード時のキーガード表示側が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
