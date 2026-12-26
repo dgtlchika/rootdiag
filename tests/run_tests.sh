@@ -2079,6 +2079,12 @@ expect_contains "QM: rooted はデバイスのペアリング状態を検出" "$
 expect_contains "QM: clean はドックユーザへの切替タイムアウトなし" "$OUT_A" "ドックユーザへの切替タイムアウト (timeout_to_dock_user) は設定されていません"
 expect_contains "QM: rooted はドックユーザへの切替タイムアウトを検出" "$OUT_B" "ドックユーザへの切替タイムアウト (timeout_to_dock_user) = 300000"
 
+echo "== シナリオQN: Binder呼び出し統計／Looper統計 =="
+expect_contains "QN: clean はBinder呼び出し統計なし" "$OUT_A" "Binder呼び出し統計 (binder_calls_stats) は設定されていません"
+expect_contains "QN: rooted はBinder呼び出し統計を検出" "$OUT_B" "Binder呼び出し統計 (binder_calls_stats) = enabled=true"
+expect_contains "QN: clean はLooper統計なし" "$OUT_A" "Looper統計 (looper_stats) は設定されていません"
+expect_contains "QN: rooted はLooper統計を検出" "$OUT_B" "Looper統計 (looper_stats) = enabled=true"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

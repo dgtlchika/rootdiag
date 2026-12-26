@@ -1743,6 +1743,10 @@
   - ドックユーザへの切替タイムアウト（`settings get secure timeout_to_dock_user`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Secure のキー TIMEOUT_TO_DOCK_USER がドック接続時に非ドックユーザからドックユーザへ切り替わるまでのタイムアウト（ミリ秒）である旨を同 Settings.java（10821行目）で確認。これで Settings.Secure の文字列定数（238件）は全てカバー済みになった）
   - モックテストにシナリオQMを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - Binder呼び出し統計（`settings get global binder_calls_stats`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー BINDER_CALLS_STATS が Binder 呼び出し統計の収集を制御するカンマ区切りの設定文字列（enabled／detailed_tracking／stack_tracking／sampling_interval 等）である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、17689行目）で確認）
+  - Looper統計（`settings get global looper_stats`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー LOOPER_STATS が Looper メッセージ統計の収集を制御する同形式の設定文字列である旨を同 Settings.java（17703行目）で確認。Settings.Secure は前回で全カバー完了したため、今回から Settings.Global の未使用キー（401件中93件が未使用）から選定）
+  - モックテストにシナリオQNを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
   - モックテストにシナリオNKを追加

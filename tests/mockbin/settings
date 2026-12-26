@@ -1338,6 +1338,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         updatable_driver_production_allowlist) echo "com.example.allowapp" ;;
         updatable_driver_sphal_libraries) echo "libexample.so" ;;
         angle_egl_features) echo "feature1:feature2" ;;
+        binder_calls_stats) echo "enabled=true" ;;
+        looper_stats) echo "enabled=true" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;
         *) echo "null" ;;
       esac

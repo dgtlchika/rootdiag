@@ -7722,6 +7722,26 @@ else
       ;;
   esac
 
+  _bindercallsstats=$("$SETTINGS" get global binder_calls_stats 2>/dev/null)
+  case "$_bindercallsstats" in
+    ""|null)
+      r_clear "Binder呼び出し統計 (binder_calls_stats) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Binder呼び出し統計 (binder_calls_stats) = ${_bindercallsstats}（Binder呼び出し統計の収集設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _looperstats=$("$SETTINGS" get global looper_stats 2>/dev/null)
+  case "$_looperstats" in
+    ""|null)
+      r_clear "Looper統計 (looper_stats) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Looper統計 (looper_stats) = ${_looperstats}（Looperメッセージ統計の収集設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
