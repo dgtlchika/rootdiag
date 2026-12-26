@@ -8262,6 +8262,26 @@ else
       ;;
   esac
 
+  _systemcapabilities=$("$SETTINGS" get global system_capabilities 2>/dev/null)
+  case "$_systemcapabilities" in
+    ""|null)
+      r_clear "Wearのシステム機能 (system_capabilities) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wearのシステム機能 (system_capabilities) = ${_systemcapabilities}（Wearのシステム機能が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _paireddeviceostype=$("$SETTINGS" get global paired_device_os_type 2>/dev/null)
+  case "$_paireddeviceostype" in
+    ""|null)
+      r_clear "ペアリング先デバイスのOS種別 (paired_device_os_type) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ペアリング先デバイスのOS種別 (paired_device_os_type) = ${_paireddeviceostype}（ペアリング先デバイスのOS種別が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

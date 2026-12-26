@@ -1390,6 +1390,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         android_wear_version) echo "2.0" ;;
         android_wear_system_edition) echo "1" ;;
         wear_platform_mr_number) echo "3" ;;
+        system_capabilities) echo "1" ;;
+        paired_device_os_type) echo "1" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;
