@@ -1386,6 +1386,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         clockwork_auto_time_zone) echo "1" ;;
         clockwork_home_ready) echo "1" ;;
         clockwork_24hr_time) echo "1" ;;
+        wear_os_version_string) echo "5.1" ;;
+        android_wear_version) echo "2.0" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;

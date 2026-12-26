@@ -2229,6 +2229,12 @@ expect_contains "RM: rooted はウォッチのホーム準備状態を検出" "$
 expect_contains "RM: clean はウォッチの24時間表示設定なし" "$OUT_A" "ウォッチの24時間表示設定 (clockwork_24hr_time) は設定されていません"
 expect_contains "RM: rooted はウォッチの24時間表示設定を検出" "$OUT_B" "ウォッチの24時間表示設定 (clockwork_24hr_time) = 1"
 
+echo "== シナリオRN: Wear OSのバージョン文字列／Android Wearのシステムバージョン =="
+expect_contains "RN: clean はWear OSのバージョン文字列なし" "$OUT_A" "Wear OSのバージョン文字列 (wear_os_version_string) は設定されていません"
+expect_contains "RN: rooted はWear OSのバージョン文字列を検出" "$OUT_B" "Wear OSのバージョン文字列 (wear_os_version_string) = 5.1"
+expect_contains "RN: clean はAndroid Wearのシステムバージョンなし" "$OUT_A" "Android Wearのシステムバージョン (android_wear_version) は設定されていません"
+expect_contains "RN: rooted はAndroid Wearのシステムバージョンを検出" "$OUT_B" "Android Wearのシステムバージョン (android_wear_version) = 2.0"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

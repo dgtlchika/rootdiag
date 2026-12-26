@@ -8222,6 +8222,26 @@ else
       ;;
   esac
 
+  _wearosversion=$("$SETTINGS" get global wear_os_version_string 2>/dev/null)
+  case "$_wearosversion" in
+    ""|null)
+      r_clear "Wear OSのバージョン文字列 (wear_os_version_string) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wear OSのバージョン文字列 (wear_os_version_string) = ${_wearosversion}（Wear OSのバージョン文字列が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _androidwearversion=$("$SETTINGS" get global android_wear_version 2>/dev/null)
+  case "$_androidwearversion" in
+    ""|null)
+      r_clear "Android Wearのシステムバージョン (android_wear_version) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Android Wearのシステムバージョン (android_wear_version) = ${_androidwearversion}（Android Wearのシステムバージョンが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
