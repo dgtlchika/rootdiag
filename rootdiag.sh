@@ -8442,6 +8442,26 @@ else
       ;;
   esac
 
+  _nitzretention=$("$SETTINGS" get global nitz_network_disconnect_retention 2>/dev/null)
+  case "$_nitzretention" in
+    ""|null)
+      r_clear "NITZ信号の復元保持時間 (nitz_network_disconnect_retention) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "NITZ信号の復元保持時間 (nitz_network_disconnect_retention) = ${_nitzretention}（電話網切断後にNITZ信号を復元できる保持時間が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _webviewproxykey=$("$SETTINGS" get global webview_data_reduction_proxy_key 2>/dev/null)
+  case "$_webviewproxykey" in
+    ""|null)
+      r_clear "WebViewデータ削減プロキシキー (webview_data_reduction_proxy_key) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "WebViewデータ削減プロキシキー (webview_data_reduction_proxy_key) = ${_webviewproxykey}（WebViewのデータ削減プロキシキーが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

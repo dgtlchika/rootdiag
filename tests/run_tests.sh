@@ -2301,6 +2301,12 @@ expect_contains "RY: rooted はGoogle Mail表記への切替を検出" "$OUT_B" 
 expect_contains "RY: clean は片手モード時のキーガード表示側なし" "$OUT_A" "片手モード時のキーガード表示側 (one_handed_keyguard_side) は設定されていません"
 expect_contains "RY: rooted は片手モード時のキーガード表示側を検出" "$OUT_B" "片手モード時のキーガード表示側 (one_handed_keyguard_side) = 1"
 
+echo "== シナリオRZ: NITZ信号の復元保持時間／WebViewデータ削減プロキシキー =="
+expect_contains "RZ: clean はNITZ信号の復元保持時間なし" "$OUT_A" "NITZ信号の復元保持時間 (nitz_network_disconnect_retention) は設定されていません"
+expect_contains "RZ: rooted はNITZ信号の復元保持時間を検出" "$OUT_B" "NITZ信号の復元保持時間 (nitz_network_disconnect_retention) = 1"
+expect_contains "RZ: clean はWebViewデータ削減プロキシキーなし" "$OUT_A" "WebViewデータ削減プロキシキー (webview_data_reduction_proxy_key) は設定されていません"
+expect_contains "RZ: rooted はWebViewデータ削減プロキシキーを検出" "$OUT_B" "WebViewデータ削減プロキシキー (webview_data_reduction_proxy_key) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
