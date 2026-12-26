@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：ロック画面の状態 (lock_screen_state) と画面ロック解除音の有効状態 (screen_unlock_sound_enabled)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18503行目／18572行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRFで検証（シナリオREの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：既定のバイブレーションパターン (default_vibration) と全言語サポート (enable_all_languages)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18014行目／18371行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオREで検証（シナリオRDの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：画面焼き付き保護 (burn_in_protection) とクールダウンモード (cooldown_mode_on)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18475行目／18554行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRDで検証（シナリオRCの続き）。

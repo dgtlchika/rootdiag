@@ -1370,6 +1370,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         cooldown_mode_on) echo "1" ;;
         default_vibration) echo "1" ;;
         enable_all_languages) echo "1" ;;
+        lock_screen_state) echo "1" ;;
+        screen_unlock_sound_enabled) echo "1" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;

@@ -8062,6 +8062,26 @@ else
       ;;
   esac
 
+  _lockstate=$("$SETTINGS" get global lock_screen_state 2>/dev/null)
+  case "$_lockstate" in
+    ""|null)
+      r_clear "ロック画面の状態 (lock_screen_state) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロック画面の状態 (lock_screen_state) = ${_lockstate}（端末のロック画面の状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _unlocksnd=$("$SETTINGS" get global screen_unlock_sound_enabled 2>/dev/null)
+  case "$_unlocksnd" in
+    ""|null)
+      r_clear "画面ロック解除音の有効状態 (screen_unlock_sound_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面ロック解除音の有効状態 (screen_unlock_sound_enabled) = ${_unlocksnd}（画面ロック解除（キーがード）音の有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
