@@ -2205,6 +2205,12 @@ expect_contains "RI: rooted はユーザー切替許可を検出" "$OUT_B" "シ�
 expect_contains "RI: clean はタッチを覆う不透明度の上限なし" "$OUT_A" "タッチを覆う不透明度の上限 (maximum_obscuring_opacity_for_touch) は設定されていません"
 expect_contains "RI: rooted はタッチを覆う不透明度の上限を検出" "$OUT_B" "タッチを覆う不透明度の上限 (maximum_obscuring_opacity_for_touch) = 0.8"
 
+echo "== シナリオRJ: 統合位置情報／最後に要求された通話転送アクション =="
+expect_contains "RJ: clean は統合位置情報の有効状態なし" "$OUT_A" "統合位置情報の有効状態 (combined_location_enable) は設定されていません"
+expect_contains "RJ: rooted は統合位置情報の有効状態を検出" "$OUT_B" "統合位置情報の有効状態 (combined_location_enable) = 1"
+expect_contains "RJ: clean は通話転送アクションなし" "$OUT_A" "最後に要求された通話転送アクション (last_call_forward_action) は設定されていません"
+expect_contains "RJ: rooted は通話転送アクションを検出" "$OUT_B" "最後に要求された通話転送アクション (last_call_forward_action) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

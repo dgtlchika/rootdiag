@@ -8142,6 +8142,26 @@ else
       ;;
   esac
 
+  _combinedlocation=$("$SETTINGS" get global combined_location_enable 2>/dev/null)
+  case "$_combinedlocation" in
+    ""|null)
+      r_clear "統合位置情報の有効状態 (combined_location_enable) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "統合位置情報の有効状態 (combined_location_enable) = ${_combinedlocation}（統合位置情報が有効化されている状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _callforwardaction=$("$SETTINGS" get global last_call_forward_action 2>/dev/null)
+  case "$_callforwardaction" in
+    ""|null)
+      r_clear "最後に要求された通話転送アクション (last_call_forward_action) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "最後に要求された通話転送アクション (last_call_forward_action) = ${_callforwardaction}（最後に要求された通話転送アクションが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
