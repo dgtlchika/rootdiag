@@ -1388,6 +1388,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         clockwork_24hr_time) echo "1" ;;
         wear_os_version_string) echo "5.1" ;;
         android_wear_version) echo "2.0" ;;
+        android_wear_system_edition) echo "1" ;;
+        wear_platform_mr_number) echo "3" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;

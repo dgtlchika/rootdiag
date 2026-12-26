@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：Android Wearのシステムエディション (android_wear_system_edition) とWearプラットフォームのMR番号 (wear_platform_mr_number)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18211行目／18217行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオROで検証（シナリオRNの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：Wear OSのバージョン文字列 (wear_os_version_string) とAndroid Wearのシステムバージョン (android_wear_version)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18187行目／18199行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRNで検証（シナリオRMの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：ウォッチのホーム準備状態 (clockwork_home_ready) とウォッチの24時間表示設定 (clockwork_24hr_time)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、16646行目／18093行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRMで検証（シナリオRLの続き）。

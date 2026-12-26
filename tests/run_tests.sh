@@ -2235,6 +2235,12 @@ expect_contains "RN: rooted はWear OSのバージョン文字列を検出" "$OU
 expect_contains "RN: clean はAndroid Wearのシステムバージョンなし" "$OUT_A" "Android Wearのシステムバージョン (android_wear_version) は設定されていません"
 expect_contains "RN: rooted はAndroid Wearのシステムバージョンを検出" "$OUT_B" "Android Wearのシステムバージョン (android_wear_version) = 2.0"
 
+echo "== シナリオRO: Android Wearのシステムエディション／WearプラットフォームのMR番号 =="
+expect_contains "RO: clean はAndroid Wearのシステムエディションなし" "$OUT_A" "Android Wearのシステムエディション (android_wear_system_edition) は設定されていません"
+expect_contains "RO: rooted はAndroid Wearのシステムエディションを検出" "$OUT_B" "Android Wearのシステムエディション (android_wear_system_edition) = 1"
+expect_contains "RO: clean はWearプラットフォームのMR番号なし" "$OUT_A" "WearプラットフォームのMR番号 (wear_platform_mr_number) は設定されていません"
+expect_contains "RO: rooted はWearプラットフォームのMR番号を検出" "$OUT_B" "WearプラットフォームのMR番号 (wear_platform_mr_number) = 3"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

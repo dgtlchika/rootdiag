@@ -8242,6 +8242,26 @@ else
       ;;
   esac
 
+  _androidwearsystemedition=$("$SETTINGS" get global android_wear_system_edition 2>/dev/null)
+  case "$_androidwearsystemedition" in
+    ""|null)
+      r_clear "Android Wearのシステムエディション (android_wear_system_edition) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Android Wearのシステムエディション (android_wear_system_edition) = ${_androidwearsystemedition}（Android Wearのシステムエディションが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wearplatformmrnumber=$("$SETTINGS" get global wear_platform_mr_number 2>/dev/null)
+  case "$_wearplatformmrnumber" in
+    ""|null)
+      r_clear "WearプラットフォームのMR番号 (wear_platform_mr_number) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "WearプラットフォームのMR番号 (wear_platform_mr_number) = ${_wearplatformmrnumber}（WearプラットフォームのMR番号が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
