@@ -7782,6 +7782,26 @@ else
       ;;
   esac
 
+  _setupskipped=$("$SETTINGS" get global setup_skipped 2>/dev/null)
+  case "$_setupskipped" in
+    ""|null)
+      r_clear "セットアップのスキップ状態 (setup_skipped) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "セットアップのスキップ状態 (setup_skipped) = ${_setupskipped}（初期セットアップがスキップされたかどうかが記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _setuplocale=$("$SETTINGS" get global setup_locale 2>/dev/null)
+  case "$_setuplocale" in
+    ""|null)
+      r_clear "初期設定で選択したロケール (setup_locale) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "初期設定で選択したロケール (setup_locale) = ${_setuplocale}（初期設定時にユーザーが選択したロケールが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

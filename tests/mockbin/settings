@@ -1344,6 +1344,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         database_creation_buildid) echo "UP1A.231005.007" ;;
         set_global_http_proxy) echo "1" ;;
         carrier_app_names) echo "com.example.carrier:Carrier App" ;;
+        setup_skipped) echo "1" ;;
+        setup_locale) echo "ja-JP" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;
         *) echo "null" ;;
       esac

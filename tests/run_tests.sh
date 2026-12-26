@@ -2097,6 +2097,12 @@ expect_contains "QP: rooted はグローバルHTTPプロキシ設定を検出" "
 expect_contains "QP: clean はキャリアアプリ名一覧なし" "$OUT_A" "キャリアアプリ名一覧 (carrier_app_names) は設定されていません"
 expect_contains "QP: rooted はキャリアアプリ名一覧を検出" "$OUT_B" "キャリアアプリ名一覧 (carrier_app_names) = com.example.carrier:Carrier App"
 
+echo "== シナリオQR: セットアップのスキップ状態／初期設定で選択したロケール =="
+expect_contains "QR: clean はセットアップのスキップ状態なし" "$OUT_A" "セットアップのスキップ状態 (setup_skipped) は設定されていません"
+expect_contains "QR: rooted はセットアップのスキップ状態を検出" "$OUT_B" "セットアップのスキップ状態 (setup_skipped) = 1"
+expect_contains "QR: clean は初期設定ロケールなし" "$OUT_A" "初期設定で選択したロケール (setup_locale) は設定されていません"
+expect_contains "QR: rooted は初期設定ロケールを検出" "$OUT_B" "初期設定で選択したロケール (setup_locale) = ja-JP"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

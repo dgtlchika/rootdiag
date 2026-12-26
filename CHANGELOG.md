@@ -1755,6 +1755,10 @@
   - キャリアアプリ名一覧（`settings get global carrier_app_names`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー CARRIER_APP_NAMES が「パッケージ名からアプリ名への対応表（値は packageName1:appName1;packageName2:appName2;... 形式）」である旨を同 Settings.java（13138行目）で確認。Settings.Global の未使用キー75件から選定）
   - モックテストにシナリオQPを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - セットアップのスキップ状態（`settings get global setup_skipped`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー SETUP_SKIPPED が「セットアップがスキップされたかどうか」である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、18125行目）で確認）
+  - 初期設定で選択したロケール（`settings get global setup_locale`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー SETUP_LOCALE が「ユーザーが起動時に選択したロケール（言語タグ形式）」である旨を同 Settings.java（18377行目）で確認。Settings.Global の未使用キー84件から選定）
+  - モックテストにシナリオQRを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
   - モックテストにシナリオNKを追加
