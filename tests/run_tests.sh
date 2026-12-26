@@ -2283,6 +2283,12 @@ expect_contains "RV: rooted はカスタム前景色を検出" "$OUT_B" "カス�
 expect_contains "RV: clean はカスタム背景色なし" "$OUT_A" "カスタム背景色 (custom_background_color) は設定されていません"
 expect_contains "RV: rooted はカスタム背景色を検出" "$OUT_B" "カスタム背景色 (custom_background_color) = 255"
 
+echo "== シナリオRW: 電話切替の状態／電話切替のサポート状態 =="
+expect_contains "RW: clean は電話切替の状態なし" "$OUT_A" "電話切替の状態 (phone_switching_status) は設定されていません"
+expect_contains "RW: rooted は電話切替の状態を検出" "$OUT_B" "電話切替の状態 (phone_switching_status) = 1"
+expect_contains "RW: clean は電話切替のサポート状態なし" "$OUT_A" "電話切替のサポート状態 (phone_switching_supported) は設定されていません"
+expect_contains "RW: rooted は電話切替のサポート状態を検出" "$OUT_B" "電話切替のサポート状態 (phone_switching_supported) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

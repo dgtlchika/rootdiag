@@ -8402,6 +8402,26 @@ else
       ;;
   esac
 
+  _phoneswitchstatus=$("$SETTINGS" get global phone_switching_status 2>/dev/null)
+  case "$_phoneswitchstatus" in
+    ""|null)
+      r_clear "電話切替の状態 (phone_switching_status) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電話切替の状態 (phone_switching_status) = ${_phoneswitchstatus}（電話切替プロセスの状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _phoneswitchsupported=$("$SETTINGS" get global phone_switching_supported 2>/dev/null)
+  case "$_phoneswitchsupported" in
+    ""|null)
+      r_clear "電話切替のサポート状態 (phone_switching_supported) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電話切替のサポート状態 (phone_switching_supported) = ${_phoneswitchsupported}（電話切替のサポート状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
