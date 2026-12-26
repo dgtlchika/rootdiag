@@ -7882,6 +7882,26 @@ else
       ;;
   esac
 
+  _avgdischarge=$("$SETTINGS" get global average_time_to_discharge 2>/dev/null)
+  case "$_avgdischarge" in
+    ""|null)
+      r_clear "平均放電時間 (average_time_to_discharge) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "平均放電時間 (average_time_to_discharge) = ${_avgdischarge}（平均放電時間が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _netlocoptin=$("$SETTINGS" get global network_location_opt_in 2>/dev/null)
+  case "$_netlocoptin" in
+    ""|null)
+      r_clear "ネットワーク位置情報への同意 (network_location_opt_in) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ネットワーク位置情報への同意 (network_location_opt_in) = ${_netlocoptin}（ネットワーク位置情報への同意が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

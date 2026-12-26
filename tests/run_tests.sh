@@ -2127,6 +2127,12 @@ expect_contains "QV: rooted は使用ソースを検出" "$OUT_B" "アプリ時�
 expect_contains "QV: clean は有効なサブスクリプションなし" "$OUT_A" "物理スロットで有効なサブスクリプション (enabled_subscription_for_slot) は設定されていません"
 expect_contains "QV: rooted は有効なサブスクリプションを検出" "$OUT_B" "物理スロットで有効なサブスクリプション (enabled_subscription_for_slot) = 1"
 
+echo "== シナリオQW: 平均放電時間／ネットワーク位置情報への同意 =="
+expect_contains "QW: clean は平均放電時間なし" "$OUT_A" "平均放電時間 (average_time_to_discharge) は設定されていません"
+expect_contains "QW: rooted は平均放電時間を検出" "$OUT_B" "平均放電時間 (average_time_to_discharge) = 123456789"
+expect_contains "QW: clean はネットワーク位置情報への同意なし" "$OUT_A" "ネットワーク位置情報への同意 (network_location_opt_in) は設定されていません"
+expect_contains "QW: rooted はネットワーク位置情報への同意を検出" "$OUT_B" "ネットワーク位置情報への同意 (network_location_opt_in) = 1"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"
