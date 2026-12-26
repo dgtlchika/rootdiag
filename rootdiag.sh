@@ -8002,6 +8002,26 @@ else
       ;;
   esac
 
+  _bedtimehard=$("$SETTINGS" get global bedtime_hard_mode 2>/dev/null)
+  case "$_bedtimehard" in
+    ""|null)
+      r_clear "ハードおやすみモード (bedtime_hard_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ハードおやすみモード (bedtime_hard_mode) = ${_bedtimehard}（有効時はユーザー操作を制限するハードおやすみモードの設定値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _gmscheckin=$("$SETTINGS" get global gms_checkin_timeout_min 2>/dev/null)
+  case "$_gmscheckin" in
+    ""|null)
+      r_clear "GMSチェックインのタイムアウト (gms_checkin_timeout_min) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "GMSチェックインのタイムアウト (gms_checkin_timeout_min) = ${_gmscheckin}（GMS（Googleモバイルサービス）のチェックインのタイムアウト（分）が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

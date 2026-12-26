@@ -2163,6 +2163,12 @@ expect_contains "RB: rooted はオープンWi-Fi接続アプリを検出" "$OUT_
 expect_contains "RB: clean はWi-Fi省電力時間なし" "$OUT_A" "Wi-Fi省電力モードまでの時間 (wifi_power_save) は設定されていません"
 expect_contains "RB: rooted はWi-Fi省電力時間を検出" "$OUT_B" "Wi-Fi省電力モードまでの時間 (wifi_power_save) = 5"
 
+echo "== シナリオRC: ハードおやすみモード／GMSチェックインのタイムアウト =="
+expect_contains "RC: clean はハードおやすみモードなし" "$OUT_A" "ハードおやすみモード (bedtime_hard_mode) は設定されていません"
+expect_contains "RC: rooted はハードおやすみモードを検出" "$OUT_B" "ハードおやすみモード (bedtime_hard_mode) = 1"
+expect_contains "RC: clean はGMSチェックインタイムアウトなし" "$OUT_A" "GMSチェックインのタイムアウト (gms_checkin_timeout_min) は設定されていません"
+expect_contains "RC: rooted はGMSチェックインタイムアウトを検出" "$OUT_B" "GMSチェックインのタイムアウト (gms_checkin_timeout_min) = 30"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

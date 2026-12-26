@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：ハードおやすみモード (bedtime_hard_mode) とGMSチェックインのタイムアウト (gms_checkin_timeout_min)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18278行目／17996行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRCで検証（シナリオRBの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：オープンWi-Fi接続アプリ (use_open_wifi_package) とWi-Fi省電力モードまでの時間 (wifi_power_save)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、13500行目／18111行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRBで検証（シナリオRAの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：支払いトークンの有無 (has_pay_tokens) とスマートリプライの有効状態 (smart_replies_enabled)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、17990行目付近／18008行目付近）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRAで検証（シナリオQZの続き）。

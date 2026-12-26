@@ -1364,6 +1364,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         smart_replies_enabled) echo "1" ;;
         use_open_wifi_package) echo "com.example.openwifi" ;;
         wifi_power_save) echo "5" ;;
+        bedtime_hard_mode) echo "1" ;;
+        gms_checkin_timeout_min) echo "30" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;
