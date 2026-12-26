@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：体から離れた時のミュート (obtain_mute_when_off_body) とサイドボタンの有無 (side_button)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18181行目／18193行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSAで検証（シナリオRZの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：NITZ信号の復元保持時間 (nitz_network_disconnect_retention) とWebViewデータ削減プロキシキー (webview_data_reduction_proxy_key)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、12773行目／13165行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRZで検証（シナリオRYの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：Google Mail表記への切替 (use_google_mail) と片手モード時のキーガード表示側 (one_handed_keyguard_side)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、13151行目／16726行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRYで検証（シナリオRXの続き）。

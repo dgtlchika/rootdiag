@@ -2307,6 +2307,12 @@ expect_contains "RZ: rooted はNITZ信号の復元保持時間を検出" "$OUT_B
 expect_contains "RZ: clean はWebViewデータ削減プロキシキーなし" "$OUT_A" "WebViewデータ削減プロキシキー (webview_data_reduction_proxy_key) は設定されていません"
 expect_contains "RZ: rooted はWebViewデータ削減プロキシキーを検出" "$OUT_B" "WebViewデータ削減プロキシキー (webview_data_reduction_proxy_key) = 1"
 
+echo "== シナリオSA: 体から離れた時のミュート／サイドボタンの有無 =="
+expect_contains "SA: clean は体から離れた時のミュートなし" "$OUT_A" "体から離れた時のミュート (obtain_mute_when_off_body) は設定されていません"
+expect_contains "SA: rooted は体から離れた時のミュートを検出" "$OUT_B" "体から離れた時のミュート (obtain_mute_when_off_body) = 1"
+expect_contains "SA: clean はサイドボタンの有無なし" "$OUT_A" "サイドボタンの有無 (side_button) は設定されていません"
+expect_contains "SA: rooted はサイドボタンの有無を検出" "$OUT_B" "サイドボタンの有無 (side_button) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

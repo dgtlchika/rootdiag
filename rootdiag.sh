@@ -8462,6 +8462,26 @@ else
       ;;
   esac
 
+  _mutewhenoffbody=$("$SETTINGS" get global obtain_mute_when_off_body 2>/dev/null)
+  case "$_mutewhenoffbody" in
+    ""|null)
+      r_clear "体から離れた時のミュート (obtain_mute_when_off_body) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "体から離れた時のミュート (obtain_mute_when_off_body) = ${_mutewhenoffbody}（体から離れた時にミュートする設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _sidebutton=$("$SETTINGS" get global side_button 2>/dev/null)
+  case "$_sidebutton" in
+    ""|null)
+      r_clear "サイドボタンの有無 (side_button) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "サイドボタンの有無 (side_button) = ${_sidebutton}（サイドボタンの有無が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
