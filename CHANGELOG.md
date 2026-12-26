@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：コンパニオンのBLEロール (companion_ble_role) とコンパニオン端末のOSバージョン (wear_companion_os_version)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18322行目／18354行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRQで検証（シナリオRPの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：Wearのシステム機能 (system_capabilities) とペアリング先デバイスのOS種別 (paired_device_os_type)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18205行目／18308行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRPで検証（シナリオROの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：Android Wearのシステムエディション (android_wear_system_edition) とWearプラットフォームのMR番号 (wear_platform_mr_number)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18211行目／18217行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオROで検証（シナリオRNの続き）。

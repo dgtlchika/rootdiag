@@ -8282,6 +8282,26 @@ else
       ;;
   esac
 
+  _companionblerole=$("$SETTINGS" get global companion_ble_role 2>/dev/null)
+  case "$_companionblerole" in
+    ""|null)
+      r_clear "コンパニオンのBLEロール (companion_ble_role) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "コンパニオンのBLEロール (companion_ble_role) = ${_companionblerole}（コンパニオン向けに選択されたBLEロールが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wearcompanionosversion=$("$SETTINGS" get global wear_companion_os_version 2>/dev/null)
+  case "$_wearcompanionosversion" in
+    ""|null)
+      r_clear "コンパニオン端末のOSバージョン (wear_companion_os_version) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "コンパニオン端末のOSバージョン (wear_companion_os_version) = ${_wearcompanionosversion}（コンパニオン端末のOSバージョンが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

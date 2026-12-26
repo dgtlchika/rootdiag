@@ -2247,6 +2247,12 @@ expect_contains "RP: rooted はWearのシステム機能を検出" "$OUT_B" "Wea
 expect_contains "RP: clean はペアリング先デバイスのOS種別なし" "$OUT_A" "ペアリング先デバイスのOS種別 (paired_device_os_type) は設定されていません"
 expect_contains "RP: rooted はペアリング先デバイスのOS種別を検出" "$OUT_B" "ペアリング先デバイスのOS種別 (paired_device_os_type) = 1"
 
+echo "== シナリオRQ: コンパニオンのBLEロール／コンパニオン端末のOSバージョン =="
+expect_contains "RQ: clean はコンパニオンのBLEロールなし" "$OUT_A" "コンパニオンのBLEロール (companion_ble_role) は設定されていません"
+expect_contains "RQ: rooted はコンパニオンのBLEロールを検出" "$OUT_B" "コンパニオンのBLEロール (companion_ble_role) = 1"
+expect_contains "RQ: clean はコンパニオン端末のOSバージョンなし" "$OUT_A" "コンパニオン端末のOSバージョン (wear_companion_os_version) は設定されていません"
+expect_contains "RQ: rooted はコンパニオン端末のOSバージョンを検出" "$OUT_B" "コンパニオン端末のOSバージョン (wear_companion_os_version) = 14"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
