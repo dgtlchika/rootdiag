@@ -8502,6 +8502,26 @@ else
       ;;
   esac
 
+  _keychordpowervolup=$("$SETTINGS" get global key_chord_power_volume_up 2>/dev/null)
+  case "$_keychordpowervolup" in
+    ""|null)
+      r_clear "電源＋音量アップのキーチョード上書き (key_chord_power_volume_up) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電源＋音量アップのキーチョード上書き (key_chord_power_volume_up) = ${_keychordpowervolup}（電源ボタンと音量アップボタンの同時押し動作の上書き設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _reviewpermsnotifstate=$("$SETTINGS" get global review_permissions_notification_state 2>/dev/null)
+  case "$_reviewpermsnotifstate" in
+    ""|null)
+      r_clear "権限レビュー通知の状態 (review_permissions_notification_state) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "権限レビュー通知の状態 (review_permissions_notification_state) = ${_reviewpermsnotifstate}（権限レビュー通知の表示・操作状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

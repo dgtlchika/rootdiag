@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：電源＋音量アップのキーチョード上書き (key_chord_power_volume_up) と権限レビュー通知の状態 (review_permissions_notification_state)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、16692行目／17978行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSCで検証（シナリオSBの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：アンビエント低ビットモード（開発者向け） (ambient_low_bit_enabled_dev) とHFPクライアント設定 (user_hfp_client_setting)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18242行目／18340行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSBで検証（シナリオSAの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：体から離れた時のミュート (obtain_mute_when_off_body) とサイドボタンの有無 (side_button)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18181行目／18193行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSAで検証（シナリオRZの続き）。

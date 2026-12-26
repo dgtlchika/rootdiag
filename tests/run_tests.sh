@@ -2319,6 +2319,12 @@ expect_contains "SB: rooted はアンビエント低ビットモード（開発�
 expect_contains "SB: clean はHFPクライアント設定なし" "$OUT_A" "HFPクライアント設定 (user_hfp_client_setting) は設定されていません"
 expect_contains "SB: rooted はHFPクライアント設定を検出" "$OUT_B" "HFPクライアント設定 (user_hfp_client_setting) = 1"
 
+echo "== シナリオSC: 電源＋音量アップのキーチョード上書き／権限レビュー通知の状態 =="
+expect_contains "SC: clean は電源＋音量アップのキーチョード上書きなし" "$OUT_A" "電源＋音量アップのキーチョード上書き (key_chord_power_volume_up) は設定されていません"
+expect_contains "SC: rooted は電源＋音量アップのキーチョード上書きを検出" "$OUT_B" "電源＋音量アップのキーチョード上書き (key_chord_power_volume_up) = 1"
+expect_contains "SC: clean は権限レビュー通知の状態なし" "$OUT_A" "権限レビュー通知の状態 (review_permissions_notification_state) は設定されていません"
+expect_contains "SC: rooted は権限レビュー通知の状態を検出" "$OUT_B" "権限レビュー通知の状態 (review_permissions_notification_state) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

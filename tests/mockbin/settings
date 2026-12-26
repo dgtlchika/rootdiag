@@ -1416,6 +1416,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         side_button) echo "1" ;;
         ambient_low_bit_enabled_dev) echo "1" ;;
         user_hfp_client_setting) echo "1" ;;
+        key_chord_power_volume_up) echo "1" ;;
+        review_permissions_notification_state) echo "1" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;
