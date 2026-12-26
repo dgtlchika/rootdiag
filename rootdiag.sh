@@ -7802,6 +7802,26 @@ else
       ;;
   esac
 
+  _battdischargeth=$("$SETTINGS" get global battery_discharge_threshold 2>/dev/null)
+  case "$_battdischargeth" in
+    ""|null)
+      r_clear "バッテリー放電サイクルの記録しきい値 (battery_discharge_threshold) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バッテリー放電サイクルの記録しきい値 (battery_discharge_threshold) = ${_battdischargeth}（放電サイクル情報を記録する電池残量しきい値が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _warningtemp=$("$SETTINGS" get global warning_temperature 2>/dev/null)
+  case "$_warningtemp" in
+    ""|null)
+      r_clear "高温警告の表示温度 (warning_temperature) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "高温警告の表示温度 (warning_temperature) = ${_warningtemp}（高温警告通知を表示する温度しきい値が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

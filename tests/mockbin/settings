@@ -1346,6 +1346,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         carrier_app_names) echo "com.example.carrier:Carrier App" ;;
         setup_skipped) echo "1" ;;
         setup_locale) echo "ja-JP" ;;
+        battery_discharge_threshold) echo "20" ;;
+        warning_temperature) echo "520" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;
         *) echo "null" ;;
       esac

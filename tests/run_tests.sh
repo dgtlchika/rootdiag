@@ -2103,6 +2103,12 @@ expect_contains "QR: rooted はセットアップのスキップ状態を検出"
 expect_contains "QR: clean は初期設定ロケールなし" "$OUT_A" "初期設定で選択したロケール (setup_locale) は設定されていません"
 expect_contains "QR: rooted は初期設定ロケールを検出" "$OUT_B" "初期設定で選択したロケール (setup_locale) = ja-JP"
 
+echo "== シナリオQS: バッテリー放電サイクルの記録しきい値／高温警告の表示温度 =="
+expect_contains "QS: clean は放電サイクルしきい値なし" "$OUT_A" "バッテリー放電サイクルの記録しきい値 (battery_discharge_threshold) は設定されていません"
+expect_contains "QS: rooted は放電サイクルしきい値を検出" "$OUT_B" "バッテリー放電サイクルの記録しきい値 (battery_discharge_threshold) = 20"
+expect_contains "QS: clean は高温警告温度なし" "$OUT_A" "高温警告の表示温度 (warning_temperature) は設定されていません"
+expect_contains "QS: rooted は高温警告温度を検出" "$OUT_B" "高温警告の表示温度 (warning_temperature) = 520"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"
