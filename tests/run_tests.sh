@@ -2211,6 +2211,12 @@ expect_contains "RJ: rooted は統合位置情報の有効状態を検出" "$OUT
 expect_contains "RJ: clean は通話転送アクションなし" "$OUT_A" "最後に要求された通話転送アクション (last_call_forward_action) は設定されていません"
 expect_contains "RJ: rooted は通話転送アクションを検出" "$OUT_B" "最後に要求された通話転送アクション (last_call_forward_action) = 1"
 
+echo "== シナリオRK: アンビエント表示／モバイル信号検出 =="
+expect_contains "RK: clean はアンビエント表示の有効状態なし" "$OUT_A" "アンビエント表示の有効状態 (ambient_enabled) は設定されていません"
+expect_contains "RK: rooted はアンビエント表示の有効状態を検出" "$OUT_B" "アンビエント表示の有効状態 (ambient_enabled) = 1"
+expect_contains "RK: clean はモバイル信号検出の設定なし" "$OUT_A" "モバイル信号検出の設定 (mobile_signal_detector) は設定されていません"
+expect_contains "RK: rooted はモバイル信号検出の設定を検出" "$OUT_B" "モバイル信号検出の設定 (mobile_signal_detector) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

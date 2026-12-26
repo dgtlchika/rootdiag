@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：アンビエント表示の有効状態 (ambient_enabled) とモバイル信号検出の設定 (mobile_signal_detector)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18230行目／18223行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRKで検証（シナリオRJの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：統合位置情報の有効状態 (combined_location_enable) と最後に要求された通話転送アクション (last_call_forward_action)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18485行目／18139行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRJで検証（シナリオRIの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：システムユーザーロック時のユーザー切替許可 (allow_user_switching_when_system_user_locked) とタッチを覆う不透明度の上限 (maximum_obscuring_opacity_for_touch)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、16360行目／17910行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRIで検証（シナリオRHの続き）。

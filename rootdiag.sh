@@ -8162,6 +8162,26 @@ else
       ;;
   esac
 
+  _ambientenabled=$("$SETTINGS" get global ambient_enabled 2>/dev/null)
+  case "$_ambientenabled" in
+    ""|null)
+      r_clear "アンビエント表示の有効状態 (ambient_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アンビエント表示の有効状態 (ambient_enabled) = ${_ambientenabled}（アンビエント表示が有効化されている状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _mobilesignaldetector=$("$SETTINGS" get global mobile_signal_detector 2>/dev/null)
+  case "$_mobilesignaldetector" in
+    ""|null)
+      r_clear "モバイル信号検出の設定 (mobile_signal_detector) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "モバイル信号検出の設定 (mobile_signal_detector) = ${_mobilesignaldetector}（モバイル信号検出の設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
