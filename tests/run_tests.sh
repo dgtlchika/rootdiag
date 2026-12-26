@@ -2259,6 +2259,12 @@ expect_contains "RR: rooted はコンパニオン端末名を検出" "$OUT_B" "�
 expect_contains "RR: clean はコンパニオンアプリ名なし" "$OUT_A" "コンパニオンアプリ名 (wear_companion_app_name) は設定されていません"
 expect_contains "RR: rooted はコンパニオンアプリ名を検出" "$OUT_B" "コンパニオンアプリ名 (wear_companion_app_name) = WearOS"
 
+echo "== シナリオRS: メディアコントロールUIパッケージ名／メディアセッションパッケージ名 =="
+expect_contains "RS: clean はメディアコントロールUIパッケージ名なし" "$OUT_A" "メディアコントロールUIパッケージ名 (wear_media_controls_package) は設定されていません"
+expect_contains "RS: rooted はメディアコントロールUIパッケージ名を検出" "$OUT_B" "メディアコントロールUIパッケージ名 (wear_media_controls_package) = com.example.mediacontrols"
+expect_contains "RS: clean はメディアセッションパッケージ名なし" "$OUT_A" "メディアセッションパッケージ名 (wear_media_sessions_package) は設定されていません"
+expect_contains "RS: rooted はメディアセッションパッケージ名を検出" "$OUT_B" "メディアセッションパッケージ名 (wear_media_sessions_package) = com.example.mediasessions"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

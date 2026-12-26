@@ -1396,6 +1396,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wear_companion_os_version) echo "14" ;;
         companion_bt_name) echo "MyPhone" ;;
         wear_companion_app_name) echo "WearOS" ;;
+        wear_media_controls_package) echo "com.example.mediacontrols" ;;
+        wear_media_sessions_package) echo "com.example.mediasessions" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;

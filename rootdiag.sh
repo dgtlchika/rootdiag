@@ -8322,6 +8322,26 @@ else
       ;;
   esac
 
+  _wearmediacontrolspkg=$("$SETTINGS" get global wear_media_controls_package 2>/dev/null)
+  case "$_wearmediacontrolspkg" in
+    ""|null)
+      r_clear "メディアコントロールUIパッケージ名 (wear_media_controls_package) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "メディアコントロールUIパッケージ名 (wear_media_controls_package) = ${_wearmediacontrolspkg}（メディアコントロールUIを担うWear OSパッケージ名が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wearmediasessionspkg=$("$SETTINGS" get global wear_media_sessions_package 2>/dev/null)
+  case "$_wearmediasessionspkg" in
+    ""|null)
+      r_clear "メディアセッションパッケージ名 (wear_media_sessions_package) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "メディアセッションパッケージ名 (wear_media_sessions_package) = ${_wearmediasessionspkg}（メディア連携を担うWear OSパッケージ名が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

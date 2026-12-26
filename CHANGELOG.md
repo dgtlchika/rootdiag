@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：メディアコントロールUIパッケージ名 (wear_media_controls_package) とメディアセッションパッケージ名 (wear_media_sessions_package)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18866行目／18873行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRSで検証（シナリオRRの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：コンパニオン端末名 (companion_bt_name) とコンパニオンアプリ名 (wear_companion_app_name)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18334行目／18364行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRRで検証（シナリオRQの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：コンパニオンのBLEロール (companion_ble_role) とコンパニオン端末のOSバージョン (wear_companion_os_version)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18322行目／18354行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRQで検証（シナリオRPの続き）。
