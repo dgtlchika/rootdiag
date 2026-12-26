@@ -7822,6 +7822,26 @@ else
       ;;
   esac
 
+  _maxnotifenqueue=$("$SETTINGS" get global max_notification_enqueue_rate 2>/dev/null)
+  case "$_maxnotifenqueue" in
+    ""|null)
+      r_clear "通知エンキューの上限レート (max_notification_enqueue_rate) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知エンキューの上限レート (max_notification_enqueue_rate) = ${_maxnotifenqueue}（通知のエンキューが許可される最大レートが設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _advbattusage=$("$SETTINGS" get global advanced_battery_usage_amount 2>/dev/null)
+  case "$_advbattusage" in
+    ""|null)
+      r_clear "高度なバッテリー使用量 (advanced_battery_usage_amount) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "高度なバッテリー使用量 (advanced_battery_usage_amount) = ${_advbattusage}（高度なバッテリー使用量の値が記録されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

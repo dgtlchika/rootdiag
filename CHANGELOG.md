@@ -1763,6 +1763,10 @@
   - 高温警告の表示温度（`settings get global warning_temperature`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー WARNING_TEMPERATURE が「高温警告通知を表示する温度」である旨を同 Settings.java（17364行目）で確認。Settings.Global の未使用キー82件から選定）
   - モックテストにシナリオQSを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - 通知エンキューの上限レート（`settings get global max_notification_enqueue_rate`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー MAX_NOTIFICATION_ENQUEUE_RATE が通知のエンキューが許可される最大レート（Hz、float）である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、17304行目）で確認）
+  - 高度なバッテリー使用量（`settings get global advanced_battery_usage_amount`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー ADVANCED_BATTERY_USAGE_AMOUNT が高度なバッテリー使用量（値は0〜100）である旨を同 Settings.java（17839行目）で確認。Settings.Global の未使用キー80件から選定）
+  - モックテストにシナリオQTを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
   - モックテストにシナリオNKを追加
