@@ -2199,6 +2199,12 @@ expect_contains "RH: rooted はジェスチャー機能の有効状態を検出"
 expect_contains "RH: clean はアンゲイズの有効状態なし" "$OUT_A" "アンゲイズの有効状態 (ungaze_enabled) は設定されていません"
 expect_contains "RH: rooted はアンゲイズの有効状態を検出" "$OUT_B" "アンゲイズの有効状態 (ungaze_enabled) = 1"
 
+echo "== シナリオRI: システムユーザーロック時のユーザー切替／タッチを覆う不透明度の上限 =="
+expect_contains "RI: clean はユーザー切替許可なし" "$OUT_A" "システムユーザーロック時のユーザー切替許可 (allow_user_switching_when_system_user_locked) は設定されていません"
+expect_contains "RI: rooted はユーザー切替許可を検出" "$OUT_B" "システムユーザーロック時のユーザー切替許可 (allow_user_switching_when_system_user_locked) = 1"
+expect_contains "RI: clean はタッチを覆う不透明度の上限なし" "$OUT_A" "タッチを覆う不透明度の上限 (maximum_obscuring_opacity_for_touch) は設定されていません"
+expect_contains "RI: rooted はタッチを覆う不透明度の上限を検出" "$OUT_B" "タッチを覆う不透明度の上限 (maximum_obscuring_opacity_for_touch) = 0.8"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

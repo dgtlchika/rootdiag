@@ -8122,6 +8122,26 @@ else
       ;;
   esac
 
+  _userswitchlocked=$("$SETTINGS" get global allow_user_switching_when_system_user_locked 2>/dev/null)
+  case "$_userswitchlocked" in
+    ""|null)
+      r_clear "システムユーザーロック時のユーザー切替許可 (allow_user_switching_when_system_user_locked) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "システムユーザーロック時のユーザー切替許可 (allow_user_switching_when_system_user_locked) = ${_userswitchlocked}（システムユーザーがロックされている時のユーザー切替の許可状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _obscuringopacity=$("$SETTINGS" get global maximum_obscuring_opacity_for_touch 2>/dev/null)
+  case "$_obscuringopacity" in
+    ""|null)
+      r_clear "タッチを覆う不透明度の上限 (maximum_obscuring_opacity_for_touch) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タッチを覆う不透明度の上限 (maximum_obscuring_opacity_for_touch) = ${_obscuringopacity}（タッチ伝播を許可する覆いウィンドウの不透明度の上限が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
