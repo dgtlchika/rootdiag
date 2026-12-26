@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：ジェスチャー機能の有効状態 (master_gestures_enabled) とアンゲイズの有効状態 (ungaze_enabled)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18411行目／18417行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRHで検証（シナリオRGの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：ウェットモードの有効状態 (wet_mode_on) とRSBウェイク機能の有効状態 (rsb_wake_enabled)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18560行目／18566行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRGで検証（シナリオRFの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：ロック画面の状態 (lock_screen_state) と画面ロック解除音の有効状態 (screen_unlock_sound_enabled)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18503行目／18572行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRFで検証（シナリオREの続き）。

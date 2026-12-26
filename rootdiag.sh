@@ -8102,6 +8102,26 @@ else
       ;;
   esac
 
+  _mastergestures=$("$SETTINGS" get global master_gestures_enabled 2>/dev/null)
+  case "$_mastergestures" in
+    ""|null)
+      r_clear "ジェスチャー機能の有効状態 (master_gestures_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ジェスチャー機能の有効状態 (master_gestures_enabled) = ${_mastergestures}（ジェスチャー機能の有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _ungaze=$("$SETTINGS" get global ungaze_enabled 2>/dev/null)
+  case "$_ungaze" in
+    ""|null)
+      r_clear "アンゲイズの有効状態 (ungaze_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アンゲイズの有効状態 (ungaze_enabled) = ${_ungaze}（アンゲイズ（視線を外すと一時停止する機能）の有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

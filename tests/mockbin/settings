@@ -1374,6 +1374,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         screen_unlock_sound_enabled) echo "1" ;;
         wet_mode_on) echo "1" ;;
         rsb_wake_enabled) echo "1" ;;
+        master_gestures_enabled) echo "1" ;;
+        ungaze_enabled) echo "1" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;

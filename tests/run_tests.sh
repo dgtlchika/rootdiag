@@ -2193,6 +2193,12 @@ expect_contains "RG: rooted はウェットモードの有効状態を検出" "$
 expect_contains "RG: clean はRSBウェイク機能の有効状態なし" "$OUT_A" "RSBウェイク機能の有効状態 (rsb_wake_enabled) は設定されていません"
 expect_contains "RG: rooted はRSBウェイク機能の有効状態を検出" "$OUT_B" "RSBウェイク機能の有効状態 (rsb_wake_enabled) = 1"
 
+echo "== シナリオRH: ジェスチャー機能／アンゲイズ =="
+expect_contains "RH: clean はジェスチャー機能の有効状態なし" "$OUT_A" "ジェスチャー機能の有効状態 (master_gestures_enabled) は設定されていません"
+expect_contains "RH: rooted はジェスチャー機能の有効状態を検出" "$OUT_B" "ジェスチャー機能の有効状態 (master_gestures_enabled) = 1"
+expect_contains "RH: clean はアンゲイズの有効状態なし" "$OUT_A" "アンゲイズの有効状態 (ungaze_enabled) は設定されていません"
+expect_contains "RH: rooted はアンゲイズの有効状態を検出" "$OUT_B" "アンゲイズの有効状態 (ungaze_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
