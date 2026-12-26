@@ -2253,6 +2253,12 @@ expect_contains "RQ: rooted はコンパニオンのBLEロールを検出" "$OUT
 expect_contains "RQ: clean はコンパニオン端末のOSバージョンなし" "$OUT_A" "コンパニオン端末のOSバージョン (wear_companion_os_version) は設定されていません"
 expect_contains "RQ: rooted はコンパニオン端末のOSバージョンを検出" "$OUT_B" "コンパニオン端末のOSバージョン (wear_companion_os_version) = 14"
 
+echo "== シナリオRR: コンパニオン端末名／コンパニオンアプリ名 =="
+expect_contains "RR: clean はコンパニオン端末名なし" "$OUT_A" "コンパニオン端末名 (companion_bt_name) は設定されていません"
+expect_contains "RR: rooted はコンパニオン端末名を検出" "$OUT_B" "コンパニオン端末名 (companion_bt_name) = MyPhone"
+expect_contains "RR: clean はコンパニオンアプリ名なし" "$OUT_A" "コンパニオンアプリ名 (wear_companion_app_name) は設定されていません"
+expect_contains "RR: rooted はコンパニオンアプリ名を検出" "$OUT_B" "コンパニオンアプリ名 (wear_companion_app_name) = WearOS"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

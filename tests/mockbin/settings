@@ -1394,6 +1394,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         paired_device_os_type) echo "1" ;;
         companion_ble_role) echo "1" ;;
         wear_companion_os_version) echo "14" ;;
+        companion_bt_name) echo "MyPhone" ;;
+        wear_companion_app_name) echo "WearOS" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;

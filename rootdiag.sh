@@ -8302,6 +8302,26 @@ else
       ;;
   esac
 
+  _companionbtname=$("$SETTINGS" get global companion_bt_name 2>/dev/null)
+  case "$_companionbtname" in
+    ""|null)
+      r_clear "コンパニオン端末名 (companion_bt_name) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "コンパニオン端末名 (companion_bt_name) = ${_companionbtname}（コンパニオン端末の名前が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wearcompanionappname=$("$SETTINGS" get global wear_companion_app_name 2>/dev/null)
+  case "$_wearcompanionappname" in
+    ""|null)
+      r_clear "コンパニオンアプリ名 (wear_companion_app_name) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "コンパニオンアプリ名 (wear_companion_app_name) = ${_wearcompanionappname}（コンパニオンアプリの名前が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
