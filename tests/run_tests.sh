@@ -2313,6 +2313,12 @@ expect_contains "SA: rooted は体から離れた時のミュートを検出" "$
 expect_contains "SA: clean はサイドボタンの有無なし" "$OUT_A" "サイドボタンの有無 (side_button) は設定されていません"
 expect_contains "SA: rooted はサイドボタンの有無を検出" "$OUT_B" "サイドボタンの有無 (side_button) = 1"
 
+echo "== シナリオSB: アンビエント低ビットモード（開発者向け）／HFPクライアント設定 =="
+expect_contains "SB: clean はアンビエント低ビットモード（開発者向け）なし" "$OUT_A" "アンビエント低ビットモード（開発者向け） (ambient_low_bit_enabled_dev) は設定されていません"
+expect_contains "SB: rooted はアンビエント低ビットモード（開発者向け）を検出" "$OUT_B" "アンビエント低ビットモード（開発者向け） (ambient_low_bit_enabled_dev) = 1"
+expect_contains "SB: clean はHFPクライアント設定なし" "$OUT_A" "HFPクライアント設定 (user_hfp_client_setting) は設定されていません"
+expect_contains "SB: rooted はHFPクライアント設定を検出" "$OUT_B" "HFPクライアント設定 (user_hfp_client_setting) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

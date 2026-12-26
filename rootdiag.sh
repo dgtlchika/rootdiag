@@ -8482,6 +8482,26 @@ else
       ;;
   esac
 
+  _ambientlowbitdev=$("$SETTINGS" get global ambient_low_bit_enabled_dev 2>/dev/null)
+  case "$_ambientlowbitdev" in
+    ""|null)
+      r_clear "アンビエント低ビットモード（開発者向け） (ambient_low_bit_enabled_dev) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アンビエント低ビットモード（開発者向け） (ambient_low_bit_enabled_dev) = ${_ambientlowbitdev}（開発者向けのアンビエント低ビットモード設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _userhfpclient=$("$SETTINGS" get global user_hfp_client_setting 2>/dev/null)
+  case "$_userhfpclient" in
+    ""|null)
+      r_clear "HFPクライアント設定 (user_hfp_client_setting) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "HFPクライアント設定 (user_hfp_client_setting) = ${_userhfpclient}（HFPクライアントの最終設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

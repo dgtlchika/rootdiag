@@ -1414,6 +1414,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         webview_data_reduction_proxy_key) echo "1" ;;
         obtain_mute_when_off_body) echo "1" ;;
         side_button) echo "1" ;;
+        ambient_low_bit_enabled_dev) echo "1" ;;
+        user_hfp_client_setting) echo "1" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;
