@@ -8422,6 +8422,26 @@ else
       ;;
   esac
 
+  _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
+  case "$_batterysavermode" in
+    ""|null)
+      r_clear "バッテリーセーバーモード (battery_saver_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バッテリーセーバーモード (battery_saver_mode) = ${_batterysavermode}（バッテリーセーバーモードの種別が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wearchargingsounds=$("$SETTINGS" get global wear_charging_sounds_enabled 2>/dev/null)
+  case "$_wearchargingsounds" in
+    ""|null)
+      r_clear "充電サウンドの有効状態 (wear_charging_sounds_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "充電サウンドの有効状態 (wear_charging_sounds_enabled) = ${_wearchargingsounds}（充電サウンドの有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

@@ -2289,6 +2289,12 @@ expect_contains "RW: rooted は電話切替の状態を検出" "$OUT_B" "電話�
 expect_contains "RW: clean は電話切替のサポート状態なし" "$OUT_A" "電話切替のサポート状態 (phone_switching_supported) は設定されていません"
 expect_contains "RW: rooted は電話切替のサポート状態を検出" "$OUT_B" "電話切替のサポート状態 (phone_switching_supported) = 1"
 
+echo "== シナリオRX: バッテリーセーバーモード／充電サウンドの有効状態 =="
+expect_contains "RX: clean はバッテリーセーバーモードなし" "$OUT_A" "バッテリーセーバーモード (battery_saver_mode) は設定されていません"
+expect_contains "RX: rooted はバッテリーセーバーモードを検出" "$OUT_B" "バッテリーセーバーモード (battery_saver_mode) = 1"
+expect_contains "RX: clean は充電サウンドの有効状態なし" "$OUT_A" "充電サウンドの有効状態 (wear_charging_sounds_enabled) は設定されていません"
+expect_contains "RX: rooted は充電サウンドの有効状態を検出" "$OUT_B" "充電サウンドの有効状態 (wear_charging_sounds_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

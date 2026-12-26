@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：バッテリーセーバーモード (battery_saver_mode) と充電サウンドの有効状態 (wear_charging_sounds_enabled)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18428行目／18578行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRXで検証（シナリオRWの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：電話切替の状態 (phone_switching_status) と電話切替のサポート状態 (phone_switching_supported)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18738行目／18859行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRWで検証（シナリオRVの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：カスタム前景色 (custom_foreground_color) とカスタム背景色 (custom_background_color)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18727行目／18733行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRVで検証（シナリオRUの続き）。
