@@ -8382,6 +8382,26 @@ else
       ;;
   esac
 
+  _customfgcolor=$("$SETTINGS" get global custom_foreground_color 2>/dev/null)
+  case "$_customfgcolor" in
+    ""|null)
+      r_clear "カスタム前景色 (custom_foreground_color) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "カスタム前景色 (custom_foreground_color) = ${_customfgcolor}（カスタム前景色が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _custombgcolor=$("$SETTINGS" get global custom_background_color 2>/dev/null)
+  case "$_custombgcolor" in
+    ""|null)
+      r_clear "カスタム背景色 (custom_background_color) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "カスタム背景色 (custom_background_color) = ${_custombgcolor}（カスタム背景色が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
