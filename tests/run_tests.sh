@@ -2073,6 +2073,12 @@ expect_contains "QL: rooted はキャリアアプリ処理済みSDKバージョ�
 expect_contains "QL: clean はバックアップマネージャーの定数なし" "$OUT_A" "バックアップマネージャーの定数 (backup_manager_constants) は設定されていません"
 expect_contains "QL: rooted はバックアップマネージャーの定数を検出" "$OUT_B" "バックアップマネージャーの定数 (backup_manager_constants) = key_value_backup_required_network_type=1"
 
+echo "== シナリオQM: デバイスのペアリング状態／ドックユーザへの切替タイムアウト =="
+expect_contains "QM: clean はデバイスのペアリング状態なし" "$OUT_A" "デバイスのペアリング状態 (device_paired) は設定されていません"
+expect_contains "QM: rooted はデバイスのペアリング状態を検出" "$OUT_B" "デバイスのペアリング状態 (device_paired) = 1"
+expect_contains "QM: clean はドックユーザへの切替タイムアウトなし" "$OUT_A" "ドックユーザへの切替タイムアウト (timeout_to_dock_user) は設定されていません"
+expect_contains "QM: rooted はドックユーザへの切替タイムアウトを検出" "$OUT_B" "ドックユーザへの切替タイムアウト (timeout_to_dock_user) = 300000"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

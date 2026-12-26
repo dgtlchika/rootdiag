@@ -217,6 +217,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         dock_setup_state) echo "2" ;;
         carrier_apps_handled) echo "36" ;;
         backup_manager_constants) echo "key_value_backup_required_network_type=1" ;;
+        device_paired) echo "1" ;;
+        timeout_to_dock_user) echo "300000" ;;
         bypass_device_policy_management_role_qualifications) echo "1" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "1" ;;
         speak_password) echo "1" ;;
@@ -647,6 +649,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         dock_setup_state) echo "" ;;
         carrier_apps_handled) echo "" ;;
         backup_manager_constants) echo "" ;;
+        device_paired) echo "" ;;
+        timeout_to_dock_user) echo "" ;;
         bypass_device_policy_management_role_qualifications) echo "" ;;
         allow_work_profile_telephony_for_non_dpm_role_holders) echo "" ;;
         speak_password) echo "" ;;

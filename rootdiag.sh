@@ -7702,6 +7702,26 @@ else
       ;;
   esac
 
+  _devicepaired=$("$SETTINGS" get secure device_paired 2>/dev/null)
+  case "$_devicepaired" in
+    ""|null)
+      r_clear "デバイスのペアリング状態 (device_paired) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "デバイスのペアリング状態 (device_paired) = ${_devicepaired}（ペアリング可能なデバイスがペアリング済み、または以前ペアリングしたシステムから引き継がれたことを示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _timeouttodockuser=$("$SETTINGS" get secure timeout_to_dock_user 2>/dev/null)
+  case "$_timeouttodockuser" in
+    ""|null)
+      r_clear "ドックユーザへの切替タイムアウト (timeout_to_dock_user) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ドックユーザへの切替タイムアウト (timeout_to_dock_user) = ${_timeouttodockuser}（ドック接続時にドックユーザへ切り替わるまでのタイムアウト（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
