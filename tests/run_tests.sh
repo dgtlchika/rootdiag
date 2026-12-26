@@ -2169,6 +2169,12 @@ expect_contains "RC: rooted はハードおやすみモードを検出" "$OUT_B"
 expect_contains "RC: clean はGMSチェックインタイムアウトなし" "$OUT_A" "GMSチェックインのタイムアウト (gms_checkin_timeout_min) は設定されていません"
 expect_contains "RC: rooted はGMSチェックインタイムアウトを検出" "$OUT_B" "GMSチェックインのタイムアウト (gms_checkin_timeout_min) = 30"
 
+echo "== シナリオRD: 画面焼き付き保護／クールダウンモード =="
+expect_contains "RD: clean は画面焼き付き保護なし" "$OUT_A" "画面焼き付き保護 (burn_in_protection) は設定されていません"
+expect_contains "RD: rooted は画面焼き付き保護を検出" "$OUT_B" "画面焼き付き保護 (burn_in_protection) = 1"
+expect_contains "RD: clean はクールダウンモードなし" "$OUT_A" "クールダウンモード (cooldown_mode_on) は設定されていません"
+expect_contains "RD: rooted はクールダウンモードを検出" "$OUT_B" "クールダウンモード (cooldown_mode_on) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

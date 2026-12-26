@@ -8022,6 +8022,26 @@ else
       ;;
   esac
 
+  _burnin=$("$SETTINGS" get global burn_in_protection 2>/dev/null)
+  case "$_burnin" in
+    ""|null)
+      r_clear "画面焼き付き保護 (burn_in_protection) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面焼き付き保護 (burn_in_protection) = ${_burnin}（画面の焼き付きを防ぐ保護機能の有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _cooldown=$("$SETTINGS" get global cooldown_mode_on 2>/dev/null)
+  case "$_cooldown" in
+    ""|null)
+      r_clear "クールダウンモード (cooldown_mode_on) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "クールダウンモード (cooldown_mode_on) = ${_cooldown}（端末のクールダウンモードの有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
