@@ -7742,6 +7742,26 @@ else
       ;;
   esac
 
+  _dbdowngradereason=$("$SETTINGS" get global database_downgrade_reason 2>/dev/null)
+  case "$_dbdowngradereason" in
+    ""|null)
+      r_clear "設定データベースのダウングレード理由 (database_downgrade_reason) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "設定データベースのダウングレード理由 (database_downgrade_reason) = ${_dbdowngradereason}（設定データベースがダウングレードされた理由が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _dbcreationbuildid=$("$SETTINGS" get global database_creation_buildid 2>/dev/null)
+  case "$_dbcreationbuildid" in
+    ""|null)
+      r_clear "設定データベース作成時のビルドID (database_creation_buildid) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "設定データベース作成時のビルドID (database_creation_buildid) = ${_dbcreationbuildid}（設定データベースが最初に作成された時点のビルドIDが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

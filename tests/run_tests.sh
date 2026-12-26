@@ -2085,6 +2085,12 @@ expect_contains "QN: rooted はBinder呼び出し統計を検出" "$OUT_B" "Bind
 expect_contains "QN: clean はLooper統計なし" "$OUT_A" "Looper統計 (looper_stats) は設定されていません"
 expect_contains "QN: rooted はLooper統計を検出" "$OUT_B" "Looper統計 (looper_stats) = enabled=true"
 
+echo "== シナリオQO: 設定データベースのダウングレード理由／作成時のビルドID =="
+expect_contains "QO: clean は設定データベースのダウングレード理由なし" "$OUT_A" "設定データベースのダウングレード理由 (database_downgrade_reason) は設定されていません"
+expect_contains "QO: rooted は設定データベースのダウングレード理由を検出" "$OUT_B" "設定データベースのダウングレード理由 (database_downgrade_reason) = fixture-downgrade"
+expect_contains "QO: clean は設定データベース作成時のビルドIDなし" "$OUT_A" "設定データベース作成時のビルドID (database_creation_buildid) は設定されていません"
+expect_contains "QO: rooted は設定データベース作成時のビルドIDを検出" "$OUT_B" "設定データベース作成時のビルドID (database_creation_buildid) = UP1A.231005.007"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

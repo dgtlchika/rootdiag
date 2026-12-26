@@ -1747,6 +1747,10 @@
   - Looper統計（`settings get global looper_stats`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー LOOPER_STATS が Looper メッセージ統計の収集を制御する同形式の設定文字列である旨を同 Settings.java（17703行目）で確認。Settings.Secure は前回で全カバー完了したため、今回から Settings.Global の未使用キー（401件中93件が未使用）から選定）
   - モックテストにシナリオQNを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - 設定データベースのダウングレード理由（`settings get global database_downgrade_reason`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー DATABASE_DOWNGRADE_REASON が「設定データベースがダウングレードされた理由。トラブルシューティング専用で、値自体を解釈すべきでない」旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、16403行目）で確認。当初候補の DEVICE_DEMO_MODE は Secure 側に既存チェック（`settings get secure device_demo_mode`）があり重複するため差し替え）
+  - 設定データベース作成時のビルドID（`settings get global database_creation_buildid`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー DATABASE_CREATION_BUILDID が「設定データベースが最初に作成された（または欠落により再作成された）時点のビルドID」である旨を同 Settings.java（16414行目）で確認。Settings.Global の未使用キー（rootdiag.sh全体との照合で75件が未使用）から選定）
+  - モックテストにシナリオQOを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
   - モックテストにシナリオNKを追加

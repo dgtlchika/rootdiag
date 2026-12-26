@@ -1340,6 +1340,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         angle_egl_features) echo "feature1:feature2" ;;
         binder_calls_stats) echo "enabled=true" ;;
         looper_stats) echo "enabled=true" ;;
+        database_downgrade_reason) echo "fixture-downgrade" ;;
+        database_creation_buildid) echo "UP1A.231005.007" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;
         *) echo "null" ;;
       esac
