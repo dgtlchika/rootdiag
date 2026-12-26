@@ -2139,6 +2139,13 @@ expect_contains "QX: rooted は放電時間しきい値を検出" "$OUT_B" "放�
 expect_contains "QX: clean は充電状態更新の遅延なし" "$OUT_A" "充電状態更新の遅延 (battery_charging_state_update_delay) は設定されていません"
 expect_contains "QX: rooted は充電状態更新の遅延を検出" "$OUT_B" "充電状態更新の遅延 (battery_charging_state_update_delay) = 60000"
 
+echo "== シナリオQY: 通知スヌーズの選択肢／通知内スマートリプライのフラグ =="
+expect_contains "QY: clean はスヌーズ選択肢なし" "$OUT_A" "通知スヌーズの選択肢 (notification_snooze_options) は設定されていません"
+expect_contains "QY: rooted はスヌーズ選択肢を検出" "$OUT_B" "通知スヌーズの選択肢 (notification_snooze_options) = 15,60,240"
+expect_contains "QY: clean はスマートリプライのフラグなし" "$OUT_A" "通知内スマートリプライのフラグ (smart_replies_in_notifications_flags) は設定されていません"
+expect_contains "QY: rooted はスマートリプライのフラグを検出" "$OUT_B" "通知内スマートリプライのフラグ (smart_replies_in_notifications_flags) = generate_replies=true"
+
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

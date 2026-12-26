@@ -7922,6 +7922,26 @@ else
       ;;
   esac
 
+  _notsnooze=$("$SETTINGS" get global notification_snooze_options 2>/dev/null)
+  case "$_notsnooze" in
+    ""|null)
+      r_clear "通知スヌーズの選択肢 (notification_snooze_options) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知スヌーズの選択肢 (notification_snooze_options) = ${_notsnooze}（通知をスヌーズできる時間の選択肢が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _smartreply=$("$SETTINGS" get global smart_replies_in_notifications_flags 2>/dev/null)
+  case "$_smartreply" in
+    ""|null)
+      r_clear "通知内スマートリプライのフラグ (smart_replies_in_notifications_flags) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知内スマートリプライのフラグ (smart_replies_in_notifications_flags) = ${_smartreply}（通知への自動返信候補・アクション生成のフラグが設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
