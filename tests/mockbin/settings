@@ -1368,6 +1368,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         gms_checkin_timeout_min) echo "30" ;;
         burn_in_protection) echo "1" ;;
         cooldown_mode_on) echo "1" ;;
+        default_vibration) echo "1" ;;
+        enable_all_languages) echo "1" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;

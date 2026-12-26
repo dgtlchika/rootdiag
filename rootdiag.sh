@@ -8042,6 +8042,26 @@ else
       ;;
   esac
 
+  _defvib=$("$SETTINGS" get global default_vibration 2>/dev/null)
+  case "$_defvib" in
+    ""|null)
+      r_clear "既定のバイブレーションパターン (default_vibration) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "既定のバイブレーションパターン (default_vibration) = ${_defvib}（既定のバイブレーションパターンの設定値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _alllang=$("$SETTINGS" get global enable_all_languages 2>/dev/null)
+  case "$_alllang" in
+    ""|null)
+      r_clear "全言語サポート (enable_all_languages) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "全言語サポート (enable_all_languages) = ${_alllang}（LE版での全言語サポートの有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

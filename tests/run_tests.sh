@@ -2175,6 +2175,12 @@ expect_contains "RD: rooted は画面焼き付き保護を検出" "$OUT_B" "画�
 expect_contains "RD: clean はクールダウンモードなし" "$OUT_A" "クールダウンモード (cooldown_mode_on) は設定されていません"
 expect_contains "RD: rooted はクールダウンモードを検出" "$OUT_B" "クールダウンモード (cooldown_mode_on) = 1"
 
+echo "== シナリオRE: 既定バイブレーション／全言語サポート =="
+expect_contains "RE: clean は既定バイブレーションパターンなし" "$OUT_A" "既定のバイブレーションパターン (default_vibration) は設定されていません"
+expect_contains "RE: rooted は既定バイブレーションパターンを検出" "$OUT_B" "既定のバイブレーションパターン (default_vibration) = 1"
+expect_contains "RE: clean は全言語サポートなし" "$OUT_A" "全言語サポート (enable_all_languages) は設定されていません"
+expect_contains "RE: rooted は全言語サポートを検出" "$OUT_B" "全言語サポート (enable_all_languages) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
