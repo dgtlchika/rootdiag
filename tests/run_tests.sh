@@ -2091,6 +2091,12 @@ expect_contains "QO: rooted は設定データベースのダウングレード�
 expect_contains "QO: clean は設定データベース作成時のビルドIDなし" "$OUT_A" "設定データベース作成時のビルドID (database_creation_buildid) は設定されていません"
 expect_contains "QO: rooted は設定データベース作成時のビルドIDを検出" "$OUT_B" "設定データベース作成時のビルドID (database_creation_buildid) = UP1A.231005.007"
 
+echo "== シナリオQP: グローバルHTTPプロキシ設定／キャリアアプリ名一覧 =="
+expect_contains "QP: clean はグローバルHTTPプロキシ設定なし" "$OUT_A" "グローバルHTTPプロキシ設定 (set_global_http_proxy) は設定されていません"
+expect_contains "QP: rooted はグローバルHTTPプロキシ設定を検出" "$OUT_B" "グローバルHTTPプロキシ設定 (set_global_http_proxy) = 1"
+expect_contains "QP: clean はキャリアアプリ名一覧なし" "$OUT_A" "キャリアアプリ名一覧 (carrier_app_names) は設定されていません"
+expect_contains "QP: rooted はキャリアアプリ名一覧を検出" "$OUT_B" "キャリアアプリ名一覧 (carrier_app_names) = com.example.carrier:Carrier App"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

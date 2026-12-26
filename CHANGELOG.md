@@ -1751,6 +1751,10 @@
   - 設定データベース作成時のビルドID（`settings get global database_creation_buildid`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー DATABASE_CREATION_BUILDID が「設定データベースが最初に作成された（または欠落により再作成された）時点のビルドID」である旨を同 Settings.java（16414行目）で確認。Settings.Global の未使用キー（rootdiag.sh全体との照合で75件が未使用）から選定）
   - モックテストにシナリオQOを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - グローバルHTTPプロキシ設定（`settings get global set_global_http_proxy`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー SET_GLOBAL_HTTP_PROXY が「ユーザーがグローバルHTTPプロキシと除外リストを指定できるUI設定を有効化する」旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、14290行目）で確認）
+  - キャリアアプリ名一覧（`settings get global carrier_app_names`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー CARRIER_APP_NAMES が「パッケージ名からアプリ名への対応表（値は packageName1:appName1;packageName2:appName2;... 形式）」である旨を同 Settings.java（13138行目）で確認。Settings.Global の未使用キー75件から選定）
+  - モックテストにシナリオQPを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
   - モックテストにシナリオNKを追加

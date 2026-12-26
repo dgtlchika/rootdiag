@@ -1342,6 +1342,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         looper_stats) echo "enabled=true" ;;
         database_downgrade_reason) echo "fixture-downgrade" ;;
         database_creation_buildid) echo "UP1A.231005.007" ;;
+        set_global_http_proxy) echo "1" ;;
+        carrier_app_names) echo "com.example.carrier:Carrier App" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;
         *) echo "null" ;;
       esac

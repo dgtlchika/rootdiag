@@ -7762,6 +7762,26 @@ else
       ;;
   esac
 
+  _setglobalproxy=$("$SETTINGS" get global set_global_http_proxy 2>/dev/null)
+  case "$_setglobalproxy" in
+    ""|null)
+      r_clear "グローバルHTTPプロキシ設定 (set_global_http_proxy) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバルHTTPプロキシ設定 (set_global_http_proxy) = ${_setglobalproxy}（グローバルHTTPプロキシを指定できるUI設定が有効化されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _carrierappnames=$("$SETTINGS" get global carrier_app_names 2>/dev/null)
+  case "$_carrierappnames" in
+    ""|null)
+      r_clear "キャリアアプリ名一覧 (carrier_app_names) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャリアアプリ名一覧 (carrier_app_names) = ${_carrierappnames}（キャリアアプリのパッケージ名とアプリ名の対応表が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
