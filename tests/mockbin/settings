@@ -1360,6 +1360,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         smart_replies_in_notifications_flags) echo "generate_replies=true" ;;
         smart_suggestions_in_notifications_flags) echo "enabled=true" ;;
         bedtime_mode) echo "1" ;;
+        has_pay_tokens) echo "1" ;;
+        smart_replies_enabled) echo "1" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;

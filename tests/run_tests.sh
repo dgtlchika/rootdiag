@@ -2151,6 +2151,12 @@ expect_contains "QZ: rooted はスマート提案のフラグを検出" "$OUT_B"
 expect_contains "QZ: clean はおやすみモードなし" "$OUT_A" "おやすみモード (bedtime_mode) は設定されていません"
 expect_contains "QZ: rooted はおやすみモードを検出" "$OUT_B" "おやすみモード (bedtime_mode) = 1"
 
+echo "== シナリオRA: 支払いトークンの有無／スマートリプライの有効状態 =="
+expect_contains "RA: clean は支払いトークンなし" "$OUT_A" "支払いトークンの有無 (has_pay_tokens) は設定されていません"
+expect_contains "RA: rooted は支払いトークンを検出" "$OUT_B" "支払いトークンの有無 (has_pay_tokens) = 1"
+expect_contains "RA: clean はスマートリプライなし" "$OUT_A" "スマートリプライの有効状態 (smart_replies_enabled) は設定されていません"
+expect_contains "RA: rooted はスマートリプライを検出" "$OUT_B" "スマートリプライの有効状態 (smart_replies_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

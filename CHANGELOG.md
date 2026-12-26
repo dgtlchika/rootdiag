@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：支払いトークンの有無 (has_pay_tokens) とスマートリプライの有効状態 (smart_replies_enabled)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、17990行目付近／18008行目付近）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRAで検証（シナリオQZの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：通知内スマート提案のフラグ (smart_suggestions_in_notifications_flags) とおやすみモード (bedtime_mode)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、17565行目／18273行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオQZで検証（シナリオQYの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：通知スヌーズの選択肢 (notification_snooze_options) と通知内スマートリプライのフラグ (smart_replies_in_notifications_flags)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、17407行目／17547行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオQYで検証（シナリオQXの続き）。

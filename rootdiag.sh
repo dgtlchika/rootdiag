@@ -7962,6 +7962,26 @@ else
       ;;
   esac
 
+  _paytokens=$("$SETTINGS" get global has_pay_tokens 2>/dev/null)
+  case "$_paytokens" in
+    ""|null)
+      r_clear "支払いトークンの有無 (has_pay_tokens) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "支払いトークンの有無 (has_pay_tokens) = ${_paytokens}（支払いトークンの有無が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _smartreplies=$("$SETTINGS" get global smart_replies_enabled 2>/dev/null)
+  case "$_smartreplies" in
+    ""|null)
+      r_clear "スマートリプライの有効状態 (smart_replies_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "スマートリプライの有効状態 (smart_replies_enabled) = ${_smartreplies}（スマートリプライの有効状態が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
