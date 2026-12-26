@@ -2271,6 +2271,12 @@ expect_contains "RT: rooted はOEMセットアップのバージョンを検出"
 expect_contains "RT: clean はOEMセットアップ完了状態なし" "$OUT_A" "OEMセットアップ完了状態 (oem_setup_completed_status) は設定されていません"
 expect_contains "RT: rooted はOEMセットアップ完了状態を検出" "$OUT_B" "OEMセットアップ完了状態 (oem_setup_completed_status) = 1"
 
+echo "== シナリオRU: 充電中のアンビエントモードのタイムアウト（分）／手首の向きモード =="
+expect_contains "RU: clean は充電中のアンビエントモードのタイムアウトなし" "$OUT_A" "充電中のアンビエントモードのタイムアウト（分） (ambient_plugged_timeout_min) は設定されていません"
+expect_contains "RU: rooted は充電中のアンビエントモードのタイムアウトを検出" "$OUT_B" "充電中のアンビエントモードのタイムアウト（分） (ambient_plugged_timeout_min) = 30"
+expect_contains "RU: clean は手首の向きモードなし" "$OUT_A" "手首の向きモード (wear_wrist_orientation_mode) は設定されていません"
+expect_contains "RU: rooted は手首の向きモードを検出" "$OUT_B" "手首の向きモード (wear_wrist_orientation_mode) = 2"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

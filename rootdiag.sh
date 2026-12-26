@@ -8362,6 +8362,26 @@ else
       ;;
   esac
 
+  _ambientpluggedtimeout=$("$SETTINGS" get global ambient_plugged_timeout_min 2>/dev/null)
+  case "$_ambientpluggedtimeout" in
+    ""|null)
+      r_clear "充電中のアンビエントモードのタイムアウト（分） (ambient_plugged_timeout_min) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "充電中のアンビエントモードのタイムアウト（分） (ambient_plugged_timeout_min) = ${_ambientpluggedtimeout}（充電中のアンビエントモードのタイムアウトが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wristorientation=$("$SETTINGS" get global wear_wrist_orientation_mode 2>/dev/null)
+  case "$_wristorientation" in
+    ""|null)
+      r_clear "手首の向きモード (wear_wrist_orientation_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "手首の向きモード (wear_wrist_orientation_mode) = ${_wristorientation}（手首の向きモードが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：充電中のアンビエントモードのタイムアウト（分） (ambient_plugged_timeout_min) と手首の向きモード (wear_wrist_orientation_mode)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18302行目／18493行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRUで検証（シナリオRTの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：OEMセットアップのバージョン (oem_setup_version) とOEMセットアップ完了状態 (oem_setup_completed_status)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18383行目／18389行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRTで検証（シナリオRSの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：メディアコントロールUIパッケージ名 (wear_media_controls_package) とメディアセッションパッケージ名 (wear_media_sessions_package)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18866行目／18873行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオRSで検証（シナリオRRの続き）。
