@@ -7942,6 +7942,26 @@ else
       ;;
   esac
 
+  _smartsuggest=$("$SETTINGS" get global smart_suggestions_in_notifications_flags 2>/dev/null)
+  case "$_smartsuggest" in
+    ""|null)
+      r_clear "通知内スマート提案のフラグ (smart_suggestions_in_notifications_flags) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知内スマート提案のフラグ (smart_suggestions_in_notifications_flags) = ${_smartsuggest}（通知へのスマート提案・アクション生成のフラグが設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _bedtime=$("$SETTINGS" get global bedtime_mode 2>/dev/null)
+  case "$_bedtime" in
+    ""|null)
+      r_clear "おやすみモード (bedtime_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "おやすみモード (bedtime_mode) = ${_bedtime}（おやすみモードの設定値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

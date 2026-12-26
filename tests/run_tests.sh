@@ -2145,6 +2145,12 @@ expect_contains "QY: rooted はスヌーズ選択肢を検出" "$OUT_B" "通知�
 expect_contains "QY: clean はスマートリプライのフラグなし" "$OUT_A" "通知内スマートリプライのフラグ (smart_replies_in_notifications_flags) は設定されていません"
 expect_contains "QY: rooted はスマートリプライのフラグを検出" "$OUT_B" "通知内スマートリプライのフラグ (smart_replies_in_notifications_flags) = generate_replies=true"
 
+echo "== シナリオQZ: 通知内スマート提案のフラグ／おやすみモード =="
+expect_contains "QZ: clean はスマート提案のフラグなし" "$OUT_A" "通知内スマート提案のフラグ (smart_suggestions_in_notifications_flags) は設定されていません"
+expect_contains "QZ: rooted はスマート提案のフラグを検出" "$OUT_B" "通知内スマート提案のフラグ (smart_suggestions_in_notifications_flags) = enabled=true"
+expect_contains "QZ: clean はおやすみモードなし" "$OUT_A" "おやすみモード (bedtime_mode) は設定されていません"
+expect_contains "QZ: rooted はおやすみモードを検出" "$OUT_B" "おやすみモード (bedtime_mode) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
