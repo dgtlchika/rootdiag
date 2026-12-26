@@ -1767,6 +1767,10 @@
   - 高度なバッテリー使用量（`settings get global advanced_battery_usage_amount`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー ADVANCED_BATTERY_USAGE_AMOUNT が高度なバッテリー使用量（値は0〜100）である旨を同 Settings.java（17839行目）で確認。Settings.Global の未使用キー80件から選定）
   - モックテストにシナリオQTを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - 通知ブロックヘルパーの連続却下上限（`settings get global blocking_helper_streak_limit`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー BLOCKING_HELPER_STREAK_LIMIT が通知ブロックヘルパー表示判定の一つである連続却下の最長ストリーク（0より大きい整数）である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、17442行目）で確認）
+  - カーネルCPUスレッド統計（`settings get global kernel_cpu_thread_reader`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー KERNEL_CPU_THREAD_READER がスレッド別CPU使用統計の収集設定（num_buckets／collected_uids／minimum_total_cpu_usage_millis）である旨を同 Settings.java（17718行目）で確認。Settings.Global の未使用キー75件から選定）
+  - モックテストにシナリオQUを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
   - モックテストにシナリオNKを追加

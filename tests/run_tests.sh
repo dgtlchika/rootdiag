@@ -2115,6 +2115,12 @@ expect_contains "QT: rooted は通知エンキュー上限レートを検出" "$
 expect_contains "QT: clean は高度なバッテリー使用量なし" "$OUT_A" "高度なバッテリー使用量 (advanced_battery_usage_amount) は設定されていません"
 expect_contains "QT: rooted は高度なバッテリー使用量を検出" "$OUT_B" "高度なバッテリー使用量 (advanced_battery_usage_amount) = 80"
 
+echo "== シナリオQU: 通知ブロックヘルパーの連続却下上限／カーネルCPUスレッド統計 =="
+expect_contains "QU: clean は連続却下上限なし" "$OUT_A" "通知ブロックヘルパーの連続却下上限 (blocking_helper_streak_limit) は設定されていません"
+expect_contains "QU: rooted は連続却下上限を検出" "$OUT_B" "通知ブロックヘルパーの連続却下上限 (blocking_helper_streak_limit) = 3"
+expect_contains "QU: clean はカーネルCPUスレッド統計なし" "$OUT_A" "カーネルCPUスレッド統計 (kernel_cpu_thread_reader) は設定されていません"
+expect_contains "QU: rooted はカーネルCPUスレッド統計を検出" "$OUT_B" "カーネルCPUスレッド統計 (kernel_cpu_thread_reader) = enabled=true"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

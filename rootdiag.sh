@@ -7842,6 +7842,26 @@ else
       ;;
   esac
 
+  _blockingstreak=$("$SETTINGS" get global blocking_helper_streak_limit 2>/dev/null)
+  case "$_blockingstreak" in
+    ""|null)
+      r_clear "通知ブロックヘルパーの連続却下上限 (blocking_helper_streak_limit) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知ブロックヘルパーの連続却下上限 (blocking_helper_streak_limit) = ${_blockingstreak}（通知ブロックヘルパー表示判定の連続却下上限が設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _kernelcputhread=$("$SETTINGS" get global kernel_cpu_thread_reader 2>/dev/null)
+  case "$_kernelcputhread" in
+    ""|null)
+      r_clear "カーネルCPUスレッド統計 (kernel_cpu_thread_reader) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "カーネルCPUスレッド統計 (kernel_cpu_thread_reader) = ${_kernelcputhread}（スレッド別CPU使用統計の収集設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)
