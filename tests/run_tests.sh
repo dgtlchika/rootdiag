@@ -2121,6 +2121,12 @@ expect_contains "QU: rooted は連続却下上限を検出" "$OUT_B" "通知ブ�
 expect_contains "QU: clean はカーネルCPUスレッド統計なし" "$OUT_A" "カーネルCPUスレッド統計 (kernel_cpu_thread_reader) は設定されていません"
 expect_contains "QU: rooted はカーネルCPUスレッド統計を検出" "$OUT_B" "カーネルCPUスレッド統計 (kernel_cpu_thread_reader) = enabled=true"
 
+echo "== シナリオQV: アプリ時間制限の使用ソース／物理スロットで有効なサブスクリプション =="
+expect_contains "QV: clean は使用ソースなし" "$OUT_A" "アプリ時間制限の使用ソース (app_time_limit_usage_source) は設定されていません"
+expect_contains "QV: rooted は使用ソースを検出" "$OUT_B" "アプリ時間制限の使用ソース (app_time_limit_usage_source) = 1"
+expect_contains "QV: clean は有効なサブスクリプションなし" "$OUT_A" "物理スロットで有効なサブスクリプション (enabled_subscription_for_slot) は設定されていません"
+expect_contains "QV: rooted は有効なサブスクリプションを検出" "$OUT_B" "物理スロットで有効なサブスクリプション (enabled_subscription_for_slot) = 1"
+
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
 expect_contains "QA: rooted はバイパス許可を検出" "$OUT_B" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications) = 1"

@@ -7862,6 +7862,26 @@ else
       ;;
   esac
 
+  _apptimelimit=$("$SETTINGS" get global app_time_limit_usage_source 2>/dev/null)
+  case "$_apptimelimit" in
+    ""|null)
+      r_clear "アプリ時間制限の使用ソース (app_time_limit_usage_source) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アプリ時間制限の使用ソース (app_time_limit_usage_source) = ${_apptimelimit}（アプリ時間制限の使用ソースが設定されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _enabledsubslot=$("$SETTINGS" get global enabled_subscription_for_slot 2>/dev/null)
+  case "$_enabledsubslot" in
+    ""|null)
+      r_clear "物理スロットで有効なサブスクリプション (enabled_subscription_for_slot) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "物理スロットで有効なサブスクリプション (enabled_subscription_for_slot) = ${_enabledsubslot}（物理スロットで有効なサブスクリプションが設定されています）" "CAT_DEV"
+      ;;
+  esac
+
   _disabledprint=$("$SETTINGS" get secure disabled_print_services 2>/dev/null)
   case "$_disabledprint" in
     ""|null)

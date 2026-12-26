@@ -1771,6 +1771,10 @@
   - カーネルCPUスレッド統計（`settings get global kernel_cpu_thread_reader`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー KERNEL_CPU_THREAD_READER がスレッド別CPU使用統計の収集設定（num_buckets／collected_uids／minimum_total_cpu_usage_millis）である旨を同 Settings.java（17718行目）で確認。Settings.Global の未使用キー75件から選定）
   - モックテストにシナリオQUを追加
 - シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
+  - アプリ時間制限の使用ソース（`settings get global app_time_limit_usage_source`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー APP_TIME_LIMIT_USAGE_SOURCE がアプリ時間制限の使用ソース（0=未指定／1=タスクルートアプリ／2=現在のアプリ）である旨を AOSP frameworks/base の Settings.java（android-14.0.0_r1、14712行目）で確認）
+  - 物理スロットで有効なサブスクリプション（`settings get global enabled_subscription_for_slot`）：値が設定されている場合は「検出あり」に分類し、未設定（空／null）の場合は「検出なし」（Settings.Global のキー ENABLED_SUBSCRIPTION_FOR_SLOT が物理スロットで有効なサブスクリプションである旨を同 Settings.java（17254行目）で確認。Settings.Global の未使用キー76件から選定）
+  - モックテストにシナリオQVを追加
+- シェル版のセクション5（開発者向け設定）に2項目を追加（Settings.Global）
   - Awareの許可（`settings get global aware_allowed`）：値が1（許可）の場合は「検出あり」に分類し、0（不許可）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー AWARE_ALLOWED = "aware_allowed" を AOSP の GlobalSettingsValidators（android-34）で BOOLEAN_VALIDATOR として登録されていることを確認）
   - TAREの有効状態（`settings get global enable_tare`）：値が1または2（有効）の場合は「検出あり」に分類し、0（無効）の場合は「検出なし」、取得できない場合は「未確認」（Settings.Global のキー ENABLE_TARE = "enable_tare" を AOSP の GlobalSettingsValidators（android-34）で DiscreteValueValidator {"0","1","2"} として登録されていることを確認）
   - モックテストにシナリオNKを追加
