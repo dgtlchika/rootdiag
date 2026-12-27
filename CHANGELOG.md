@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：テザリング設定の状態 (tethered_config_state、Settings.Global) と画面消灯までの時間 (screen_off_timeout、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18832行目／4712行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。screen_off_timeout は本ツール初の Settings.System 名前空間のチェックで、モック settings にも `get system` 分岐を追加。値の有無パターンで実装し、モック＋シナリオSIで検証（シナリオSHの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：アクティビティ自動再開のアンビエント上限時間 (wear_activity_auto_resume_timeout_ms) とWear OSデータ移行の状態 (upgrade_data_migration_status)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18460行目／18677行目、Settings.Global.Wearable）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSHで検証（シナリオSGの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：ユーザー補助バイブレーションウォッチの有効状態 (a11y_vibration_watch_enabled) とユーザー補助バイブレーションの種別 (a11y_vibration_watch_type)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18594行目／18604行目、Settings.Global.Wearable）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSGで検証（シナリオSFの続き）。

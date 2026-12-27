@@ -8622,6 +8622,26 @@ else
       ;;
   esac
 
+  _tetherconfigstate=$("$SETTINGS" get global tethered_config_state 2>/dev/null)
+  case "$_tetherconfigstate" in
+    ""|null)
+      r_clear "テザリング設定の状態 (tethered_config_state) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "テザリング設定の状態 (tethered_config_state) = ${_tetherconfigstate}（テザリングの設定状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _screenofftimeout=$("$SETTINGS" get system screen_off_timeout 2>/dev/null)
+  case "$_screenofftimeout" in
+    ""|null)
+      r_clear "画面消灯までの時間 (screen_off_timeout) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面消灯までの時間 (screen_off_timeout) = ${_screenofftimeout}（無操作で画面が消灯するまでの時間がミリ秒で保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

@@ -869,6 +869,20 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
   esac
   exit 0
 fi
+if [ "$1" = "get" ] && [ "$2" = "system" ]; then
+  case "$MOCK_SCENARIO" in
+    rooted)
+      case "$3" in
+        screen_off_timeout) echo "30000" ;;
+        *) echo "null" ;;
+      esac
+      ;;
+    *)
+      echo "null"
+      ;;
+  esac
+  exit 0
+fi
 if [ "$1" = "get" ] && [ "$2" = "global" ]; then
   case "$MOCK_SCENARIO" in
     rooted)
@@ -1428,6 +1442,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         a11y_vibration_watch_type) echo "1" ;;
         wear_activity_auto_resume_timeout_ms) echo "1" ;;
         upgrade_data_migration_status) echo "1" ;;
+        tethered_config_state) echo "1" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;

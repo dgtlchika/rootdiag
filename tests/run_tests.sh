@@ -2355,6 +2355,12 @@ expect_contains "SH: rooted は自動再開上限時間を検出" "$OUT_B" "ア�
 expect_contains "SH: clean はデータ移行状態なし" "$OUT_A" "Wear OSデータ移行の状態 (upgrade_data_migration_status) は設定されていません"
 expect_contains "SH: rooted はデータ移行状態を検出" "$OUT_B" "Wear OSデータ移行の状態 (upgrade_data_migration_status) = 1"
 
+echo "== シナリオSI: テザリング設定の状態／画面消灯までの時間 =="
+expect_contains "SI: clean はテザリング設定状態なし" "$OUT_A" "テザリング設定の状態 (tethered_config_state) は設定されていません"
+expect_contains "SI: rooted はテザリング設定状態を検出" "$OUT_B" "テザリング設定の状態 (tethered_config_state) = 1"
+expect_contains "SI: clean は画面消灯時間なし" "$OUT_A" "画面消灯までの時間 (screen_off_timeout) は設定されていません"
+expect_contains "SI: rooted は画面消灯時間を検出" "$OUT_B" "画面消灯までの時間 (screen_off_timeout) = 30000"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
