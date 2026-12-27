@@ -8962,6 +8962,26 @@ else
       ;;
   esac
 
+  _volumemusic=$("$SETTINGS" get system volume_music 2>/dev/null)
+  case "$_volumemusic" in
+    ""|null)
+      r_clear "音楽音量 (volume_music) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "音楽音量 (volume_music) = ${_volumemusic}（音楽・メディアの音量値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _volumevoice=$("$SETTINGS" get system volume_voice 2>/dev/null)
+  case "$_volumevoice" in
+    ""|null)
+      r_clear "通話音量 (volume_voice) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通話音量 (volume_voice) = ${_volumevoice}（通話の音量値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

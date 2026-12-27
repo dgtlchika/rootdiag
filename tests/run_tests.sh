@@ -2457,6 +2457,12 @@ expect_contains "SY: rooted はアラーム音量を検出" "$OUT_B" "アラー�
 expect_contains "SY: clean は通知音量なし" "$OUT_A" "通知音量 (volume_notification) は設定されていません"
 expect_contains "SY: rooted は通知音量を検出" "$OUT_B" "通知音量 (volume_notification) = 4"
 
+echo "== シナリオSZ: 音楽音量／通話音量 =="
+expect_contains "SZ: clean は音楽音量なし" "$OUT_A" "音楽音量 (volume_music) は設定されていません"
+expect_contains "SZ: rooted は音楽音量を検出" "$OUT_B" "音楽音量 (volume_music) = 7"
+expect_contains "SZ: clean は通話音量なし" "$OUT_A" "通話音量 (volume_voice) は設定されていません"
+expect_contains "SZ: rooted は通話音量を検出" "$OUT_B" "通話音量 (volume_voice) = 6"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

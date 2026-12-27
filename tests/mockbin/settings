@@ -903,6 +903,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         notification_sound) echo "content://media/internal/audio/media/10" ;;
         volume_alarm) echo "5" ;;
         volume_notification) echo "4" ;;
+        volume_music) echo "7" ;;
+        volume_voice) echo "6" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;
         auto_replace) echo "1" ;;
         alarm_alert) echo "content://media/internal/audio/media/20" ;;
