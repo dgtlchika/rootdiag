@@ -8542,6 +8542,26 @@ else
       ;;
   esac
 
+  _clockworksysuipackage=$("$SETTINGS" get global clockwork_sysui_package 2>/dev/null)
+  case "$_clockworksysuipackage" in
+    ""|null)
+      r_clear "Wear OSシステムUIのパッケージ名 (clockwork_sysui_package) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wear OSシステムUIのパッケージ名 (clockwork_sysui_package) = ${_clockworksysuipackage}（Wear OSのシステムUIのパッケージ名が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _clockworklongpressassistant=$("$SETTINGS" get global clockwork_long_press_to_assistant_enabled 2>/dev/null)
+  case "$_clockworklongpressassistant" in
+    ""|null)
+      r_clear "長押しでアシスタントを起動するWear OS設定 (clockwork_long_press_to_assistant_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "長押しでアシスタントを起動するWear OS設定 (clockwork_long_press_to_assistant_enabled) = ${_clockworklongpressassistant}（Wear OSの長押しアシスタント起動設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

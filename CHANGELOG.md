@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：Wear OSシステムUIのパッケージ名 (clockwork_sysui_package) と長押しでアシスタントを起動するWear OS設定 (clockwork_long_press_to_assistant_enabled)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18531行目／18548行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSEで検証（シナリオSDの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：Wear OSシステムUIのメインアクティビティ (clockwork_sysui_main_activity) とRTLスワイプで閉じる開発者設定 (rtl_swipe_to_dismiss_enabled_dev)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18538行目／18825行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSDで検証（シナリオSCの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：電源＋音量アップのキーチョード上書き (key_chord_power_volume_up) と権限レビュー通知の状態 (review_permissions_notification_state)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、16692行目／17978行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSCで検証（シナリオSBの続き）。

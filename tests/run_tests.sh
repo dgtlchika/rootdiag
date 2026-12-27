@@ -2331,6 +2331,12 @@ expect_contains "SD: rooted はWear OSシステムUIのメインアクティビ�
 expect_contains "SD: clean はRTLスワイプで閉じる開発者設定なし" "$OUT_A" "RTLスワイプで閉じる開発者設定 (rtl_swipe_to_dismiss_enabled_dev) は設定されていません"
 expect_contains "SD: rooted はRTLスワイプで閉じる開発者設定を検出" "$OUT_B" "RTLスワイプで閉じる開発者設定 (rtl_swipe_to_dismiss_enabled_dev) = 1"
 
+echo "== シナリオSE: Wear OSシステムUIのパッケージ名／長押しアシスタント起動設定 =="
+expect_contains "SE: clean はWear OSシステムUIのパッケージ名なし" "$OUT_A" "Wear OSシステムUIのパッケージ名 (clockwork_sysui_package) は設定されていません"
+expect_contains "SE: rooted はWear OSシステムUIのパッケージ名を検出" "$OUT_B" "Wear OSシステムUIのパッケージ名 (clockwork_sysui_package) = 1"
+expect_contains "SE: clean は長押しアシスタント起動設定なし" "$OUT_A" "長押しでアシスタントを起動するWear OS設定 (clockwork_long_press_to_assistant_enabled) は設定されていません"
+expect_contains "SE: rooted は長押しアシスタント起動設定を検出" "$OUT_B" "長押しでアシスタントを起動するWear OS設定 (clockwork_long_press_to_assistant_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
