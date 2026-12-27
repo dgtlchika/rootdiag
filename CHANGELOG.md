@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：タッチパッドのポインター速度 (touchpad_pointer_speed、Settings.System) とタッチパッドのナチュラルスクロールの有効状態 (touchpad_natural_scrolling、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5634行目／5645行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック（既存の `get system` 分岐へ2キーを追加）＋シナリオSOで検証（シナリオSNの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：キー押下表示の有効状態 (show_key_presses、Settings.System) とポインター速度 (pointer_speed、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5463行目／5624行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック（既存の `get system` 分岐へ2キーを追加）＋シナリオSNで検証（シナリオSMの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：触覚フィードバックの有効状態 (haptic_feedback_enabled、Settings.System) とロック画面の音の有効状態 (lockscreen_sounds_enabled、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5418行目／5500行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック（既存の `get system` 分岐へ2キーを追加）＋シナリオSMで検証（シナリオSLの続き）。

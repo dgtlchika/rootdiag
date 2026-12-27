@@ -2391,6 +2391,12 @@ expect_contains "SN: rooted はキー押下表示を検出" "$OUT_B" "キー押�
 expect_contains "SN: clean はポインター速度なし" "$OUT_A" "ポインター速度 (pointer_speed) は設定されていません"
 expect_contains "SN: rooted はポインター速度を検出" "$OUT_B" "ポインター速度 (pointer_speed) = 1"
 
+echo "== シナリオSO: タッチパッドのポインター速度／ナチュラルスクロール =="
+expect_contains "SO: clean はタッチパッドのポインター速度なし" "$OUT_A" "タッチパッドのポインター速度 (touchpad_pointer_speed) は設定されていません"
+expect_contains "SO: rooted はタッチパッドのポインター速度を検出" "$OUT_B" "タッチパッドのポインター速度 (touchpad_pointer_speed) = 1"
+expect_contains "SO: clean はナチュラルスクロールなし" "$OUT_A" "タッチパッドのナチュラルスクロールの有効状態 (touchpad_natural_scrolling) は設定されていません"
+expect_contains "SO: rooted はナチュラルスクロールを検出" "$OUT_B" "タッチパッドのナチュラルスクロールの有効状態 (touchpad_natural_scrolling) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

@@ -8742,6 +8742,26 @@ else
       ;;
   esac
 
+  _touchpadpointerspeed=$("$SETTINGS" get system touchpad_pointer_speed 2>/dev/null)
+  case "$_touchpadpointerspeed" in
+    ""|null)
+      r_clear "タッチパッドのポインター速度 (touchpad_pointer_speed) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タッチパッドのポインター速度 (touchpad_pointer_speed) = ${_touchpadpointerspeed}（タッチパッドのポインター速度（-7〜+7の整数）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _touchpadnaturalscrolling=$("$SETTINGS" get system touchpad_natural_scrolling 2>/dev/null)
+  case "$_touchpadnaturalscrolling" in
+    ""|null)
+      r_clear "タッチパッドのナチュラルスクロールの有効状態 (touchpad_natural_scrolling) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タッチパッドのナチュラルスクロールの有効状態 (touchpad_natural_scrolling) = ${_touchpadnaturalscrolling}（タッチパッドのスクロール方向を反転させるかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

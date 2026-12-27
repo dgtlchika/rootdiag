@@ -884,6 +884,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         lockscreen_sounds_enabled) echo "1" ;;
         show_key_presses) echo "1" ;;
         pointer_speed) echo "1" ;;
+        touchpad_pointer_speed) echo "1" ;;
+        touchpad_natural_scrolling) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
