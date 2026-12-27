@@ -927,6 +927,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         vibrate_input_devices) echo "1" ;;
         dtmf_tone_type) echo "1" ;;
         notifications_use_ring_volume) echo "1" ;;
+        system_locales) echo "ja-JP" ;;
+        sip_call_options) echo "SIP_ALWAYS" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

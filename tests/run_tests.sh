@@ -2535,6 +2535,12 @@ expect_contains "TL: rooted はDTMFトーン種別を検出" "$OUT_B" "DTMFト�
 expect_contains "TL: clean は通知音量の着信音量連動なし" "$OUT_A" "通知音量の着信音量連動 (notifications_use_ring_volume) は設定されていません"
 expect_contains "TL: rooted は通知音量の着信音量連動を検出" "$OUT_B" "通知音量の着信音量連動 (notifications_use_ring_volume) = 1"
 
+echo "== シナリオTM: システムロケール／SIP通話オプション =="
+expect_contains "TM: clean はシステムロケールなし" "$OUT_A" "システムロケール (system_locales) は設定されていません"
+expect_contains "TM: rooted はシステムロケールを検出" "$OUT_B" "システムロケール (system_locales) = ja-JP"
+expect_contains "TM: clean はSIP通話オプションなし" "$OUT_A" "SIP通話オプション (sip_call_options) は設定されていません"
+expect_contains "TM: rooted はSIP通話オプションを検出" "$OUT_B" "SIP通話オプション (sip_call_options) = SIP_ALWAYS"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

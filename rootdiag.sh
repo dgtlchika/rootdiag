@@ -9222,6 +9222,26 @@ else
       ;;
   esac
 
+  _systemlocales=$("$SETTINGS" get system system_locales 2>/dev/null)
+  case "$_systemlocales" in
+    ""|null)
+      r_clear "システムロケール (system_locales) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "システムロケール (system_locales) = ${_systemlocales}（システムロケールのシリアライズ値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _sipcalloptions=$("$SETTINGS" get system sip_call_options 2>/dev/null)
+  case "$_sipcalloptions" in
+    ""|null)
+      r_clear "SIP通話オプション (sip_call_options) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "SIP通話オプション (sip_call_options) = ${_sipcalloptions}（SIP通話の発信方法の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
