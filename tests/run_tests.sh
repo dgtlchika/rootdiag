@@ -2343,6 +2343,12 @@ expect_contains "SF: rooted はウォッチフェイス分解可能性を検出"
 expect_contains "SF: clean はバイブレーション速度なし" "$OUT_A" "ユーザー補助のバイブレーション速度 (vibration_speed) は設定されていません"
 expect_contains "SF: rooted はバイブレーション速度を検出" "$OUT_B" "ユーザー補助のバイブレーション速度 (vibration_speed) = 1"
 
+echo "== シナリオSG: ユーザー補助バイブレーションウォッチの有効状態／バイブレーションの種別 =="
+expect_contains "SG: clean はバイブレーションウォッチ有効状態なし" "$OUT_A" "ユーザー補助バイブレーションウォッチの有効状態 (a11y_vibration_watch_enabled) は設定されていません"
+expect_contains "SG: rooted はバイブレーションウォッチ有効状態を検出" "$OUT_B" "ユーザー補助バイブレーションウォッチの有効状態 (a11y_vibration_watch_enabled) = 1"
+expect_contains "SG: clean はバイブレーション種別なし" "$OUT_A" "ユーザー補助バイブレーションの種別 (a11y_vibration_watch_type) は設定されていません"
+expect_contains "SG: rooted はバイブレーション種別を検出" "$OUT_B" "ユーザー補助バイブレーションの種別 (a11y_vibration_watch_type) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

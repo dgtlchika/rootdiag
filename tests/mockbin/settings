@@ -1424,6 +1424,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         clockwork_long_press_to_assistant_enabled) echo "1" ;;
         current_watchface_decomposable) echo "1" ;;
         vibration_speed) echo "1" ;;
+        a11y_vibration_watch_enabled) echo "1" ;;
+        a11y_vibration_watch_type) echo "1" ;;
         max_notification_enqueue_rate) echo "5" ;;
         advanced_battery_usage_amount) echo "80" ;;
         updatable_driver_production_denylists) echo "com.example.denyapp" ;;

@@ -8582,6 +8582,26 @@ else
       ;;
   esac
 
+  _a11yvibrationwatchenabled=$("$SETTINGS" get global a11y_vibration_watch_enabled 2>/dev/null)
+  case "$_a11yvibrationwatchenabled" in
+    ""|null)
+      r_clear "ユーザー補助バイブレーションウォッチの有効状態 (a11y_vibration_watch_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザー補助バイブレーションウォッチの有効状態 (a11y_vibration_watch_enabled) = ${_a11yvibrationwatchenabled}（Wear OSのユーザー補助バイブレーションウォッチ機能の有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _a11yvibrationwatchtype=$("$SETTINGS" get global a11y_vibration_watch_type 2>/dev/null)
+  case "$_a11yvibrationwatchtype" in
+    ""|null)
+      r_clear "ユーザー補助バイブレーションの種別 (a11y_vibration_watch_type) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザー補助バイブレーションの種別 (a11y_vibration_watch_type) = ${_a11yvibrationwatchtype}（Wear OSのユーザー補助バイブレーションの種別が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

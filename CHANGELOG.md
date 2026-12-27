@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：ユーザー補助バイブレーションウォッチの有効状態 (a11y_vibration_watch_enabled) とユーザー補助バイブレーションの種別 (a11y_vibration_watch_type)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18594行目／18604行目、Settings.Global.Wearable）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSGで検証（シナリオSFの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：現在のウォッチフェイスの分解可能性 (current_watchface_decomposable) とユーザー補助のバイブレーション速度 (vibration_speed)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18284行目／18631行目、Settings.Global.Wearable）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSFで検証（シナリオSEの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：Wear OSシステムUIのパッケージ名 (clockwork_sysui_package) と長押しでアシスタントを起動するWear OS設定 (clockwork_long_press_to_assistant_enabled)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18531行目／18548行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSEで検証（シナリオSDの続き）。
