@@ -8942,6 +8942,26 @@ else
       ;;
   esac
 
+  _volumealarm=$("$SETTINGS" get system volume_alarm 2>/dev/null)
+  case "$_volumealarm" in
+    ""|null)
+      r_clear "アラーム音量 (volume_alarm) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アラーム音量 (volume_alarm) = ${_volumealarm}（アラームの音量値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _volumenotification=$("$SETTINGS" get system volume_notification 2>/dev/null)
+  case "$_volumenotification" in
+    ""|null)
+      r_clear "通知音量 (volume_notification) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知音量 (volume_notification) = ${_volumenotification}（通知の音量値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

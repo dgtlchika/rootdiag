@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：アラーム音量 (volume_alarm、Settings.System) と通知音量 (volume_notification、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4979行目／4988行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれも内部的に使われる音量値（変更しても実際の音量は変わらない旨が AOSP コメントに明記）を保持するキーで、値の有無パターンで実装し、モック＋シナリオSYで検証（シナリオSXの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：着信音 (ringtone、Settings.System) と自動置換 (auto_replace、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5120行目／5196行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。ringtone は着信音のURI文字列、auto_replace はテキストエディタの自動置換の有効状態（1 = On／0 = Off）を保持するキーで、値の有無パターンで実装し、モック＋シナリオSXで検証（シナリオSWの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：通知音 (notification_sound、Settings.System) とアラーム音 (alarm_alert、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5145行目／5168行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれも音のURI文字列を保持するキーで、値の有無パターンで実装し、モック＋シナリオSWで検証（シナリオSVの続き）。
