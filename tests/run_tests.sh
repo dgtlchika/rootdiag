@@ -2463,6 +2463,12 @@ expect_contains "SZ: rooted は音楽音量を検出" "$OUT_B" "音楽音量 (vo
 expect_contains "SZ: clean は通話音量なし" "$OUT_A" "通話音量 (volume_voice) は設定されていません"
 expect_contains "SZ: rooted は通話音量を検出" "$OUT_B" "通話音量 (volume_voice) = 6"
 
+echo "== シナリオTA: 補聴器／TTYモード =="
+expect_contains "TA: clean は補聴器なし" "$OUT_A" "補聴器 (hearing_aid) は設定されていません"
+expect_contains "TA: rooted は補聴器を検出" "$OUT_B" "補聴器 (hearing_aid) = 1"
+expect_contains "TA: clean はTTYモードなし" "$OUT_A" "TTYモード (tty_mode) は設定されていません"
+expect_contains "TA: rooted はTTYモードを検出" "$OUT_B" "TTYモード (tty_mode) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

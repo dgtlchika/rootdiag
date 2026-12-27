@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：補聴器 (hearing_aid、Settings.System) とTTYモード (tty_mode、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5386行目／5399行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれもアクセシビリティ関連の設定値（補聴器の有効状態は真偽値、TTYモードは 0=OFF／1=FULL／2=VCO／3=HCO）を保持するキーで、値の有無パターンで実装し、モック＋シナリオTAで検証（シナリオSZの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：音楽音量 (volume_music、Settings.System) と通話音量 (volume_voice、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4970行目／4961行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれも内部的に使われる音量値（変更しても実際の音量は変わらない旨が AOSP コメントに明記）を保持するキーで、値の有無パターンで実装し、モック＋シナリオSZで検証（シナリオSYの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：アラーム音量 (volume_alarm、Settings.System) と通知音量 (volume_notification、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4979行目／4988行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれも内部的に使われる音量値（変更しても実際の音量は変わらない旨が AOSP コメントに明記）を保持するキーで、値の有無パターンで実装し、モック＋シナリオSYで検証（シナリオSXの続き）。

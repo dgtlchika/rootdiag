@@ -8982,6 +8982,26 @@ else
       ;;
   esac
 
+  _hearingaid=$("$SETTINGS" get system hearing_aid 2>/dev/null)
+  case "$_hearingaid" in
+    ""|null)
+      r_clear "補聴器 (hearing_aid) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "補聴器 (hearing_aid) = ${_hearingaid}（補聴器の有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _ttymode=$("$SETTINGS" get system tty_mode 2>/dev/null)
+  case "$_ttymode" in
+    ""|null)
+      r_clear "TTYモード (tty_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "TTYモード (tty_mode) = ${_ttymode}（TTYモードの設定値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
