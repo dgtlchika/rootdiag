@@ -9102,6 +9102,26 @@ else
       ;;
   esac
 
+  _autocaps=$("$SETTINGS" get system auto_caps 2>/dev/null)
+  case "$_autocaps" in
+    ""|null)
+      r_clear "自動大文字化 (auto_caps) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動大文字化 (auto_caps) = ${_autocaps}（テキストエディタの自動大文字化の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _autopunctuate=$("$SETTINGS" get system auto_punctuate 2>/dev/null)
+  case "$_autopunctuate" in
+    ""|null)
+      r_clear "自動句読点 (auto_punctuate) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動句読点 (auto_punctuate) = ${_autopunctuate}（テキストエディタの自動句読点の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

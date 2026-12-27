@@ -2499,6 +2499,12 @@ expect_contains "TF: rooted は終話ボタン動作を検出" "$OUT_B" "終話�
 expect_contains "TF: clean は着信音モード対象ストリームなし" "$OUT_A" "着信音モード対象ストリーム (mode_ringer_streams_affected) は設定されていません"
 expect_contains "TF: rooted は着信音モード対象ストリームを検出" "$OUT_B" "着信音モード対象ストリーム (mode_ringer_streams_affected) = 1"
 
+echo "== シナリオTG: 自動大文字化／自動句読点 =="
+expect_contains "TG: clean は自動大文字化なし" "$OUT_A" "自動大文字化 (auto_caps) は設定されていません"
+expect_contains "TG: rooted は自動大文字化を検出" "$OUT_B" "自動大文字化 (auto_caps) = 1"
+expect_contains "TG: clean は自動句読点なし" "$OUT_A" "自動句読点 (auto_punctuate) は設定されていません"
+expect_contains "TG: rooted は自動句読点を検出" "$OUT_B" "自動句読点 (auto_punctuate) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
