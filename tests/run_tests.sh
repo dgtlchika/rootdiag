@@ -2325,6 +2325,12 @@ expect_contains "SC: rooted は電源＋音量アップのキーチョード上�
 expect_contains "SC: clean は権限レビュー通知の状態なし" "$OUT_A" "権限レビュー通知の状態 (review_permissions_notification_state) は設定されていません"
 expect_contains "SC: rooted は権限レビュー通知の状態を検出" "$OUT_B" "権限レビュー通知の状態 (review_permissions_notification_state) = 1"
 
+echo "== シナリオSD: Wear OSシステムUIのメインアクティビティ／RTLスワイプで閉じる開発者設定 =="
+expect_contains "SD: clean はWear OSシステムUIのメインアクティビティなし" "$OUT_A" "Wear OSシステムUIのメインアクティビティ (clockwork_sysui_main_activity) は設定されていません"
+expect_contains "SD: rooted はWear OSシステムUIのメインアクティビティを検出" "$OUT_B" "Wear OSシステムUIのメインアクティビティ (clockwork_sysui_main_activity) = 1"
+expect_contains "SD: clean はRTLスワイプで閉じる開発者設定なし" "$OUT_A" "RTLスワイプで閉じる開発者設定 (rtl_swipe_to_dismiss_enabled_dev) は設定されていません"
+expect_contains "SD: rooted はRTLスワイプで閉じる開発者設定を検出" "$OUT_B" "RTLスワイプで閉じる開発者設定 (rtl_swipe_to_dismiss_enabled_dev) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

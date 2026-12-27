@@ -8522,6 +8522,26 @@ else
       ;;
   esac
 
+  _clockworksysuimainactivity=$("$SETTINGS" get global clockwork_sysui_main_activity 2>/dev/null)
+  case "$_clockworksysuimainactivity" in
+    ""|null)
+      r_clear "Wear OSシステムUIのメインアクティビティ (clockwork_sysui_main_activity) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wear OSシステムUIのメインアクティビティ (clockwork_sysui_main_activity) = ${_clockworksysuimainactivity}（Wear OSのシステムUIのメインアクティビティ名が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _rtlswipetodismissdev=$("$SETTINGS" get global rtl_swipe_to_dismiss_enabled_dev 2>/dev/null)
+  case "$_rtlswipetodismissdev" in
+    ""|null)
+      r_clear "RTLスワイプで閉じる開発者設定 (rtl_swipe_to_dismiss_enabled_dev) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "RTLスワイプで閉じる開発者設定 (rtl_swipe_to_dismiss_enabled_dev) = ${_rtlswipetodismissdev}（開発者向けオプションによるRTLスワイプで閉じる設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
