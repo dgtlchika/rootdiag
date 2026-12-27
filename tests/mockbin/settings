@@ -909,6 +909,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         volume_system) echo "3" ;;
         volume_bluetooth_sco) echo "2" ;;
         volume_a11y) echo "9" ;;
+        volume_assistant) echo "4" ;;
+        volume_master) echo "1" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

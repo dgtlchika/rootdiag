@@ -9042,6 +9042,26 @@ else
       ;;
   esac
 
+  _volumeassistant=$("$SETTINGS" get system volume_assistant 2>/dev/null)
+  case "$_volumeassistant" in
+    ""|null)
+      r_clear "アシスタント音量 (volume_assistant) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アシスタント音量 (volume_assistant) = ${_volumeassistant}（アシスタント音量の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _volumemaster=$("$SETTINGS" get system volume_master 2>/dev/null)
+  case "$_volumemaster" in
+    ""|null)
+      r_clear "マスター音量 (volume_master) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マスター音量 (volume_master) = ${_volumemaster}（マスター音量の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
