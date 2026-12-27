@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：着信時バイブレーション (vibrate_when_ringing、Settings.System) とDTMFトーン (dtmf_tone、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5352行目／5368行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSSで検証（シナリオSRの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：フォントスケール (font_scale、Settings.System) と日付形式 (date_format、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4628行目／5260行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSRで検証（シナリオSQの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：アプリ固定 (lock_to_app_enabled、Settings.System) とイースターエッグモード (egg_mode、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5669行目／5679行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック（既存の `get system` 分岐へ2キーを追加）＋シナリオSQで検証（シナリオSPの続き）。

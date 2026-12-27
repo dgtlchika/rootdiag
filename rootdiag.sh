@@ -8822,6 +8822,26 @@ else
       ;;
   esac
 
+  _vibratewhenringing=$("$SETTINGS" get system vibrate_when_ringing 2>/dev/null)
+  case "$_vibratewhenringing" in
+    ""|null)
+      r_clear "着信時バイブレーション (vibrate_when_ringing) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "着信時バイブレーション (vibrate_when_ringing) = ${_vibratewhenringing}（着信時のバイブレーション設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _dtmftone=$("$SETTINGS" get system dtmf_tone 2>/dev/null)
+  case "$_dtmftone" in
+    ""|null)
+      r_clear "DTMFトーン (dtmf_tone) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "DTMFトーン (dtmf_tone) = ${_dtmftone}（ダイヤル時のDTMFトーン設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

@@ -2415,6 +2415,12 @@ expect_contains "SR: rooted はフォントスケールを検出" "$OUT_B" "フ�
 expect_contains "SR: clean は日付形式なし" "$OUT_A" "日付形式 (date_format) は設定されていません"
 expect_contains "SR: rooted は日付形式を検出" "$OUT_B" "日付形式 (date_format) = 1"
 
+echo "== シナリオSS: 着信時バイブレーション／DTMFトーン =="
+expect_contains "SS: clean は着信時バイブレーションなし" "$OUT_A" "着信時バイブレーション (vibrate_when_ringing) は設定されていません"
+expect_contains "SS: rooted は着信時バイブレーションを検出" "$OUT_B" "着信時バイブレーション (vibrate_when_ringing) = 1"
+expect_contains "SS: clean はDTMFトーンなし" "$OUT_A" "DTMFトーン (dtmf_tone) は設定されていません"
+expect_contains "SS: rooted はDTMFトーンを検出" "$OUT_B" "DTMFトーン (dtmf_tone) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

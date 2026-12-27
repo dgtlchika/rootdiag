@@ -892,6 +892,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         egg_mode) echo "1" ;;
         font_scale) echo "1" ;;
         date_format) echo "1" ;;
+        vibrate_when_ringing) echo "1" ;;
+        dtmf_tone) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
