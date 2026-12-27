@@ -9122,6 +9122,26 @@ else
       ;;
   esac
 
+  _showpassword=$("$SETTINGS" get system show_password 2>/dev/null)
+  case "$_showpassword" in
+    ""|null)
+      r_clear "パスワード表示 (show_password) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "パスワード表示 (show_password) = ${_showpassword}（テキストエディタのパスワード文字表示の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _showwebsuggestions=$("$SETTINGS" get system show_web_suggestions 2>/dev/null)
+  case "$_showwebsuggestions" in
+    ""|null)
+      r_clear "Web候補表示 (show_web_suggestions) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Web候補表示 (show_web_suggestions) = ${_showwebsuggestions}（Web候補表示の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

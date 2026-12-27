@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：パスワード表示 (show_password、Settings.System) とWeb候補表示 (show_web_suggestions、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5215行目／5426行目）で実ファイル確認し、既存カバーなし（system／global／secure 全名前空間）を grep 0件で確認。show_password はテキストエディタのパスワード文字表示（1 = On／0 = Off）、show_web_suggestions は Web 候補表示の設定値で、値の有無パターンで実装し、モック＋シナリオTHで検証（シナリオTGの続き）。なお当初候補の pointer_location／show_touches は Settings.Global 側で既存カバー済みのため不採用。
+
 - セクション5（開発者向け設定）に2項目を追加：自動大文字化 (auto_caps、Settings.System) と自動句読点 (auto_punctuate、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5202行目／5209行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれもテキストエディタ向けの設定値（auto_caps は文頭の自動大文字化、auto_punctuate はスペース2回を「. 」へ変換する機能で、いずれも 1 = On／0 = Off）で、既存カバーの auto_replace（自動置換）と同系統。値の有無パターンで実装し、モック＋シナリオTGで検証（シナリオTFの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：終話ボタン動作 (end_button_behavior、Settings.System) と着信音モード対象ストリーム (mode_ringer_streams_affected、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4377行目／4786行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。候補だった dtmf_tone_when_dialing は値が既存カバーの dtmf_tone と同一のため不採用。いずれも値の有無パターンで実装し、モック＋シナリオTFで検証（シナリオTEの続き）。

@@ -2505,6 +2505,12 @@ expect_contains "TG: rooted は自動大文字化を検出" "$OUT_B" "自動大�
 expect_contains "TG: clean は自動句読点なし" "$OUT_A" "自動句読点 (auto_punctuate) は設定されていません"
 expect_contains "TG: rooted は自動句読点を検出" "$OUT_B" "自動句読点 (auto_punctuate) = 1"
 
+echo "== シナリオTH: パスワード表示／Web候補表示 =="
+expect_contains "TH: clean はパスワード表示なし" "$OUT_A" "パスワード表示 (show_password) は設定されていません"
+expect_contains "TH: rooted はパスワード表示を検出" "$OUT_B" "パスワード表示 (show_password) = 1"
+expect_contains "TH: clean はWeb候補表示なし" "$OUT_A" "Web候補表示 (show_web_suggestions) は設定されていません"
+expect_contains "TH: rooted はWeb候補表示を検出" "$OUT_B" "Web候補表示 (show_web_suggestions) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
