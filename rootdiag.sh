@@ -9002,6 +9002,26 @@ else
       ;;
   esac
 
+  _volumering=$("$SETTINGS" get system volume_ring 2>/dev/null)
+  case "$_volumering" in
+    ""|null)
+      r_clear "着信音量 (volume_ring) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "着信音量 (volume_ring) = ${_volumering}（着信音量の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _volumesystem=$("$SETTINGS" get system volume_system 2>/dev/null)
+  case "$_volumesystem" in
+    ""|null)
+      r_clear "システム音量 (volume_system) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "システム音量 (volume_system) = ${_volumesystem}（システム音量の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
