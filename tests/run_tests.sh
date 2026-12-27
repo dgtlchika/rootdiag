@@ -2433,6 +2433,12 @@ expect_contains "SU: rooted は画面の明るさ（小数値）を検出" "$OUT
 expect_contains "SU: clean は自動明るさ調整なし" "$OUT_A" "自動明るさ調整 (screen_auto_brightness_adj) は設定されていません"
 expect_contains "SU: rooted は自動明るさ調整を検出" "$OUT_B" "自動明るさ調整 (screen_auto_brightness_adj) = 1"
 
+echo "== シナリオSV: カメラフラッシュ通知／画面フラッシュ通知 =="
+expect_contains "SV: clean はカメラフラッシュ通知なし" "$OUT_A" "カメラフラッシュ通知 (camera_flash_notification) は設定されていません"
+expect_contains "SV: rooted はカメラフラッシュ通知を検出" "$OUT_B" "カメラフラッシュ通知 (camera_flash_notification) = 1"
+expect_contains "SV: clean は画面フラッシュ通知なし" "$OUT_A" "画面フラッシュ通知 (screen_flash_notification) は設定されていません"
+expect_contains "SV: rooted は画面フラッシュ通知を検出" "$OUT_B" "画面フラッシュ通知 (screen_flash_notification) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

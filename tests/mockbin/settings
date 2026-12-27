@@ -898,6 +898,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         display_color_mode) echo "1" ;;
         screen_brightness_float) echo "1" ;;
         screen_auto_brightness_adj) echo "1" ;;
+        camera_flash_notification) echo "1" ;;
+        screen_flash_notification) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;

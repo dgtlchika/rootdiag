@@ -8882,6 +8882,26 @@ else
       ;;
   esac
 
+  _cameraflashnotification=$("$SETTINGS" get system camera_flash_notification 2>/dev/null)
+  case "$_cameraflashnotification" in
+    ""|null)
+      r_clear "カメラフラッシュ通知 (camera_flash_notification) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "カメラフラッシュ通知 (camera_flash_notification) = ${_cameraflashnotification}（カメラフラッシュ通知の設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _screenflashnotification=$("$SETTINGS" get system screen_flash_notification 2>/dev/null)
+  case "$_screenflashnotification" in
+    ""|null)
+      r_clear "画面フラッシュ通知 (screen_flash_notification) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面フラッシュ通知 (screen_flash_notification) = ${_screenflashnotification}（画面フラッシュ通知の設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
