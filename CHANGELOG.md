@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：画面の明るさ（小数値） (screen_brightness_float、Settings.System) と自動明るさ調整 (screen_auto_brightness_adj、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4725行目／4740行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSUで検証（シナリオSTの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：画面の減光 (dim_screen、Settings.System) とディスプレイの色モード (display_color_mode、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4666行目／4673行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSTで検証（シナリオSSの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：着信時バイブレーション (vibrate_when_ringing、Settings.System) とDTMFトーン (dtmf_tone、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5352行目／5368行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSSで検証（シナリオSRの続き）。

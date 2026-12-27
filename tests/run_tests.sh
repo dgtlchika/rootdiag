@@ -2427,6 +2427,12 @@ expect_contains "ST: rooted は画面の減光を検出" "$OUT_B" "画面の減�
 expect_contains "ST: clean はディスプレイの色モードなし" "$OUT_A" "ディスプレイの色モード (display_color_mode) は設定されていません"
 expect_contains "ST: rooted はディスプレイの色モードを検出" "$OUT_B" "ディスプレイの色モード (display_color_mode) = 1"
 
+echo "== シナリオSU: 画面の明るさ（小数値）／自動明るさ調整 =="
+expect_contains "SU: clean は画面の明るさ（小数値）なし" "$OUT_A" "画面の明るさ（小数値） (screen_brightness_float) は設定されていません"
+expect_contains "SU: rooted は画面の明るさ（小数値）を検出" "$OUT_B" "画面の明るさ（小数値） (screen_brightness_float) = 1"
+expect_contains "SU: clean は自動明るさ調整なし" "$OUT_A" "自動明るさ調整 (screen_auto_brightness_adj) は設定されていません"
+expect_contains "SU: rooted は自動明るさ調整を検出" "$OUT_B" "自動明るさ調整 (screen_auto_brightness_adj) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

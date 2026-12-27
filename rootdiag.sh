@@ -8862,6 +8862,26 @@ else
       ;;
   esac
 
+  _screenbrightnessfloat=$("$SETTINGS" get system screen_brightness_float 2>/dev/null)
+  case "$_screenbrightnessfloat" in
+    ""|null)
+      r_clear "画面の明るさ（小数値） (screen_brightness_float) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面の明るさ（小数値） (screen_brightness_float) = ${_screenbrightnessfloat}（画面の明るさの小数値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _screenautobrightnessadj=$("$SETTINGS" get system screen_auto_brightness_adj 2>/dev/null)
+  case "$_screenautobrightnessadj" in
+    ""|null)
+      r_clear "自動明るさ調整 (screen_auto_brightness_adj) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動明るさ調整 (screen_auto_brightness_adj) = ${_screenautobrightnessadj}（自動明るさ調整の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
