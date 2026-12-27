@@ -2421,6 +2421,12 @@ expect_contains "SS: rooted は着信時バイブレーションを検出" "$OUT
 expect_contains "SS: clean はDTMFトーンなし" "$OUT_A" "DTMFトーン (dtmf_tone) は設定されていません"
 expect_contains "SS: rooted はDTMFトーンを検出" "$OUT_B" "DTMFトーン (dtmf_tone) = 1"
 
+echo "== シナリオST: 画面の減光／ディスプレイの色モード =="
+expect_contains "ST: clean は画面の減光なし" "$OUT_A" "画面の減光 (dim_screen) は設定されていません"
+expect_contains "ST: rooted は画面の減光を検出" "$OUT_B" "画面の減光 (dim_screen) = 1"
+expect_contains "ST: clean はディスプレイの色モードなし" "$OUT_A" "ディスプレイの色モード (display_color_mode) は設定されていません"
+expect_contains "ST: rooted はディスプレイの色モードを検出" "$OUT_B" "ディスプレイの色モード (display_color_mode) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

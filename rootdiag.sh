@@ -8842,6 +8842,26 @@ else
       ;;
   esac
 
+  _dimscreen=$("$SETTINGS" get system dim_screen 2>/dev/null)
+  case "$_dimscreen" in
+    ""|null)
+      r_clear "画面の減光 (dim_screen) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面の減光 (dim_screen) = ${_dimscreen}（画面の減光設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _displaycolormode=$("$SETTINGS" get system display_color_mode 2>/dev/null)
+  case "$_displaycolormode" in
+    ""|null)
+      r_clear "ディスプレイの色モード (display_color_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ディスプレイの色モード (display_color_mode) = ${_displaycolormode}（ディスプレイの色モード設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

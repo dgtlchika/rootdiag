@@ -894,6 +894,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         date_format) echo "1" ;;
         vibrate_when_ringing) echo "1" ;;
         dtmf_tone) echo "1" ;;
+        dim_screen) echo "1" ;;
+        display_color_mode) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
