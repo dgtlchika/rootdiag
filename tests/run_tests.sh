@@ -2373,6 +2373,12 @@ expect_contains "SK: rooted は明るさモードを検出" "$OUT_B" "画面の�
 expect_contains "SK: clean は既定の画面回転なし" "$OUT_A" "既定の画面回転 (user_rotation) は設定されていません"
 expect_contains "SK: rooted は既定の画面回転を検出" "$OUT_B" "既定の画面回転 (user_rotation) = 0"
 
+echo "== シナリオSL: 音効果の有効状態／時刻表示形式 =="
+expect_contains "SL: clean は音効果なし" "$OUT_A" "音効果の有効状態 (sound_effects_enabled) は設定されていません"
+expect_contains "SL: rooted は音効果を検出" "$OUT_B" "音効果の有効状態 (sound_effects_enabled) = 1"
+expect_contains "SL: clean は時刻表示形式なし" "$OUT_A" "時刻表示形式 (time_12_24) は設定されていません"
+expect_contains "SL: rooted は時刻表示形式を検出" "$OUT_B" "時刻表示形式 (time_12_24) = 24"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

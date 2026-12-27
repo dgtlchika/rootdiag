@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：音効果の有効状態 (sound_effects_enabled、Settings.System) と時刻表示形式 (time_12_24、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5406行目／5253行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック（既存の `get system` 分岐へ2キーを追加）＋シナリオSLで検証（シナリオSKの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：画面の明るさモード (screen_brightness_mode、Settings.System) と既定の画面回転 (user_rotation、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4731行目／5318行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック（既存の `get system` 分岐へ2キーを追加）＋シナリオSKで検証（シナリオSJの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：画面の明るさ (screen_brightness、Settings.System) と加速度センサーによる画面回転 (accelerometer_rotation、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4718行目／5307行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック（既存の `get system` 分岐へ2キーを追加）＋シナリオSJで検証（シナリオSIの続き）。

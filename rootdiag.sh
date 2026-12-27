@@ -8682,6 +8682,26 @@ else
       ;;
   esac
 
+  _soundeffects=$("$SETTINGS" get system sound_effects_enabled 2>/dev/null)
+  case "$_soundeffects" in
+    ""|null)
+      r_clear "音効果の有効状態 (sound_effects_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "音効果の有効状態 (sound_effects_enabled) = ${_soundeffects}（キー操作音などの音効果が有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _time1224=$("$SETTINGS" get system time_12_24 2>/dev/null)
+  case "$_time1224" in
+    ""|null)
+      r_clear "時刻表示形式 (time_12_24) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "時刻表示形式 (time_12_24) = ${_time1224}（時刻を12時間／24時間のどちらで表示するかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
