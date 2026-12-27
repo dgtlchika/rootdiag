@@ -8902,6 +8902,26 @@ else
       ;;
   esac
 
+  _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
+  case "$_notificationsound" in
+    ""|null)
+      r_clear "通知音 (notification_sound) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知音 (notification_sound) = ${_notificationsound}（通知音のURIが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _alarmalert=$("$SETTINGS" get system alarm_alert 2>/dev/null)
+  case "$_alarmalert" in
+    ""|null)
+      r_clear "アラーム音 (alarm_alert) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アラーム音 (alarm_alert) = ${_alarmalert}（アラーム音のURIが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

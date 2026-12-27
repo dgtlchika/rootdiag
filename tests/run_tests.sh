@@ -2439,6 +2439,12 @@ expect_contains "SV: rooted はカメラフラッシュ通知を検出" "$OUT_B"
 expect_contains "SV: clean は画面フラッシュ通知なし" "$OUT_A" "画面フラッシュ通知 (screen_flash_notification) は設定されていません"
 expect_contains "SV: rooted は画面フラッシュ通知を検出" "$OUT_B" "画面フラッシュ通知 (screen_flash_notification) = 1"
 
+echo "== シナリオSW: 通知音／アラーム音 =="
+expect_contains "SW: clean は通知音なし" "$OUT_A" "通知音 (notification_sound) は設定されていません"
+expect_contains "SW: rooted は通知音を検出" "$OUT_B" "通知音 (notification_sound) = content://media/internal/audio/media/10"
+expect_contains "SW: clean はアラーム音なし" "$OUT_A" "アラーム音 (alarm_alert) は設定されていません"
+expect_contains "SW: rooted はアラーム音を検出" "$OUT_B" "アラーム音 (alarm_alert) = content://media/internal/audio/media/20"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
