@@ -2385,6 +2385,12 @@ expect_contains "SM: rooted は触覚フィードバックを検出" "$OUT_B" "�
 expect_contains "SM: clean はロック画面の音なし" "$OUT_A" "ロック画面の音の有効状態 (lockscreen_sounds_enabled) は設定されていません"
 expect_contains "SM: rooted はロック画面の音を検出" "$OUT_B" "ロック画面の音の有効状態 (lockscreen_sounds_enabled) = 1"
 
+echo "== シナリオSN: キー押下表示の有効状態／ポインター速度 =="
+expect_contains "SN: clean はキー押下表示なし" "$OUT_A" "キー押下表示の有効状態 (show_key_presses) は設定されていません"
+expect_contains "SN: rooted はキー押下表示を検出" "$OUT_B" "キー押下表示の有効状態 (show_key_presses) = 1"
+expect_contains "SN: clean はポインター速度なし" "$OUT_A" "ポインター速度 (pointer_speed) は設定されていません"
+expect_contains "SN: rooted はポインター速度を検出" "$OUT_B" "ポインター速度 (pointer_speed) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

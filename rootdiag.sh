@@ -8722,6 +8722,26 @@ else
       ;;
   esac
 
+  _showkeypresses=$("$SETTINGS" get system show_key_presses 2>/dev/null)
+  case "$_showkeypresses" in
+    ""|null)
+      r_clear "キー押下表示の有効状態 (show_key_presses) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キー押下表示の有効状態 (show_key_presses) = ${_showkeypresses}（フォーカス中のウィンドウへ送られたキー押下やその他のイベントを画面に表示するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _pointerspeed=$("$SETTINGS" get system pointer_speed 2>/dev/null)
+  case "$_pointerspeed" in
+    ""|null)
+      r_clear "ポインター速度 (pointer_speed) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ポインター速度 (pointer_speed) = ${_pointerspeed}（ポインターの速度（-7〜+7の整数）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
