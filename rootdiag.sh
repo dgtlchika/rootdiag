@@ -8762,6 +8762,26 @@ else
       ;;
   esac
 
+  _touchpadtaptoclick=$("$SETTINGS" get system touchpad_tap_to_click 2>/dev/null)
+  case "$_touchpadtaptoclick" in
+    ""|null)
+      r_clear "タッチパッドのタップでクリック (touchpad_tap_to_click) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タッチパッドのタップでクリック (touchpad_tap_to_click) = ${_touchpadtaptoclick}（タッチパッドのタップをクリックとして扱うかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _touchpadrightclickzone=$("$SETTINGS" get system touchpad_right_click_zone 2>/dev/null)
+  case "$_touchpadrightclickzone" in
+    ""|null)
+      r_clear "タッチパッドの右クリックゾーン (touchpad_right_click_zone) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タッチパッドの右クリックゾーン (touchpad_right_click_zone) = ${_touchpadrightclickzone}（タッチパッド右側の押下を右クリックとして扱うかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

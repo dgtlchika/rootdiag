@@ -2397,6 +2397,12 @@ expect_contains "SO: rooted はタッチパッドのポインター速度を検�
 expect_contains "SO: clean はナチュラルスクロールなし" "$OUT_A" "タッチパッドのナチュラルスクロールの有効状態 (touchpad_natural_scrolling) は設定されていません"
 expect_contains "SO: rooted はナチュラルスクロールを検出" "$OUT_B" "タッチパッドのナチュラルスクロールの有効状態 (touchpad_natural_scrolling) = 1"
 
+echo "== シナリオSP: タッチパッドのタップでクリック／右クリックゾーン =="
+expect_contains "SP: clean はタップでクリックなし" "$OUT_A" "タッチパッドのタップでクリック (touchpad_tap_to_click) は設定されていません"
+expect_contains "SP: rooted はタップでクリックを検出" "$OUT_B" "タッチパッドのタップでクリック (touchpad_tap_to_click) = 1"
+expect_contains "SP: clean は右クリックゾーンなし" "$OUT_A" "タッチパッドの右クリックゾーン (touchpad_right_click_zone) は設定されていません"
+expect_contains "SP: rooted は右クリックゾーンを検出" "$OUT_B" "タッチパッドの右クリックゾーン (touchpad_right_click_zone) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
