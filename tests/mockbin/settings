@@ -890,6 +890,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         touchpad_right_click_zone) echo "1" ;;
         lock_to_app_enabled) echo "1" ;;
         egg_mode) echo "1" ;;
+        font_scale) echo "1" ;;
+        date_format) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;

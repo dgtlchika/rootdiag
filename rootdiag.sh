@@ -8802,6 +8802,26 @@ else
       ;;
   esac
 
+  _fontscale=$("$SETTINGS" get system font_scale 2>/dev/null)
+  case "$_fontscale" in
+    ""|null)
+      r_clear "フォントスケール (font_scale) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "フォントスケール (font_scale) = ${_fontscale}（フォントの拡大率が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _dateformat=$("$SETTINGS" get system date_format 2>/dev/null)
+  case "$_dateformat" in
+    ""|null)
+      r_clear "日付形式 (date_format) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "日付形式 (date_format) = ${_dateformat}（日付の表示形式が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

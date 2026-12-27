@@ -2409,6 +2409,12 @@ expect_contains "SQ: rooted はアプリ固定を検出" "$OUT_B" "アプリ固�
 expect_contains "SQ: clean はイースターエッグモードなし" "$OUT_A" "イースターエッグモード (egg_mode) は設定されていません"
 expect_contains "SQ: rooted はイースターエッグモードを検出" "$OUT_B" "イースターエッグモード (egg_mode) = 1"
 
+echo "== シナリオSR: フォントスケール／日付形式 =="
+expect_contains "SR: clean はフォントスケールなし" "$OUT_A" "フォントスケール (font_scale) は設定されていません"
+expect_contains "SR: rooted はフォントスケールを検出" "$OUT_B" "フォントスケール (font_scale) = 1"
+expect_contains "SR: clean は日付形式なし" "$OUT_A" "日付形式 (date_format) は設定されていません"
+expect_contains "SR: rooted は日付形式を検出" "$OUT_B" "日付形式 (date_format) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
