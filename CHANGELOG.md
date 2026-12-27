@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：DTMFトーン種別 (dtmf_tone_type、Settings.System) と通知音量の着信音量連動 (notifications_use_ring_volume、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5377行目／5055行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。dtmf_tone_type はダイヤル時のDTMFトーン種別（0=通常／1=長め、CDMA向け）、notifications_use_ring_volume は通知音量を着信音量に連動させるかどうかで、値の有無パターンで実装し、モック＋シナリオTLで検証（シナリオTKの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：ミュート対象ストリーム (mute_streams_affected、Settings.System) と入力デバイスへのバイブレーション転送 (vibrate_input_devices、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4794行目／4825行目）で実ファイル確認し、既存カバーなし（system／global／secure 全名前空間）を grep 0件で確認。mute_streams_affected はミュート時に影響を受けるストリーム種別のビット値、vibrate_input_devices はシステムバイブレータを振動対応の入力デバイスへ転送するかどうか（1 = 転送する）で、値の有無パターンで実装し、モック＋シナリオTKで検証（シナリオTJの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：バイブレーション設定 (vibrate_on、Settings.System) とSIP着信受信 (sip_receive_calls、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4801行目／5578行目）で実ファイル確認し、既存カバーなし（system／global／secure 全名前空間）を grep 0件で確認。vibrate_on はイベント種別ごとのバイブレーション有効状態、sip_receive_calls はSIP着信を受けるかどうか（1 = 受ける／0 = 受けない）で、値の有無パターンで実装し、モック＋シナリオTJで検証（シナリオTIの続き）。なお候補の wifi_use_static_ip／vibrate_in_silent は非推奨（@Deprecated／Not used anymore）のため不採用。

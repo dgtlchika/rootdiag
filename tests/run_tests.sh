@@ -2529,6 +2529,12 @@ expect_contains "TK: rooted はミュート対象ストリームを検出" "$OUT
 expect_contains "TK: clean は入力デバイスへのバイブレーション転送なし" "$OUT_A" "入力デバイスへのバイブレーション転送 (vibrate_input_devices) は設定されていません"
 expect_contains "TK: rooted は入力デバイスへのバイブレーション転送を検出" "$OUT_B" "入力デバイスへのバイブレーション転送 (vibrate_input_devices) = 1"
 
+echo "== シナリオTL: DTMFトーン種別／通知音量の着信音量連動 =="
+expect_contains "TL: clean はDTMFトーン種別なし" "$OUT_A" "DTMFトーン種別 (dtmf_tone_type) は設定されていません"
+expect_contains "TL: rooted はDTMFトーン種別を検出" "$OUT_B" "DTMFトーン種別 (dtmf_tone_type) = 1"
+expect_contains "TL: clean は通知音量の着信音量連動なし" "$OUT_A" "通知音量の着信音量連動 (notifications_use_ring_volume) は設定されていません"
+expect_contains "TL: rooted は通知音量の着信音量連動を検出" "$OUT_B" "通知音量の着信音量連動 (notifications_use_ring_volume) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

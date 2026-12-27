@@ -9202,6 +9202,26 @@ else
       ;;
   esac
 
+  _dtmftonetype=$("$SETTINGS" get system dtmf_tone_type 2>/dev/null)
+  case "$_dtmftonetype" in
+    ""|null)
+      r_clear "DTMFトーン種別 (dtmf_tone_type) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "DTMFトーン種別 (dtmf_tone_type) = ${_dtmftonetype}（ダイヤル時のDTMFトーン種別の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _notificationsuseringvolume=$("$SETTINGS" get system notifications_use_ring_volume 2>/dev/null)
+  case "$_notificationsuseringvolume" in
+    ""|null)
+      r_clear "通知音量の着信音量連動 (notifications_use_ring_volume) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知音量の着信音量連動 (notifications_use_ring_volume) = ${_notificationsuseringvolume}（通知音量を着信音量に連動させるかどうかの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
