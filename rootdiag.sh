@@ -9082,6 +9082,26 @@ else
       ;;
   esac
 
+  _endbuttonbehavior=$("$SETTINGS" get system end_button_behavior 2>/dev/null)
+  case "$_endbuttonbehavior" in
+    ""|null)
+      r_clear "終話ボタン動作 (end_button_behavior) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "終話ボタン動作 (end_button_behavior) = ${_endbuttonbehavior}（終話ボタンの動作の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _moderingerstreams=$("$SETTINGS" get system mode_ringer_streams_affected 2>/dev/null)
+  case "$_moderingerstreams" in
+    ""|null)
+      r_clear "着信音モード対象ストリーム (mode_ringer_streams_affected) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "着信音モード対象ストリーム (mode_ringer_streams_affected) = ${_moderingerstreams}（着信音モードの影響を受けるストリームの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

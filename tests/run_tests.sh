@@ -2493,6 +2493,12 @@ expect_contains "TE: rooted はマスターモノラルを検出" "$OUT_B" "マ�
 expect_contains "TE: clean はマスターバランスなし" "$OUT_A" "マスターバランス (master_balance) は設定されていません"
 expect_contains "TE: rooted はマスターバランスを検出" "$OUT_B" "マスターバランス (master_balance) = 0"
 
+echo "== シナリオTF: 終話ボタン動作／着信音モード対象ストリーム =="
+expect_contains "TF: clean は終話ボタン動作なし" "$OUT_A" "終話ボタン動作 (end_button_behavior) は設定されていません"
+expect_contains "TF: rooted は終話ボタン動作を検出" "$OUT_B" "終話ボタン動作 (end_button_behavior) = 2"
+expect_contains "TF: clean は着信音モード対象ストリームなし" "$OUT_A" "着信音モード対象ストリーム (mode_ringer_streams_affected) は設定されていません"
+expect_contains "TF: rooted は着信音モード対象ストリームを検出" "$OUT_B" "着信音モード対象ストリーム (mode_ringer_streams_affected) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

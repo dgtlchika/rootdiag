@@ -913,6 +913,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         volume_master) echo "1" ;;
         master_mono) echo "1" ;;
         master_balance) echo "0" ;;
+        end_button_behavior) echo "2" ;;
+        mode_ringer_streams_affected) echo "1" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;
