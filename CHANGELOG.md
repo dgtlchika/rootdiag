@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：アプリ固定 (lock_to_app_enabled、Settings.System) とイースターエッグモード (egg_mode、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5669行目／5679行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック（既存の `get system` 分岐へ2キーを追加）＋シナリオSQで検証（シナリオSPの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：タッチパッドのタップでクリック (touchpad_tap_to_click、Settings.System) とタッチパッドの右クリックゾーン (touchpad_right_click_zone、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5652行目／5662行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック（既存の `get system` 分岐へ2キーを追加）＋シナリオSPで検証（シナリオSOの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：タッチパッドのポインター速度 (touchpad_pointer_speed、Settings.System) とタッチパッドのナチュラルスクロールの有効状態 (touchpad_natural_scrolling、Settings.System)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5634行目／5645行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック（既存の `get system` 分岐へ2キーを追加）＋シナリオSOで検証（シナリオSNの続き）。

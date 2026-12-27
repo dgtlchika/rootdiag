@@ -8782,6 +8782,26 @@ else
       ;;
   esac
 
+  _locktoappenabled=$("$SETTINGS" get system lock_to_app_enabled 2>/dev/null)
+  case "$_locktoappenabled" in
+    ""|null)
+      r_clear "アプリ固定 (lock_to_app_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アプリ固定 (lock_to_app_enabled) = ${_locktoappenabled}（画面ピン留め／アプリ固定の有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _eggmode=$("$SETTINGS" get system egg_mode 2>/dev/null)
+  case "$_eggmode" in
+    ""|null)
+      r_clear "イースターエッグモード (egg_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "イースターエッグモード (egg_mode) = ${_eggmode}（Androidのイースターエッグの状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

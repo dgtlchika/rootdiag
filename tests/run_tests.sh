@@ -2403,6 +2403,12 @@ expect_contains "SP: rooted はタップでクリックを検出" "$OUT_B" "タ�
 expect_contains "SP: clean は右クリックゾーンなし" "$OUT_A" "タッチパッドの右クリックゾーン (touchpad_right_click_zone) は設定されていません"
 expect_contains "SP: rooted は右クリックゾーンを検出" "$OUT_B" "タッチパッドの右クリックゾーン (touchpad_right_click_zone) = 1"
 
+echo "== シナリオSQ: アプリ固定／イースターエッグモード =="
+expect_contains "SQ: clean はアプリ固定なし" "$OUT_A" "アプリ固定 (lock_to_app_enabled) は設定されていません"
+expect_contains "SQ: rooted はアプリ固定を検出" "$OUT_B" "アプリ固定 (lock_to_app_enabled) = 1"
+expect_contains "SQ: clean はイースターエッグモードなし" "$OUT_A" "イースターエッグモード (egg_mode) は設定されていません"
+expect_contains "SQ: rooted はイースターエッグモードを検出" "$OUT_B" "イースターエッグモード (egg_mode) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
