@@ -9162,6 +9162,26 @@ else
       ;;
   esac
 
+  _vibrateon=$("$SETTINGS" get system vibrate_on 2>/dev/null)
+  case "$_vibrateon" in
+    ""|null)
+      r_clear "バイブレーション設定 (vibrate_on) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バイブレーション設定 (vibrate_on) = ${_vibrateon}（イベント種別ごとのバイブレーション有効状態の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _sipreceivecalls=$("$SETTINGS" get system sip_receive_calls 2>/dev/null)
+  case "$_sipreceivecalls" in
+    ""|null)
+      r_clear "SIP着信受信 (sip_receive_calls) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "SIP着信受信 (sip_receive_calls) = ${_sipreceivecalls}（SIP着信を受けるかどうかの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

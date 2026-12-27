@@ -2517,6 +2517,12 @@ expect_contains "TI: rooted は通知ライト点滅を検出" "$OUT_B" "通知�
 expect_contains "TI: clean は電池残量パーセント表示なし" "$OUT_A" "電池残量パーセント表示 (status_bar_show_battery_percent) は設定されていません"
 expect_contains "TI: rooted は電池残量パーセント表示を検出" "$OUT_B" "電池残量パーセント表示 (status_bar_show_battery_percent) = 1"
 
+echo "== シナリオTJ: バイブレーション設定／SIP着信受信 =="
+expect_contains "TJ: clean はバイブレーション設定なし" "$OUT_A" "バイブレーション設定 (vibrate_on) は設定されていません"
+expect_contains "TJ: rooted はバイブレーション設定を検出" "$OUT_B" "バイブレーション設定 (vibrate_on) = 1"
+expect_contains "TJ: clean はSIP着信受信なし" "$OUT_A" "SIP着信受信 (sip_receive_calls) は設定されていません"
+expect_contains "TJ: rooted はSIP着信受信を検出" "$OUT_B" "SIP着信受信 (sip_receive_calls) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

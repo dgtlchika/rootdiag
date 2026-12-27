@@ -921,6 +921,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         show_web_suggestions) echo "1" ;;
         notification_light_pulse) echo "1" ;;
         status_bar_show_battery_percent) echo "1" ;;
+        vibrate_on) echo "1" ;;
+        sip_receive_calls) echo "1" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

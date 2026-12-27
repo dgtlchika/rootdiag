@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：バイブレーション設定 (vibrate_on、Settings.System) とSIP着信受信 (sip_receive_calls、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4801行目／5578行目）で実ファイル確認し、既存カバーなし（system／global／secure 全名前空間）を grep 0件で確認。vibrate_on はイベント種別ごとのバイブレーション有効状態、sip_receive_calls はSIP着信を受けるかどうか（1 = 受ける／0 = 受けない）で、値の有無パターンで実装し、モック＋シナリオTJで検証（シナリオTIの続き）。なお候補の wifi_use_static_ip／vibrate_in_silent は非推奨（@Deprecated／Not used anymore）のため不採用。
+
 - セクション5（開発者向け設定）に2項目を追加：通知ライト点滅 (notification_light_pulse、Settings.System) と電池残量パーセント表示 (status_bar_show_battery_percent、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5435行目／5688行目）で実ファイル確認し、既存カバーなし（system／global／secure 全名前空間）を grep 0件で確認。notification_light_pulse は通知待ち時のLED繰り返し点滅（1／0）、status_bar_show_battery_percent はステータスバーの電池残量パーセント表示（1 = 表示／0 = 非表示）で、値の有無パターンで実装し、モック＋シナリオTIで検証（シナリオTHの続き）。なお当初候補の dtmf_tone_when_dialing は値が既存カバーの dtmf_tone と同一のため不採用。
 
 - セクション5（開発者向け設定）に2項目を追加：パスワード表示 (show_password、Settings.System) とWeb候補表示 (show_web_suggestions、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5215行目／5426行目）で実ファイル確認し、既存カバーなし（system／global／secure 全名前空間）を grep 0件で確認。show_password はテキストエディタのパスワード文字表示（1 = On／0 = Off）、show_web_suggestions は Web 候補表示の設定値で、値の有無パターンで実装し、モック＋シナリオTHで検証（シナリオTGの続き）。なお当初候補の pointer_location／show_touches は Settings.Global 側で既存カバー済みのため不採用。
