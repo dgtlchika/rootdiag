@@ -2379,6 +2379,12 @@ expect_contains "SL: rooted は音効果を検出" "$OUT_B" "音効果の有効�
 expect_contains "SL: clean は時刻表示形式なし" "$OUT_A" "時刻表示形式 (time_12_24) は設定されていません"
 expect_contains "SL: rooted は時刻表示形式を検出" "$OUT_B" "時刻表示形式 (time_12_24) = 24"
 
+echo "== シナリオSM: 触覚フィードバックの有効状態／ロック画面の音の有効状態 =="
+expect_contains "SM: clean は触覚フィードバックなし" "$OUT_A" "触覚フィードバックの有効状態 (haptic_feedback_enabled) は設定されていません"
+expect_contains "SM: rooted は触覚フィードバックを検出" "$OUT_B" "触覚フィードバックの有効状態 (haptic_feedback_enabled) = 1"
+expect_contains "SM: clean はロック画面の音なし" "$OUT_A" "ロック画面の音の有効状態 (lockscreen_sounds_enabled) は設定されていません"
+expect_contains "SM: rooted はロック画面の音を検出" "$OUT_B" "ロック画面の音の有効状態 (lockscreen_sounds_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

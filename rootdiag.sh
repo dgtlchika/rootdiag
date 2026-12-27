@@ -8702,6 +8702,26 @@ else
       ;;
   esac
 
+  _hapticfeedback=$("$SETTINGS" get system haptic_feedback_enabled 2>/dev/null)
+  case "$_hapticfeedback" in
+    ""|null)
+      r_clear "触覚フィードバックの有効状態 (haptic_feedback_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "触覚フィードバックの有効状態 (haptic_feedback_enabled) = ${_hapticfeedback}（タップ時の振動フィードバックが有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _lockscreensounds=$("$SETTINGS" get system lockscreen_sounds_enabled 2>/dev/null)
+  case "$_lockscreensounds" in
+    ""|null)
+      r_clear "ロック画面の音の有効状態 (lockscreen_sounds_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロック画面の音の有効状態 (lockscreen_sounds_enabled) = ${_lockscreensounds}（ロック画面の表示・解除時に音を鳴らすかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

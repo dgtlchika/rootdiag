@@ -880,6 +880,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         user_rotation) echo "0" ;;
         sound_effects_enabled) echo "1" ;;
         time_12_24) echo "24" ;;
+        haptic_feedback_enabled) echo "1" ;;
+        lockscreen_sounds_enabled) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;
