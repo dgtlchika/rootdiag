@@ -2349,6 +2349,12 @@ expect_contains "SG: rooted はバイブレーションウォッチ有効状態�
 expect_contains "SG: clean はバイブレーション種別なし" "$OUT_A" "ユーザー補助バイブレーションの種別 (a11y_vibration_watch_type) は設定されていません"
 expect_contains "SG: rooted はバイブレーション種別を検出" "$OUT_B" "ユーザー補助バイブレーションの種別 (a11y_vibration_watch_type) = 1"
 
+echo "== シナリオSH: アクティビティ自動再開のアンビエント上限時間／Wear OSデータ移行の状態 =="
+expect_contains "SH: clean は自動再開上限時間なし" "$OUT_A" "アクティビティ自動再開のアンビエント上限時間 (wear_activity_auto_resume_timeout_ms) は設定されていません"
+expect_contains "SH: rooted は自動再開上限時間を検出" "$OUT_B" "アクティビティ自動再開のアンビエント上限時間 (wear_activity_auto_resume_timeout_ms) = 1"
+expect_contains "SH: clean はデータ移行状態なし" "$OUT_A" "Wear OSデータ移行の状態 (upgrade_data_migration_status) は設定されていません"
+expect_contains "SH: rooted はデータ移行状態を検出" "$OUT_B" "Wear OSデータ移行の状態 (upgrade_data_migration_status) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

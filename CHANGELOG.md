@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に Settings.Global の2項目を追加：アクティビティ自動再開のアンビエント上限時間 (wear_activity_auto_resume_timeout_ms) とWear OSデータ移行の状態 (upgrade_data_migration_status)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18460行目／18677行目、Settings.Global.Wearable）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSHで検証（シナリオSGの続き）。
+
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：ユーザー補助バイブレーションウォッチの有効状態 (a11y_vibration_watch_enabled) とユーザー補助バイブレーションの種別 (a11y_vibration_watch_type)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18594行目／18604行目、Settings.Global.Wearable）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSGで検証（シナリオSFの続き）。
 
 - セクション5（開発者向け設定）に Settings.Global の2項目を追加：現在のウォッチフェイスの分解可能性 (current_watchface_decomposable) とユーザー補助のバイブレーション速度 (vibration_speed)。キー名・意味は AOSP frameworks/base の Settings.java（android-14.0.0_r1、18284行目／18631行目、Settings.Global.Wearable）で実ファイル確認し、既存カバーなしを grep 0件で確認。値の有無パターンで実装し、モック＋シナリオSFで検証（シナリオSEの続き）。

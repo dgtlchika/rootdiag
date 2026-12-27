@@ -8602,6 +8602,26 @@ else
       ;;
   esac
 
+  _wearactivityautoresumetimeoutms=$("$SETTINGS" get global wear_activity_auto_resume_timeout_ms 2>/dev/null)
+  case "$_wearactivityautoresumetimeoutms" in
+    ""|null)
+      r_clear "アクティビティ自動再開のアンビエント上限時間 (wear_activity_auto_resume_timeout_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アクティビティ自動再開のアンビエント上限時間 (wear_activity_auto_resume_timeout_ms) = ${_wearactivityautoresumetimeoutms}（Wear OSでアクティビティの自動再開が許可されるアンビエントモードの上限時間が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _upgradedatamigrationstatus=$("$SETTINGS" get global upgrade_data_migration_status 2>/dev/null)
+  case "$_upgradedatamigrationstatus" in
+    ""|null)
+      r_clear "Wear OSデータ移行の状態 (upgrade_data_migration_status) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wear OSデータ移行の状態 (upgrade_data_migration_status) = ${_upgradedatamigrationstatus}（Wear OSの端末アップグレード時のデータ移行状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
