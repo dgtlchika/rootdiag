@@ -2361,6 +2361,12 @@ expect_contains "SI: rooted はテザリング設定状態を検出" "$OUT_B" "�
 expect_contains "SI: clean は画面消灯時間なし" "$OUT_A" "画面消灯までの時間 (screen_off_timeout) は設定されていません"
 expect_contains "SI: rooted は画面消灯時間を検出" "$OUT_B" "画面消灯までの時間 (screen_off_timeout) = 30000"
 
+echo "== シナリオSJ: 画面の明るさ／加速度センサーによる画面回転 =="
+expect_contains "SJ: clean は画面の明るさなし" "$OUT_A" "画面の明るさ (screen_brightness) は設定されていません"
+expect_contains "SJ: rooted は画面の明るさを検出" "$OUT_B" "画面の明るさ (screen_brightness) = 128"
+expect_contains "SJ: clean は画面回転設定なし" "$OUT_A" "加速度センサーによる画面回転 (accelerometer_rotation) は設定されていません"
+expect_contains "SJ: rooted は画面回転設定を検出" "$OUT_B" "加速度センサーによる画面回転 (accelerometer_rotation) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

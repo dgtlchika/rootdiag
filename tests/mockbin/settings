@@ -874,6 +874,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
     rooted)
       case "$3" in
         screen_off_timeout) echo "30000" ;;
+        screen_brightness) echo "128" ;;
+        accelerometer_rotation) echo "1" ;;
         *) echo "null" ;;
       esac
       ;;

@@ -8642,6 +8642,26 @@ else
       ;;
   esac
 
+  _screenbrightness=$("$SETTINGS" get system screen_brightness 2>/dev/null)
+  case "$_screenbrightness" in
+    ""|null)
+      r_clear "画面の明るさ (screen_brightness) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面の明るさ (screen_brightness) = ${_screenbrightness}（画面のバックライトの明るさが 0〜255 で保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _accelrotation=$("$SETTINGS" get system accelerometer_rotation 2>/dev/null)
+  case "$_accelrotation" in
+    ""|null)
+      r_clear "加速度センサーによる画面回転 (accelerometer_rotation) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "加速度センサーによる画面回転 (accelerometer_rotation) = ${_accelrotation}（加速度センサーで画面の向きを変えるかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
