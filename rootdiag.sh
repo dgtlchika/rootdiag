@@ -8562,6 +8562,26 @@ else
       ;;
   esac
 
+  _watchfacedecomposable=$("$SETTINGS" get global current_watchface_decomposable 2>/dev/null)
+  case "$_watchfacedecomposable" in
+    ""|null)
+      r_clear "現在のウォッチフェイスの分解可能性 (current_watchface_decomposable) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "現在のウォッチフェイスの分解可能性 (current_watchface_decomposable) = ${_watchfacedecomposable}（現在のウォッチフェイスが分解可能かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _vibrationspeed=$("$SETTINGS" get global vibration_speed 2>/dev/null)
+  case "$_vibrationspeed" in
+    ""|null)
+      r_clear "ユーザー補助のバイブレーション速度 (vibration_speed) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザー補助のバイブレーション速度 (vibration_speed) = ${_vibrationspeed}（Wear OSのユーザー補助バイブレーション速度が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

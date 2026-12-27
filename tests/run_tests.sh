@@ -2337,6 +2337,12 @@ expect_contains "SE: rooted はWear OSシステムUIのパッケージ名を検�
 expect_contains "SE: clean は長押しアシスタント起動設定なし" "$OUT_A" "長押しでアシスタントを起動するWear OS設定 (clockwork_long_press_to_assistant_enabled) は設定されていません"
 expect_contains "SE: rooted は長押しアシスタント起動設定を検出" "$OUT_B" "長押しでアシスタントを起動するWear OS設定 (clockwork_long_press_to_assistant_enabled) = 1"
 
+echo "== シナリオSF: ウォッチフェイスの分解可能性／ユーザー補助バイブレーション速度 =="
+expect_contains "SF: clean はウォッチフェイス分解可能性なし" "$OUT_A" "現在のウォッチフェイスの分解可能性 (current_watchface_decomposable) は設定されていません"
+expect_contains "SF: rooted はウォッチフェイス分解可能性を検出" "$OUT_B" "現在のウォッチフェイスの分解可能性 (current_watchface_decomposable) = 1"
+expect_contains "SF: clean はバイブレーション速度なし" "$OUT_A" "ユーザー補助のバイブレーション速度 (vibration_speed) は設定されていません"
+expect_contains "SF: rooted はバイブレーション速度を検出" "$OUT_B" "ユーザー補助のバイブレーション速度 (vibration_speed) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
