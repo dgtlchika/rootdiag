@@ -901,6 +901,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         camera_flash_notification) echo "1" ;;
         screen_flash_notification) echo "1" ;;
         notification_sound) echo "content://media/internal/audio/media/10" ;;
+        ringtone) echo "content://media/internal/audio/media/30" ;;
+        auto_replace) echo "1" ;;
         alarm_alert) echo "content://media/internal/audio/media/20" ;;
         *) echo "null" ;;
       esac

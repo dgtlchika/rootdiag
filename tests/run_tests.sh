@@ -2445,6 +2445,12 @@ expect_contains "SW: rooted は通知音を検出" "$OUT_B" "通知音 (notifica
 expect_contains "SW: clean はアラーム音なし" "$OUT_A" "アラーム音 (alarm_alert) は設定されていません"
 expect_contains "SW: rooted はアラーム音を検出" "$OUT_B" "アラーム音 (alarm_alert) = content://media/internal/audio/media/20"
 
+echo "== シナリオSX: 着信音／自動置換 =="
+expect_contains "SX: clean は着信音なし" "$OUT_A" "着信音 (ringtone) は設定されていません"
+expect_contains "SX: rooted は着信音を検出" "$OUT_B" "着信音 (ringtone) = content://media/internal/audio/media/30"
+expect_contains "SX: clean は自動置換なし" "$OUT_A" "自動置換 (auto_replace) は設定されていません"
+expect_contains "SX: rooted は自動置換を検出" "$OUT_B" "自動置換 (auto_replace) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

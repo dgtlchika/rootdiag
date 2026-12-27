@@ -8922,6 +8922,26 @@ else
       ;;
   esac
 
+  _ringtone=$("$SETTINGS" get system ringtone 2>/dev/null)
+  case "$_ringtone" in
+    ""|null)
+      r_clear "着信音 (ringtone) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "着信音 (ringtone) = ${_ringtone}（着信音のURIが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _autoreplace=$("$SETTINGS" get system auto_replace 2>/dev/null)
+  case "$_autoreplace" in
+    ""|null)
+      r_clear "自動置換 (auto_replace) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動置換 (auto_replace) = ${_autoreplace}（テキストエディタの自動置換設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
