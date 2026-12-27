@@ -2523,6 +2523,12 @@ expect_contains "TJ: rooted はバイブレーション設定を検出" "$OUT_B"
 expect_contains "TJ: clean はSIP着信受信なし" "$OUT_A" "SIP着信受信 (sip_receive_calls) は設定されていません"
 expect_contains "TJ: rooted はSIP着信受信を検出" "$OUT_B" "SIP着信受信 (sip_receive_calls) = 1"
 
+echo "== シナリオTK: ミュート対象ストリーム／入力デバイスへのバイブレーション転送 =="
+expect_contains "TK: clean はミュート対象ストリームなし" "$OUT_A" "ミュート対象ストリーム (mute_streams_affected) は設定されていません"
+expect_contains "TK: rooted はミュート対象ストリームを検出" "$OUT_B" "ミュート対象ストリーム (mute_streams_affected) = 1"
+expect_contains "TK: clean は入力デバイスへのバイブレーション転送なし" "$OUT_A" "入力デバイスへのバイブレーション転送 (vibrate_input_devices) は設定されていません"
+expect_contains "TK: rooted は入力デバイスへのバイブレーション転送を検出" "$OUT_B" "入力デバイスへのバイブレーション転送 (vibrate_input_devices) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

@@ -9182,6 +9182,26 @@ else
       ;;
   esac
 
+  _mutestreamsaffected=$("$SETTINGS" get system mute_streams_affected 2>/dev/null)
+  case "$_mutestreamsaffected" in
+    ""|null)
+      r_clear "ミュート対象ストリーム (mute_streams_affected) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ミュート対象ストリーム (mute_streams_affected) = ${_mutestreamsaffected}（ミュート時に影響を受けるストリーム種別の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _vibrateinputdevices=$("$SETTINGS" get system vibrate_input_devices 2>/dev/null)
+  case "$_vibrateinputdevices" in
+    ""|null)
+      r_clear "入力デバイスへのバイブレーション転送 (vibrate_input_devices) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "入力デバイスへのバイブレーション転送 (vibrate_input_devices) = ${_vibrateinputdevices}（システムバイブレータを入力デバイスへ転送するかどうかの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
