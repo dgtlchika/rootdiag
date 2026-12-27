@@ -9142,6 +9142,26 @@ else
       ;;
   esac
 
+  _notificationlightpulse=$("$SETTINGS" get system notification_light_pulse 2>/dev/null)
+  case "$_notificationlightpulse" in
+    ""|null)
+      r_clear "通知ライト点滅 (notification_light_pulse) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知ライト点滅 (notification_light_pulse) = ${_notificationlightpulse}（通知待ち時のLED点滅の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _showbatterypercent=$("$SETTINGS" get system status_bar_show_battery_percent 2>/dev/null)
+  case "$_showbatterypercent" in
+    ""|null)
+      r_clear "電池残量パーセント表示 (status_bar_show_battery_percent) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電池残量パーセント表示 (status_bar_show_battery_percent) = ${_showbatterypercent}（ステータスバーの電池残量パーセント表示の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

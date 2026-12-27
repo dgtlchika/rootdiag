@@ -919,6 +919,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         auto_punctuate) echo "1" ;;
         show_password) echo "1" ;;
         show_web_suggestions) echo "1" ;;
+        notification_light_pulse) echo "1" ;;
+        status_bar_show_battery_percent) echo "1" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

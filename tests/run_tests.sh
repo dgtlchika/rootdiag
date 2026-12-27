@@ -2511,6 +2511,12 @@ expect_contains "TH: rooted はパスワード表示を検出" "$OUT_B" "パス�
 expect_contains "TH: clean はWeb候補表示なし" "$OUT_A" "Web候補表示 (show_web_suggestions) は設定されていません"
 expect_contains "TH: rooted はWeb候補表示を検出" "$OUT_B" "Web候補表示 (show_web_suggestions) = 1"
 
+echo "== シナリオTI: 通知ライト点滅／電池残量パーセント表示 =="
+expect_contains "TI: clean は通知ライト点滅なし" "$OUT_A" "通知ライト点滅 (notification_light_pulse) は設定されていません"
+expect_contains "TI: rooted は通知ライト点滅を検出" "$OUT_B" "通知ライト点滅 (notification_light_pulse) = 1"
+expect_contains "TI: clean は電池残量パーセント表示なし" "$OUT_A" "電池残量パーセント表示 (status_bar_show_battery_percent) は設定されていません"
+expect_contains "TI: rooted は電池残量パーセント表示を検出" "$OUT_B" "電池残量パーセント表示 (status_bar_show_battery_percent) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
