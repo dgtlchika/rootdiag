@@ -8662,6 +8662,26 @@ else
       ;;
   esac
 
+  _screenbrightnessmode=$("$SETTINGS" get system screen_brightness_mode 2>/dev/null)
+  case "$_screenbrightnessmode" in
+    ""|null)
+      r_clear "画面の明るさモード (screen_brightness_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面の明るさモード (screen_brightness_mode) = ${_screenbrightnessmode}（自動の明るさ調整を有効にするかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _userrotation=$("$SETTINGS" get system user_rotation 2>/dev/null)
+  case "$_userrotation" in
+    ""|null)
+      r_clear "既定の画面回転 (user_rotation) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "既定の画面回転 (user_rotation) = ${_userrotation}（ほかのポリシーがない場合の既定の画面回転が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

@@ -876,6 +876,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         screen_off_timeout) echo "30000" ;;
         screen_brightness) echo "128" ;;
         accelerometer_rotation) echo "1" ;;
+        screen_brightness_mode) echo "1" ;;
+        user_rotation) echo "0" ;;
         *) echo "null" ;;
       esac
       ;;

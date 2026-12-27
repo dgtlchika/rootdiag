@@ -2367,6 +2367,12 @@ expect_contains "SJ: rooted は画面の明るさを検出" "$OUT_B" "画面の�
 expect_contains "SJ: clean は画面回転設定なし" "$OUT_A" "加速度センサーによる画面回転 (accelerometer_rotation) は設定されていません"
 expect_contains "SJ: rooted は画面回転設定を検出" "$OUT_B" "加速度センサーによる画面回転 (accelerometer_rotation) = 1"
 
+echo "== シナリオSK: 画面の明るさモード／既定の画面回転 =="
+expect_contains "SK: clean は明るさモードなし" "$OUT_A" "画面の明るさモード (screen_brightness_mode) は設定されていません"
+expect_contains "SK: rooted は明るさモードを検出" "$OUT_B" "画面の明るさモード (screen_brightness_mode) = 1"
+expect_contains "SK: clean は既定の画面回転なし" "$OUT_A" "既定の画面回転 (user_rotation) は設定されていません"
+expect_contains "SK: rooted は既定の画面回転を検出" "$OUT_B" "既定の画面回転 (user_rotation) = 0"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
