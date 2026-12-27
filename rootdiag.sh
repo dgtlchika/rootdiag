@@ -9062,6 +9062,26 @@ else
       ;;
   esac
 
+  _mastermono=$("$SETTINGS" get system master_mono 2>/dev/null)
+  case "$_mastermono" in
+    ""|null)
+      r_clear "マスターモノラル (master_mono) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マスターモノラル (master_mono) = ${_mastermono}（マスターモノラルの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _masterbalance=$("$SETTINGS" get system master_balance 2>/dev/null)
+  case "$_masterbalance" in
+    ""|null)
+      r_clear "マスターバランス (master_balance) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マスターバランス (master_balance) = ${_masterbalance}（マスターバランスの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

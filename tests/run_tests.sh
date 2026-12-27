@@ -2487,6 +2487,12 @@ expect_contains "TD: rooted はアシスタント音量を検出" "$OUT_B" "ア�
 expect_contains "TD: clean はマスター音量なし" "$OUT_A" "マスター音量 (volume_master) は設定されていません"
 expect_contains "TD: rooted はマスター音量を検出" "$OUT_B" "マスター音量 (volume_master) = 1"
 
+echo "== シナリオTE: マスターモノラル／マスターバランス =="
+expect_contains "TE: clean はマスターモノラルなし" "$OUT_A" "マスターモノラル (master_mono) は設定されていません"
+expect_contains "TE: rooted はマスターモノラルを検出" "$OUT_B" "マスターモノラル (master_mono) = 1"
+expect_contains "TE: clean はマスターバランスなし" "$OUT_A" "マスターバランス (master_balance) は設定されていません"
+expect_contains "TE: rooted はマスターバランスを検出" "$OUT_B" "マスターバランス (master_balance) = 0"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

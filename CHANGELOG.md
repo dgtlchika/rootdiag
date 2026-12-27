@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：マスターモノラル (master_mono、Settings.System) とマスターバランス (master_balance、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5029行目／5037行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれも AudioManager のマスター音声設定値を保持するキーで、値の有無パターンで実装し、モック＋シナリオTEで検証（シナリオTDの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：アシスタント音量 (volume_assistant、Settings.System) とマスター音量 (volume_master、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5012行目／5020行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれも AudioManager 内部用の音量値を保持するキーで、値の有無パターンで実装し、モック＋シナリオTDで検証（シナリオTCの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：Bluetoothヘッドセット音量 (volume_bluetooth_sco、Settings.System) とユーザー補助音量 (volume_a11y、Settings.System。定数名は VOLUME_ACCESSIBILITY)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4997行目／5005行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれも AudioManager 内部用の音量値を保持するキーで、値の有無パターンで実装し、モック＋シナリオTCで検証（シナリオTBの続き）。
