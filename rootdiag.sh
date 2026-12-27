@@ -9022,6 +9022,26 @@ else
       ;;
   esac
 
+  _volumebluetoothsco=$("$SETTINGS" get system volume_bluetooth_sco 2>/dev/null)
+  case "$_volumebluetoothsco" in
+    ""|null)
+      r_clear "Bluetoothヘッドセット音量 (volume_bluetooth_sco) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetoothヘッドセット音量 (volume_bluetooth_sco) = ${_volumebluetoothsco}（Bluetoothヘッドセット音量の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _volumea11y=$("$SETTINGS" get system volume_a11y 2>/dev/null)
+  case "$_volumea11y" in
+    ""|null)
+      r_clear "ユーザー補助音量 (volume_a11y) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザー補助音量 (volume_a11y) = ${_volumea11y}（ユーザー補助音量の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

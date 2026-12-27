@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：Bluetoothヘッドセット音量 (volume_bluetooth_sco、Settings.System) とユーザー補助音量 (volume_a11y、Settings.System。定数名は VOLUME_ACCESSIBILITY)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4997行目／5005行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれも AudioManager 内部用の音量値を保持するキーで、値の有無パターンで実装し、モック＋シナリオTCで検証（シナリオTBの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：着信音量 (volume_ring、Settings.System) とシステム音量 (volume_system、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4943行目／4952行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれも AudioManager 内部用の音量値（@removed、API 2以降は直接使われない）を保持するキーで、値の有無パターンで実装し、モック＋シナリオTBで検証（シナリオTAの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：補聴器 (hearing_aid、Settings.System) とTTYモード (tty_mode、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5386行目／5399行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれもアクセシビリティ関連の設定値（補聴器の有効状態は真偽値、TTYモードは 0=OFF／1=FULL／2=VCO／3=HCO）を保持するキーで、値の有無パターンで実装し、モック＋シナリオTAで検証（シナリオSZの続き）。

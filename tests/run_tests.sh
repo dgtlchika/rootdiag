@@ -2475,6 +2475,12 @@ expect_contains "TB: rooted は着信音量を検出" "$OUT_B" "着信音量 (vo
 expect_contains "TB: clean はシステム音量なし" "$OUT_A" "システム音量 (volume_system) は設定されていません"
 expect_contains "TB: rooted はシステム音量を検出" "$OUT_B" "システム音量 (volume_system) = 3"
 
+echo "== シナリオTC: Bluetoothヘッドセット音量／ユーザー補助音量 =="
+expect_contains "TC: clean はBluetoothヘッドセット音量なし" "$OUT_A" "Bluetoothヘッドセット音量 (volume_bluetooth_sco) は設定されていません"
+expect_contains "TC: rooted はBluetoothヘッドセット音量を検出" "$OUT_B" "Bluetoothヘッドセット音量 (volume_bluetooth_sco) = 2"
+expect_contains "TC: clean はユーザー補助音量なし" "$OUT_A" "ユーザー補助音量 (volume_a11y) は設定されていません"
+expect_contains "TC: rooted はユーザー補助音量を検出" "$OUT_B" "ユーザー補助音量 (volume_a11y) = 9"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
