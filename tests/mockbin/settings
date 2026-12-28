@@ -972,6 +972,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
     rooted)
       case "$3" in
         adb_enabled) echo "1" ;;
+        enable_cache_quota_calculation) echo "1" ;;
+        enable_deletion_helper_no_threshold_toggle) echo "1" ;;
         development_settings_enabled) echo "1" ;;
         adb_wifi_enabled) echo "1" ;;
         stay_on_while_plugged_in) echo "7" ;;

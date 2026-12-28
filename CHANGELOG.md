@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：キャッシュクォータ計算 (enable_cache_quota_calculation、Settings.Global) と削除ヘルパーのしきい値なしトグル (enable_deletion_helper_no_threshold_toggle、Settings.Global)。Settings.System／Secure の単純な未使用キーがほぼ枯渇したため Settings.Global へ移行し、複数行定義も拾う走査で得た未使用候補（接頭辞・値定数・STEM系・内部パラメータ塊が大半）の中から、ストレージ関連の意味のあるトグル2件を選定した。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、17378行目／17386行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、既存カバーなしを grep 0件で確認。いずれも値の有無パターンで実装し、モック＋シナリオTZで検証（シナリオTYの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：位置情報の粗い精度 (locationCoarseAccuracy、Settings.Secure) とシステムの位置情報アクセス表示 (locationShowSystemOps、Settings.Secure)。Settings.System の未使用キーは残り10件が全て @Deprecated／@removed／値定数のため対象外となり、Settings.Secure の未使用キー（接頭辞を除き実質この2件のみ）へ移行した。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、7658行目／7664行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも値の有無パターンで実装し、モック＋シナリオTYで検証（シナリオTXの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：ウェアラブルのBluetooth設定 (cw_bt_settings_pref、Settings.System) と未読通知ドットインジケーター (unread_notification_dot_indicator、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5962行目／5971-5972行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認（unread_notification_dot_indicator は定義が2行に分かれるため単一行の未使用キー走査では拾えず、個別に確認した）。いずれも値の有無パターンで実装し、モック＋シナリオTXで検証（シナリオTWの続き）。

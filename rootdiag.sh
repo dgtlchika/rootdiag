@@ -9811,6 +9811,26 @@ else
       ;;
   esac
 
+  _cachequota=$("$SETTINGS" get global enable_cache_quota_calculation 2>/dev/null)
+  case "$_cachequota" in
+    ""|null)
+      r_clear "キャッシュクォータ計算 (enable_cache_quota_calculation) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャッシュクォータ計算 (enable_cache_quota_calculation) = ${_cachequota}（キャッシュクォータ計算タスクの有効／無効を示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _delhelper=$("$SETTINGS" get global enable_deletion_helper_no_threshold_toggle 2>/dev/null)
+  case "$_delhelper" in
+    ""|null)
+      r_clear "削除ヘルパーのしきい値なしトグル (enable_deletion_helper_no_threshold_toggle) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "削除ヘルパーのしきい値なしトグル (enable_deletion_helper_no_threshold_toggle) = ${_delhelper}（削除ヘルパーのしきい値なしトグルの利用可否を示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _densityforced=$("$SETTINGS" get secure display_density_forced 2>/dev/null)
   case "$_densityforced" in
     ""|null)

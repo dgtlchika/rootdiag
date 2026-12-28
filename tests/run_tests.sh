@@ -2613,6 +2613,12 @@ expect_contains "TY: rooted は位置情報の粗い精度を検出" "$OUT_B" "�
 expect_contains "TY: clean はシステムの位置情報アクセス表示なし" "$OUT_A" "システムの位置情報アクセス表示 (locationShowSystemOps) は設定されていません"
 expect_contains "TY: rooted はシステムの位置情報アクセス表示を検出" "$OUT_B" "システムの位置情報アクセス表示 (locationShowSystemOps) = 1"
 
+echo "== シナリオTZ: キャッシュクォータ計算／削除ヘルパーのしきい値なしトグル =="
+expect_contains "TZ: clean はキャッシュクォータ計算なし" "$OUT_A" "キャッシュクォータ計算 (enable_cache_quota_calculation) は設定されていません"
+expect_contains "TZ: rooted はキャッシュクォータ計算を検出" "$OUT_B" "キャッシュクォータ計算 (enable_cache_quota_calculation) = 1"
+expect_contains "TZ: clean は削除ヘルパーのしきい値なしトグルなし" "$OUT_A" "削除ヘルパーのしきい値なしトグル (enable_deletion_helper_no_threshold_toggle) は設定されていません"
+expect_contains "TZ: rooted は削除ヘルパーのしきい値なしトグルを検出" "$OUT_B" "削除ヘルパーのしきい値なしトグル (enable_deletion_helper_no_threshold_toggle) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
