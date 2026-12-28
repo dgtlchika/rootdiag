@@ -9182,6 +9182,26 @@ else
       ;;
   esac
 
+  _hubmodetutorial=$("$SETTINGS" get secure hub_mode_tutorial_state 2>/dev/null)
+  case "$_hubmodetutorial" in
+    ""|null)
+      r_clear "ハブモードチュートリアルの状態 (hub_mode_tutorial_state) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ハブモードチュートリアルの状態 (hub_mode_tutorial_state) = ${_hubmodetutorial}（ハブモードチュートリアルの進行状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _contextualsearchpkg=$("$SETTINGS" get secure contextual_search_package 2>/dev/null)
+  case "$_contextualsearchpkg" in
+    ""|null)
+      r_clear "コンテクスチュアル検索パッケージ (contextual_search_package) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "コンテクスチュアル検索パッケージ (contextual_search_package) = ${_contextualsearchpkg}（コンテクスチュアル検索プロバイダのパッケージ名が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

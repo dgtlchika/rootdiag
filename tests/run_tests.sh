@@ -2739,6 +2739,12 @@ expect_contains "UT: rooted はプライベートスペース非表示を検出"
 expect_contains "UT: clean はグランサブルハブなし" "$OUT_A" "グランサブルハブ (glanceable_hub_enabled) は設定されていません"
 expect_contains "UT: rooted はグランサブルハブを検出" "$OUT_B" "グランサブルハブ (glanceable_hub_enabled) = 1"
 
+echo "== シナリオUU: ハブモードチュートリアルの状態とコンテクスチュアル検索パッケージ =="
+expect_contains "UU: clean はハブモードチュートリアル状態なし" "$OUT_A" "ハブモードチュートリアルの状態 (hub_mode_tutorial_state) は設定されていません"
+expect_contains "UU: rooted はハブモードチュートリアル状態を検出" "$OUT_B" "ハブモードチュートリアルの状態 (hub_mode_tutorial_state) = 1"
+expect_contains "UU: clean はコンテクスチュアル検索パッケージなし" "$OUT_A" "コンテクスチュアル検索パッケージ (contextual_search_package) は設定されていません"
+expect_contains "UU: rooted はコンテクスチュアル検索パッケージを検出" "$OUT_B" "コンテクスチュアル検索パッケージ (contextual_search_package) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
