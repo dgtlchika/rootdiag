@@ -2715,6 +2715,12 @@ expect_contains "UP: rooted はセキュアウィンドウの無効化を検出"
 expect_contains "UP: clean はプライベートスペースの自動ロックなし" "$OUT_A" "プライベートスペースの自動ロック (private_space_auto_lock) は設定されていません"
 expect_contains "UP: rooted はプライベートスペースの自動ロックを検出" "$OUT_B" "プライベートスペースの自動ロック (private_space_auto_lock) = 2"
 
+echo "== シナリオUQ: キーリピート開始までの時間とキーリピート間隔 =="
+expect_contains "UQ: clean はキーリピート開始までの時間なし" "$OUT_A" "キーリピート開始までの時間 (key_repeat_timeout) は設定されていません"
+expect_contains "UQ: rooted はキーリピート開始までの時間を検出" "$OUT_B" "キーリピート開始までの時間 (key_repeat_timeout) = 400"
+expect_contains "UQ: clean はキーリピート間隔なし" "$OUT_A" "キーリピート間隔 (key_repeat_delay) は設定されていません"
+expect_contains "UQ: rooted はキーリピート間隔を検出" "$OUT_B" "キーリピート間隔 (key_repeat_delay) = 50"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

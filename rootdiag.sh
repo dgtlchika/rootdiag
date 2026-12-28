@@ -9102,6 +9102,26 @@ else
       ;;
   esac
 
+  _keyreptimeout=$("$SETTINGS" get secure key_repeat_timeout 2>/dev/null)
+  case "$_keyreptimeout" in
+    ""|null)
+      r_clear "キーリピート開始までの時間 (key_repeat_timeout) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キーリピート開始までの時間 (key_repeat_timeout) = ${_keyreptimeout}（物理キーボードのキーを長押ししてからリピート入力が始まるまでの時間ミリ秒が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _keyrepdelay=$("$SETTINGS" get secure key_repeat_delay 2>/dev/null)
+  case "$_keyrepdelay" in
+    ""|null)
+      r_clear "キーリピート間隔 (key_repeat_delay) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キーリピート間隔 (key_repeat_delay) = ${_keyrepdelay}（物理キーボードのキーリピート（長押し中の連続入力）の間隔ミリ秒が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

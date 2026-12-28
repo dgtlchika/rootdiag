@@ -283,6 +283,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         autofill_user_data_max_field_classification_size) echo "10" ;;
         disable_secure_windows) echo "1" ;;
         private_space_auto_lock) echo "2" ;;
+        key_repeat_timeout) echo "400" ;;
+        key_repeat_delay) echo "50" ;;
         sfps_performant_auth_enabled_v2) echo "1" ;;
         biometric_virtual_enabled) echo "1" ;;
         backup_auto_restore) echo "1" ;;
