@@ -2685,6 +2685,12 @@ expect_contains "UK: rooted はHDMI CECメニュー言語の拒否リストを�
 expect_contains "UK: clean はデータ復旧試行の最小間隔なし" "$OUT_A" "データ復旧試行の最小間隔 (min_duration_between_recovery_steps) は設定されていません"
 expect_contains "UK: rooted はデータ復旧試行の最小間隔を検出" "$OUT_B" "データ復旧試行の最小間隔 (min_duration_between_recovery_steps) = 1000"
 
+echo "== シナリオUL: 緊急ジェスチャーUIの最終起動時刻とアクティブアンロックの顔認証エラーコード =="
+expect_contains "UL: clean は緊急ジェスチャーUIの最終起動時刻なし" "$OUT_A" "緊急ジェスチャーUIの最終起動時刻 (emergency_gesture_ui_last_started_millis) は設定されていません"
+expect_contains "UL: rooted は緊急ジェスチャーUIの最終起動時刻を検出" "$OUT_B" "緊急ジェスチャーUIの最終起動時刻 (emergency_gesture_ui_last_started_millis) = 1700000000000"
+expect_contains "UL: clean はアクティブアンロックの顔認証エラーコードなし" "$OUT_A" "アクティブアンロックの顔認証エラーコード (active_unlock_on_face_errors) は設定されていません"
+expect_contains "UL: rooted はアクティブアンロックの顔認証エラーコードを検出" "$OUT_B" "アクティブアンロックの顔認証エラーコード (active_unlock_on_face_errors) = 1|4|5"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

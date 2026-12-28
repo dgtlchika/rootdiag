@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：緊急ジェスチャーUIの最終起動時刻 (emergency_gesture_ui_last_started_millis、Settings.Secure) とアクティブアンロックの顔認証エラーコード (active_unlock_on_face_errors、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、10104〜10105行目／10335〜10336行目）で実ファイル確認し、いずれも複数行定義・@hide・非Deprecated、既存カバーなしを grep 0件で確認。emergency_gesture_ui_last_started_millis は緊急ジェスチャーUIが最後に起動した時刻ミリ秒、active_unlock_on_face_errors は生体認証失敗として扱う顔認証エラーコードのパイプ区切りリストで、いずれも値の有無パターンで実装し、モック＋シナリオULで検証（シナリオUKの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：HDMI CECメニュー言語の拒否リスト (hdmi_cec_set_menu_language_denylist、Settings.Secure) とデータ復旧試行の最小間隔 (min_duration_between_recovery_steps、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、11589〜11590行目／14193〜14194行目）で実ファイル確認し、いずれも複数行定義・@hide・非Deprecated、既存カバーなしを grep 0件で確認。hdmi_cec_set_menu_language_denylist は communal_mode_trusted_networks（11580行目、カバー済み）の直後に定義される兄弟キーで、CECのメニュー言語設定確認ダイアログで拒否されたシステム言語のリスト。min_duration_between_recovery_steps はモバイルデータの復旧試行の間隔の下限ミリ秒で、いずれも値の有無パターンで実装し、モック＋シナリオUKで検証（シナリオUJの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：Wearユーザー補助ジェスチャー (wear_accessibility_gesture_enabled、Settings.System) とコミューナルモードの信頼済みネットワーク (communal_mode_trusted_networks、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4417行目／11580行目）で実ファイル確認し、いずれも複数行定義・@hide・非Deprecated、既存カバーなしを grep 0件で確認。communal_mode_enabled はカバー済みで、その信頼済みネットワークの兄弟キーが欠けていた。wear_accessibility_gesture_enabled はWear向けにユーザー補助を切り替えるトリプルプレスジェスチャーの有効設定、communal_mode_trusted_networks は接続時にコミューナルモードを安全に有効化できるWi-FiネットワークのSSID一覧で、いずれも値の有無パターンで実装し、モック＋シナリオUJで検証（シナリオUIの続き）。

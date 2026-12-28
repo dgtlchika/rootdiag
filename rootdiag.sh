@@ -9002,6 +9002,26 @@ else
       ;;
   esac
 
+  _emerglast=$("$SETTINGS" get secure emergency_gesture_ui_last_started_millis 2>/dev/null)
+  case "$_emerglast" in
+    ""|null)
+      r_clear "緊急ジェスチャーUIの最終起動時刻 (emergency_gesture_ui_last_started_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "緊急ジェスチャーUIの最終起動時刻 (emergency_gesture_ui_last_started_millis) = ${_emerglast}（緊急ジェスチャーUIが最後に起動した時刻ミリ秒が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _aufaceerr=$("$SETTINGS" get secure active_unlock_on_face_errors 2>/dev/null)
+  case "$_aufaceerr" in
+    ""|null)
+      r_clear "アクティブアンロックの顔認証エラーコード (active_unlock_on_face_errors) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アクティブアンロックの顔認証エラーコード (active_unlock_on_face_errors) = ${_aufaceerr}（生体認証失敗として扱う顔認証エラーコードのパイプ区切りリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)
