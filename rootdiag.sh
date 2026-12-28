@@ -9402,6 +9402,26 @@ else
       ;;
   esac
 
+  _alarmcache=$("$SETTINGS" get system alarm_alert_cache 2>/dev/null)
+  case "$_alarmcache" in
+    ""|null)
+      r_clear "アラーム音キャッシュ (alarm_alert_cache) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アラーム音キャッシュ (alarm_alert_cache) = ${_alarmcache}（アラーム音キャッシュの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _mediabtn=$("$SETTINGS" get system media_button_receiver 2>/dev/null)
+  case "$_mediabtn" in
+    ""|null)
+      r_clear "メディアボタンレシーバー (media_button_receiver) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "メディアボタンレシーバー (media_button_receiver) = ${_mediabtn}（メディアボタンレシーバーの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

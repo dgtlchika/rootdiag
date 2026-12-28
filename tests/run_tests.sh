@@ -2589,6 +2589,12 @@ expect_contains "TU: rooted は着信音キャッシュを検出" "$OUT_B" "着�
 expect_contains "TU: clean は通知音キャッシュなし" "$OUT_A" "通知音キャッシュ (notification_sound_cache) は設定されていません"
 expect_contains "TU: rooted は通知音キャッシュを検出" "$OUT_B" "通知音キャッシュ (notification_sound_cache) = content://media/internal/audio/media/33"
 
+echo "== シナリオTV: アラーム音キャッシュ／メディアボタンレシーバー =="
+expect_contains "TV: clean はアラーム音キャッシュなし" "$OUT_A" "アラーム音キャッシュ (alarm_alert_cache) は設定されていません"
+expect_contains "TV: rooted はアラーム音キャッシュを検出" "$OUT_B" "アラーム音キャッシュ (alarm_alert_cache) = content://media/internal/audio/media/34"
+expect_contains "TV: clean はメディアボタンレシーバーなし" "$OUT_A" "メディアボタンレシーバー (media_button_receiver) は設定されていません"
+expect_contains "TV: rooted はメディアボタンレシーバーを検出" "$OUT_B" "メディアボタンレシーバー (media_button_receiver) = com.example.media/.MediaButtonReceiver"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

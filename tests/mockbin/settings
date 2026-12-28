@@ -945,6 +945,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         wifi_static_ip) echo "192.168.0.50" ;;
         ringtone_cache) echo "content://media/internal/audio/media/32" ;;
         notification_sound_cache) echo "content://media/internal/audio/media/33" ;;
+        alarm_alert_cache) echo "content://media/internal/audio/media/34" ;;
+        media_button_receiver) echo "com.example.media/.MediaButtonReceiver" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;
