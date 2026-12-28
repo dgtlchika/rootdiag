@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：拡張設定モード (advanced_settings、Settings.System) と複数オーディオフォーカス (multi_audio_focus_enabled、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4402行目／5697行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。advanced_settings は拡張設定モードの有効・無効、multi_audio_focus_enabled は複数の音声再生を同時に扱う設定で、値の有無パターンで実装し、モック＋シナリオTOで検証（シナリオTNの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：セットアップウィザード実行済み (setup_wizard_has_run、Settings.System) とWi-Fi通話の利用タイミング (when_to_make_wifi_calls、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5270行目／5954行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。setup_wizard_has_run はセットアップウィザードの実行有無、when_to_make_wifi_calls はWi-Fi通話を使うタイミングで、値の有無パターンで実装し、モック＋シナリオTNで検証（シナリオTMの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：システムロケール (system_locales、Settings.System) とSIP通話オプション (sip_call_options、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4640行目／5587行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。system_locales はシステムロケールのシリアライズ値、sip_call_options はSIP通話の発信方法（SIP_ALWAYS／SIP_ADDRESS_ONLY）で、値の有無パターンで実装し、モック＋シナリオTMで検証（シナリオTLの続き）。

@@ -931,6 +931,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         sip_call_options) echo "SIP_ALWAYS" ;;
         setup_wizard_has_run) echo "1" ;;
         when_to_make_wifi_calls) echo "1" ;;
+        advanced_settings) echo "1" ;;
+        multi_audio_focus_enabled) echo "1" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

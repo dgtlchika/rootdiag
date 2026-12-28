@@ -9262,6 +9262,26 @@ else
       ;;
   esac
 
+  _advancedsettings=$("$SETTINGS" get system advanced_settings 2>/dev/null)
+  case "$_advancedsettings" in
+    ""|null)
+      r_clear "拡張設定モード (advanced_settings) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "拡張設定モード (advanced_settings) = ${_advancedsettings}（拡張設定モードの有効・無効の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _multiaudiofocusenabled=$("$SETTINGS" get system multi_audio_focus_enabled 2>/dev/null)
+  case "$_multiaudiofocusenabled" in
+    ""|null)
+      r_clear "複数オーディオフォーカス (multi_audio_focus_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "複数オーディオフォーカス (multi_audio_focus_enabled) = ${_multiaudiofocusenabled}（複数の音声再生を同時に扱う設定の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
