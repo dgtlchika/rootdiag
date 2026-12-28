@@ -2667,6 +2667,12 @@ expect_contains "UH: rooted はディスプレイの色モードのベンダー�
 expect_contains "UH: clean はユーザー補助向け画面回転ロックトグルの非表示なし" "$OUT_A" "ユーザー補助向け画面回転ロックトグルの非表示 (hide_rotation_lock_toggle_for_accessibility) は設定されていません"
 expect_contains "UH: rooted はユーザー補助向け画面回転ロックトグルの非表示を検出" "$OUT_B" "ユーザー補助向け画面回転ロックトグルの非表示 (hide_rotation_lock_toggle_for_accessibility) = 1"
 
+echo "== シナリオUI: 画面フラッシュ通知の色とウィンドウ向きリスナーのログ =="
+expect_contains "UI: clean は画面フラッシュ通知の色なし" "$OUT_A" "画面フラッシュ通知の色 (screen_flash_notification_color_global) は設定されていません"
+expect_contains "UI: rooted は画面フラッシュ通知の色を検出" "$OUT_B" "画面フラッシュ通知の色 (screen_flash_notification_color_global) = 1"
+expect_contains "UI: clean はウィンドウ向きリスナーのログなし" "$OUT_A" "ウィンドウ向きリスナーのログ (window_orientation_listener_log) は設定されていません"
+expect_contains "UI: rooted はウィンドウ向きリスナーのログを検出" "$OUT_B" "ウィンドウ向きリスナーのログ (window_orientation_listener_log) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

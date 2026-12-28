@@ -8942,6 +8942,26 @@ else
       ;;
   esac
 
+  _screenflashcolor=$("$SETTINGS" get system screen_flash_notification_color_global 2>/dev/null)
+  case "$_screenflashcolor" in
+    ""|null)
+      r_clear "画面フラッシュ通知の色 (screen_flash_notification_color_global) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面フラッシュ通知の色 (screen_flash_notification_color_global) = ${_screenflashcolor}（画面フラッシュ通知の色を32ビットカラー値で表した設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _windoworientationlog=$("$SETTINGS" get system window_orientation_listener_log 2>/dev/null)
+  case "$_windoworientationlog" in
+    ""|null)
+      r_clear "ウィンドウ向きリスナーのログ (window_orientation_listener_log) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウィンドウ向きリスナーのログ (window_orientation_listener_log) = ${_windoworientationlog}（ウィンドウの向きリスナーの生の向きデータのログ記録設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)
