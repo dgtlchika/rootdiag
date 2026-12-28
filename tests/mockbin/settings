@@ -935,6 +935,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         multi_audio_focus_enabled) echo "1" ;;
         alarm_vibration_intensity) echo "2" ;;
         media_vibration_intensity) echo "2" ;;
+        notification_vibration_intensity) echo "2" ;;
+        ring_vibration_intensity) echo "2" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

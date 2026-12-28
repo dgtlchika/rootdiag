@@ -9302,6 +9302,26 @@ else
       ;;
   esac
 
+  _notificationvibrationintensity=$("$SETTINGS" get system notification_vibration_intensity 2>/dev/null)
+  case "$_notificationvibrationintensity" in
+    ""|null)
+      r_clear "通知振動の強さ (notification_vibration_intensity) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知振動の強さ (notification_vibration_intensity) = ${_notificationvibrationintensity}（通知振動の強さの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _ringvibrationintensity=$("$SETTINGS" get system ring_vibration_intensity 2>/dev/null)
+  case "$_ringvibrationintensity" in
+    ""|null)
+      r_clear "着信振動の強さ (ring_vibration_intensity) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "着信振動の強さ (ring_vibration_intensity) = ${_ringvibrationintensity}（着信振動の強さの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

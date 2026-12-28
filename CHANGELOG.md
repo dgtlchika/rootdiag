@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：通知振動の強さ (notification_vibration_intensity、Settings.System) と着信振動の強さ (ring_vibration_intensity、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4879行目／4897行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれも振動の強さ（0=オフ／1=弱／2=中／3=強）で、値の有無パターンで実装し、モック＋シナリオTQで検証（シナリオTPの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：アラーム振動の強さ (alarm_vibration_intensity、Settings.System) とメディア振動の強さ (media_vibration_intensity、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4841行目／4861行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。alarm_vibration_intensity はアラーム振動の強さ（0=オフ／1=弱／2=中／3=強）、media_vibration_intensity はメディア再生に伴う振動の強さで、値の有無パターンで実装し、モック＋シナリオTPで検証（シナリオTOの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：拡張設定モード (advanced_settings、Settings.System) と複数オーディオフォーカス (multi_audio_focus_enabled、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4402行目／5697行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。advanced_settings は拡張設定モードの有効・無効、multi_audio_focus_enabled は複数の音声再生を同時に扱う設定で、値の有無パターンで実装し、モック＋シナリオTOで検証（シナリオTNの続き）。
