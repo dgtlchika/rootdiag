@@ -256,6 +256,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         locationCoarseAccuracy) echo "2000.0" ;;
         locationShowSystemOps) echo "1" ;;
         display_density_forced) echo "420" ;;
+        back_gesture_inset_scale_left) echo "1" ;;
+        back_gesture_inset_scale_right) echo "1" ;;
         aware_enabled) echo "1" ;;
         aware_lock_enabled) echo "1" ;;
         tap_gesture) echo "1" ;;

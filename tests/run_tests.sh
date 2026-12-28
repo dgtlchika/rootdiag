@@ -2631,6 +2631,12 @@ expect_contains "UB: rooted はBluetoothスヌープログ既定モードを検�
 expect_contains "UB: clean は無線バグ検出の有効化なし" "$OUT_A" "無線バグ検出の有効化 (enable_radio_bug_detection) は設定されていません"
 expect_contains "UB: rooted は無線バグ検出の有効化を検出" "$OUT_B" "無線バグ検出の有効化 (enable_radio_bug_detection) = 1"
 
+echo "== シナリオUC: 戻るジェスチャーの左右インセット倍率 =="
+expect_contains "UC: clean は戻るジェスチャーの左側インセット倍率なし" "$OUT_A" "戻るジェスチャーの左側インセット倍率 (back_gesture_inset_scale_left) は設定されていません"
+expect_contains "UC: rooted は戻るジェスチャーの左側インセット倍率を検出" "$OUT_B" "戻るジェスチャーの左側インセット倍率 (back_gesture_inset_scale_left) = 1"
+expect_contains "UC: clean は戻るジェスチャーの右側インセット倍率なし" "$OUT_A" "戻るジェスチャーの右側インセット倍率 (back_gesture_inset_scale_right) は設定されていません"
+expect_contains "UC: rooted は戻るジェスチャーの右側インセット倍率を検出" "$OUT_B" "戻るジェスチャーの右側インセット倍率 (back_gesture_inset_scale_right) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

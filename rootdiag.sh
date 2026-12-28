@@ -9871,6 +9871,26 @@ else
       ;;
   esac
 
+  _backgestureleft=$("$SETTINGS" get secure back_gesture_inset_scale_left 2>/dev/null)
+  case "$_backgestureleft" in
+    ""|null)
+      r_clear "戻るジェスチャーの左側インセット倍率 (back_gesture_inset_scale_left) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "戻るジェスチャーの左側インセット倍率 (back_gesture_inset_scale_left) = ${_backgestureleft}（画面左端の戻るジェスチャー判定範囲の倍率を示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _backgestureright=$("$SETTINGS" get secure back_gesture_inset_scale_right 2>/dev/null)
+  case "$_backgestureright" in
+    ""|null)
+      r_clear "戻るジェスチャーの右側インセット倍率 (back_gesture_inset_scale_right) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "戻るジェスチャーの右側インセット倍率 (back_gesture_inset_scale_right) = ${_backgestureright}（画面右端の戻るジェスチャー判定範囲の倍率を示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _densityforced=$("$SETTINGS" get secure display_density_forced 2>/dev/null)
   case "$_densityforced" in
     ""|null)
