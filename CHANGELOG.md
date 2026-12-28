@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：プライベートスペースのエントリーポイント非表示 (hide_privatespace_entry_point、Settings.Secure) とグランサブルハブ (glanceable_hub_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、12542行目／10263行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。hide_privatespace_entry_point はすべてのアプリ一覧でプライベートスペースのエントリーポイントを隠すかどうか、glanceable_hub_enabled はグランサブルハブの有効状態で、いずれも値の有無パターンで実装し、モック＋シナリオUTで検証（シナリオUSの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：画面解像度モード (screen_resolution_mode、Settings.Secure) とカメラ拡張機能のソフトウェアフォールバック (camera_extensions_fallback、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、11298行目／12062行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、既存カバーなしを grep 0件で確認。screen_resolution_mode は DisplayManager がバックアップ／復元するユーザーの選択した画面解像度モード、camera_extensions_fallback はカメラ拡張機能のソフトウェアフォールバックの有効状態で、いずれも値の有無パターンで実装し、モック＋シナリオUSで検証（シナリオURの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：スタイラスポインターアイコン (stylus_pointer_icon_enabled、Settings.Secure) と充電最適化モード (charge_optimization_mode、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、12593行目／12713行目）で実ファイル確認し、いずれも @hide・非Deprecated（stylus_pointer_icon_enabled は @Readable も付与）、既存カバーなしを grep 0件で確認。stylus_pointer_icon_enabled はスタイラスのポインターアイコン表示の有効状態、charge_optimization_mode は適用される充電最適化モード（0〜10、0は最適化なし）で、いずれも値の有無パターンで実装し、モック＋シナリオURで検証（シナリオUQの続き）。

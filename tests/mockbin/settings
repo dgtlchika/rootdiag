@@ -289,6 +289,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         charge_optimization_mode) echo "3" ;;
         screen_resolution_mode) echo "1" ;;
         camera_extensions_fallback) echo "1" ;;
+        hide_privatespace_entry_point) echo "1" ;;
+        glanceable_hub_enabled) echo "1" ;;
         sfps_performant_auth_enabled_v2) echo "1" ;;
         biometric_virtual_enabled) echo "1" ;;
         backup_auto_restore) echo "1" ;;

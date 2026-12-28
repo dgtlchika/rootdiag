@@ -9162,6 +9162,26 @@ else
       ;;
   esac
 
+  _hideprivatespace=$("$SETTINGS" get secure hide_privatespace_entry_point 2>/dev/null)
+  case "$_hideprivatespace" in
+    ""|null)
+      r_clear "プライベートスペースのエントリーポイント非表示 (hide_privatespace_entry_point) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "プライベートスペースのエントリーポイント非表示 (hide_privatespace_entry_point) = ${_hideprivatespace}（すべてのアプリ一覧でプライベートスペースのエントリーポイントを隠すかどうかの設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _glanceablehub=$("$SETTINGS" get secure glanceable_hub_enabled 2>/dev/null)
+  case "$_glanceablehub" in
+    ""|null)
+      r_clear "グランサブルハブ (glanceable_hub_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グランサブルハブ (glanceable_hub_enabled) = ${_glanceablehub}（グランサブルハブの有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

@@ -2733,6 +2733,12 @@ expect_contains "US: rooted は画面解像度モードを検出" "$OUT_B" "画�
 expect_contains "US: clean はカメラ拡張機能フォールバックなし" "$OUT_A" "カメラ拡張機能のソフトウェアフォールバック (camera_extensions_fallback) は設定されていません"
 expect_contains "US: rooted はカメラ拡張機能フォールバックを検出" "$OUT_B" "カメラ拡張機能のソフトウェアフォールバック (camera_extensions_fallback) = 1"
 
+echo "== シナリオUT: プライベートスペースのエントリーポイント非表示とグランサブルハブ =="
+expect_contains "UT: clean はプライベートスペース非表示なし" "$OUT_A" "プライベートスペースのエントリーポイント非表示 (hide_privatespace_entry_point) は設定されていません"
+expect_contains "UT: rooted はプライベートスペース非表示を検出" "$OUT_B" "プライベートスペースのエントリーポイント非表示 (hide_privatespace_entry_point) = 1"
+expect_contains "UT: clean はグランサブルハブなし" "$OUT_A" "グランサブルハブ (glanceable_hub_enabled) は設定されていません"
+expect_contains "UT: rooted はグランサブルハブを検出" "$OUT_B" "グランサブルハブ (glanceable_hub_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
