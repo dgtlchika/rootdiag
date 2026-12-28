@@ -2643,6 +2643,12 @@ expect_contains "UD: rooted はBluetooth発見可能性を検出" "$OUT_B" "Blue
 expect_contains "UD: clean はBluetooth発見可能性タイムアウトなし" "$OUT_A" "Bluetooth発見可能性タイムアウト (bluetooth_discoverability_timeout) は設定されていません"
 expect_contains "UD: rooted はBluetooth発見可能性タイムアウトを検出" "$OUT_B" "Bluetooth発見可能性タイムアウト (bluetooth_discoverability_timeout) = 120"
 
+echo "== シナリオUE: Wi-Fi静的ゲートウェイとネットマスク =="
+expect_contains "UE: clean はWi-Fi静的ゲートウェイなし" "$OUT_A" "Wi-Fi静的ゲートウェイ (wifi_static_gateway) は設定されていません"
+expect_contains "UE: rooted はWi-Fi静的ゲートウェイを検出" "$OUT_B" "Wi-Fi静的ゲートウェイ (wifi_static_gateway) = 192.168.0.1"
+expect_contains "UE: clean はWi-Fi静的ネットマスクなし" "$OUT_A" "Wi-Fi静的ネットマスク (wifi_static_netmask) は設定されていません"
+expect_contains "UE: rooted はWi-Fi静的ネットマスクを検出" "$OUT_B" "Wi-Fi静的ネットマスク (wifi_static_netmask) = 255.255.255.0"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

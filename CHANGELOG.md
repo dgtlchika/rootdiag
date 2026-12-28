@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：Wi-Fi静的ゲートウェイ (wifi_static_gateway、Settings.System) とWi-Fi静的ネットマスク (wifi_static_netmask、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4535行目／4546行目）で実ファイル確認し、いずれも @Readable で既存カバーなしを grep 0件で確認。wifi_static_ip／wifi_static_dns1／dns2 は既にカバー済み（シナリオTT）で同じ @Deprecated の兄弟キーのうち、ゲートウェイとネットマスクだけが欠けていた。wifi_static_gateway は静的IP使用時のゲートウェイのIPアドレス、wifi_static_netmask は静的IP使用時のネットマスクで、いずれも値の有無パターンで実装し、モック＋シナリオUEで検証（シナリオUDの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：Bluetooth発見可能性 (bluetooth_discoverability、Settings.System) とBluetooth発見可能性タイムアウト (bluetooth_discoverability_timeout、Settings.System)。Settings.Global／Secure／System の未使用候補を複数行定義も拾う走査で再精査し（Global 73件／Secure 21件／System 19件）、Deprecated・接頭辞・値定数・STEM系・内部パラメータ塊・内部状態系・キャッシュ期間系を除いた中から、意味のある2件を選定した。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4579行目／4588行目）で実ファイル確認し、いずれも複数行定義・@Readable・非Deprecated・PUBLIC_SETTINGS登録あり、既存カバーなしを grep 0件で確認。bluetooth_discoverability は他のBluetooth機器からこの端末を発見・接続できるかを示す値（2=発見・接続可／1=接続のみ／0=いずれも不可）、bluetooth_discoverability_timeout はBluetoothが発見可能な状態を維持する秒数で、いずれも値の有無パターンで実装し、モック＋シナリオUDで検証（シナリオUCの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：戻るジェスチャーの左側インセット倍率 (back_gesture_inset_scale_left、Settings.Secure) と戻るジェスチャーの右側インセット倍率 (back_gesture_inset_scale_right、Settings.Secure)。Settings.Global／Secure／System の未使用候補を複数行定義も拾う走査で再精査し（Global 55件／Secure 23件／System 18件）、Deprecated・接頭辞・値定数・STEM系・内部パラメータ塊・タイムアウト系・しきい値系・内部状態系を除いた中から、意味のある2件を選定した。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、11072行目／11080行目）で実ファイル確認し、いずれも複数行定義・@hide・@Readable・非Deprecated、既存カバーなしを grep 0件で確認。back_gesture_inset_scale_left は画面左端の戻るジェスチャー判定範囲の倍率、back_gesture_inset_scale_right は画面右端の同倍率で、いずれも値の有無パターンで実装し、モック＋シナリオUCで検証（シナリオUBの続き）。

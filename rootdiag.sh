@@ -9402,6 +9402,26 @@ else
       ;;
   esac
 
+  _wifistaticgateway=$("$SETTINGS" get system wifi_static_gateway 2>/dev/null)
+  case "$_wifistaticgateway" in
+    ""|null)
+      r_clear "Wi-Fi静的ゲートウェイ (wifi_static_gateway) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi静的ゲートウェイ (wifi_static_gateway) = ${_wifistaticgateway}（Wi-Fi静的IP使用時のゲートウェイのIPアドレスの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wifistaticnetmask=$("$SETTINGS" get system wifi_static_netmask 2>/dev/null)
+  case "$_wifistaticnetmask" in
+    ""|null)
+      r_clear "Wi-Fi静的ネットマスク (wifi_static_netmask) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi静的ネットマスク (wifi_static_netmask) = ${_wifistaticnetmask}（Wi-Fi静的IP使用時のネットマスクの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _ringcache=$("$SETTINGS" get system ringtone_cache 2>/dev/null)
   case "$_ringcache" in
     ""|null)
