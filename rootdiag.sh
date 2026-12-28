@@ -8982,6 +8982,26 @@ else
       ;;
   esac
 
+  _hdmicecdeny=$("$SETTINGS" get secure hdmi_cec_set_menu_language_denylist 2>/dev/null)
+  case "$_hdmicecdeny" in
+    ""|null)
+      r_clear "HDMI CECメニュー言語の拒否リスト (hdmi_cec_set_menu_language_denylist) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "HDMI CECメニュー言語の拒否リスト (hdmi_cec_set_menu_language_denylist) = ${_hdmicecdeny}（CECのメニュー言語設定確認ダイアログで拒否されたシステム言語のリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _recoverysteps=$("$SETTINGS" get global min_duration_between_recovery_steps 2>/dev/null)
+  case "$_recoverysteps" in
+    ""|null)
+      r_clear "データ復旧試行の最小間隔 (min_duration_between_recovery_steps) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "データ復旧試行の最小間隔 (min_duration_between_recovery_steps) = ${_recoverysteps}（モバイルデータの復旧試行の間隔の下限ミリ秒が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

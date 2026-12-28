@@ -2679,6 +2679,12 @@ expect_contains "UJ: rooted はWearユーザー補助ジェスチャーを検出
 expect_contains "UJ: clean はコミューナルモードの信頼済みネットワークなし" "$OUT_A" "コミューナルモードの信頼済みネットワーク (communal_mode_trusted_networks) は設定されていません"
 expect_contains "UJ: rooted はコミューナルモードの信頼済みネットワークを検出" "$OUT_B" "コミューナルモードの信頼済みネットワーク (communal_mode_trusted_networks) = TrustedWiFi"
 
+echo "== シナリオUK: HDMI CECメニュー言語の拒否リストとデータ復旧試行の最小間隔 =="
+expect_contains "UK: clean はHDMI CECメニュー言語の拒否リストなし" "$OUT_A" "HDMI CECメニュー言語の拒否リスト (hdmi_cec_set_menu_language_denylist) は設定されていません"
+expect_contains "UK: rooted はHDMI CECメニュー言語の拒否リストを検出" "$OUT_B" "HDMI CECメニュー言語の拒否リスト (hdmi_cec_set_menu_language_denylist) = deu"
+expect_contains "UK: clean はデータ復旧試行の最小間隔なし" "$OUT_A" "データ復旧試行の最小間隔 (min_duration_between_recovery_steps) は設定されていません"
+expect_contains "UK: rooted はデータ復旧試行の最小間隔を検出" "$OUT_B" "データ復旧試行の最小間隔 (min_duration_between_recovery_steps) = 1000"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

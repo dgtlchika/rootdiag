@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：HDMI CECメニュー言語の拒否リスト (hdmi_cec_set_menu_language_denylist、Settings.Secure) とデータ復旧試行の最小間隔 (min_duration_between_recovery_steps、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、11589〜11590行目／14193〜14194行目）で実ファイル確認し、いずれも複数行定義・@hide・非Deprecated、既存カバーなしを grep 0件で確認。hdmi_cec_set_menu_language_denylist は communal_mode_trusted_networks（11580行目、カバー済み）の直後に定義される兄弟キーで、CECのメニュー言語設定確認ダイアログで拒否されたシステム言語のリスト。min_duration_between_recovery_steps はモバイルデータの復旧試行の間隔の下限ミリ秒で、いずれも値の有無パターンで実装し、モック＋シナリオUKで検証（シナリオUJの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：Wearユーザー補助ジェスチャー (wear_accessibility_gesture_enabled、Settings.System) とコミューナルモードの信頼済みネットワーク (communal_mode_trusted_networks、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4417行目／11580行目）で実ファイル確認し、いずれも複数行定義・@hide・非Deprecated、既存カバーなしを grep 0件で確認。communal_mode_enabled はカバー済みで、その信頼済みネットワークの兄弟キーが欠けていた。wear_accessibility_gesture_enabled はWear向けにユーザー補助を切り替えるトリプルプレスジェスチャーの有効設定、communal_mode_trusted_networks は接続時にコミューナルモードを安全に有効化できるWi-FiネットワークのSSID一覧で、いずれも値の有無パターンで実装し、モック＋シナリオUJで検証（シナリオUIの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：画面フラッシュ通知の色 (screen_flash_notification_color_global、Settings.System) とウィンドウ向きリスナーのログ (window_orientation_listener_log、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5749行目／5475行目）で実ファイル確認し、いずれも複数行定義・非Deprecated、既存カバーなしを grep 0件で確認。screen_flash_notification はカバー済みで、その色キーが欠けていた。screen_flash_notification_color_global は画面フラッシュ通知の色を32ビットカラー値で表す設定、window_orientation_listener_log はウィンドウの向きリスナーの生の向きデータをログ記録する設定で、いずれも値の有無パターンで実装し、モック＋シナリオUIで検証（シナリオUHの続き）。
