@@ -2607,6 +2607,12 @@ expect_contains "TX: rooted はウェアラブルのBluetooth設定を検出" "$
 expect_contains "TX: clean は未読通知ドットインジケーターなし" "$OUT_A" "未読通知ドットインジケーター (unread_notification_dot_indicator) は設定されていません"
 expect_contains "TX: rooted は未読通知ドットインジケーターを検出" "$OUT_B" "未読通知ドットインジケーター (unread_notification_dot_indicator) = 1"
 
+echo "== シナリオTY: 位置情報の粗い精度／システムの位置情報アクセス表示 =="
+expect_contains "TY: clean は位置情報の粗い精度なし" "$OUT_A" "位置情報の粗い精度 (locationCoarseAccuracy) は設定されていません"
+expect_contains "TY: rooted は位置情報の粗い精度を検出" "$OUT_B" "位置情報の粗い精度 (locationCoarseAccuracy) = 2000.0"
+expect_contains "TY: clean はシステムの位置情報アクセス表示なし" "$OUT_A" "システムの位置情報アクセス表示 (locationShowSystemOps) は設定されていません"
+expect_contains "TY: rooted はシステムの位置情報アクセス表示を検出" "$OUT_B" "システムの位置情報アクセス表示 (locationShowSystemOps) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

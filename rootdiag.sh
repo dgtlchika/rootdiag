@@ -9791,6 +9791,26 @@ else
       ;;
   esac
 
+  _loccoarse=$("$SETTINGS" get secure locationCoarseAccuracy 2>/dev/null)
+  case "$_loccoarse" in
+    ""|null)
+      r_clear "位置情報の粗い精度 (locationCoarseAccuracy) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "位置情報の粗い精度 (locationCoarseAccuracy) = ${_loccoarse}（粗い位置情報権限向けに丸める精度（メートル）の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _locsysops=$("$SETTINGS" get secure locationShowSystemOps 2>/dev/null)
+  case "$_locsysops" in
+    ""|null)
+      r_clear "システムの位置情報アクセス表示 (locationShowSystemOps) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "システムの位置情報アクセス表示 (locationShowSystemOps) = ${_locsysops}（システムの位置情報アクセスを表示する設定の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _densityforced=$("$SETTINGS" get secure display_density_forced 2>/dev/null)
   case "$_densityforced" in
     ""|null)
