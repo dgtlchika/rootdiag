@@ -2709,6 +2709,12 @@ expect_contains "UO: rooted はアクティブアンロックのキーガード�
 expect_contains "UO: clean は自動入力ユーザーデータのフィールド分類ID最大数なし" "$OUT_A" "自動入力ユーザーデータのフィールド分類ID最大数 (autofill_user_data_max_field_classification_size) は設定されていません"
 expect_contains "UO: rooted は自動入力ユーザーデータのフィールド分類ID最大数を検出" "$OUT_B" "自動入力ユーザーデータのフィールド分類ID最大数 (autofill_user_data_max_field_classification_size) = 10"
 
+echo "== シナリオUP: セキュアウィンドウの無効化とプライベートスペースの自動ロック =="
+expect_contains "UP: clean はセキュアウィンドウの無効化なし" "$OUT_A" "セキュアウィンドウの無効化 (disable_secure_windows) は設定されていません"
+expect_contains "UP: rooted はセキュアウィンドウの無効化を検出" "$OUT_B" "セキュアウィンドウの無効化 (disable_secure_windows) = 1"
+expect_contains "UP: clean はプライベートスペースの自動ロックなし" "$OUT_A" "プライベートスペースの自動ロック (private_space_auto_lock) は設定されていません"
+expect_contains "UP: rooted はプライベートスペースの自動ロックを検出" "$OUT_B" "プライベートスペースの自動ロック (private_space_auto_lock) = 2"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

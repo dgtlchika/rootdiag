@@ -9082,6 +9082,26 @@ else
       ;;
   esac
 
+  _dissecwin=$("$SETTINGS" get secure disable_secure_windows 2>/dev/null)
+  case "$_dissecwin" in
+    ""|null)
+      r_clear "セキュアウィンドウの無効化 (disable_secure_windows) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "セキュアウィンドウの無効化 (disable_secure_windows) = ${_dissecwin}（セキュアウィンドウを無効化する設定が保存されています。デバッグ可能ビルドでのみ有効で、FLAG_SECURE付きウィンドウの内容がスクリーンショットや録画に写るようになります）" "CAT_DEV"
+      ;;
+  esac
+
+  _psautolock=$("$SETTINGS" get secure private_space_auto_lock 2>/dev/null)
+  case "$_psautolock" in
+    ""|null)
+      r_clear "プライベートスペースの自動ロック (private_space_auto_lock) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "プライベートスペースの自動ロック (private_space_auto_lock) = ${_psautolock}（プライベートスペースの自動ロック方式＝0:端末ロック時／1:無操作時／2:端末再起動後 が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)
