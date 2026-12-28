@@ -2673,6 +2673,12 @@ expect_contains "UI: rooted は画面フラッシュ通知の色を検出" "$OUT
 expect_contains "UI: clean はウィンドウ向きリスナーのログなし" "$OUT_A" "ウィンドウ向きリスナーのログ (window_orientation_listener_log) は設定されていません"
 expect_contains "UI: rooted はウィンドウ向きリスナーのログを検出" "$OUT_B" "ウィンドウ向きリスナーのログ (window_orientation_listener_log) = 1"
 
+echo "== シナリオUJ: Wearユーザー補助ジェスチャーとコミューナルモードの信頼済みネットワーク =="
+expect_contains "UJ: clean はWearユーザー補助ジェスチャーなし" "$OUT_A" "Wearユーザー補助ジェスチャー (wear_accessibility_gesture_enabled) は設定されていません"
+expect_contains "UJ: rooted はWearユーザー補助ジェスチャーを検出" "$OUT_B" "Wearユーザー補助ジェスチャー (wear_accessibility_gesture_enabled) = 1"
+expect_contains "UJ: clean はコミューナルモードの信頼済みネットワークなし" "$OUT_A" "コミューナルモードの信頼済みネットワーク (communal_mode_trusted_networks) は設定されていません"
+expect_contains "UJ: rooted はコミューナルモードの信頼済みネットワークを検出" "$OUT_B" "コミューナルモードの信頼済みネットワーク (communal_mode_trusted_networks) = TrustedWiFi"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

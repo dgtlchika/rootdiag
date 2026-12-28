@@ -271,6 +271,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         biometric_app_enabled) echo "1" ;;
         ui_translation_enabled) echo "1" ;;
         communal_mode_enabled) echo "1" ;;
+        communal_mode_trusted_networks) echo "TrustedWiFi" ;;
         sfps_performant_auth_enabled_v2) echo "1" ;;
         biometric_virtual_enabled) echo "1" ;;
         backup_auto_restore) echo "1" ;;
@@ -910,6 +911,7 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         screen_flash_notification) echo "1" ;;
         screen_flash_notification_color_global) echo "1" ;;
         window_orientation_listener_log) echo "1" ;;
+        wear_accessibility_gesture_enabled) echo "1" ;;
         notification_sound) echo "content://media/internal/audio/media/10" ;;
         volume_alarm) echo "5" ;;
         volume_notification) echo "4" ;;

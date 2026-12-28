@@ -8962,6 +8962,26 @@ else
       ;;
   esac
 
+  _weara11ygesture=$("$SETTINGS" get system wear_accessibility_gesture_enabled 2>/dev/null)
+  case "$_weara11ygesture" in
+    ""|null)
+      r_clear "Wearユーザー補助ジェスチャー (wear_accessibility_gesture_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wearユーザー補助ジェスチャー (wear_accessibility_gesture_enabled) = ${_weara11ygesture}（Wear向けにユーザー補助を切り替えるトリプルプレスジェスチャーの有効設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _communaltrusted=$("$SETTINGS" get secure communal_mode_trusted_networks 2>/dev/null)
+  case "$_communaltrusted" in
+    ""|null)
+      r_clear "コミューナルモードの信頼済みネットワーク (communal_mode_trusted_networks) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "コミューナルモードの信頼済みネットワーク (communal_mode_trusted_networks) = ${_communaltrusted}（接続時にコミューナルモードを安全に有効化できるWi-FiネットワークのSSID一覧が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)
