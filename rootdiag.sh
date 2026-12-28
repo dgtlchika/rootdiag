@@ -9442,6 +9442,26 @@ else
       ;;
   esac
 
+  _cwbt=$("$SETTINGS" get system cw_bt_settings_pref 2>/dev/null)
+  case "$_cwbt" in
+    ""|null)
+      r_clear "ウェアラブルのBluetooth設定 (cw_bt_settings_pref) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウェアラブルのBluetooth設定 (cw_bt_settings_pref) = ${_cwbt}（ウェアラブルのBluetooth設定の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _unreaddot=$("$SETTINGS" get system unread_notification_dot_indicator 2>/dev/null)
+  case "$_unreaddot" in
+    ""|null)
+      r_clear "未読通知ドットインジケーター (unread_notification_dot_indicator) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "未読通知ドットインジケーター (unread_notification_dot_indicator) = ${_unreaddot}（未読通知ドットインジケーターの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

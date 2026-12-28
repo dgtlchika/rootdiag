@@ -949,6 +949,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         media_button_receiver) echo "com.example.media/.MediaButtonReceiver" ;;
         vibrate_in_silent) echo "1" ;;
         auto_launch_media_controls) echo "1" ;;
+        cw_bt_settings_pref) echo "1" ;;
+        unread_notification_dot_indicator) echo "1" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

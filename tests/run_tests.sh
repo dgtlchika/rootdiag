@@ -2601,6 +2601,12 @@ expect_contains "TW: rooted はサイレント時のバイブレーションを�
 expect_contains "TW: clean はメディアコントロールの自動起動なし" "$OUT_A" "メディアコントロールの自動起動 (auto_launch_media_controls) は設定されていません"
 expect_contains "TW: rooted はメディアコントロールの自動起動を検出" "$OUT_B" "メディアコントロールの自動起動 (auto_launch_media_controls) = 1"
 
+echo "== シナリオTX: ウェアラブルのBluetooth設定／未読通知ドットインジケーター =="
+expect_contains "TX: clean はウェアラブルのBluetooth設定なし" "$OUT_A" "ウェアラブルのBluetooth設定 (cw_bt_settings_pref) は設定されていません"
+expect_contains "TX: rooted はウェアラブルのBluetooth設定を検出" "$OUT_B" "ウェアラブルのBluetooth設定 (cw_bt_settings_pref) = 1"
+expect_contains "TX: clean は未読通知ドットインジケーターなし" "$OUT_A" "未読通知ドットインジケーター (unread_notification_dot_indicator) は設定されていません"
+expect_contains "TX: rooted は未読通知ドットインジケーターを検出" "$OUT_B" "未読通知ドットインジケーター (unread_notification_dot_indicator) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
