@@ -9042,6 +9042,26 @@ else
       ;;
   esac
 
+  _auunlockintent=$("$SETTINGS" get secure active_unlock_on_unlock_intent_when_biometric_enrolled 2>/dev/null)
+  case "$_auunlockintent" in
+    ""|null)
+      r_clear "アクティブアンロックのアンロックインテント対象生体認証種別 (active_unlock_on_unlock_intent_when_biometric_enrolled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アクティブアンロックのアンロックインテント対象生体認証種別 (active_unlock_on_unlock_intent_when_biometric_enrolled) = ${_auunlockintent}（単独で登録された場合にアンロックインテントでアクティブアンロックを要求する生体認証種別のパイプ区切りリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _auwakeups=$("$SETTINGS" get secure active_unlock_wakeups_considered_unlock_intents 2>/dev/null)
+  case "$_auwakeups" in
+    ""|null)
+      r_clear "アクティブアンロックのアンロックインテント扱いウェイク理由 (active_unlock_wakeups_considered_unlock_intents) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アクティブアンロックのアンロックインテント扱いウェイク理由 (active_unlock_wakeups_considered_unlock_intents) = ${_auwakeups}（アンロックインテントとして扱うウェイクアップ理由のパイプ区切りリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

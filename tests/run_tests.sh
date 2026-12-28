@@ -2697,6 +2697,12 @@ expect_contains "UM: rooted はアクティブアンロックの顔認証取得�
 expect_contains "UM: clean はバックアップローカルトランスポートのパラメータなし" "$OUT_A" "バックアップローカルトランスポートのパラメータ (backup_local_transport_parameters) は設定されていません"
 expect_contains "UM: rooted はバックアップローカルトランスポートのパラメータを検出" "$OUT_B" "バックアップローカルトランスポートのパラメータ (backup_local_transport_parameters) = fake_encryption_flag=true"
 
+echo "== シナリオUN: アクティブアンロックのアンロックインテント対象生体認証種別とアンロックインテント扱いウェイク理由 =="
+expect_contains "UN: clean はアクティブアンロックのアンロックインテント対象生体認証種別なし" "$OUT_A" "アクティブアンロックのアンロックインテント対象生体認証種別 (active_unlock_on_unlock_intent_when_biometric_enrolled) は設定されていません"
+expect_contains "UN: rooted はアクティブアンロックのアンロックインテント対象生体認証種別を検出" "$OUT_B" "アクティブアンロックのアンロックインテント対象生体認証種別 (active_unlock_on_unlock_intent_when_biometric_enrolled) = 0|3"
+expect_contains "UN: clean はアクティブアンロックのアンロックインテント扱いウェイク理由なし" "$OUT_A" "アクティブアンロックのアンロックインテント扱いウェイク理由 (active_unlock_wakeups_considered_unlock_intents) は設定されていません"
+expect_contains "UN: rooted はアクティブアンロックのアンロックインテント扱いウェイク理由を検出" "$OUT_B" "アクティブアンロックのアンロックインテント扱いウェイク理由 (active_unlock_wakeups_considered_unlock_intents) = 0|3"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：アクティブアンロックのアンロックインテント対象生体認証種別 (active_unlock_on_unlock_intent_when_biometric_enrolled、Settings.Secure) とアクティブアンロックのアンロックインテント扱いウェイク理由 (active_unlock_wakeups_considered_unlock_intents、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、10358〜10359行目／10369〜10370行目）で実ファイル確認し、いずれも複数行定義・@hide・非Deprecated、既存カバーなしを grep 0件で確認。active_unlock_on_unlock_intent_when_biometric_enrolled は単独で登録された場合にアンロックインテントでアクティブアンロックを要求する生体認証種別のパイプ区切りリスト、active_unlock_wakeups_considered_unlock_intents はアンロックインテントとして扱うウェイクアップ理由のパイプ区切りリストで、いずれも値の有無パターンで実装し、モック＋シナリオUNで検証（シナリオUMの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：アクティブアンロックの顔認証取得情報コード (active_unlock_on_face_acquire_info、Settings.Secure) とバックアップローカルトランスポートのパラメータ (backup_local_transport_parameters、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、10346〜10347行目／10867〜10868行目）で実ファイル確認し、いずれも複数行定義・@hide・非Deprecated、既存カバーなしを grep 0件で確認。active_unlock_on_face_acquire_info は生体認証失敗として扱う顔認証の取得情報コードのパイプ区切りリスト、backup_local_transport_parameters はローカルバックアップトランスポート向けのパラメータ文字列で、いずれも値の有無パターンで実装し、モック＋シナリオUMで検証（シナリオULの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：緊急ジェスチャーUIの最終起動時刻 (emergency_gesture_ui_last_started_millis、Settings.Secure) とアクティブアンロックの顔認証エラーコード (active_unlock_on_face_errors、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、10104〜10105行目／10335〜10336行目）で実ファイル確認し、いずれも複数行定義・@hide・非Deprecated、既存カバーなしを grep 0件で確認。emergency_gesture_ui_last_started_millis は緊急ジェスチャーUIが最後に起動した時刻ミリ秒、active_unlock_on_face_errors は生体認証失敗として扱う顔認証エラーコードのパイプ区切りリストで、いずれも値の有無パターンで実装し、モック＋シナリオULで検証（シナリオUKの続き）。
