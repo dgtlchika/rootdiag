@@ -2637,6 +2637,12 @@ expect_contains "UC: rooted は戻るジェスチャーの左側インセット�
 expect_contains "UC: clean は戻るジェスチャーの右側インセット倍率なし" "$OUT_A" "戻るジェスチャーの右側インセット倍率 (back_gesture_inset_scale_right) は設定されていません"
 expect_contains "UC: rooted は戻るジェスチャーの右側インセット倍率を検出" "$OUT_B" "戻るジェスチャーの右側インセット倍率 (back_gesture_inset_scale_right) = 1"
 
+echo "== シナリオUD: Bluetooth発見可能性とそのタイムアウト =="
+expect_contains "UD: clean はBluetooth発見可能性なし" "$OUT_A" "Bluetooth発見可能性 (bluetooth_discoverability) は設定されていません"
+expect_contains "UD: rooted はBluetooth発見可能性を検出" "$OUT_B" "Bluetooth発見可能性 (bluetooth_discoverability) = 2"
+expect_contains "UD: clean はBluetooth発見可能性タイムアウトなし" "$OUT_A" "Bluetooth発見可能性タイムアウト (bluetooth_discoverability_timeout) は設定されていません"
+expect_contains "UD: rooted はBluetooth発見可能性タイムアウトを検出" "$OUT_B" "Bluetooth発見可能性タイムアウト (bluetooth_discoverability_timeout) = 120"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

@@ -9022,6 +9022,26 @@ else
       ;;
   esac
 
+  _btdiscoverability=$("$SETTINGS" get system bluetooth_discoverability 2>/dev/null)
+  case "$_btdiscoverability" in
+    ""|null)
+      r_clear "Bluetooth発見可能性 (bluetooth_discoverability) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetooth発見可能性 (bluetooth_discoverability) = ${_btdiscoverability}（他のBluetooth機器からこの端末を発見・接続できるかを示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _btdiscoverabilitytimeout=$("$SETTINGS" get system bluetooth_discoverability_timeout 2>/dev/null)
+  case "$_btdiscoverabilitytimeout" in
+    ""|null)
+      r_clear "Bluetooth発見可能性タイムアウト (bluetooth_discoverability_timeout) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetooth発見可能性タイムアウト (bluetooth_discoverability_timeout) = ${_btdiscoverabilitytimeout}（Bluetoothが発見可能な状態を維持する秒数を示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _volumebluetoothsco=$("$SETTINGS" get system volume_bluetooth_sco 2>/dev/null)
   case "$_volumebluetoothsco" in
     ""|null)

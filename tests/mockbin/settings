@@ -912,6 +912,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         volume_ring) echo "8" ;;
         volume_system) echo "3" ;;
         volume_bluetooth_sco) echo "2" ;;
+        bluetooth_discoverability) echo "2" ;;
+        bluetooth_discoverability_timeout) echo "120" ;;
         volume_a11y) echo "9" ;;
         volume_assistant) echo "4" ;;
         volume_master) echo "1" ;;
