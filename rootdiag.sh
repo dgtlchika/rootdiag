@@ -9342,6 +9342,26 @@ else
       ;;
   esac
 
+  _lockscreendisabled=$("$SETTINGS" get system lockscreen.disabled 2>/dev/null)
+  case "$_lockscreendisabled" in
+    ""|null)
+      r_clear "ロック画面の無効化 (lockscreen.disabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロック画面の無効化 (lockscreen.disabled) = ${_lockscreendisabled}（ロック画面の無効化の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _localepreferences=$("$SETTINGS" get system locale_preferences 2>/dev/null)
+  case "$_localepreferences" in
+    ""|null)
+      r_clear "ロケール設定 (locale_preferences) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロケール設定 (locale_preferences) = ${_localepreferences}（ロケール設定の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

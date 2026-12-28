@@ -939,6 +939,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         ring_vibration_intensity) echo "2" ;;
         haptic_feedback_intensity) echo "2" ;;
         hardware_haptic_feedback_intensity) echo "2" ;;
+        lockscreen.disabled) echo "1" ;;
+        locale_preferences) echo "ja-JP" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

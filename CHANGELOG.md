@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：ロック画面の無効化 (lockscreen.disabled、Settings.System) とロケール設定 (locale_preferences、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5507行目／5719行目）で実ファイル確認し、既存カバーなしを grep 0件で確認（未使用キー21件のうち Deprecated 群は除外）。いずれも値の有無パターンで実装し、モック＋シナリオTSで検証（シナリオTRの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：触覚フィードバックの強さ (haptic_feedback_intensity、Settings.System) とハードウェア触覚フィードバックの強さ (hardware_haptic_feedback_intensity、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4915行目／4933行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれも振動の強さ（0=オフ／1=弱／2=中／3=強）で、値の有無パターンで実装し、モック＋シナリオTRで検証（シナリオTQの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：通知振動の強さ (notification_vibration_intensity、Settings.System) と着信振動の強さ (ring_vibration_intensity、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4879行目／4897行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。いずれも振動の強さ（0=オフ／1=弱／2=中／3=強）で、値の有無パターンで実装し、モック＋シナリオTQで検証（シナリオTPの続き）。

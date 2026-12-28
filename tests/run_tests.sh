@@ -2571,6 +2571,12 @@ expect_contains "TR: rooted は触覚フィードバックの強さを検出" "$
 expect_contains "TR: clean はハードウェア触覚フィードバックの強さなし" "$OUT_A" "ハードウェア触覚フィードバックの強さ (hardware_haptic_feedback_intensity) は設定されていません"
 expect_contains "TR: rooted はハードウェア触覚フィードバックの強さを検出" "$OUT_B" "ハードウェア触覚フィードバックの強さ (hardware_haptic_feedback_intensity) = 2"
 
+echo "== シナリオTS: ロック画面の無効化／ロケール設定 =="
+expect_contains "TS: clean はロック画面の無効化なし" "$OUT_A" "ロック画面の無効化 (lockscreen.disabled) は設定されていません"
+expect_contains "TS: rooted はロック画面の無効化を検出" "$OUT_B" "ロック画面の無効化 (lockscreen.disabled) = 1"
+expect_contains "TS: clean はロケール設定なし" "$OUT_A" "ロケール設定 (locale_preferences) は設定されていません"
+expect_contains "TS: rooted はロケール設定を検出" "$OUT_B" "ロケール設定 (locale_preferences) = ja-JP"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
