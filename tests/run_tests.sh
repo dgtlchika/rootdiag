@@ -2565,6 +2565,12 @@ expect_contains "TQ: rooted は通知振動の強さを検出" "$OUT_B" "通知�
 expect_contains "TQ: clean は着信振動の強さなし" "$OUT_A" "着信振動の強さ (ring_vibration_intensity) は設定されていません"
 expect_contains "TQ: rooted は着信振動の強さを検出" "$OUT_B" "着信振動の強さ (ring_vibration_intensity) = 2"
 
+echo "== シナリオTR: 触覚フィードバックの強さ／ハードウェア触覚フィードバックの強さ =="
+expect_contains "TR: clean は触覚フィードバックの強さなし" "$OUT_A" "触覚フィードバックの強さ (haptic_feedback_intensity) は設定されていません"
+expect_contains "TR: rooted は触覚フィードバックの強さを検出" "$OUT_B" "触覚フィードバックの強さ (haptic_feedback_intensity) = 2"
+expect_contains "TR: clean はハードウェア触覚フィードバックの強さなし" "$OUT_A" "ハードウェア触覚フィードバックの強さ (hardware_haptic_feedback_intensity) は設定されていません"
+expect_contains "TR: rooted はハードウェア触覚フィードバックの強さを検出" "$OUT_B" "ハードウェア触覚フィードバックの強さ (hardware_haptic_feedback_intensity) = 2"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

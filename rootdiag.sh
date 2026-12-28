@@ -9322,6 +9322,26 @@ else
       ;;
   esac
 
+  _hapticfeedbackintensity=$("$SETTINGS" get system haptic_feedback_intensity 2>/dev/null)
+  case "$_hapticfeedbackintensity" in
+    ""|null)
+      r_clear "触覚フィードバックの強さ (haptic_feedback_intensity) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "触覚フィードバックの強さ (haptic_feedback_intensity) = ${_hapticfeedbackintensity}（触覚フィードバックの強さの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _hardwarehapticfeedbackintensity=$("$SETTINGS" get system hardware_haptic_feedback_intensity 2>/dev/null)
+  case "$_hardwarehapticfeedbackintensity" in
+    ""|null)
+      r_clear "ハードウェア触覚フィードバックの強さ (hardware_haptic_feedback_intensity) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ハードウェア触覚フィードバックの強さ (hardware_haptic_feedback_intensity) = ${_hardwarehapticfeedbackintensity}（ハードウェア触覚フィードバックの強さの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
