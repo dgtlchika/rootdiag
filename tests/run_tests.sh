@@ -2595,6 +2595,12 @@ expect_contains "TV: rooted はアラーム音キャッシュを検出" "$OUT_B"
 expect_contains "TV: clean はメディアボタンレシーバーなし" "$OUT_A" "メディアボタンレシーバー (media_button_receiver) は設定されていません"
 expect_contains "TV: rooted はメディアボタンレシーバーを検出" "$OUT_B" "メディアボタンレシーバー (media_button_receiver) = com.example.media/.MediaButtonReceiver"
 
+echo "== シナリオTW: サイレント時のバイブレーション／メディアコントロールの自動起動 =="
+expect_contains "TW: clean はサイレント時のバイブレーションなし" "$OUT_A" "サイレント時のバイブレーション (vibrate_in_silent) は設定されていません"
+expect_contains "TW: rooted はサイレント時のバイブレーションを検出" "$OUT_B" "サイレント時のバイブレーション (vibrate_in_silent) = 1"
+expect_contains "TW: clean はメディアコントロールの自動起動なし" "$OUT_A" "メディアコントロールの自動起動 (auto_launch_media_controls) は設定されていません"
+expect_contains "TW: rooted はメディアコントロールの自動起動を検出" "$OUT_B" "メディアコントロールの自動起動 (auto_launch_media_controls) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

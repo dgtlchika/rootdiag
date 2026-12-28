@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：サイレント時のバイブレーション (vibrate_in_silent、Settings.System) とメディアコントロールの自動起動 (auto_launch_media_controls、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5072行目／5981行目）で実ファイル確認し、いずれも非Deprecated、既存カバーなしを grep 0件で確認（未使用キー13件から選定。Deprecated の wifi_static_* 等と、値定数・接尾辞のキーは除外）。vibrate_in_silent は @Readable、auto_launch_media_controls は @hide。いずれも値の有無パターンで実装し、モック＋シナリオTWで検証（シナリオTVの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：アラーム音キャッシュ (alarm_alert_cache、Settings.System) とメディアボタンレシーバー (media_button_receiver、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5180行目／5190行目）で実ファイル確認し、いずれも @Readable・非Deprecated、既存カバーなしを grep 0件で確認（未使用キー15件から選定）。いずれも値の有無パターンで実装し、モック＋シナリオTVで検証（シナリオTUの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：着信音キャッシュ (ringtone_cache、Settings.System) と通知音キャッシュ (notification_sound_cache、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5134行目／5157行目）で実ファイル確認し、いずれも @Readable・非Deprecated、既存カバーなしを grep 0件で確認（未使用キー17件から選定。wifi_static_gateway 等の静的IP残りキーは @Deprecated のため不採用）。いずれも値の有無パターンで実装し、モック＋シナリオTUで検証（シナリオTTの続き）。

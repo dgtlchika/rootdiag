@@ -9422,6 +9422,26 @@ else
       ;;
   esac
 
+  _vibsilent=$("$SETTINGS" get system vibrate_in_silent 2>/dev/null)
+  case "$_vibsilent" in
+    ""|null)
+      r_clear "サイレント時のバイブレーション (vibrate_in_silent) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "サイレント時のバイブレーション (vibrate_in_silent) = ${_vibsilent}（サイレント時のバイブレーションの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _mediallaunch=$("$SETTINGS" get system auto_launch_media_controls 2>/dev/null)
+  case "$_mediallaunch" in
+    ""|null)
+      r_clear "メディアコントロールの自動起動 (auto_launch_media_controls) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "メディアコントロールの自動起動 (auto_launch_media_controls) = ${_mediallaunch}（メディアコントロールの自動起動の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
