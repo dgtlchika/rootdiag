@@ -2577,6 +2577,12 @@ expect_contains "TS: rooted はロック画面の無効化を検出" "$OUT_B" "�
 expect_contains "TS: clean はロケール設定なし" "$OUT_A" "ロケール設定 (locale_preferences) は設定されていません"
 expect_contains "TS: rooted はロケール設定を検出" "$OUT_B" "ロケール設定 (locale_preferences) = ja-JP"
 
+echo "== シナリオTT: Wi-Fi静的IPの使用／Wi-Fi静的IPアドレス =="
+expect_contains "TT: clean はWi-Fi静的IPの使用なし" "$OUT_A" "Wi-Fi静的IPの使用 (wifi_use_static_ip) は設定されていません"
+expect_contains "TT: rooted はWi-Fi静的IPの使用を検出" "$OUT_B" "Wi-Fi静的IPの使用 (wifi_use_static_ip) = 1"
+expect_contains "TT: clean はWi-Fi静的IPアドレスなし" "$OUT_A" "Wi-Fi静的IPアドレス (wifi_static_ip) は設定されていません"
+expect_contains "TT: rooted はWi-Fi静的IPアドレスを検出" "$OUT_B" "Wi-Fi静的IPアドレス (wifi_static_ip) = 192.168.0.50"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

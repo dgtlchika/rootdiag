@@ -941,6 +941,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         hardware_haptic_feedback_intensity) echo "2" ;;
         lockscreen.disabled) echo "1" ;;
         locale_preferences) echo "ja-JP" ;;
+        wifi_use_static_ip) echo "1" ;;
+        wifi_static_ip) echo "192.168.0.50" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

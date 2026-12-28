@@ -9362,6 +9362,26 @@ else
       ;;
   esac
 
+  _wifiusestatip=$("$SETTINGS" get system wifi_use_static_ip 2>/dev/null)
+  case "$_wifiusestatip" in
+    ""|null)
+      r_clear "Wi-Fi静的IPの使用 (wifi_use_static_ip) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi静的IPの使用 (wifi_use_static_ip) = ${_wifiusestatip}（Wi-Fi静的IPの使用の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wifistaticip=$("$SETTINGS" get system wifi_static_ip 2>/dev/null)
+  case "$_wifistaticip" in
+    ""|null)
+      r_clear "Wi-Fi静的IPアドレス (wifi_static_ip) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi静的IPアドレス (wifi_static_ip) = ${_wifistaticip}（Wi-Fi静的IPアドレスの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
