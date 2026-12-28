@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：通知済みの非ユーザー補助カテゴリサービス (notified_non_accessibility_category_services、Settings.Secure) とタッチ探索を許可されたユーザー補助サービス (touch_exploration_granted_accessibility_services、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、7998行目／8008行目）で実ファイル確認し、いずれも @Readable・非Deprecated で既存カバーなしを grep 0件で確認。enabled_accessibility_services はカバー済みで、その隣に定義されたユーザー補助サービス関連の2件だけが欠けていた。notified_non_accessibility_category_services は非ユーザー補助カテゴリとして通知されたユーザー補助サービスの一覧、touch_exploration_granted_accessibility_services は端末をタッチ探索モードにする許可をユーザーが与えたユーザー補助サービスの一覧で、いずれも値の有無パターンで実装し、モック＋シナリオUGで検証（シナリオUFの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：Wi-Fi静的DNS1 (wifi_static_dns1、Settings.System) とWi-Fi静的DNS2 (wifi_static_dns2、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4557行目／4568行目）で実ファイル確認し、いずれも既存カバーなしを grep 0件で確認。wifi_static_ip／wifi_static_gateway／wifi_static_netmask はカバー済み（シナリオTT／UE）で、静的IPファミリーのうち DNS の2件だけが欠けていた。wifi_static_dns1 は静的IP使用時のプライマリDNSサーバー、wifi_static_dns2 はセカンダリDNSサーバーのIPアドレスで、いずれも値の有無パターンで実装し、モック＋シナリオUFで検証（シナリオUEの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：Wi-Fi静的ゲートウェイ (wifi_static_gateway、Settings.System) とWi-Fi静的ネットマスク (wifi_static_netmask、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4535行目／4546行目）で実ファイル確認し、いずれも @Readable で既存カバーなしを grep 0件で確認。wifi_static_ip／wifi_static_dns1／dns2 は既にカバー済み（シナリオTT）で同じ @Deprecated の兄弟キーのうち、ゲートウェイとネットマスクだけが欠けていた。wifi_static_gateway は静的IP使用時のゲートウェイのIPアドレス、wifi_static_netmask は静的IP使用時のネットマスクで、いずれも値の有無パターンで実装し、モック＋シナリオUEで検証（シナリオUDの続き）。

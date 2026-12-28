@@ -1200,6 +1200,26 @@ else
       ;;
   esac
 
+  _notifiednonaccess=$("$SETTINGS" get secure notified_non_accessibility_category_services 2>/dev/null)
+  case "$_notifiednonaccess" in
+    ""|null)
+      r_clear "通知済みの非ユーザー補助カテゴリサービス (notified_non_accessibility_category_services) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知済みの非ユーザー補助カテゴリサービス (notified_non_accessibility_category_services) = ${_notifiednonaccess}（非ユーザー補助カテゴリとして通知されたユーザー補助サービスの一覧が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _touchexploregranted=$("$SETTINGS" get secure touch_exploration_granted_accessibility_services 2>/dev/null)
+  case "$_touchexploregranted" in
+    ""|null)
+      r_clear "タッチ探索を許可されたユーザー補助サービス (touch_exploration_granted_accessibility_services) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タッチ探索を許可されたユーザー補助サービス (touch_exploration_granted_accessibility_services) = ${_touchexploregranted}（端末をタッチ探索モードにする許可をユーザーが与えたユーザー補助サービスの一覧が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notiflisten=$("$SETTINGS" get secure enabled_notification_listeners 2>/dev/null)
   case "$_notiflisten" in
     ""|null)

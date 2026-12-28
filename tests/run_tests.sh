@@ -2655,6 +2655,12 @@ expect_contains "UF: rooted はWi-Fi静的DNS1を検出" "$OUT_B" "Wi-Fi静的DN
 expect_contains "UF: clean はWi-Fi静的DNS2なし" "$OUT_A" "Wi-Fi静的DNS2 (wifi_static_dns2) は設定されていません"
 expect_contains "UF: rooted はWi-Fi静的DNS2を検出" "$OUT_B" "Wi-Fi静的DNS2 (wifi_static_dns2) = 8.8.8.8"
 
+echo "== シナリオUG: 通知済みの非ユーザー補助カテゴリサービスとタッチ探索を許可されたユーザー補助サービス =="
+expect_contains "UG: clean は通知済みの非ユーザー補助カテゴリサービスなし" "$OUT_A" "通知済みの非ユーザー補助カテゴリサービス (notified_non_accessibility_category_services) は設定されていません"
+expect_contains "UG: rooted は通知済みの非ユーザー補助カテゴリサービスを検出" "$OUT_B" "通知済みの非ユーザー補助カテゴリサービス (notified_non_accessibility_category_services) = com.example.a11y/.A11yService"
+expect_contains "UG: clean はタッチ探索を許可されたユーザー補助サービスなし" "$OUT_A" "タッチ探索を許可されたユーザー補助サービス (touch_exploration_granted_accessibility_services) は設定されていません"
+expect_contains "UG: rooted はタッチ探索を許可されたユーザー補助サービスを検出" "$OUT_B" "タッチ探索を許可されたユーザー補助サービス (touch_exploration_granted_accessibility_services) = com.example.a11y/.A11yService"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
