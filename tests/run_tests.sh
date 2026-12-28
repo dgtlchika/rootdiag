@@ -2541,6 +2541,12 @@ expect_contains "TM: rooted はシステムロケールを検出" "$OUT_B" "シ�
 expect_contains "TM: clean はSIP通話オプションなし" "$OUT_A" "SIP通話オプション (sip_call_options) は設定されていません"
 expect_contains "TM: rooted はSIP通話オプションを検出" "$OUT_B" "SIP通話オプション (sip_call_options) = SIP_ALWAYS"
 
+echo "== シナリオTN: セットアップウィザード／Wi-Fi通話タイミング =="
+expect_contains "TN: clean はセットアップウィザード実行済みなし" "$OUT_A" "セットアップウィザード実行済み (setup_wizard_has_run) は設定されていません"
+expect_contains "TN: rooted はセットアップウィザード実行済みを検出" "$OUT_B" "セットアップウィザード実行済み (setup_wizard_has_run) = 1"
+expect_contains "TN: clean はWi-Fi通話タイミングなし" "$OUT_A" "Wi-Fi通話の利用タイミング (when_to_make_wifi_calls) は設定されていません"
+expect_contains "TN: rooted はWi-Fi通話タイミングを検出" "$OUT_B" "Wi-Fi通話の利用タイミング (when_to_make_wifi_calls) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

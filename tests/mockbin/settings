@@ -929,6 +929,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         notifications_use_ring_volume) echo "1" ;;
         system_locales) echo "ja-JP" ;;
         sip_call_options) echo "SIP_ALWAYS" ;;
+        setup_wizard_has_run) echo "1" ;;
+        when_to_make_wifi_calls) echo "1" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

@@ -9242,6 +9242,26 @@ else
       ;;
   esac
 
+  _setupwizardhasrun=$("$SETTINGS" get system setup_wizard_has_run 2>/dev/null)
+  case "$_setupwizardhasrun" in
+    ""|null)
+      r_clear "セットアップウィザード実行済み (setup_wizard_has_run) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "セットアップウィザード実行済み (setup_wizard_has_run) = ${_setupwizardhasrun}（セットアップウィザードの実行有無の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _whentomakewificalls=$("$SETTINGS" get system when_to_make_wifi_calls 2>/dev/null)
+  case "$_whentomakewificalls" in
+    ""|null)
+      r_clear "Wi-Fi通話の利用タイミング (when_to_make_wifi_calls) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi通話の利用タイミング (when_to_make_wifi_calls) = ${_whentomakewificalls}（Wi-Fi通話を使うタイミングの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

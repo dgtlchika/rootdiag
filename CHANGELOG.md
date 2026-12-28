@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：セットアップウィザード実行済み (setup_wizard_has_run、Settings.System) とWi-Fi通話の利用タイミング (when_to_make_wifi_calls、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5270行目／5954行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。setup_wizard_has_run はセットアップウィザードの実行有無、when_to_make_wifi_calls はWi-Fi通話を使うタイミングで、値の有無パターンで実装し、モック＋シナリオTNで検証（シナリオTMの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：システムロケール (system_locales、Settings.System) とSIP通話オプション (sip_call_options、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4640行目／5587行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。system_locales はシステムロケールのシリアライズ値、sip_call_options はSIP通話の発信方法（SIP_ALWAYS／SIP_ADDRESS_ONLY）で、値の有無パターンで実装し、モック＋シナリオTMで検証（シナリオTLの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：DTMFトーン種別 (dtmf_tone_type、Settings.System) と通知音量の着信音量連動 (notifications_use_ring_volume、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5377行目／5055行目）で実ファイル確認し、既存カバーなしを grep 0件で確認。dtmf_tone_type はダイヤル時のDTMFトーン種別（0=通常／1=長め、CDMA向け）、notifications_use_ring_volume は通知音量を着信音量に連動させるかどうかで、値の有無パターンで実装し、モック＋シナリオTLで検証（シナリオTKの続き）。
