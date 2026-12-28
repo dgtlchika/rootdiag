@@ -2703,6 +2703,12 @@ expect_contains "UN: rooted はアクティブアンロックのアンロック�
 expect_contains "UN: clean はアクティブアンロックのアンロックインテント扱いウェイク理由なし" "$OUT_A" "アクティブアンロックのアンロックインテント扱いウェイク理由 (active_unlock_wakeups_considered_unlock_intents) は設定されていません"
 expect_contains "UN: rooted はアクティブアンロックのアンロックインテント扱いウェイク理由を検出" "$OUT_B" "アクティブアンロックのアンロックインテント扱いウェイク理由 (active_unlock_wakeups_considered_unlock_intents) = 0|3"
 
+echo "== シナリオUO: アクティブアンロックのキーガード強制解除ウェイク理由と自動入力ユーザーデータのフィールド分類ID最大数 =="
+expect_contains "UO: clean はアクティブアンロックのキーガード強制解除ウェイク理由なし" "$OUT_A" "アクティブアンロックのキーガード強制解除ウェイク理由 (active_unlock_wakeups_to_force_dismiss_keyguard) は設定されていません"
+expect_contains "UO: rooted はアクティブアンロックのキーガード強制解除ウェイク理由を検出" "$OUT_B" "アクティブアンロックのキーガード強制解除ウェイク理由 (active_unlock_wakeups_to_force_dismiss_keyguard) = 0|3"
+expect_contains "UO: clean は自動入力ユーザーデータのフィールド分類ID最大数なし" "$OUT_A" "自動入力ユーザーデータのフィールド分類ID最大数 (autofill_user_data_max_field_classification_size) は設定されていません"
+expect_contains "UO: rooted は自動入力ユーザーデータのフィールド分類ID最大数を検出" "$OUT_B" "自動入力ユーザーデータのフィールド分類ID最大数 (autofill_user_data_max_field_classification_size) = 10"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

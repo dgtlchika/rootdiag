@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：アクティブアンロックのキーガード強制解除ウェイク理由 (active_unlock_wakeups_to_force_dismiss_keyguard、Settings.Secure) と自動入力ユーザーデータのフィールド分類ID最大数 (autofill_user_data_max_field_classification_size、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、10380〜10381行目／7262〜7263行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認（autofill 側は定数名に IDS を含むが保存される値文字列には ids が含まれない点も原典どおり）。active_unlock_wakeups_to_force_dismiss_keyguard はアクティブアンロック成功時にキーガードを強制解除するウェイクアップ理由のパイプ区切りリスト、autofill_user_data_max_field_classification_size は自動入力のユーザーデータが返すフィールド分類IDの最大数で、いずれも値の有無パターンで実装し、モック＋シナリオUOで検証（シナリオUNの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：アクティブアンロックのアンロックインテント対象生体認証種別 (active_unlock_on_unlock_intent_when_biometric_enrolled、Settings.Secure) とアクティブアンロックのアンロックインテント扱いウェイク理由 (active_unlock_wakeups_considered_unlock_intents、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、10358〜10359行目／10369〜10370行目）で実ファイル確認し、いずれも複数行定義・@hide・非Deprecated、既存カバーなしを grep 0件で確認。active_unlock_on_unlock_intent_when_biometric_enrolled は単独で登録された場合にアンロックインテントでアクティブアンロックを要求する生体認証種別のパイプ区切りリスト、active_unlock_wakeups_considered_unlock_intents はアンロックインテントとして扱うウェイクアップ理由のパイプ区切りリストで、いずれも値の有無パターンで実装し、モック＋シナリオUNで検証（シナリオUMの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：アクティブアンロックの顔認証取得情報コード (active_unlock_on_face_acquire_info、Settings.Secure) とバックアップローカルトランスポートのパラメータ (backup_local_transport_parameters、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、10346〜10347行目／10867〜10868行目）で実ファイル確認し、いずれも複数行定義・@hide・非Deprecated、既存カバーなしを grep 0件で確認。active_unlock_on_face_acquire_info は生体認証失敗として扱う顔認証の取得情報コードのパイプ区切りリスト、backup_local_transport_parameters はローカルバックアップトランスポート向けのパラメータ文字列で、いずれも値の有無パターンで実装し、モック＋シナリオUMで検証（シナリオULの続き）。

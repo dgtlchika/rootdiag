@@ -9062,6 +9062,26 @@ else
       ;;
   esac
 
+  _audismiss=$("$SETTINGS" get secure active_unlock_wakeups_to_force_dismiss_keyguard 2>/dev/null)
+  case "$_audismiss" in
+    ""|null)
+      r_clear "アクティブアンロックのキーガード強制解除ウェイク理由 (active_unlock_wakeups_to_force_dismiss_keyguard) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アクティブアンロックのキーガード強制解除ウェイク理由 (active_unlock_wakeups_to_force_dismiss_keyguard) = ${_audismiss}（アクティブアンロック成功時にキーガードを強制解除するウェイクアップ理由のパイプ区切りリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _afclasssize=$("$SETTINGS" get secure autofill_user_data_max_field_classification_size 2>/dev/null)
+  case "$_afclasssize" in
+    ""|null)
+      r_clear "自動入力ユーザーデータのフィールド分類ID最大数 (autofill_user_data_max_field_classification_size) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動入力ユーザーデータのフィールド分類ID最大数 (autofill_user_data_max_field_classification_size) = ${_afclasssize}（自動入力のユーザーデータが返すフィールド分類IDの最大数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

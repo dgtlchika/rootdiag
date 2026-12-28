@@ -279,6 +279,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         backup_local_transport_parameters) echo "fake_encryption_flag=true" ;;
         active_unlock_on_unlock_intent_when_biometric_enrolled) echo "0|3" ;;
         active_unlock_wakeups_considered_unlock_intents) echo "0|3" ;;
+        active_unlock_wakeups_to_force_dismiss_keyguard) echo "0|3" ;;
+        autofill_user_data_max_field_classification_size) echo "10" ;;
         sfps_performant_auth_enabled_v2) echo "1" ;;
         biometric_virtual_enabled) echo "1" ;;
         backup_auto_restore) echo "1" ;;
