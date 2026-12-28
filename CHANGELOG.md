@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：ディスプレイの色モードのベンダーヒント (display_color_mode_vendor_hint、Settings.System) とユーザー補助向け画面回転ロックトグルの非表示 (hide_rotation_lock_toggle_for_accessibility、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4680行目／5333行目）で実ファイル確認し、いずれも複数行定義・非Deprecated・PRIVATE_SETTINGS登録あり、既存カバーなしを grep 0件で確認。display_color_mode はカバー済みで、表示系のうちこの2件が欠けていた。display_color_mode_vendor_hint は復元されたベンダー色モードの互換性判断に使うヒント、hide_rotation_lock_toggle_for_accessibility はユーザー補助のために画面回転ロックのトグルを非表示にする設定で、いずれも値の有無パターンで実装し、モック＋シナリオUHで検証（シナリオUGの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：通知済みの非ユーザー補助カテゴリサービス (notified_non_accessibility_category_services、Settings.Secure) とタッチ探索を許可されたユーザー補助サービス (touch_exploration_granted_accessibility_services、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、7998行目／8008行目）で実ファイル確認し、いずれも @Readable・非Deprecated で既存カバーなしを grep 0件で確認。enabled_accessibility_services はカバー済みで、その隣に定義されたユーザー補助サービス関連の2件だけが欠けていた。notified_non_accessibility_category_services は非ユーザー補助カテゴリとして通知されたユーザー補助サービスの一覧、touch_exploration_granted_accessibility_services は端末をタッチ探索モードにする許可をユーザーが与えたユーザー補助サービスの一覧で、いずれも値の有無パターンで実装し、モック＋シナリオUGで検証（シナリオUFの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：Wi-Fi静的DNS1 (wifi_static_dns1、Settings.System) とWi-Fi静的DNS2 (wifi_static_dns2、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4557行目／4568行目）で実ファイル確認し、いずれも既存カバーなしを grep 0件で確認。wifi_static_ip／wifi_static_gateway／wifi_static_netmask はカバー済み（シナリオTT／UE）で、静的IPファミリーのうち DNS の2件だけが欠けていた。wifi_static_dns1 は静的IP使用時のプライマリDNSサーバー、wifi_static_dns2 はセカンダリDNSサーバーのIPアドレスで、いずれも値の有無パターンで実装し、モック＋シナリオUFで検証（シナリオUEの続き）。

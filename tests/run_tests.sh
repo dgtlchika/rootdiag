@@ -2661,6 +2661,12 @@ expect_contains "UG: rooted は通知済みの非ユーザー補助カテゴリ�
 expect_contains "UG: clean はタッチ探索を許可されたユーザー補助サービスなし" "$OUT_A" "タッチ探索を許可されたユーザー補助サービス (touch_exploration_granted_accessibility_services) は設定されていません"
 expect_contains "UG: rooted はタッチ探索を許可されたユーザー補助サービスを検出" "$OUT_B" "タッチ探索を許可されたユーザー補助サービス (touch_exploration_granted_accessibility_services) = com.example.a11y/.A11yService"
 
+echo "== シナリオUH: ディスプレイの色モードのベンダーヒントとユーザー補助向け画面回転ロックトグルの非表示 =="
+expect_contains "UH: clean はディスプレイの色モードのベンダーヒントなし" "$OUT_A" "ディスプレイの色モードのベンダーヒント (display_color_mode_vendor_hint) は設定されていません"
+expect_contains "UH: rooted はディスプレイの色モードのベンダーヒントを検出" "$OUT_B" "ディスプレイの色モードのベンダーヒント (display_color_mode_vendor_hint) = 1"
+expect_contains "UH: clean はユーザー補助向け画面回転ロックトグルの非表示なし" "$OUT_A" "ユーザー補助向け画面回転ロックトグルの非表示 (hide_rotation_lock_toggle_for_accessibility) は設定されていません"
+expect_contains "UH: rooted はユーザー補助向け画面回転ロックトグルの非表示を検出" "$OUT_B" "ユーザー補助向け画面回転ロックトグルの非表示 (hide_rotation_lock_toggle_for_accessibility) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

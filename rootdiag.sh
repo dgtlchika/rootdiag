@@ -8882,6 +8882,26 @@ else
       ;;
   esac
 
+  _displaycolormodevendorhint=$("$SETTINGS" get system display_color_mode_vendor_hint 2>/dev/null)
+  case "$_displaycolormodevendorhint" in
+    ""|null)
+      r_clear "ディスプレイの色モードのベンダーヒント (display_color_mode_vendor_hint) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ディスプレイの色モードのベンダーヒント (display_color_mode_vendor_hint) = ${_displaycolormodevendorhint}（復元されたベンダー色モードが新しい端末と互換性があるかを判断するためのヒントの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _hiderotationlock=$("$SETTINGS" get system hide_rotation_lock_toggle_for_accessibility 2>/dev/null)
+  case "$_hiderotationlock" in
+    ""|null)
+      r_clear "ユーザー補助向け画面回転ロックトグルの非表示 (hide_rotation_lock_toggle_for_accessibility) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザー補助向け画面回転ロックトグルの非表示 (hide_rotation_lock_toggle_for_accessibility) = ${_hiderotationlock}（ユーザー補助のために画面回転ロックのトグルを非表示にする設定の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _screenbrightnessfloat=$("$SETTINGS" get system screen_brightness_float 2>/dev/null)
   case "$_screenbrightnessfloat" in
     ""|null)
