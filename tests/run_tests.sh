@@ -2649,6 +2649,12 @@ expect_contains "UE: rooted はWi-Fi静的ゲートウェイを検出" "$OUT_B" 
 expect_contains "UE: clean はWi-Fi静的ネットマスクなし" "$OUT_A" "Wi-Fi静的ネットマスク (wifi_static_netmask) は設定されていません"
 expect_contains "UE: rooted はWi-Fi静的ネットマスクを検出" "$OUT_B" "Wi-Fi静的ネットマスク (wifi_static_netmask) = 255.255.255.0"
 
+echo "== シナリオUF: Wi-Fi静的DNS1とDNS2 =="
+expect_contains "UF: clean はWi-Fi静的DNS1なし" "$OUT_A" "Wi-Fi静的DNS1 (wifi_static_dns1) は設定されていません"
+expect_contains "UF: rooted はWi-Fi静的DNS1を検出" "$OUT_B" "Wi-Fi静的DNS1 (wifi_static_dns1) = 192.168.0.1"
+expect_contains "UF: clean はWi-Fi静的DNS2なし" "$OUT_A" "Wi-Fi静的DNS2 (wifi_static_dns2) は設定されていません"
+expect_contains "UF: rooted はWi-Fi静的DNS2を検出" "$OUT_B" "Wi-Fi静的DNS2 (wifi_static_dns2) = 8.8.8.8"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

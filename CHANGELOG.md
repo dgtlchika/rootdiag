@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：Wi-Fi静的DNS1 (wifi_static_dns1、Settings.System) とWi-Fi静的DNS2 (wifi_static_dns2、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4557行目／4568行目）で実ファイル確認し、いずれも既存カバーなしを grep 0件で確認。wifi_static_ip／wifi_static_gateway／wifi_static_netmask はカバー済み（シナリオTT／UE）で、静的IPファミリーのうち DNS の2件だけが欠けていた。wifi_static_dns1 は静的IP使用時のプライマリDNSサーバー、wifi_static_dns2 はセカンダリDNSサーバーのIPアドレスで、いずれも値の有無パターンで実装し、モック＋シナリオUFで検証（シナリオUEの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：Wi-Fi静的ゲートウェイ (wifi_static_gateway、Settings.System) とWi-Fi静的ネットマスク (wifi_static_netmask、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4535行目／4546行目）で実ファイル確認し、いずれも @Readable で既存カバーなしを grep 0件で確認。wifi_static_ip／wifi_static_dns1／dns2 は既にカバー済み（シナリオTT）で同じ @Deprecated の兄弟キーのうち、ゲートウェイとネットマスクだけが欠けていた。wifi_static_gateway は静的IP使用時のゲートウェイのIPアドレス、wifi_static_netmask は静的IP使用時のネットマスクで、いずれも値の有無パターンで実装し、モック＋シナリオUEで検証（シナリオUDの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：Bluetooth発見可能性 (bluetooth_discoverability、Settings.System) とBluetooth発見可能性タイムアウト (bluetooth_discoverability_timeout、Settings.System)。Settings.Global／Secure／System の未使用候補を複数行定義も拾う走査で再精査し（Global 73件／Secure 21件／System 19件）、Deprecated・接頭辞・値定数・STEM系・内部パラメータ塊・内部状態系・キャッシュ期間系を除いた中から、意味のある2件を選定した。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4579行目／4588行目）で実ファイル確認し、いずれも複数行定義・@Readable・非Deprecated・PUBLIC_SETTINGS登録あり、既存カバーなしを grep 0件で確認。bluetooth_discoverability は他のBluetooth機器からこの端末を発見・接続できるかを示す値（2=発見・接続可／1=接続のみ／0=いずれも不可）、bluetooth_discoverability_timeout はBluetoothが発見可能な状態を維持する秒数で、いずれも値の有無パターンで実装し、モック＋シナリオUDで検証（シナリオUCの続き）。

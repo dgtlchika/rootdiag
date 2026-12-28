@@ -9422,6 +9422,26 @@ else
       ;;
   esac
 
+  _wifistaticdns1=$("$SETTINGS" get system wifi_static_dns1 2>/dev/null)
+  case "$_wifistaticdns1" in
+    ""|null)
+      r_clear "Wi-Fi静的DNS1 (wifi_static_dns1) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi静的DNS1 (wifi_static_dns1) = ${_wifistaticdns1}（Wi-Fi静的IP使用時のプライマリDNSサーバーのIPアドレスの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wifistaticdns2=$("$SETTINGS" get system wifi_static_dns2 2>/dev/null)
+  case "$_wifistaticdns2" in
+    ""|null)
+      r_clear "Wi-Fi静的DNS2 (wifi_static_dns2) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi静的DNS2 (wifi_static_dns2) = ${_wifistaticdns2}（Wi-Fi静的IP使用時のセカンダリDNSサーバーのIPアドレスの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _ringcache=$("$SETTINGS" get system ringtone_cache 2>/dev/null)
   case "$_ringcache" in
     ""|null)
