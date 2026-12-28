@@ -9122,6 +9122,26 @@ else
       ;;
   esac
 
+  _styluspointer=$("$SETTINGS" get secure stylus_pointer_icon_enabled 2>/dev/null)
+  case "$_styluspointer" in
+    ""|null)
+      r_clear "スタイラスポインターアイコン (stylus_pointer_icon_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "スタイラスポインターアイコン (stylus_pointer_icon_enabled) = ${_styluspointer}（スタイラスのポインターアイコン表示の有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _chargeoptmode=$("$SETTINGS" get secure charge_optimization_mode 2>/dev/null)
+  case "$_chargeoptmode" in
+    ""|null)
+      r_clear "充電最適化モード (charge_optimization_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "充電最適化モード (charge_optimization_mode) = ${_chargeoptmode}（適用される充電最適化モード（0〜10、0は最適化なし）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

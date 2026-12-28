@@ -285,6 +285,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         private_space_auto_lock) echo "2" ;;
         key_repeat_timeout) echo "400" ;;
         key_repeat_delay) echo "50" ;;
+        stylus_pointer_icon_enabled) echo "1" ;;
+        charge_optimization_mode) echo "3" ;;
         sfps_performant_auth_enabled_v2) echo "1" ;;
         biometric_virtual_enabled) echo "1" ;;
         backup_auto_restore) echo "1" ;;

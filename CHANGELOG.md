@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：スタイラスポインターアイコン (stylus_pointer_icon_enabled、Settings.Secure) と充電最適化モード (charge_optimization_mode、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、12593行目／12713行目）で実ファイル確認し、いずれも @hide・非Deprecated（stylus_pointer_icon_enabled は @Readable も付与）、既存カバーなしを grep 0件で確認。stylus_pointer_icon_enabled はスタイラスのポインターアイコン表示の有効状態、charge_optimization_mode は適用される充電最適化モード（0〜10、0は最適化なし）で、いずれも値の有無パターンで実装し、モック＋シナリオURで検証（シナリオUQの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：キーリピート開始までの時間 (key_repeat_timeout、Settings.Secure) とキーリピート間隔 (key_repeat_delay、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、9103行目／9109行目）で実ファイル確認し、いずれも @hide・非Deprecated（定数名は KEY_REPEAT_TIMEOUT_MS／KEY_REPEAT_DELAY_MS で、保存される値文字列は _ms を含まない点も原典どおり）、既存カバーなしを grep 0件で確認。key_repeat_timeout は物理キーボードのキーを長押ししてからリピート入力が始まるまでの時間ミリ秒、key_repeat_delay はその連続入力の間隔ミリ秒で、いずれも値の有無パターンで実装し、モック＋シナリオUQで検証（シナリオUPの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：セキュアウィンドウの無効化 (disable_secure_windows、Settings.Secure) とプライベートスペースの自動ロック (private_space_auto_lock、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、12553行目／12583行目）で実ファイル確認し、いずれも @hide・非Deprecated、android-14.0.0_r1 には無い Android 15 の新規キーで、既存カバーなしを grep 0件で確認。disable_secure_windows はデバッグ可能ビルドでのみ有効で、非ゼロでは全ウィンドウが非セキュア扱いになり FLAG_SECURE 付きウィンドウの内容がスクリーンショットや録画に写る設定、private_space_auto_lock はプライベートスペースの自動ロック方式（0:端末ロック時／1:無操作時／2:端末再起動後）で、いずれも値の有無パターンで実装し、モック＋シナリオUPで検証（シナリオUOの続き）。なお android-14.0.0_r1 の Settings.System／Secure／Global の未使用キーは接頭辞・値定数・Deprecated・@removed のみとなり枯渇したため、今回から android-15.0.0_r1 を原典に切り替えた。

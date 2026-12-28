@@ -2721,6 +2721,12 @@ expect_contains "UQ: rooted はキーリピート開始までの時間を検出"
 expect_contains "UQ: clean はキーリピート間隔なし" "$OUT_A" "キーリピート間隔 (key_repeat_delay) は設定されていません"
 expect_contains "UQ: rooted はキーリピート間隔を検出" "$OUT_B" "キーリピート間隔 (key_repeat_delay) = 50"
 
+echo "== シナリオUR: スタイラスポインターアイコンと充電最適化モード =="
+expect_contains "UR: clean はスタイラスポインターアイコンなし" "$OUT_A" "スタイラスポインターアイコン (stylus_pointer_icon_enabled) は設定されていません"
+expect_contains "UR: rooted はスタイラスポインターアイコンを検出" "$OUT_B" "スタイラスポインターアイコン (stylus_pointer_icon_enabled) = 1"
+expect_contains "UR: clean は充電最適化モードなし" "$OUT_A" "充電最適化モード (charge_optimization_mode) は設定されていません"
+expect_contains "UR: rooted は充電最適化モードを検出" "$OUT_B" "充電最適化モード (charge_optimization_mode) = 3"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
