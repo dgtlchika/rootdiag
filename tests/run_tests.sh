@@ -2583,6 +2583,12 @@ expect_contains "TT: rooted はWi-Fi静的IPの使用を検出" "$OUT_B" "Wi-Fi�
 expect_contains "TT: clean はWi-Fi静的IPアドレスなし" "$OUT_A" "Wi-Fi静的IPアドレス (wifi_static_ip) は設定されていません"
 expect_contains "TT: rooted はWi-Fi静的IPアドレスを検出" "$OUT_B" "Wi-Fi静的IPアドレス (wifi_static_ip) = 192.168.0.50"
 
+echo "== シナリオTU: 着信音キャッシュ／通知音キャッシュ =="
+expect_contains "TU: clean は着信音キャッシュなし" "$OUT_A" "着信音キャッシュ (ringtone_cache) は設定されていません"
+expect_contains "TU: rooted は着信音キャッシュを検出" "$OUT_B" "着信音キャッシュ (ringtone_cache) = content://media/internal/audio/media/32"
+expect_contains "TU: clean は通知音キャッシュなし" "$OUT_A" "通知音キャッシュ (notification_sound_cache) は設定されていません"
+expect_contains "TU: rooted は通知音キャッシュを検出" "$OUT_B" "通知音キャッシュ (notification_sound_cache) = content://media/internal/audio/media/33"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

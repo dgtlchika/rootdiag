@@ -9382,6 +9382,26 @@ else
       ;;
   esac
 
+  _ringcache=$("$SETTINGS" get system ringtone_cache 2>/dev/null)
+  case "$_ringcache" in
+    ""|null)
+      r_clear "着信音キャッシュ (ringtone_cache) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "着信音キャッシュ (ringtone_cache) = ${_ringcache}（着信音キャッシュの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _notifcache=$("$SETTINGS" get system notification_sound_cache 2>/dev/null)
+  case "$_notifcache" in
+    ""|null)
+      r_clear "通知音キャッシュ (notification_sound_cache) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知音キャッシュ (notification_sound_cache) = ${_notifcache}（通知音キャッシュの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

@@ -943,6 +943,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         locale_preferences) echo "ja-JP" ;;
         wifi_use_static_ip) echo "1" ;;
         wifi_static_ip) echo "192.168.0.50" ;;
+        ringtone_cache) echo "content://media/internal/audio/media/32" ;;
+        notification_sound_cache) echo "content://media/internal/audio/media/33" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

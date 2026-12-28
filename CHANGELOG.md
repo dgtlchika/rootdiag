@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：着信音キャッシュ (ringtone_cache、Settings.System) と通知音キャッシュ (notification_sound_cache、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5134行目／5157行目）で実ファイル確認し、いずれも @Readable・非Deprecated、既存カバーなしを grep 0件で確認（未使用キー17件から選定。wifi_static_gateway 等の静的IP残りキーは @Deprecated のため不採用）。いずれも値の有無パターンで実装し、モック＋シナリオTUで検証（シナリオTTの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：Wi-Fi静的IPの使用 (wifi_use_static_ip、Settings.System) とWi-Fi静的IPアドレス (wifi_static_ip、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、4513行目／4524行目）で実ファイル確認し、既存カバーなしを grep 0件で確認（未使用キー19件から選定）。いずれも値の有無パターンで実装し、モック＋シナリオTTで検証（シナリオTSの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：ロック画面の無効化 (lockscreen.disabled、Settings.System) とロケール設定 (locale_preferences、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、5507行目／5719行目）で実ファイル確認し、既存カバーなしを grep 0件で確認（未使用キー21件のうち Deprecated 群は除外）。いずれも値の有無パターンで実装し、モック＋シナリオTSで検証（シナリオTRの続き）。
