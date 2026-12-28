@@ -2691,6 +2691,12 @@ expect_contains "UL: rooted は緊急ジェスチャーUIの最終起動時刻�
 expect_contains "UL: clean はアクティブアンロックの顔認証エラーコードなし" "$OUT_A" "アクティブアンロックの顔認証エラーコード (active_unlock_on_face_errors) は設定されていません"
 expect_contains "UL: rooted はアクティブアンロックの顔認証エラーコードを検出" "$OUT_B" "アクティブアンロックの顔認証エラーコード (active_unlock_on_face_errors) = 1|4|5"
 
+echo "== シナリオUM: アクティブアンロックの顔認証取得情報コードとバックアップローカルトランスポートのパラメータ =="
+expect_contains "UM: clean はアクティブアンロックの顔認証取得情報コードなし" "$OUT_A" "アクティブアンロックの顔認証取得情報コード (active_unlock_on_face_acquire_info) は設定されていません"
+expect_contains "UM: rooted はアクティブアンロックの顔認証取得情報コードを検出" "$OUT_B" "アクティブアンロックの顔認証取得情報コード (active_unlock_on_face_acquire_info) = 1|4|5"
+expect_contains "UM: clean はバックアップローカルトランスポートのパラメータなし" "$OUT_A" "バックアップローカルトランスポートのパラメータ (backup_local_transport_parameters) は設定されていません"
+expect_contains "UM: rooted はバックアップローカルトランスポートのパラメータを検出" "$OUT_B" "バックアップローカルトランスポートのパラメータ (backup_local_transport_parameters) = fake_encryption_flag=true"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

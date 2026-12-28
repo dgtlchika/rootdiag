@@ -9022,6 +9022,26 @@ else
       ;;
   esac
 
+  _aufaceacq=$("$SETTINGS" get secure active_unlock_on_face_acquire_info 2>/dev/null)
+  case "$_aufaceacq" in
+    ""|null)
+      r_clear "アクティブアンロックの顔認証取得情報コード (active_unlock_on_face_acquire_info) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アクティブアンロックの顔認証取得情報コード (active_unlock_on_face_acquire_info) = ${_aufaceacq}（生体認証失敗として扱う顔認証の取得情報コードのパイプ区切りリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _backuplocal=$("$SETTINGS" get secure backup_local_transport_parameters 2>/dev/null)
+  case "$_backuplocal" in
+    ""|null)
+      r_clear "バックアップローカルトランスポートのパラメータ (backup_local_transport_parameters) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バックアップローカルトランスポートのパラメータ (backup_local_transport_parameters) = ${_backuplocal}（ローカルバックアップトランスポート向けのパラメータ文字列が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

@@ -275,6 +275,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         hdmi_cec_set_menu_language_denylist) echo "deu" ;;
         emergency_gesture_ui_last_started_millis) echo "1700000000000" ;;
         active_unlock_on_face_errors) echo "1|4|5" ;;
+        active_unlock_on_face_acquire_info) echo "1|4|5" ;;
+        backup_local_transport_parameters) echo "fake_encryption_flag=true" ;;
         sfps_performant_auth_enabled_v2) echo "1" ;;
         biometric_virtual_enabled) echo "1" ;;
         backup_auto_restore) echo "1" ;;
