@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：Bluetoothスヌープログ既定モード (bluetooth_btsnoop_default_mode、Settings.Global) と無線バグ検出の有効化 (enable_radio_bug_detection、Settings.Global)。Settings.Global／Secure／System の未使用候補を複数行定義も拾う走査で再精査し（Global 73件／Secure 23件／System 19件）、Deprecated・接頭辞・値定数・STEM系・内部パラメータ塊・タイムアウト系・しきい値系と「No longer used」と明記されたキーを除いた中から、意味のある2件を選定した。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、14336行目／14393行目）で実ファイル確認し、いずれも複数行定義・@hide・@Readable・非Deprecated、既存カバーなしを grep 0件で確認。bluetooth_btsnoop_default_mode はBluetoothスヌープログの既定モード、enable_radio_bug_detection は無線バグ検出の有効／無効で、いずれも値の有無パターンで実装し、モック＋シナリオUBで検証（シナリオUAの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：NR NSA画面オフ時トラッキングモード (nr_nsa_tracking_screen_off_mode、Settings.Global) とSQLite互換WALフラグ (sqlite_compatibility_wal_flags、Settings.Global)。Settings.Global の未使用候補を複数行定義も拾う走査で精査し、Deprecated・接頭辞・値定数・STEM系・内部パラメータ塊・タイムアウト系パラメータを除いた中から、意味のある2件を選定した。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、17854行目／17470行目）で実ファイル確認し、いずれも複数行定義・@hide・@Readable・非Deprecated、既存カバーなしを grep 0件で確認。nr_nsa_tracking_screen_off_mode は画面オフ時の5G NSAトラッキング表示モード（0=オフ／1=拡張／2=常時オン）、sqlite_compatibility_wal_flags はSQLite互換WALモード関連フラグで、いずれも値の有無パターンで実装し、モック＋シナリオUAで検証（シナリオTZの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：キャッシュクォータ計算 (enable_cache_quota_calculation、Settings.Global) と削除ヘルパーのしきい値なしトグル (enable_deletion_helper_no_threshold_toggle、Settings.Global)。Settings.System／Secure の単純な未使用キーがほぼ枯渇したため Settings.Global へ移行し、複数行定義も拾う走査で得た未使用候補（接頭辞・値定数・STEM系・内部パラメータ塊が大半）の中から、ストレージ関連の意味のあるトグル2件を選定した。キー名は AOSP frameworks/base の Settings.java（android-14.0.0_r1、17378行目／17386行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、既存カバーなしを grep 0件で確認。いずれも値の有無パターンで実装し、モック＋シナリオTZで検証（シナリオTYの続き）。

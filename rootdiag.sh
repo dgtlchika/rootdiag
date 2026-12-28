@@ -9851,6 +9851,26 @@ else
       ;;
   esac
 
+  _btsnoop=$("$SETTINGS" get global bluetooth_btsnoop_default_mode 2>/dev/null)
+  case "$_btsnoop" in
+    ""|null)
+      r_clear "Bluetoothスヌープログ既定モード (bluetooth_btsnoop_default_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetoothスヌープログ既定モード (bluetooth_btsnoop_default_mode) = ${_btsnoop}（Bluetoothスヌープログの既定モードを示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _radiobug=$("$SETTINGS" get global enable_radio_bug_detection 2>/dev/null)
+  case "$_radiobug" in
+    ""|null)
+      r_clear "無線バグ検出の有効化 (enable_radio_bug_detection) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "無線バグ検出の有効化 (enable_radio_bug_detection) = ${_radiobug}（無線バグ検出の有効／無効を示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _densityforced=$("$SETTINGS" get secure display_density_forced 2>/dev/null)
   case "$_densityforced" in
     ""|null)

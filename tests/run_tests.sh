@@ -2625,6 +2625,12 @@ expect_contains "UA: rooted はNR NSA画面オフ時トラッキングモード�
 expect_contains "UA: clean はSQLite互換WALフラグなし" "$OUT_A" "SQLite互換WALフラグ (sqlite_compatibility_wal_flags) は設定されていません"
 expect_contains "UA: rooted はSQLite互換WALフラグを検出" "$OUT_B" "SQLite互換WALフラグ (sqlite_compatibility_wal_flags) = 1"
 
+echo "== シナリオUB: Bluetoothスヌープログ既定モード／無線バグ検出の有効化 =="
+expect_contains "UB: clean はBluetoothスヌープログ既定モードなし" "$OUT_A" "Bluetoothスヌープログ既定モード (bluetooth_btsnoop_default_mode) は設定されていません"
+expect_contains "UB: rooted はBluetoothスヌープログ既定モードを検出" "$OUT_B" "Bluetoothスヌープログ既定モード (bluetooth_btsnoop_default_mode) = 1"
+expect_contains "UB: clean は無線バグ検出の有効化なし" "$OUT_A" "無線バグ検出の有効化 (enable_radio_bug_detection) は設定されていません"
+expect_contains "UB: rooted は無線バグ検出の有効化を検出" "$OUT_B" "無線バグ検出の有効化 (enable_radio_bug_detection) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

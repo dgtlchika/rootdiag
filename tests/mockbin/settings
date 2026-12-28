@@ -976,6 +976,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         enable_deletion_helper_no_threshold_toggle) echo "1" ;;
         nr_nsa_tracking_screen_off_mode) echo "1" ;;
         sqlite_compatibility_wal_flags) echo "1" ;;
+        bluetooth_btsnoop_default_mode) echo "1" ;;
+        enable_radio_bug_detection) echo "1" ;;
         development_settings_enabled) echo "1" ;;
         adb_wifi_enabled) echo "1" ;;
         stay_on_while_plugged_in) echo "7" ;;
