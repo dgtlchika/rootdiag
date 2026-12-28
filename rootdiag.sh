@@ -9282,6 +9282,26 @@ else
       ;;
   esac
 
+  _alarmvibrationintensity=$("$SETTINGS" get system alarm_vibration_intensity 2>/dev/null)
+  case "$_alarmvibrationintensity" in
+    ""|null)
+      r_clear "アラーム振動の強さ (alarm_vibration_intensity) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アラーム振動の強さ (alarm_vibration_intensity) = ${_alarmvibrationintensity}（アラーム振動の強さの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _mediavibrationintensity=$("$SETTINGS" get system media_vibration_intensity 2>/dev/null)
+  case "$_mediavibrationintensity" in
+    ""|null)
+      r_clear "メディア振動の強さ (media_vibration_intensity) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "メディア振動の強さ (media_vibration_intensity) = ${_mediavibrationintensity}（メディア再生に伴う振動の強さの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

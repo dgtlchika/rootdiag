@@ -2553,6 +2553,12 @@ expect_contains "TO: rooted は拡張設定モードを検出" "$OUT_B" "拡張�
 expect_contains "TO: clean は複数オーディオフォーカスなし" "$OUT_A" "複数オーディオフォーカス (multi_audio_focus_enabled) は設定されていません"
 expect_contains "TO: rooted は複数オーディオフォーカスを検出" "$OUT_B" "複数オーディオフォーカス (multi_audio_focus_enabled) = 1"
 
+echo "== シナリオTP: アラーム振動の強さ／メディア振動の強さ =="
+expect_contains "TP: clean はアラーム振動の強さなし" "$OUT_A" "アラーム振動の強さ (alarm_vibration_intensity) は設定されていません"
+expect_contains "TP: rooted はアラーム振動の強さを検出" "$OUT_B" "アラーム振動の強さ (alarm_vibration_intensity) = 2"
+expect_contains "TP: clean はメディア振動の強さなし" "$OUT_A" "メディア振動の強さ (media_vibration_intensity) は設定されていません"
+expect_contains "TP: rooted はメディア振動の強さを検出" "$OUT_B" "メディア振動の強さ (media_vibration_intensity) = 2"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
