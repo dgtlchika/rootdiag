@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：画面解像度モード (screen_resolution_mode、Settings.Secure) とカメラ拡張機能のソフトウェアフォールバック (camera_extensions_fallback、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、11298行目／12062行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、既存カバーなしを grep 0件で確認。screen_resolution_mode は DisplayManager がバックアップ／復元するユーザーの選択した画面解像度モード、camera_extensions_fallback はカメラ拡張機能のソフトウェアフォールバックの有効状態で、いずれも値の有無パターンで実装し、モック＋シナリオUSで検証（シナリオURの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：スタイラスポインターアイコン (stylus_pointer_icon_enabled、Settings.Secure) と充電最適化モード (charge_optimization_mode、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、12593行目／12713行目）で実ファイル確認し、いずれも @hide・非Deprecated（stylus_pointer_icon_enabled は @Readable も付与）、既存カバーなしを grep 0件で確認。stylus_pointer_icon_enabled はスタイラスのポインターアイコン表示の有効状態、charge_optimization_mode は適用される充電最適化モード（0〜10、0は最適化なし）で、いずれも値の有無パターンで実装し、モック＋シナリオURで検証（シナリオUQの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：キーリピート開始までの時間 (key_repeat_timeout、Settings.Secure) とキーリピート間隔 (key_repeat_delay、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、9103行目／9109行目）で実ファイル確認し、いずれも @hide・非Deprecated（定数名は KEY_REPEAT_TIMEOUT_MS／KEY_REPEAT_DELAY_MS で、保存される値文字列は _ms を含まない点も原典どおり）、既存カバーなしを grep 0件で確認。key_repeat_timeout は物理キーボードのキーを長押ししてからリピート入力が始まるまでの時間ミリ秒、key_repeat_delay はその連続入力の間隔ミリ秒で、いずれも値の有無パターンで実装し、モック＋シナリオUQで検証（シナリオUPの続き）。

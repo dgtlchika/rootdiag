@@ -2727,6 +2727,12 @@ expect_contains "UR: rooted はスタイラスポインターアイコンを検�
 expect_contains "UR: clean は充電最適化モードなし" "$OUT_A" "充電最適化モード (charge_optimization_mode) は設定されていません"
 expect_contains "UR: rooted は充電最適化モードを検出" "$OUT_B" "充電最適化モード (charge_optimization_mode) = 3"
 
+echo "== シナリオUS: 画面解像度モードとカメラ拡張機能フォールバック =="
+expect_contains "US: clean は画面解像度モードなし" "$OUT_A" "画面解像度モード (screen_resolution_mode) は設定されていません"
+expect_contains "US: rooted は画面解像度モードを検出" "$OUT_B" "画面解像度モード (screen_resolution_mode) = 1"
+expect_contains "US: clean はカメラ拡張機能フォールバックなし" "$OUT_A" "カメラ拡張機能のソフトウェアフォールバック (camera_extensions_fallback) は設定されていません"
+expect_contains "US: rooted はカメラ拡張機能フォールバックを検出" "$OUT_B" "カメラ拡張機能のソフトウェアフォールバック (camera_extensions_fallback) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

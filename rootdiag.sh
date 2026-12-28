@@ -9142,6 +9142,26 @@ else
       ;;
   esac
 
+  _screenresmode=$("$SETTINGS" get secure screen_resolution_mode 2>/dev/null)
+  case "$_screenresmode" in
+    ""|null)
+      r_clear "画面解像度モード (screen_resolution_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面解像度モード (screen_resolution_mode) = ${_screenresmode}（ユーザーが選択した画面解像度モードのバックアップ値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _camextfallback=$("$SETTINGS" get secure camera_extensions_fallback 2>/dev/null)
+  case "$_camextfallback" in
+    ""|null)
+      r_clear "カメラ拡張機能のソフトウェアフォールバック (camera_extensions_fallback) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "カメラ拡張機能のソフトウェアフォールバック (camera_extensions_fallback) = ${_camextfallback}（カメラ拡張機能のソフトウェアフォールバックの有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)
