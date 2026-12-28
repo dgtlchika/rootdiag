@@ -2619,6 +2619,12 @@ expect_contains "TZ: rooted はキャッシュクォータ計算を検出" "$OUT
 expect_contains "TZ: clean は削除ヘルパーのしきい値なしトグルなし" "$OUT_A" "削除ヘルパーのしきい値なしトグル (enable_deletion_helper_no_threshold_toggle) は設定されていません"
 expect_contains "TZ: rooted は削除ヘルパーのしきい値なしトグルを検出" "$OUT_B" "削除ヘルパーのしきい値なしトグル (enable_deletion_helper_no_threshold_toggle) = 1"
 
+echo "== シナリオUA: NR NSA画面オフ時トラッキングモード／SQLite互換WALフラグ =="
+expect_contains "UA: clean はNR NSA画面オフ時トラッキングモードなし" "$OUT_A" "NR NSA画面オフ時トラッキングモード (nr_nsa_tracking_screen_off_mode) は設定されていません"
+expect_contains "UA: rooted はNR NSA画面オフ時トラッキングモードを検出" "$OUT_B" "NR NSA画面オフ時トラッキングモード (nr_nsa_tracking_screen_off_mode) = 1"
+expect_contains "UA: clean はSQLite互換WALフラグなし" "$OUT_A" "SQLite互換WALフラグ (sqlite_compatibility_wal_flags) は設定されていません"
+expect_contains "UA: rooted はSQLite互換WALフラグを検出" "$OUT_B" "SQLite互換WALフラグ (sqlite_compatibility_wal_flags) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

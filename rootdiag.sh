@@ -9831,6 +9831,26 @@ else
       ;;
   esac
 
+  _nrnsa=$("$SETTINGS" get global nr_nsa_tracking_screen_off_mode 2>/dev/null)
+  case "$_nrnsa" in
+    ""|null)
+      r_clear "NR NSA画面オフ時トラッキングモード (nr_nsa_tracking_screen_off_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "NR NSA画面オフ時トラッキングモード (nr_nsa_tracking_screen_off_mode) = ${_nrnsa}（画面オフ時の5G NSAトラッキング表示モードを示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _sqlitewal=$("$SETTINGS" get global sqlite_compatibility_wal_flags 2>/dev/null)
+  case "$_sqlitewal" in
+    ""|null)
+      r_clear "SQLite互換WALフラグ (sqlite_compatibility_wal_flags) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "SQLite互換WALフラグ (sqlite_compatibility_wal_flags) = ${_sqlitewal}（SQLite互換WALモード関連フラグを示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _densityforced=$("$SETTINGS" get secure display_density_forced 2>/dev/null)
   case "$_densityforced" in
     ""|null)
