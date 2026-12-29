@@ -12374,6 +12374,26 @@ else
       ;;
   esac
 
+  _wearvibrateforactiveunlock=$("$SETTINGS" get global wear_vibrate_for_active_unlock 2>/dev/null)
+  case "$_wearvibrateforactiveunlock" in
+    ""|null)
+      r_clear "Wearのアクティブアンロック時の振動 (wear_vibrate_for_active_unlock) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wearのアクティブアンロック時の振動 (wear_vibrate_for_active_unlock) = ${_wearvibrateforactiveunlock}（Wearでアクティブアンロック時に振動させるかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _autobedtimemode=$("$SETTINGS" get global auto_bedtime_mode 2>/dev/null)
+  case "$_autobedtimemode" in
+    ""|null)
+      r_clear "自動就寝モード (auto_bedtime_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動就寝モード (auto_bedtime_mode) = ${_autobedtimemode}（自動就寝モードが有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _deviceidleconstants=$("$SETTINGS" get global device_idle_constants 2>/dev/null)
   case "$_deviceidleconstants" in
     ""|null)

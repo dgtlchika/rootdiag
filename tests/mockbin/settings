@@ -1300,6 +1300,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         network_scoring_provisioned) echo "1" ;;
         power_button_very_long_press) echo "5" ;;
         device_idle_constants) echo "inactive_to=60000" ;;
+        wear_vibrate_for_active_unlock) echo "1" ;;
+        auto_bedtime_mode) echo "1" ;;
         wear_connectivity_keep_data_on) echo "1" ;;
         power_button_triple_press) echo "5" ;;
         repair_mode_active) echo "1" ;;

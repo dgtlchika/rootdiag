@@ -2805,6 +2805,12 @@ expect_contains "VE: rooted は端末アイドル制御の定数を検出" "$OUT
 expect_contains "VE: clean はWearのモード中データ維持投票なし" "$OUT_A" "Wearのモード中データ維持投票 (wear_connectivity_keep_data_on) は設定されていません"
 expect_contains "VE: rooted はWearのモード中データ維持投票を検出" "$OUT_B" "Wearのモード中データ維持投票 (wear_connectivity_keep_data_on) = 1"
 
+echo "== シナリオVF: Wearのアクティブアンロック時の振動と自動就寝モード =="
+expect_contains "VF: clean はWearのアクティブアンロック時の振動なし" "$OUT_A" "Wearのアクティブアンロック時の振動 (wear_vibrate_for_active_unlock) は設定されていません"
+expect_contains "VF: rooted はWearのアクティブアンロック時の振動を検出" "$OUT_B" "Wearのアクティブアンロック時の振動 (wear_vibrate_for_active_unlock) = 1"
+expect_contains "VF: clean は自動就寝モードなし" "$OUT_A" "自動就寝モード (auto_bedtime_mode) は設定されていません"
+expect_contains "VF: rooted は自動就寝モードを検出" "$OUT_B" "自動就寝モード (auto_bedtime_mode) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
