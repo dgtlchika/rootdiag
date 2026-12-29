@@ -1593,6 +1593,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         battery_saver_mode) echo "1" ;;
         wear_power_anomaly_service_enabled) echo "1" ;;
         wear_wrist_detection_auto_locking_enabled) echo "1" ;;
+        consistent_notification_blocking_enabled) echo "1" ;;
+        gesture_touch_and_hold_watchface_enabled) echo "1" ;;
         wear_charging_sounds_enabled) echo "1" ;;
         use_google_mail) echo "1" ;;
         one_handed_keyguard_side) echo "1" ;;
@@ -1674,6 +1676,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         satellite_mode_enabled) echo "0" ;;
         wear_power_anomaly_service_enabled) echo "0" ;;
         wear_wrist_detection_auto_locking_enabled) echo "0" ;;
+        consistent_notification_blocking_enabled) echo "0" ;;
+        gesture_touch_and_hold_watchface_enabled) echo "0" ;;
         add_users_when_locked) echo "0" ;;
         adb_disconnect_sessions_on_revoke) echo "0" ;;
         usb_mass_storage_enabled) echo "0" ;;

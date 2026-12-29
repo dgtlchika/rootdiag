@@ -2859,6 +2859,12 @@ expect_contains "VN: rooted はWear電源異常サービスの有効を検出" "
 expect_contains "VN: clean は手首検出による自動ロックが無効" "$OUT_A" "手首検出による自動ロックの有効状態 (wear_wrist_detection_auto_locking_enabled) = 0（無効です）"
 expect_contains "VN: rooted は手首検出による自動ロックの有効を検出" "$OUT_B" "手首検出による自動ロックの有効状態 (wear_wrist_detection_auto_locking_enabled) = 1"
 
+echo "== シナリオVO: 一貫した通知ブロック体験とウォッチフェイス編集のタッチ長押し =="
+expect_contains "VO: clean は一貫した通知ブロック体験が無効" "$OUT_A" "一貫した通知ブロック体験の有効状態 (consistent_notification_blocking_enabled) = 0（無効です）"
+expect_contains "VO: rooted は一貫した通知ブロック体験の有効を検出" "$OUT_B" "一貫した通知ブロック体験の有効状態 (consistent_notification_blocking_enabled) = 1"
+expect_contains "VO: clean はウォッチフェイス編集のタッチ長押しが無効" "$OUT_A" "ウォッチフェイス編集のタッチ長押しの有効状態 (gesture_touch_and_hold_watchface_enabled) = 0（無効です）"
+expect_contains "VO: rooted はウォッチフェイス編集のタッチ長押しの有効を検出" "$OUT_B" "ウォッチフェイス編集のタッチ長押しの有効状態 (gesture_touch_and_hold_watchface_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

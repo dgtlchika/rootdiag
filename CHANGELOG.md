@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：一貫した通知ブロック体験の有効状態 (consistent_notification_blocking_enabled、Settings.Global) と ウォッチフェイス編集のタッチ長押しの有効状態 (gesture_touch_and_hold_watchface_enabled、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、20185〜20186行目／19496〜19497行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも有効状態を示すキーで 1／0／取得不可パターンで実装し、モック＋シナリオVOで検証（シナリオVNの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：Wear電源異常サービスの有効状態 (wear_power_anomaly_service_enabled、Settings.Global) と 手首検出による自動ロックの有効状態 (wear_wrist_detection_auto_locking_enabled、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、20167〜20168行目／20176〜20177行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも有効状態を示すキーで 1／0／取得不可パターンで実装し、モック＋シナリオVNで検証（シナリオVMの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：コンテキスト画面タイムアウトの有効状態 (contextual_screen_timeout_enabled、Settings.Secure) と 画面拡大の端到達ハプティクスの有効状態 (accessibility_display_magnification_edge_haptic_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、12511〜12512行目／12527〜12528行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも有効状態を示すキーで 1／0／取得不可パターンで実装し、モック＋シナリオVMで検証（シナリオVLの続き）。

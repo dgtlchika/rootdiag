@@ -10160,6 +10160,32 @@ else
       ;;
   esac
 
+  _consistentnotifblocking=$("$SETTINGS" get global consistent_notification_blocking_enabled 2>/dev/null)
+  case "$_consistentnotifblocking" in
+    1)
+      r_hit "一貫した通知ブロック体験の有効状態 (consistent_notification_blocking_enabled) = 1（有効です。通知ブロックの一貫した体験が有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "一貫した通知ブロック体験の有効状態 (consistent_notification_blocking_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "一貫した通知ブロック体験の有効状態 (consistent_notification_blocking_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _watchfacehold=$("$SETTINGS" get global gesture_touch_and_hold_watchface_enabled 2>/dev/null)
+  case "$_watchfacehold" in
+    1)
+      r_hit "ウォッチフェイス編集のタッチ長押しの有効状態 (gesture_touch_and_hold_watchface_enabled) = 1（有効です。タッチ長押しでウォッチフェイスを編集できる状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "ウォッチフェイス編集のタッチ長押しの有効状態 (gesture_touch_and_hold_watchface_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "ウォッチフェイス編集のタッチ長押しの有効状態 (gesture_touch_and_hold_watchface_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
