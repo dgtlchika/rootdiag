@@ -12354,6 +12354,26 @@ else
       ;;
   esac
 
+  _powerbuttontriplepress=$("$SETTINGS" get global power_button_triple_press 2>/dev/null)
+  case "$_powerbuttontriplepress" in
+    ""|null)
+      r_clear "電源ボタン三度押し動作の上書き (power_button_triple_press) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電源ボタン三度押し動作の上書き (power_button_triple_press) = ${_powerbuttontriplepress}（電源ボタンの三度押し動作の上書き値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _repairmodeactive=$("$SETTINGS" get global repair_mode_active 2>/dev/null)
+  case "$_repairmodeactive" in
+    ""|null)
+      r_clear "修復モードの有効状態 (repair_mode_active) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "修復モードの有効状態 (repair_mode_active) = ${_repairmodeactive}（修復モードが有効かどうかを示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysaverdevicespecificconstants=$("$SETTINGS" get global battery_saver_device_specific_constants 2>/dev/null)
   case "$_batterysaverdevicespecificconstants" in
     ""|null)

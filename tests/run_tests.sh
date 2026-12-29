@@ -2793,6 +2793,12 @@ expect_contains "VC: rooted はフォントスケールを検出" "$OUT_B" "デ�
 expect_contains "VC: clean は折りたたみロック動作なし" "$OUT_A" "折りたたみ時のロック動作 (fold_lock_behavior_setting) は設定されていません"
 expect_contains "VC: rooted は折りたたみロック動作を検出" "$OUT_B" "折りたたみ時のロック動作 (fold_lock_behavior_setting) = 1"
 
+echo "== シナリオVD: 電源ボタン三度押し動作の上書きと修復モードの有効状態 =="
+expect_contains "VD: clean は電源ボタン三度押し動作の上書きなし" "$OUT_A" "電源ボタン三度押し動作の上書き (power_button_triple_press) は設定されていません"
+expect_contains "VD: rooted は電源ボタン三度押し動作の上書きを検出" "$OUT_B" "電源ボタン三度押し動作の上書き (power_button_triple_press) = 5"
+expect_contains "VD: clean は修復モードの有効状態なし" "$OUT_A" "修復モードの有効状態 (repair_mode_active) は設定されていません"
+expect_contains "VD: rooted は修復モードの有効状態を検出" "$OUT_B" "修復モードの有効状態 (repair_mode_active) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
