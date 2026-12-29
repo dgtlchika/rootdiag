@@ -10085,6 +10085,29 @@ else
       ;;
   esac
 
+  _daltsat=$("$SETTINGS" get secure accessibility_display_daltonizer_saturation_level 2>/dev/null)
+  case "$_daltsat" in
+    ""|null)
+      r_clear "色覚補正の彩度レベル (accessibility_display_daltonizer_saturation_level) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "色覚補正の彩度レベル (accessibility_display_daltonizer_saturation_level) = ${_daltsat}（色覚補正の彩度レベル（0〜10、0は補正なし相当）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _pinchzoom=$("$SETTINGS" get secure accessibility_pinch_to_zoom_anywhere_enabled 2>/dev/null)
+  case "$_pinchzoom" in
+    1)
+      r_hit "どこでもピンチで拡大の有効状態 (accessibility_pinch_to_zoom_anywhere_enabled) = 1（有効です。ウィンドウのどこでもピンチ操作で拡大できる状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "どこでもピンチで拡大の有効状態 (accessibility_pinch_to_zoom_anywhere_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "どこでもピンチで拡大の有効状態 (accessibility_pinch_to_zoom_anywhere_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

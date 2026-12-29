@@ -2841,6 +2841,12 @@ expect_contains "VK: rooted はEven Dimmerの有効を検出" "$OUT_B" "Even Dim
 expect_contains "VK: clean はEven Dimmerの最低輝度なし" "$OUT_A" "Even Dimmer（さらに暗く）の最低輝度 (even_dimmer_min_nits) は設定されていません"
 expect_contains "VK: rooted はEven Dimmerの最低輝度を検出" "$OUT_B" "Even Dimmer（さらに暗く）の最低輝度 (even_dimmer_min_nits) = 1"
 
+echo "== シナリオVL: 色覚補正の彩度レベルとどこでもピンチで拡大 =="
+expect_contains "VL: clean は色覚補正の彩度レベルなし" "$OUT_A" "色覚補正の彩度レベル (accessibility_display_daltonizer_saturation_level) は設定されていません"
+expect_contains "VL: rooted は色覚補正の彩度レベルを検出" "$OUT_B" "色覚補正の彩度レベル (accessibility_display_daltonizer_saturation_level) = 5"
+expect_contains "VL: clean はどこでもピンチで拡大が無効" "$OUT_A" "どこでもピンチで拡大の有効状態 (accessibility_pinch_to_zoom_anywhere_enabled) = 0（無効です）"
+expect_contains "VL: rooted はどこでもピンチで拡大の有効を検出" "$OUT_B" "どこでもピンチで拡大の有効状態 (accessibility_pinch_to_zoom_anywhere_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

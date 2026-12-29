@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：色覚補正の彩度レベル (accessibility_display_daltonizer_saturation_level、Settings.Secure) と どこでもピンチで拡大の有効状態 (accessibility_pinch_to_zoom_anywhere_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、9047〜9048行目／12150〜12151行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。accessibility_display_daltonizer_saturation_level は色覚補正の彩度レベル（0〜10）で値の有無パターン、accessibility_pinch_to_zoom_anywhere_enabled はウィンドウのどこでもピンチで拡大できる機能の有効状態で 1／0／取得不可パターンで実装し、モック＋シナリオVLで検証（シナリオVKの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：Even Dimmer（さらに暗く）の有効状態 (even_dimmer_activated、Settings.Secure) と Even Dimmer（さらに暗く）の最低輝度 (even_dimmer_min_nits、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、9164〜9165行目／9173〜9174行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。even_dimmer_activated は明るさスライダーをディスプレイの通常の下限よりさらに下げられる機能の有効状態で既存の reduce_bright_colors_activated と同じ 1／0／取得不可パターン、even_dimmer_min_nits は画面の明るさをどこまで下げられるか（ニト単位）の下限で値の有無パターンで実装し、モック＋シナリオVKで検証（シナリオVJの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：通知クールダウンの画面ロック解除中は振動のみへの制限 (notification_cooldown_vibrate_unlocked、Settings.System) と補聴器への通知音ルーティング (hearing_aid_notification_routing、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、5594〜5595行目／7552〜7553行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。notification_cooldown_vibrate_unlocked は画面のロック解除中は通知の注意効果を振動のみに制限するか（1=有効／0=無効）の状態で値の有無パターン、hearing_aid_notification_routing は通知音を補聴器／端末スピーカーのどちらへ流すか（0=既定／1=補聴器／2=端末スピーカー）の設定で既存の補聴器ルーティング系と同じ既定以外パターンで実装し、モック＋シナリオVJで検証（シナリオVIの続き）。
