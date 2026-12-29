@@ -2823,6 +2823,12 @@ expect_contains "VH: rooted はポインターのスケールを検出" "$OUT_B"
 expect_contains "VH: clean はポインターの塗りつぶしスタイルなし" "$OUT_A" "ポインターの塗りつぶしスタイル (pointer_fill_style) は設定されていません"
 expect_contains "VH: rooted はポインターの塗りつぶしスタイルを検出" "$OUT_B" "ポインターの塗りつぶしスタイル (pointer_fill_style) = 1"
 
+echo "== シナリオVI: 通知クールダウンの有効状態と全通知への適用 =="
+expect_contains "VI: clean は通知クールダウンの有効状態なし" "$OUT_A" "通知クールダウンの有効状態 (notification_cooldown_enabled) は設定されていません"
+expect_contains "VI: rooted は通知クールダウンの有効状態を検出" "$OUT_B" "通知クールダウンの有効状態 (notification_cooldown_enabled) = 1"
+expect_contains "VI: clean は通知クールダウンの全通知への適用なし" "$OUT_A" "通知クールダウンの全通知への適用 (notification_cooldown_all) は設定されていません"
+expect_contains "VI: rooted は通知クールダウンの全通知への適用を検出" "$OUT_B" "通知クールダウンの全通知への適用 (notification_cooldown_all) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

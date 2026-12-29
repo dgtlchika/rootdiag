@@ -1010,6 +1010,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         show_rotary_input) echo "1" ;;
         pointer_scale) echo "1" ;;
         pointer_fill_style) echo "1" ;;
+        notification_cooldown_enabled) echo "1" ;;
+        notification_cooldown_all) echo "1" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

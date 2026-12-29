@@ -10022,6 +10022,26 @@ else
       ;;
   esac
 
+  _notificationcooldownenabled=$("$SETTINGS" get system notification_cooldown_enabled 2>/dev/null)
+  case "$_notificationcooldownenabled" in
+    ""|null)
+      r_clear "通知クールダウンの有効状態 (notification_cooldown_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知クールダウンの有効状態 (notification_cooldown_enabled) = ${_notificationcooldownenabled}（通知の注意効果（音・振動・点滅）のクールダウンタイマーの有効状態（1=有効／0=無効）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _notificationcooldownall=$("$SETTINGS" get system notification_cooldown_all 2>/dev/null)
+  case "$_notificationcooldownall" in
+    ""|null)
+      r_clear "通知クールダウンの全通知への適用 (notification_cooldown_all) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知クールダウンの全通知への適用 (notification_cooldown_all) = ${_notificationcooldownall}（通知クールダウンを全通知へ適用するか（1=全通知／0=会話のみ）の状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
