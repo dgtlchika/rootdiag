@@ -929,6 +929,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         touchpad_tap_to_click) echo "1" ;;
         keyboard_vibration_enabled) echo "1" ;;
         touchpad_tap_dragging) echo "1" ;;
+        device_font_scale) echo "1" ;;
+        fold_lock_behavior_setting) echo "1" ;;
         touchpad_right_click_zone) echo "1" ;;
         lock_to_app_enabled) echo "1" ;;
         egg_mode) echo "1" ;;

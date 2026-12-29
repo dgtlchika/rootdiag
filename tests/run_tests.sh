@@ -2787,6 +2787,12 @@ expect_contains "VB: rooted はキーボード振動を検出" "$OUT_B" "キー�
 expect_contains "VB: clean はタップドラッグなし" "$OUT_A" "タッチパッドのタップドラッグ (touchpad_tap_dragging) は設定されていません"
 expect_contains "VB: rooted はタップドラッグを検出" "$OUT_B" "タッチパッドのタップドラッグ (touchpad_tap_dragging) = 1"
 
+echo "== シナリオVC: デバイス固有のフォントスケールと折りたたみ時のロック動作 =="
+expect_contains "VC: clean はフォントスケールなし" "$OUT_A" "デバイス固有のフォントスケール (device_font_scale) は設定されていません"
+expect_contains "VC: rooted はフォントスケールを検出" "$OUT_B" "デバイス固有のフォントスケール (device_font_scale) = 1"
+expect_contains "VC: clean は折りたたみロック動作なし" "$OUT_A" "折りたたみ時のロック動作 (fold_lock_behavior_setting) は設定されていません"
+expect_contains "VC: rooted は折りたたみロック動作を検出" "$OUT_B" "折りたたみ時のロック動作 (fold_lock_behavior_setting) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

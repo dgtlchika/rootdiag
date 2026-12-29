@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：デバイス固有のフォントスケール (device_font_scale、Settings.System) と折りたたみ時のロック動作 (fold_lock_behavior_setting、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、5022行目／5104行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、既存カバーなしを grep 0件で確認。device_font_scale はデバイス固有のデフォルトフォント倍率（float）、fold_lock_behavior_setting は折りたたみ端末を折りたたんだ時のロック動作で、いずれも値の有無パターンで実装し、モック＋シナリオVCで検証（シナリオVBの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：キーボードの振動フィードバック (keyboard_vibration_enabled、Settings.System) とタッチパッドのタップドラッグ (touchpad_tap_dragging、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、5340行目／6146行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも boolean（1 or 0）の有効状態で、値の有無パターンで実装し、モック＋シナリオVBで検証（シナリオVAの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：V→Uダウングレード復元の許可リスト (v_to_u_restore_allowlist、Settings.Secure) とV→Uダウングレード復元の拒否リスト (v_to_u_restore_denylist、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、12695行目／12704行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも OS ダウングレード時の復元可否を決めるシステムコンポーネントのパッケージ名リスト（カンマ区切り）で、値の有無パターンで実装し、モック＋シナリオVAで検証（シナリオUZの続き）。これで Settings.Secure の未使用キーは接頭辞キー（suggested.completed_category.）のみとなった。

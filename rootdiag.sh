@@ -9342,6 +9342,26 @@ else
       ;;
   esac
 
+  _devicefontscale=$("$SETTINGS" get system device_font_scale 2>/dev/null)
+  case "$_devicefontscale" in
+    ""|null)
+      r_clear "デバイス固有のフォントスケール (device_font_scale) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "デバイス固有のフォントスケール (device_font_scale) = ${_devicefontscale}（デバイス固有のデフォルトフォント倍率が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _foldlockbehavior=$("$SETTINGS" get system fold_lock_behavior_setting 2>/dev/null)
+  case "$_foldlockbehavior" in
+    ""|null)
+      r_clear "折りたたみ時のロック動作 (fold_lock_behavior_setting) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "折りたたみ時のロック動作 (fold_lock_behavior_setting) = ${_foldlockbehavior}（折りたたみ端末を折りたたんだ時のロック動作が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)
