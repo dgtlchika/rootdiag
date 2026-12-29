@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：ステム主ボタンの三度押し動作の上書き (stem_primary_button_triple_press、Settings.Global) と ステム主ボタンの長押し動作の上書き (stem_primary_button_long_press、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、17830〜17831行目／17839〜17840行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも定数名と値が複数行に分かれる定義のため従来の1行抽出の未使用キー走査では漏れていたもの。値そのものが意味を持つキーで、値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVRで検証（シナリオVQの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：ステム主ボタンの短押し動作の上書き (stem_primary_button_short_press、Settings.Global) と ステム主ボタンの二度押し動作の上書き (stem_primary_button_double_press、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、17812〜17813行目／17821〜17822行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも定数名と値が複数行に分かれる定義のため従来の1行抽出の未使用キー走査では漏れていたもの。値そのものが意味を持つキーで、値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVQで検証（シナリオVPの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：自動モード時の画面の明るさ (screen_brightness_for_als、Settings.System) と ウェアラブル端末のランチャーUIモード (wear_launcher_ui_mode、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、5920行目／20160行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも値そのものが意味を持つキー（screen_brightness_for_als は 1=明るい／2=通常／3=暗いの種別）で、値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVPで検証（シナリオVOの続き）。

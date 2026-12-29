@@ -2877,6 +2877,12 @@ expect_contains "VQ: rooted はステム主ボタンの短押し動作の上書�
 expect_contains "VQ: clean はステム主ボタンの二度押し動作の上書きなし" "$OUT_A" "ステム主ボタンの二度押し動作の上書き (stem_primary_button_double_press) は設定されていません"
 expect_contains "VQ: rooted はステム主ボタンの二度押し動作の上書きを検出" "$OUT_B" "ステム主ボタンの二度押し動作の上書き (stem_primary_button_double_press) = 2"
 
+echo "== シナリオVR: ステム主ボタンの三度押し動作と長押し動作の上書き =="
+expect_contains "VR: clean はステム主ボタンの三度押し動作の上書きなし" "$OUT_A" "ステム主ボタンの三度押し動作の上書き (stem_primary_button_triple_press) は設定されていません"
+expect_contains "VR: rooted はステム主ボタンの三度押し動作の上書きを検出" "$OUT_B" "ステム主ボタンの三度押し動作の上書き (stem_primary_button_triple_press) = 3"
+expect_contains "VR: clean はステム主ボタンの長押し動作の上書きなし" "$OUT_A" "ステム主ボタンの長押し動作の上書き (stem_primary_button_long_press) は設定されていません"
+expect_contains "VR: rooted はステム主ボタンの長押し動作の上書きを検出" "$OUT_B" "ステム主ボタンの長押し動作の上書き (stem_primary_button_long_press) = 4"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
