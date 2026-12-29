@@ -9982,6 +9982,26 @@ else
       ;;
   esac
 
+  _wearttsprewarm=$("$SETTINGS" get system wear_tts_prewarm_enabled 2>/dev/null)
+  case "$_wearttsprewarm" in
+    ""|null)
+      r_clear "WearのTTSプリウォーム (wear_tts_prewarm_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "WearのTTSプリウォーム (wear_tts_prewarm_enabled) = ${_wearttsprewarm}（TTSプリウォームが有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _showrotaryinput=$("$SETTINGS" get system show_rotary_input 2>/dev/null)
+  case "$_showrotaryinput" in
+    ""|null)
+      r_clear "ロータリー入力の画面表示 (show_rotary_input) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロータリー入力の画面表示 (show_rotary_input) = ${_showrotaryinput}（ロータリー入力を画面に表示するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

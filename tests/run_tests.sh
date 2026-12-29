@@ -2811,6 +2811,12 @@ expect_contains "VF: rooted はWearのアクティブアンロック時の振動
 expect_contains "VF: clean は自動就寝モードなし" "$OUT_A" "自動就寝モード (auto_bedtime_mode) は設定されていません"
 expect_contains "VF: rooted は自動就寝モードを検出" "$OUT_B" "自動就寝モード (auto_bedtime_mode) = 1"
 
+echo "== シナリオVG: WearのTTSプリウォームとロータリー入力の画面表示 =="
+expect_contains "VG: clean はWearのTTSプリウォームなし" "$OUT_A" "WearのTTSプリウォーム (wear_tts_prewarm_enabled) は設定されていません"
+expect_contains "VG: rooted はWearのTTSプリウォームを検出" "$OUT_B" "WearのTTSプリウォーム (wear_tts_prewarm_enabled) = 1"
+expect_contains "VG: clean はロータリー入力の画面表示なし" "$OUT_A" "ロータリー入力の画面表示 (show_rotary_input) は設定されていません"
+expect_contains "VG: rooted はロータリー入力の画面表示を検出" "$OUT_B" "ロータリー入力の画面表示 (show_rotary_input) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

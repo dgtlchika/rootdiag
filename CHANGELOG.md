@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：WearのTTSプリウォーム (wear_tts_prewarm_enabled、Settings.System) とロータリー入力の画面表示 (show_rotary_input、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、4802行目／5907行目）で実ファイル確認し、いずれも System クラス・@hide・非Deprecated、既存カバーなしを grep 0件で確認。wear_tts_prewarm_enabled は TTSプリウォームが有効かどうか（1/0）、show_rotary_input はロータリー入力を画面に表示するかどうか（0=no／1=yes）で、いずれも値の有無パターンで実装し、モック＋シナリオVGで検証（シナリオVFの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：Wearのアクティブアンロック時の振動 (wear_vibrate_for_active_unlock、Settings.Global) と自動就寝モード (auto_bedtime_mode、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、19991行目／20193行目）で実ファイル確認し、いずれも Global の入れ子クラス Wearable 側・@hide・非Deprecated、既存カバーなしを grep 0件で確認。wear_vibrate_for_active_unlock は Wear でアクティブアンロック時に振動させるかどうか、auto_bedtime_mode は自動就寝モードが有効かどうかで、いずれも値の有無パターンで実装し、モック＋シナリオVFで検証（シナリオVEの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：端末アイドル制御の定数 (device_idle_constants、Settings.Global) とWearのモード中データ維持投票 (wear_connectivity_keep_data_on、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、15618行目／19710行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。device_idle_constants は Doze 等の端末アイドル制御の定数（key=value リスト形式）、wear_connectivity_keep_data_on は Wear で各モード中にデータ通信を有効化するかどうかの投票値で、いずれも値の有無パターンで実装し、モック＋シナリオVEで検証（シナリオVDの続き）。

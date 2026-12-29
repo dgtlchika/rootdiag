@@ -1006,6 +1006,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         auto_launch_media_controls) echo "1" ;;
         cw_bt_settings_pref) echo "1" ;;
         unread_notification_dot_indicator) echo "1" ;;
+        wear_tts_prewarm_enabled) echo "1" ;;
+        show_rotary_input) echo "1" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;
