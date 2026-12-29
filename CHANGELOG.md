@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：通知クールダウンの画面ロック解除中は振動のみへの制限 (notification_cooldown_vibrate_unlocked、Settings.System) と補聴器への通知音ルーティング (hearing_aid_notification_routing、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、5594〜5595行目／7552〜7553行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。notification_cooldown_vibrate_unlocked は画面のロック解除中は通知の注意効果を振動のみに制限するか（1=有効／0=無効）の状態で値の有無パターン、hearing_aid_notification_routing は通知音を補聴器／端末スピーカーのどちらへ流すか（0=既定／1=補聴器／2=端末スピーカー）の設定で既存の補聴器ルーティング系と同じ既定以外パターンで実装し、モック＋シナリオVJで検証（シナリオVIの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：通知クールダウンの有効状態 (notification_cooldown_enabled、Settings.System) と通知クールダウンの全通知への適用 (notification_cooldown_all、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、5573行目／5584行目）で実ファイル確認し、いずれも System クラス・@hide・非Deprecated、既存カバーなしを grep 0件で確認。notification_cooldown_enabled は通知の注意効果（音・振動・点滅）のクールダウンタイマーの有効状態（1=有効／0=無効）、notification_cooldown_all はクールダウンを全通知へ適用するか（1=全通知／0=会話のみ）の状態で、いずれも値の有無パターンで実装し、モック＋シナリオVIで検証（シナリオVHの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：ポインターのスケール (pointer_scale、Settings.System) とポインターの塗りつぶしスタイル (pointer_fill_style、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、6110行目／6165行目）で実ファイル確認し、いずれも System クラス・@hide・非Deprecated、既存カバーなしを grep 0件で確認。pointer_scale はポインターのサイズの拡大率（float）、pointer_fill_style はポインターアイコンの塗りつぶしスタイル（PointerIconVectorStyleFill 定数）で、いずれも値の有無パターンで実装し、モック＋シナリオVHで検証（シナリオVGの続き）。

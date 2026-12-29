@@ -2829,6 +2829,12 @@ expect_contains "VI: rooted は通知クールダウンの有効状態を検出"
 expect_contains "VI: clean は通知クールダウンの全通知への適用なし" "$OUT_A" "通知クールダウンの全通知への適用 (notification_cooldown_all) は設定されていません"
 expect_contains "VI: rooted は通知クールダウンの全通知への適用を検出" "$OUT_B" "通知クールダウンの全通知への適用 (notification_cooldown_all) = 1"
 
+echo "== シナリオVJ: 通知クールダウンの振動のみ制限と補聴器への通知音ルーティング =="
+expect_contains "VJ: clean は通知クールダウンの振動のみ制限なし" "$OUT_A" "通知クールダウンの画面ロック解除中は振動のみへの制限 (notification_cooldown_vibrate_unlocked) は設定されていません"
+expect_contains "VJ: rooted は通知クールダウンの振動のみ制限を検出" "$OUT_B" "通知クールダウンの画面ロック解除中は振動のみへの制限 (notification_cooldown_vibrate_unlocked) = 1"
+expect_contains "VJ: clean は補聴器への通知音ルーティングが既定値" "$OUT_A" "補聴器への通知音ルーティング (hearing_aid_notification_routing) は既定値（0）です"
+expect_contains "VJ: rooted は補聴器への通知音ルーティングの変更を検出" "$OUT_B" "補聴器への通知音ルーティング (hearing_aid_notification_routing) が既定以外に設定されています"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

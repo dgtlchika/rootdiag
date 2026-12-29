@@ -409,6 +409,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         qs_show_brightness) echo "0" ;;
         hearing_aid_ringtone_routing) echo "1" ;;
         hearing_aid_call_routing) echo "2" ;;
+        hearing_aid_notification_routing) echo "1" ;;
         minimal_post_processing_allowed) echo "0" ;;
         multi_press_timeout) echo "600" ;;
         system_navigation_keys_enabled) echo "1" ;;
@@ -1012,6 +1013,7 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         pointer_fill_style) echo "1" ;;
         notification_cooldown_enabled) echo "1" ;;
         notification_cooldown_all) echo "1" ;;
+        notification_cooldown_vibrate_unlocked) echo "1" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;
