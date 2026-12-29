@@ -2871,6 +2871,12 @@ expect_contains "VP: rooted は自動モード時の画面の明るさを検出"
 expect_contains "VP: clean はウェアラブル端末のランチャーUIモードなし" "$OUT_A" "ウェアラブル端末のランチャーUIモード (wear_launcher_ui_mode) は設定されていません"
 expect_contains "VP: rooted はウェアラブル端末のランチャーUIモードを検出" "$OUT_B" "ウェアラブル端末のランチャーUIモード (wear_launcher_ui_mode) = 1"
 
+echo "== シナリオVQ: ステム主ボタンの短押し動作と二度押し動作の上書き =="
+expect_contains "VQ: clean はステム主ボタンの短押し動作の上書きなし" "$OUT_A" "ステム主ボタンの短押し動作の上書き (stem_primary_button_short_press) は設定されていません"
+expect_contains "VQ: rooted はステム主ボタンの短押し動作の上書きを検出" "$OUT_B" "ステム主ボタンの短押し動作の上書き (stem_primary_button_short_press) = 1"
+expect_contains "VQ: clean はステム主ボタンの二度押し動作の上書きなし" "$OUT_A" "ステム主ボタンの二度押し動作の上書き (stem_primary_button_double_press) は設定されていません"
+expect_contains "VQ: rooted はステム主ボタンの二度押し動作の上書きを検出" "$OUT_B" "ステム主ボタンの二度押し動作の上書き (stem_primary_button_double_press) = 2"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

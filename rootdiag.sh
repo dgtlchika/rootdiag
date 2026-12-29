@@ -12578,6 +12578,26 @@ else
       ;;
   esac
 
+  _stemprimaryshortpress=$("$SETTINGS" get global stem_primary_button_short_press 2>/dev/null)
+  case "$_stemprimaryshortpress" in
+    ""|null)
+      r_clear "ステム主ボタンの短押し動作の上書き (stem_primary_button_short_press) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ステム主ボタンの短押し動作の上書き (stem_primary_button_short_press) = ${_stemprimaryshortpress}（ステム主ボタンの短押し動作の上書き値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _stemprimarydoublepress=$("$SETTINGS" get global stem_primary_button_double_press 2>/dev/null)
+  case "$_stemprimarydoublepress" in
+    ""|null)
+      r_clear "ステム主ボタンの二度押し動作の上書き (stem_primary_button_double_press) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ステム主ボタンの二度押し動作の上書き (stem_primary_button_double_press) = ${_stemprimarydoublepress}（ステム主ボタンの二度押し動作の上書き値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _powerbuttontriplepress=$("$SETTINGS" get global power_button_triple_press 2>/dev/null)
   case "$_powerbuttontriplepress" in
     ""|null)
