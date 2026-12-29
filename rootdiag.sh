@@ -10134,6 +10134,32 @@ else
       ;;
   esac
 
+  _wearpoweranomaly=$("$SETTINGS" get global wear_power_anomaly_service_enabled 2>/dev/null)
+  case "$_wearpoweranomaly" in
+    1)
+      r_hit "Wear電源異常サービスの有効状態 (wear_power_anomaly_service_enabled) = 1（有効です。Wearの電源異常サービスが有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Wear電源異常サービスの有効状態 (wear_power_anomaly_service_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Wear電源異常サービスの有効状態 (wear_power_anomaly_service_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _wristautolock=$("$SETTINGS" get global wear_wrist_detection_auto_locking_enabled 2>/dev/null)
+  case "$_wristautolock" in
+    1)
+      r_hit "手首検出による自動ロックの有効状態 (wear_wrist_detection_auto_locking_enabled) = 1（有効です。手首から外れたことを検出して自動ロックする状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "手首検出による自動ロックの有効状態 (wear_wrist_detection_auto_locking_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "手首検出による自動ロックの有効状態 (wear_wrist_detection_auto_locking_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

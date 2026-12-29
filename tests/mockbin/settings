@@ -1591,6 +1591,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         phone_switching_status) echo "1" ;;
         phone_switching_supported) echo "1" ;;
         battery_saver_mode) echo "1" ;;
+        wear_power_anomaly_service_enabled) echo "1" ;;
+        wear_wrist_detection_auto_locking_enabled) echo "1" ;;
         wear_charging_sounds_enabled) echo "1" ;;
         use_google_mail) echo "1" ;;
         one_handed_keyguard_side) echo "1" ;;
@@ -1670,6 +1672,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         adaptive_connectivity_enabled) echo "0" ;;
         assisted_gps_enabled) echo "0" ;;
         satellite_mode_enabled) echo "0" ;;
+        wear_power_anomaly_service_enabled) echo "0" ;;
+        wear_wrist_detection_auto_locking_enabled) echo "0" ;;
         add_users_when_locked) echo "0" ;;
         adb_disconnect_sessions_on_revoke) echo "0" ;;
         usb_mass_storage_enabled) echo "0" ;;

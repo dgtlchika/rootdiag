@@ -2853,6 +2853,12 @@ expect_contains "VM: rooted はコンテキスト画面タイムアウトの有�
 expect_contains "VM: clean は画面拡大の端到達ハプティクスが無効" "$OUT_A" "画面拡大の端到達ハプティクスの有効状態 (accessibility_display_magnification_edge_haptic_enabled) = 0（無効です）"
 expect_contains "VM: rooted は画面拡大の端到達ハプティクスの有効を検出" "$OUT_B" "画面拡大の端到達ハプティクスの有効状態 (accessibility_display_magnification_edge_haptic_enabled) = 1"
 
+echo "== シナリオVN: Wear電源異常サービスと手首検出による自動ロック =="
+expect_contains "VN: clean はWear電源異常サービスが無効" "$OUT_A" "Wear電源異常サービスの有効状態 (wear_power_anomaly_service_enabled) = 0（無効です）"
+expect_contains "VN: rooted はWear電源異常サービスの有効を検出" "$OUT_B" "Wear電源異常サービスの有効状態 (wear_power_anomaly_service_enabled) = 1"
+expect_contains "VN: clean は手首検出による自動ロックが無効" "$OUT_A" "手首検出による自動ロックの有効状態 (wear_wrist_detection_auto_locking_enabled) = 0（無効です）"
+expect_contains "VN: rooted は手首検出による自動ロックの有効を検出" "$OUT_B" "手首検出による自動ロックの有効状態 (wear_wrist_detection_auto_locking_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
