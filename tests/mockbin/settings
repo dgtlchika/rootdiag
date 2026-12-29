@@ -1008,6 +1008,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         unread_notification_dot_indicator) echo "1" ;;
         wear_tts_prewarm_enabled) echo "1" ;;
         show_rotary_input) echo "1" ;;
+        pointer_scale) echo "1" ;;
+        pointer_fill_style) echo "1" ;;
         hearing_aid) echo "1" ;;
         tty_mode) echo "1" ;;
         ringtone) echo "content://media/internal/audio/media/30" ;;

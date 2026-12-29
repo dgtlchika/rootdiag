@@ -2817,6 +2817,12 @@ expect_contains "VG: rooted はWearのTTSプリウォームを検出" "$OUT_B" "
 expect_contains "VG: clean はロータリー入力の画面表示なし" "$OUT_A" "ロータリー入力の画面表示 (show_rotary_input) は設定されていません"
 expect_contains "VG: rooted はロータリー入力の画面表示を検出" "$OUT_B" "ロータリー入力の画面表示 (show_rotary_input) = 1"
 
+echo "== シナリオVH: ポインターのスケールと塗りつぶしスタイル =="
+expect_contains "VH: clean はポインターのスケールなし" "$OUT_A" "ポインターのスケール (pointer_scale) は設定されていません"
+expect_contains "VH: rooted はポインターのスケールを検出" "$OUT_B" "ポインターのスケール (pointer_scale) = 1"
+expect_contains "VH: clean はポインターの塗りつぶしスタイルなし" "$OUT_A" "ポインターの塗りつぶしスタイル (pointer_fill_style) は設定されていません"
+expect_contains "VH: rooted はポインターの塗りつぶしスタイルを検出" "$OUT_B" "ポインターの塗りつぶしスタイル (pointer_fill_style) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

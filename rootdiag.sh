@@ -10002,6 +10002,26 @@ else
       ;;
   esac
 
+  _pointerscale=$("$SETTINGS" get system pointer_scale 2>/dev/null)
+  case "$_pointerscale" in
+    ""|null)
+      r_clear "ポインターのスケール (pointer_scale) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ポインターのスケール (pointer_scale) = ${_pointerscale}（ポインターのサイズの拡大率（float）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _pointerfillstyle=$("$SETTINGS" get system pointer_fill_style 2>/dev/null)
+  case "$_pointerfillstyle" in
+    ""|null)
+      r_clear "ポインターの塗りつぶしスタイル (pointer_fill_style) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ポインターの塗りつぶしスタイル (pointer_fill_style) = ${_pointerfillstyle}（ポインターアイコンの塗りつぶしスタイルが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
