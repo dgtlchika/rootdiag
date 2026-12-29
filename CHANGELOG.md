@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：自動モード時の画面の明るさ (screen_brightness_for_als、Settings.System) と ウェアラブル端末のランチャーUIモード (wear_launcher_ui_mode、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、5920行目／20160行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも値そのものが意味を持つキー（screen_brightness_for_als は 1=明るい／2=通常／3=暗いの種別）で、値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVPで検証（シナリオVOの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：一貫した通知ブロック体験の有効状態 (consistent_notification_blocking_enabled、Settings.Global) と ウォッチフェイス編集のタッチ長押しの有効状態 (gesture_touch_and_hold_watchface_enabled、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、20185〜20186行目／19496〜19497行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも有効状態を示すキーで 1／0／取得不可パターンで実装し、モック＋シナリオVOで検証（シナリオVNの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：Wear電源異常サービスの有効状態 (wear_power_anomaly_service_enabled、Settings.Global) と 手首検出による自動ロックの有効状態 (wear_wrist_detection_auto_locking_enabled、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、20167〜20168行目／20176〜20177行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも有効状態を示すキーで 1／0／取得不可パターンで実装し、モック＋シナリオVNで検証（シナリオVMの続き）。

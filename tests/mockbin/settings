@@ -930,6 +930,7 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         screen_brightness) echo "128" ;;
         accelerometer_rotation) echo "1" ;;
         screen_brightness_mode) echo "1" ;;
+        screen_brightness_for_als) echo "1" ;;
         user_rotation) echo "0" ;;
         sound_effects_enabled) echo "1" ;;
         time_12_24) echo "24" ;;
@@ -1595,6 +1596,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         wear_wrist_detection_auto_locking_enabled) echo "1" ;;
         consistent_notification_blocking_enabled) echo "1" ;;
         gesture_touch_and_hold_watchface_enabled) echo "1" ;;
+        wear_launcher_ui_mode) echo "1" ;;
         wear_charging_sounds_enabled) echo "1" ;;
         use_google_mail) echo "1" ;;
         one_handed_keyguard_side) echo "1" ;;

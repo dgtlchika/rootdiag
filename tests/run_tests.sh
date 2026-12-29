@@ -2865,6 +2865,12 @@ expect_contains "VO: rooted は一貫した通知ブロック体験の有効を�
 expect_contains "VO: clean はウォッチフェイス編集のタッチ長押しが無効" "$OUT_A" "ウォッチフェイス編集のタッチ長押しの有効状態 (gesture_touch_and_hold_watchface_enabled) = 0（無効です）"
 expect_contains "VO: rooted はウォッチフェイス編集のタッチ長押しの有効を検出" "$OUT_B" "ウォッチフェイス編集のタッチ長押しの有効状態 (gesture_touch_and_hold_watchface_enabled) = 1"
 
+echo "== シナリオVP: 自動モード時の画面の明るさとウェアラブル端末のランチャーUIモード =="
+expect_contains "VP: clean は自動モード時の画面の明るさなし" "$OUT_A" "自動モード時の画面の明るさ (screen_brightness_for_als) は設定されていません"
+expect_contains "VP: rooted は自動モード時の画面の明るさを検出" "$OUT_B" "自動モード時の画面の明るさ (screen_brightness_for_als) = 1"
+expect_contains "VP: clean はウェアラブル端末のランチャーUIモードなし" "$OUT_A" "ウェアラブル端末のランチャーUIモード (wear_launcher_ui_mode) は設定されていません"
+expect_contains "VP: rooted はウェアラブル端末のランチャーUIモードを検出" "$OUT_B" "ウェアラブル端末のランチャーUIモード (wear_launcher_ui_mode) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

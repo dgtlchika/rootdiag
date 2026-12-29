@@ -10186,6 +10186,26 @@ else
       ;;
   esac
 
+  _alsbrightness=$("$SETTINGS" get system screen_brightness_for_als 2>/dev/null)
+  case "$_alsbrightness" in
+    ""|null)
+      r_clear "自動モード時の画面の明るさ (screen_brightness_for_als) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動モード時の画面の明るさ (screen_brightness_for_als) = ${_alsbrightness}（自動モード時の画面バックライトの明るさ種別が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wearlauncheruimode=$("$SETTINGS" get global wear_launcher_ui_mode 2>/dev/null)
+  case "$_wearlauncheruimode" in
+    ""|null)
+      r_clear "ウェアラブル端末のランチャーUIモード (wear_launcher_ui_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウェアラブル端末のランチャーUIモード (wear_launcher_ui_mode) = ${_wearlauncheruimode}（ウェアラブル端末のランチャーUIモードが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
