@@ -9202,6 +9202,26 @@ else
       ;;
   esac
 
+  _volumedialogtimeout=$("$SETTINGS" get secure volume_dialog_dismiss_timeout 2>/dev/null)
+  case "$_volumedialogtimeout" in
+    ""|null)
+      r_clear "音量ダイアログの消去タイムアウト (volume_dialog_dismiss_timeout) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "音量ダイアログの消去タイムアウト (volume_dialog_dismiss_timeout) = ${_volumedialogtimeout}（音量ダイアログが自動で消えるまでの時間が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _navmoderestore=$("$SETTINGS" get secure navigation_mode_restore 2>/dev/null)
+  case "$_navmoderestore" in
+    ""|null)
+      r_clear "ナビゲーションモードの復元値 (navigation_mode_restore) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ナビゲーションモードの復元値 (navigation_mode_restore) = ${_navmoderestore}（復元用のナビゲーションモード値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

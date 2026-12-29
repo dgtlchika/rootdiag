@@ -2745,6 +2745,12 @@ expect_contains "UU: rooted はハブモードチュートリアル状態を検�
 expect_contains "UU: clean はコンテクスチュアル検索パッケージなし" "$OUT_A" "コンテクスチュアル検索パッケージ (contextual_search_package) は設定されていません"
 expect_contains "UU: rooted はコンテクスチュアル検索パッケージを検出" "$OUT_B" "コンテクスチュアル検索パッケージ (contextual_search_package) = 1"
 
+echo "== シナリオUV: 音量ダイアログの消去タイムアウトとナビゲーションモードの復元値 =="
+expect_contains "UV: clean は音量ダイアログ消去タイムアウトなし" "$OUT_A" "音量ダイアログの消去タイムアウト (volume_dialog_dismiss_timeout) は設定されていません"
+expect_contains "UV: rooted は音量ダイアログ消去タイムアウトを検出" "$OUT_B" "音量ダイアログの消去タイムアウト (volume_dialog_dismiss_timeout) = 1"
+expect_contains "UV: clean はナビゲーションモード復元値なし" "$OUT_A" "ナビゲーションモードの復元値 (navigation_mode_restore) は設定されていません"
+expect_contains "UV: rooted はナビゲーションモード復元値を検出" "$OUT_B" "ナビゲーションモードの復元値 (navigation_mode_restore) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

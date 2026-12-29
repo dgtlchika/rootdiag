@@ -293,6 +293,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         glanceable_hub_enabled) echo "1" ;;
         hub_mode_tutorial_state) echo "1" ;;
         contextual_search_package) echo "1" ;;
+        volume_dialog_dismiss_timeout) echo "1" ;;
+        navigation_mode_restore) echo "1" ;;
         sfps_performant_auth_enabled_v2) echo "1" ;;
         biometric_virtual_enabled) echo "1" ;;
         backup_auto_restore) echo "1" ;;
