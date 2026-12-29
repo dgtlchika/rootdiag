@@ -457,6 +457,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_display_daltonizer_saturation_level) echo "5" ;;
         accessibility_magnification_two_finger_triple_tap_enabled) echo "1" ;;
         accessibility_pinch_to_zoom_anywhere_enabled) echo "1" ;;
+        contextual_screen_timeout_enabled) echo "1" ;;
+        accessibility_display_magnification_edge_haptic_enabled) echo "1" ;;
         accessibility_single_finger_panning_enabled) echo "1" ;;
         trackpad_gesture_quick_switch_enabled) echo "1" ;;
         nav_bar_kids_mode) echo "1" ;;
@@ -893,6 +895,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_display_daltonizer_saturation_level) echo "" ;;
         accessibility_magnification_two_finger_triple_tap_enabled) echo "0" ;;
         accessibility_pinch_to_zoom_anywhere_enabled) echo "0" ;;
+        contextual_screen_timeout_enabled) echo "0" ;;
+        accessibility_display_magnification_edge_haptic_enabled) echo "0" ;;
         accessibility_single_finger_panning_enabled) echo "0" ;;
         trackpad_gesture_quick_switch_enabled) echo "0" ;;
         nav_bar_kids_mode) echo "0" ;;

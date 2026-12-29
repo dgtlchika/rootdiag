@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：コンテキスト画面タイムアウトの有効状態 (contextual_screen_timeout_enabled、Settings.Secure) と 画面拡大の端到達ハプティクスの有効状態 (accessibility_display_magnification_edge_haptic_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、12511〜12512行目／12527〜12528行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも有効状態を示すキーで 1／0／取得不可パターンで実装し、モック＋シナリオVMで検証（シナリオVLの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：色覚補正の彩度レベル (accessibility_display_daltonizer_saturation_level、Settings.Secure) と どこでもピンチで拡大の有効状態 (accessibility_pinch_to_zoom_anywhere_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、9047〜9048行目／12150〜12151行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。accessibility_display_daltonizer_saturation_level は色覚補正の彩度レベル（0〜10）で値の有無パターン、accessibility_pinch_to_zoom_anywhere_enabled はウィンドウのどこでもピンチで拡大できる機能の有効状態で 1／0／取得不可パターンで実装し、モック＋シナリオVLで検証（シナリオVKの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：Even Dimmer（さらに暗く）の有効状態 (even_dimmer_activated、Settings.Secure) と Even Dimmer（さらに暗く）の最低輝度 (even_dimmer_min_nits、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、9164〜9165行目／9173〜9174行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。even_dimmer_activated は明るさスライダーをディスプレイの通常の下限よりさらに下げられる機能の有効状態で既存の reduce_bright_colors_activated と同じ 1／0／取得不可パターン、even_dimmer_min_nits は画面の明るさをどこまで下げられるか（ニト単位）の下限で値の有無パターンで実装し、モック＋シナリオVKで検証（シナリオVJの続き）。

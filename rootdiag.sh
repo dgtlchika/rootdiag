@@ -10108,6 +10108,32 @@ else
       ;;
   esac
 
+  _ctxscreento=$("$SETTINGS" get secure contextual_screen_timeout_enabled 2>/dev/null)
+  case "$_ctxscreento" in
+    1)
+      r_hit "コンテキスト画面タイムアウトの有効状態 (contextual_screen_timeout_enabled) = 1（有効です。状況に応じた画面タイムアウトが有効な状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "コンテキスト画面タイムアウトの有効状態 (contextual_screen_timeout_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "コンテキスト画面タイムアウトの有効状態 (contextual_screen_timeout_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
+  _magedgehaptic=$("$SETTINGS" get secure accessibility_display_magnification_edge_haptic_enabled 2>/dev/null)
+  case "$_magedgehaptic" in
+    1)
+      r_hit "画面拡大の端到達ハプティクスの有効状態 (accessibility_display_magnification_edge_haptic_enabled) = 1（有効です。画面拡大中に画面の端へ到達した時に触覚フィードバックが返る状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "画面拡大の端到達ハプティクスの有効状態 (accessibility_display_magnification_edge_haptic_enabled) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "画面拡大の端到達ハプティクスの有効状態 (accessibility_display_magnification_edge_haptic_enabled): 値が取得できませんでした"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)

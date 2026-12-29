@@ -2847,6 +2847,12 @@ expect_contains "VL: rooted は色覚補正の彩度レベルを検出" "$OUT_B"
 expect_contains "VL: clean はどこでもピンチで拡大が無効" "$OUT_A" "どこでもピンチで拡大の有効状態 (accessibility_pinch_to_zoom_anywhere_enabled) = 0（無効です）"
 expect_contains "VL: rooted はどこでもピンチで拡大の有効を検出" "$OUT_B" "どこでもピンチで拡大の有効状態 (accessibility_pinch_to_zoom_anywhere_enabled) = 1"
 
+echo "== シナリオVM: コンテキスト画面タイムアウトと画面拡大の端到達ハプティクス =="
+expect_contains "VM: clean はコンテキスト画面タイムアウトが無効" "$OUT_A" "コンテキスト画面タイムアウトの有効状態 (contextual_screen_timeout_enabled) = 0（無効です）"
+expect_contains "VM: rooted はコンテキスト画面タイムアウトの有効を検出" "$OUT_B" "コンテキスト画面タイムアウトの有効状態 (contextual_screen_timeout_enabled) = 1"
+expect_contains "VM: clean は画面拡大の端到達ハプティクスが無効" "$OUT_A" "画面拡大の端到達ハプティクスの有効状態 (accessibility_display_magnification_edge_haptic_enabled) = 0（無効です）"
+expect_contains "VM: rooted は画面拡大の端到達ハプティクスの有効を検出" "$OUT_B" "画面拡大の端到達ハプティクスの有効状態 (accessibility_display_magnification_edge_haptic_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
