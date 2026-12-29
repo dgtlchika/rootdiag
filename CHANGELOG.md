@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：端末アイドル制御の定数 (device_idle_constants、Settings.Global) とWearのモード中データ維持投票 (wear_connectivity_keep_data_on、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、15618行目／19710行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。device_idle_constants は Doze 等の端末アイドル制御の定数（key=value リスト形式）、wear_connectivity_keep_data_on は Wear で各モード中にデータ通信を有効化するかどうかの投票値で、いずれも値の有無パターンで実装し、モック＋シナリオVEで検証（シナリオVDの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：電源ボタン三度押し動作の上書き (power_button_triple_press、Settings.Global) と修復モードの有効状態 (repair_mode_active、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、17774行目／19180行目）で実ファイル確認し、いずれも Global クラス・@hide・非Deprecated、既存カバーなしを grep 0件で確認。power_button_triple_press は電源ボタンの三度押し動作（config_triplePressOnPowerBehavior）の上書き値、repair_mode_active は修復モードが有効かどうか（1=true／0=false）で、いずれも値の有無パターンで実装し、モック＋シナリオVDで検証（シナリオVCの続き）。なお従来の power_button_short_press／power_button_double_press は Secure で実装されているが、AOSP では同じ Global クラスのキーであり、本2項目は Global で実装した（既存分の扱いは別途要確認）。
 
 - セクション5（開発者向け設定）に2項目を追加：デバイス固有のフォントスケール (device_font_scale、Settings.System) と折りたたみ時のロック動作 (fold_lock_behavior_setting、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、5022行目／5104行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、既存カバーなしを grep 0件で確認。device_font_scale はデバイス固有のデフォルトフォント倍率（float）、fold_lock_behavior_setting は折りたたみ端末を折りたたんだ時のロック動作で、いずれも値の有無パターンで実装し、モック＋シナリオVCで検証（シナリオVBの続き）。

@@ -12374,6 +12374,26 @@ else
       ;;
   esac
 
+  _deviceidleconstants=$("$SETTINGS" get global device_idle_constants 2>/dev/null)
+  case "$_deviceidleconstants" in
+    ""|null)
+      r_clear "端末アイドル制御の定数 (device_idle_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "端末アイドル制御の定数 (device_idle_constants) = ${_deviceidleconstants}（Doze等の端末アイドル制御の定数が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wearconnectivitykeepdataon=$("$SETTINGS" get global wear_connectivity_keep_data_on 2>/dev/null)
+  case "$_wearconnectivitykeepdataon" in
+    ""|null)
+      r_clear "Wearのモード中データ維持投票 (wear_connectivity_keep_data_on) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wearのモード中データ維持投票 (wear_connectivity_keep_data_on) = ${_wearconnectivitykeepdataon}（Wearで各モード中にデータ通信を有効化するかどうかの投票値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysaverdevicespecificconstants=$("$SETTINGS" get global battery_saver_device_specific_constants 2>/dev/null)
   case "$_batterysaverdevicespecificconstants" in
     ""|null)

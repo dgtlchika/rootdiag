@@ -2799,6 +2799,12 @@ expect_contains "VD: rooted は電源ボタン三度押し動作の上書きを�
 expect_contains "VD: clean は修復モードの有効状態なし" "$OUT_A" "修復モードの有効状態 (repair_mode_active) は設定されていません"
 expect_contains "VD: rooted は修復モードの有効状態を検出" "$OUT_B" "修復モードの有効状態 (repair_mode_active) = 1"
 
+echo "== シナリオVE: 端末アイドル制御の定数とWearのモード中データ維持投票 =="
+expect_contains "VE: clean は端末アイドル制御の定数なし" "$OUT_A" "端末アイドル制御の定数 (device_idle_constants) は設定されていません"
+expect_contains "VE: rooted は端末アイドル制御の定数を検出" "$OUT_B" "端末アイドル制御の定数 (device_idle_constants) = inactive_to=60000"
+expect_contains "VE: clean はWearのモード中データ維持投票なし" "$OUT_A" "Wearのモード中データ維持投票 (wear_connectivity_keep_data_on) は設定されていません"
+expect_contains "VE: rooted はWearのモード中データ維持投票を検出" "$OUT_B" "Wearのモード中データ維持投票 (wear_connectivity_keep_data_on) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
