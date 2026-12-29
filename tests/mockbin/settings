@@ -303,6 +303,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_qs_targets) echo "com.example/.A11yService" ;;
         audio_device_inventory) echo "bt_speaker_1" ;;
         dnd_settings_migrated) echo "1" ;;
+        v_to_u_restore_allowlist) echo "com.example.restore" ;;
+        v_to_u_restore_denylist) echo "com.example.norestore" ;;
         sfps_performant_auth_enabled_v2) echo "1" ;;
         biometric_virtual_enabled) echo "1" ;;
         backup_auto_restore) echo "1" ;;

@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：V→Uダウングレード復元の許可リスト (v_to_u_restore_allowlist、Settings.Secure) とV→Uダウングレード復元の拒否リスト (v_to_u_restore_denylist、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、12695行目／12704行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも OS ダウングレード時の復元可否を決めるシステムコンポーネントのパッケージ名リスト（カンマ区切り）で、値の有無パターンで実装し、モック＋シナリオVAで検証（シナリオUZの続き）。これで Settings.Secure の未使用キーは接頭辞キー（suggested.completed_category.）のみとなった。
+
 - セクション5（開発者向け設定）に2項目を追加：オーディオデバイスのインベントリ (audio_device_inventory、Settings.Secure) とDND既定許可の移行フラグ (dnd_settings_migrated、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、10637行目／12535行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。audio_device_inventory は接続されたオーディオデバイスの内部インベントリ、dnd_settings_migrated はサイレントモードの既定許可パッケージが更新済みかを示すフラグで、いずれも値の有無パターンで実装し、モック＋シナリオUZで検証（シナリオUYの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：仮想デバイス用デフォルト入力メソッド (default_device_input_method、Settings.Secure) とクイック設定のアクセシビリティ対象 (accessibility_qs_targets、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、7652行目／8573行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。default_device_input_method は仮想デバイス固有の入力メソッドがデフォルトに設定された際の通常デフォルトの一時保存先、accessibility_qs_targets はクイック設定タイルで切り替えるアクセシビリティ対象のリストで、いずれも値の有無パターンで実装し、モック＋シナリオUYで検証（シナリオUXの続き）。

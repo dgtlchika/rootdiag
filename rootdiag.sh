@@ -9302,6 +9302,26 @@ else
       ;;
   esac
 
+  _vtourestoreallowlist=$("$SETTINGS" get secure v_to_u_restore_allowlist 2>/dev/null)
+  case "$_vtourestoreallowlist" in
+    ""|null)
+      r_clear "V→Uダウングレード復元の許可リスト (v_to_u_restore_allowlist) は記録されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "V→Uダウングレード復元の許可リスト (v_to_u_restore_allowlist) = ${_vtourestoreallowlist}（ダウングレード復元を支えるシステムコンポーネントの許可リストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _vtourestoredenylist=$("$SETTINGS" get secure v_to_u_restore_denylist 2>/dev/null)
+  case "$_vtourestoredenylist" in
+    ""|null)
+      r_clear "V→Uダウングレード復元の拒否リスト (v_to_u_restore_denylist) は記録されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "V→Uダウングレード復元の拒否リスト (v_to_u_restore_denylist) = ${_vtourestoredenylist}（ダウングレード復元を支えないシステムコンポーネントの拒否リストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

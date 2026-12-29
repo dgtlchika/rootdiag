@@ -2775,6 +2775,12 @@ expect_contains "UZ: rooted はオーディオデバイスインベントリを�
 expect_contains "UZ: clean はDND移行フラグなし" "$OUT_A" "DND既定許可の移行フラグ (dnd_settings_migrated) は設定されていません"
 expect_contains "UZ: rooted はDND移行フラグを検出" "$OUT_B" "DND既定許可の移行フラグ (dnd_settings_migrated) = 1"
 
+echo "== シナリオVA: V→Uダウングレード復元の許可リストと拒否リスト =="
+expect_contains "VA: clean は復元許可リストなし" "$OUT_A" "V→Uダウングレード復元の許可リスト (v_to_u_restore_allowlist) は記録されていません"
+expect_contains "VA: rooted は復元許可リストを検出" "$OUT_B" "V→Uダウングレード復元の許可リスト (v_to_u_restore_allowlist) = com.example.restore"
+expect_contains "VA: clean は復元拒否リストなし" "$OUT_A" "V→Uダウングレード復元の拒否リスト (v_to_u_restore_denylist) は記録されていません"
+expect_contains "VA: rooted は復元拒否リストを検出" "$OUT_B" "V→Uダウングレード復元の拒否リスト (v_to_u_restore_denylist) = com.example.norestore"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
