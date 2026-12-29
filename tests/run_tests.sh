@@ -2835,6 +2835,12 @@ expect_contains "VJ: rooted は通知クールダウンの振動のみ制限を�
 expect_contains "VJ: clean は補聴器への通知音ルーティングが既定値" "$OUT_A" "補聴器への通知音ルーティング (hearing_aid_notification_routing) は既定値（0）です"
 expect_contains "VJ: rooted は補聴器への通知音ルーティングの変更を検出" "$OUT_B" "補聴器への通知音ルーティング (hearing_aid_notification_routing) が既定以外に設定されています"
 
+echo "== シナリオVK: Even Dimmerの有効状態と最低輝度 =="
+expect_contains "VK: clean はEven Dimmerが無効" "$OUT_A" "Even Dimmer（さらに暗く）の有効状態 (even_dimmer_activated) = 0（無効です）"
+expect_contains "VK: rooted はEven Dimmerの有効を検出" "$OUT_B" "Even Dimmer（さらに暗く）の有効状態 (even_dimmer_activated) = 1"
+expect_contains "VK: clean はEven Dimmerの最低輝度なし" "$OUT_A" "Even Dimmer（さらに暗く）の最低輝度 (even_dimmer_min_nits) は設定されていません"
+expect_contains "VK: rooted はEven Dimmerの最低輝度を検出" "$OUT_B" "Even Dimmer（さらに暗く）の最低輝度 (even_dimmer_min_nits) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

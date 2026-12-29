@@ -148,6 +148,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         wifi_watchdog_ping_timeout_ms) echo "2000" ;;
         vr_display_mode) echo "0" ;;
         reduce_bright_colors_level) echo "50" ;;
+        even_dimmer_min_nits) echo "1" ;;
         input_method_selector_visibility) echo "1" ;;
         accessibility_floating_menu_opacity) echo "0.5" ;;
         accessibility_autoclick_delay) echo "600" ;;
@@ -319,6 +320,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         camera_double_tap_power_gesture_disabled) echo "1" ;;
         face_unlock_dismisses_keyguard) echo "1" ;;
         reduce_bright_colors_activated) echo "1" ;;
+        even_dimmer_activated) echo "1" ;;
         reduce_bright_colors_persist_across_reboots) echo "1" ;;
         lockscreen_use_double_line_clock) echo "1" ;;
         tv_user_setup_complete) echo "1" ;;
@@ -619,6 +621,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         wifi_watchdog_ping_timeout_ms) echo "" ;;
         vr_display_mode) echo "" ;;
         reduce_bright_colors_level) echo "" ;;
+        even_dimmer_min_nits) echo "" ;;
         input_method_selector_visibility) echo "" ;;
         accessibility_floating_menu_opacity) echo "" ;;
         accessibility_autoclick_delay) echo "" ;;
@@ -752,6 +755,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         camera_double_tap_power_gesture_disabled) echo "0" ;;
         face_unlock_dismisses_keyguard) echo "0" ;;
         reduce_bright_colors_activated) echo "0" ;;
+        even_dimmer_activated) echo "0" ;;
         reduce_bright_colors_persist_across_reboots) echo "0" ;;
         lockscreen_use_double_line_clock) echo "0" ;;
         tv_user_setup_complete) echo "0" ;;

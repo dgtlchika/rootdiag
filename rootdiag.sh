@@ -10062,6 +10062,29 @@ else
       ;;
   esac
 
+  _evendimmeractivated=$("$SETTINGS" get secure even_dimmer_activated 2>/dev/null)
+  case "$_evendimmeractivated" in
+    1)
+      r_hit "Even Dimmer（さらに暗く）の有効状態 (even_dimmer_activated) = 1（有効です。明るさスライダーをディスプレイの通常の下限よりさらに下げられる状態です）" "CAT_DEV"
+      ;;
+    0)
+      r_clear "Even Dimmer（さらに暗く）の有効状態 (even_dimmer_activated) = 0（無効です）" "CAT_DEV"
+      ;;
+    *)
+      r_unknown "Even Dimmer（さらに暗く）の有効状態 (even_dimmer_activated): 値が取得できませんでした"
+      ;;
+  esac
+
+  _evendimmerminnits=$("$SETTINGS" get secure even_dimmer_min_nits 2>/dev/null)
+  case "$_evendimmerminnits" in
+    ""|null)
+      r_clear "Even Dimmer（さらに暗く）の最低輝度 (even_dimmer_min_nits) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Even Dimmer（さらに暗く）の最低輝度 (even_dimmer_min_nits) = ${_evendimmerminnits}（画面の明るさをどこまで下げられるか（ニト単位）の下限が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _batterysavermode=$("$SETTINGS" get global battery_saver_mode 2>/dev/null)
   case "$_batterysavermode" in
     ""|null)
