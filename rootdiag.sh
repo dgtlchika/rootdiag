@@ -9222,6 +9222,26 @@ else
       ;;
   esac
 
+  _btlebroadcastname=$("$SETTINGS" get secure bluetooth_le_broadcast_name 2>/dev/null)
+  case "$_btlebroadcastname" in
+    ""|null)
+      r_clear "Bluetooth LEブロードキャスト名 (bluetooth_le_broadcast_name) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetooth LEブロードキャスト名 (bluetooth_le_broadcast_name) = ${_btlebroadcastname}（Bluetooth LEブロードキャストの名前が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _defaultnotetaskprofile=$("$SETTINGS" get secure default_note_task_profile 2>/dev/null)
+  case "$_defaultnotetaskprofile" in
+    ""|null)
+      r_clear "ノートタスクの既定プロファイル (default_note_task_profile) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ノートタスクの既定プロファイル (default_note_task_profile) = ${_defaultnotetaskprofile}（ノートタスクボタン用ショートカットの既定ユーザープロファイルが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

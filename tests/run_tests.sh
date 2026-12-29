@@ -2751,6 +2751,12 @@ expect_contains "UV: rooted は音量ダイアログ消去タイムアウトを�
 expect_contains "UV: clean はナビゲーションモード復元値なし" "$OUT_A" "ナビゲーションモードの復元値 (navigation_mode_restore) は設定されていません"
 expect_contains "UV: rooted はナビゲーションモード復元値を検出" "$OUT_B" "ナビゲーションモードの復元値 (navigation_mode_restore) = 1"
 
+echo "== シナリオUW: Bluetooth LEブロードキャスト名とノートタスクの既定プロファイル =="
+expect_contains "UW: clean はBluetooth LEブロードキャスト名なし" "$OUT_A" "Bluetooth LEブロードキャスト名 (bluetooth_le_broadcast_name) は設定されていません"
+expect_contains "UW: rooted はBluetooth LEブロードキャスト名を検出" "$OUT_B" "Bluetooth LEブロードキャスト名 (bluetooth_le_broadcast_name) = 1"
+expect_contains "UW: clean はノートタスク既定プロファイルなし" "$OUT_A" "ノートタスクの既定プロファイル (default_note_task_profile) は設定されていません"
+expect_contains "UW: rooted はノートタスク既定プロファイルを検出" "$OUT_B" "ノートタスクの既定プロファイル (default_note_task_profile) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
