@@ -2763,6 +2763,12 @@ expect_contains "UX: rooted は電源ボタン短押し上書きを検出" "$OUT
 expect_contains "UX: clean は電源ボタン二度押し上書きなし" "$OUT_A" "電源ボタン二度押し動作の上書き (power_button_double_press) は設定されていません"
 expect_contains "UX: rooted は電源ボタン二度押し上書きを検出" "$OUT_B" "電源ボタン二度押し動作の上書き (power_button_double_press) = 1"
 
+echo "== シナリオUY: 仮想デバイス用デフォルト入力メソッドとクイック設定のアクセシビリティ対象 =="
+expect_contains "UY: clean は仮想デバイス用デフォルト入力メソッドなし" "$OUT_A" "仮想デバイス用デフォルト入力メソッド (default_device_input_method) は設定されていません"
+expect_contains "UY: rooted は仮想デバイス用デフォルト入力メソッドを検出" "$OUT_B" "仮想デバイス用デフォルト入力メソッド (default_device_input_method) = com.example/.InputMethod"
+expect_contains "UY: clean はクイック設定アクセシビリティ対象なし" "$OUT_A" "クイック設定のアクセシビリティ対象 (accessibility_qs_targets) は設定されていません"
+expect_contains "UY: rooted はクイック設定アクセシビリティ対象を検出" "$OUT_B" "クイック設定のアクセシビリティ対象 (accessibility_qs_targets) = com.example/.A11yService"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

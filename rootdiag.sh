@@ -9262,6 +9262,26 @@ else
       ;;
   esac
 
+  _defaultdeviceinputmethod=$("$SETTINGS" get secure default_device_input_method 2>/dev/null)
+  case "$_defaultdeviceinputmethod" in
+    ""|null)
+      r_clear "仮想デバイス用デフォルト入力メソッド (default_device_input_method) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "仮想デバイス用デフォルト入力メソッド (default_device_input_method) = ${_defaultdeviceinputmethod}（仮想デバイス固有のデフォルト入力メソッドが一時保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _accessibilityqstargets=$("$SETTINGS" get secure accessibility_qs_targets 2>/dev/null)
+  case "$_accessibilityqstargets" in
+    ""|null)
+      r_clear "クイック設定のアクセシビリティ対象 (accessibility_qs_targets) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "クイック設定のアクセシビリティ対象 (accessibility_qs_targets) = ${_accessibilityqstargets}（クイック設定タイルで切り替えるアクセシビリティ対象が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)
