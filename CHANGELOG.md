@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：指紋仮想センサーの有効状態 (biometric_fingerprint_virtual_enabled、Settings.Secure) と アラームストリームの着信音連動ミュート (mute_alarm_stream_with_ringer_mode、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、11023〜11024行目／14847〜14848行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 6743行目／Global 12732行目）で確認、既存カバーなしを grep 0件で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVSで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：ステム主ボタンの三度押し動作の上書き (stem_primary_button_triple_press、Settings.Global) と ステム主ボタンの長押し動作の上書き (stem_primary_button_long_press、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、17830〜17831行目／17839〜17840行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも定数名と値が複数行に分かれる定義のため従来の1行抽出の未使用キー走査では漏れていたもの。値そのものが意味を持つキーで、値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVRで検証（シナリオVQの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：ステム主ボタンの短押し動作の上書き (stem_primary_button_short_press、Settings.Global) と ステム主ボタンの二度押し動作の上書き (stem_primary_button_double_press、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、17812〜17813行目／17821〜17822行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。いずれも定数名と値が複数行に分かれる定義のため従来の1行抽出の未使用キー走査では漏れていたもの。値そのものが意味を持つキーで、値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVQで検証（シナリオVPの続き）。

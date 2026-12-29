@@ -1151,6 +1151,16 @@ else
       ;;
   esac
 
+  _biometricfingerprintvirtual=$("$SETTINGS" get secure biometric_fingerprint_virtual_enabled 2>/dev/null)
+  case "$_biometricfingerprintvirtual" in
+    ""|null)
+      r_clear "指紋仮想センサーの有効状態 (biometric_fingerprint_virtual_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "指紋仮想センサーの有効状態 (biometric_fingerprint_virtual_enabled) = ${_biometricfingerprintvirtual}（指紋仮想センサーの有効状態の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _anrbg=$("$SETTINGS" get secure anr_show_background 2>/dev/null)
   case "$_anrbg" in
     1)
@@ -13165,6 +13175,16 @@ else
       ;;
     *)
       r_hit "自動節電モード (automatic_power_save_mode) = ${_autopowersave}（バッテリー残量に応じて節電モードへ自動で切り替える設定が明示的に記録されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _mutealarmringer=$("$SETTINGS" get global mute_alarm_stream_with_ringer_mode 2>/dev/null)
+  case "$_mutealarmringer" in
+    ""|null)
+      r_clear "アラームストリームの着信音連動ミュート (mute_alarm_stream_with_ringer_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アラームストリームの着信音連動ミュート (mute_alarm_stream_with_ringer_mode) = ${_mutealarmringer}（アラームストリームを着信音と連動してミュートする設定値が保存されています）" "CAT_DEV"
       ;;
   esac
 
