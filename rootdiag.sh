@@ -9322,6 +9322,26 @@ else
       ;;
   esac
 
+  _keyboardvibrationenabled=$("$SETTINGS" get system keyboard_vibration_enabled 2>/dev/null)
+  case "$_keyboardvibrationenabled" in
+    ""|null)
+      r_clear "キーボードの振動フィードバック (keyboard_vibration_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キーボードの振動フィードバック (keyboard_vibration_enabled) = ${_keyboardvibrationenabled}（キーボード入力時の振動フィードバックが有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _touchpadtapdragging=$("$SETTINGS" get system touchpad_tap_dragging 2>/dev/null)
+  case "$_touchpadtapdragging" in
+    ""|null)
+      r_clear "タッチパッドのタップドラッグ (touchpad_tap_dragging) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タッチパッドのタップドラッグ (touchpad_tap_dragging) = ${_touchpadtapdragging}（タッチパッドのタップドラッグが有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

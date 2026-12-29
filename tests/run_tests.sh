@@ -2781,6 +2781,12 @@ expect_contains "VA: rooted は復元許可リストを検出" "$OUT_B" "V→U�
 expect_contains "VA: clean は復元拒否リストなし" "$OUT_A" "V→Uダウングレード復元の拒否リスト (v_to_u_restore_denylist) は記録されていません"
 expect_contains "VA: rooted は復元拒否リストを検出" "$OUT_B" "V→Uダウングレード復元の拒否リスト (v_to_u_restore_denylist) = com.example.norestore"
 
+echo "== シナリオVB: キーボードの振動フィードバックとタッチパッドのタップドラッグ =="
+expect_contains "VB: clean はキーボード振動なし" "$OUT_A" "キーボードの振動フィードバック (keyboard_vibration_enabled) は設定されていません"
+expect_contains "VB: rooted はキーボード振動を検出" "$OUT_B" "キーボードの振動フィードバック (keyboard_vibration_enabled) = 1"
+expect_contains "VB: clean はタップドラッグなし" "$OUT_A" "タッチパッドのタップドラッグ (touchpad_tap_dragging) は設定されていません"
+expect_contains "VB: rooted はタップドラッグを検出" "$OUT_B" "タッチパッドのタップドラッグ (touchpad_tap_dragging) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
