@@ -9282,6 +9282,26 @@ else
       ;;
   esac
 
+  _audiodeviceinventory=$("$SETTINGS" get secure audio_device_inventory 2>/dev/null)
+  case "$_audiodeviceinventory" in
+    ""|null)
+      r_clear "オーディオデバイスのインベントリ (audio_device_inventory) は記録されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "オーディオデバイスのインベントリ (audio_device_inventory) = ${_audiodeviceinventory}（接続されたオーディオデバイスの内部インベントリが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _dndsettingsmigrated=$("$SETTINGS" get secure dnd_settings_migrated 2>/dev/null)
+  case "$_dndsettingsmigrated" in
+    ""|null)
+      r_clear "DND既定許可の移行フラグ (dnd_settings_migrated) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "DND既定許可の移行フラグ (dnd_settings_migrated) = ${_dndsettingsmigrated}（サイレントモードの既定許可パッケージが更新済みです）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

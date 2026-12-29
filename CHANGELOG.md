@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：オーディオデバイスのインベントリ (audio_device_inventory、Settings.Secure) とDND既定許可の移行フラグ (dnd_settings_migrated、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、10637行目／12535行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。audio_device_inventory は接続されたオーディオデバイスの内部インベントリ、dnd_settings_migrated はサイレントモードの既定許可パッケージが更新済みかを示すフラグで、いずれも値の有無パターンで実装し、モック＋シナリオUZで検証（シナリオUYの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：仮想デバイス用デフォルト入力メソッド (default_device_input_method、Settings.Secure) とクイック設定のアクセシビリティ対象 (accessibility_qs_targets、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、7652行目／8573行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。default_device_input_method は仮想デバイス固有の入力メソッドがデフォルトに設定された際の通常デフォルトの一時保存先、accessibility_qs_targets はクイック設定タイルで切り替えるアクセシビリティ対象のリストで、いずれも値の有無パターンで実装し、モック＋シナリオUYで検証（シナリオUXの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：電源ボタン短押し動作の上書き (power_button_short_press、Settings.Secure) と電源ボタン二度押し動作の上書き (power_button_double_press、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、17758行目／17766行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。power_button_short_press は内部の config_shortPressOnPowerBehavior を上書きする値、power_button_double_press は config_doublePressOnPowerBehavior を上書きする値（いずれも PhoneWindowManager が使用）で、いずれも値の有無パターンで実装し、モック＋シナリオUXで検証（シナリオUWの続き）。

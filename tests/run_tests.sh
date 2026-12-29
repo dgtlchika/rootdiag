@@ -2769,6 +2769,12 @@ expect_contains "UY: rooted は仮想デバイス用デフォルト入力メソ�
 expect_contains "UY: clean はクイック設定アクセシビリティ対象なし" "$OUT_A" "クイック設定のアクセシビリティ対象 (accessibility_qs_targets) は設定されていません"
 expect_contains "UY: rooted はクイック設定アクセシビリティ対象を検出" "$OUT_B" "クイック設定のアクセシビリティ対象 (accessibility_qs_targets) = com.example/.A11yService"
 
+echo "== シナリオUZ: オーディオデバイスのインベントリとDND既定許可の移行フラグ =="
+expect_contains "UZ: clean はオーディオデバイスインベントリなし" "$OUT_A" "オーディオデバイスのインベントリ (audio_device_inventory) は記録されていません"
+expect_contains "UZ: rooted はオーディオデバイスインベントリを検出" "$OUT_B" "オーディオデバイスのインベントリ (audio_device_inventory) = bt_speaker_1"
+expect_contains "UZ: clean はDND移行フラグなし" "$OUT_A" "DND既定許可の移行フラグ (dnd_settings_migrated) は設定されていません"
+expect_contains "UZ: rooted はDND移行フラグを検出" "$OUT_B" "DND既定許可の移行フラグ (dnd_settings_migrated) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

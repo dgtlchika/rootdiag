@@ -301,6 +301,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         power_button_double_press) echo "1" ;;
         default_device_input_method) echo "com.example/.InputMethod" ;;
         accessibility_qs_targets) echo "com.example/.A11yService" ;;
+        audio_device_inventory) echo "bt_speaker_1" ;;
+        dnd_settings_migrated) echo "1" ;;
         sfps_performant_auth_enabled_v2) echo "1" ;;
         biometric_virtual_enabled) echo "1" ;;
         backup_auto_restore) echo "1" ;;
