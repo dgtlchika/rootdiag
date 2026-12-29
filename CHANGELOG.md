@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：電源ボタン短押し動作の上書き (power_button_short_press、Settings.Secure) と電源ボタン二度押し動作の上書き (power_button_double_press、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、17758行目／17766行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。power_button_short_press は内部の config_shortPressOnPowerBehavior を上書きする値、power_button_double_press は config_doublePressOnPowerBehavior を上書きする値（いずれも PhoneWindowManager が使用）で、いずれも値の有無パターンで実装し、モック＋シナリオUXで検証（シナリオUWの続き）。
+
 - セクション5（開発者向け設定）に2項目を追加：Bluetooth LEブロードキャスト名 (bluetooth_le_broadcast_name、Settings.Secure) とノートタスクの既定プロファイル (default_note_task_profile、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、7466行目／8067行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。bluetooth_le_broadcast_name は LocalBluetoothLeBroadcast がブロードキャスト名を保存するキー、default_note_task_profile はノートタスクボタン用ショートカットの既定ユーザープロファイルで、いずれも値の有無パターンで実装し、モック＋シナリオUWで検証（シナリオUVの続き）。
 
 - セクション5（開発者向け設定）に2項目を追加：音量ダイアログの消去タイムアウト (volume_dialog_dismiss_timeout、Settings.Secure) とナビゲーションモードの復元値 (navigation_mode_restore、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、11687行目／11898行目）で実ファイル確認し、いずれも @hide・非Deprecated、既存カバーなしを grep 0件で確認。volume_dialog_dismiss_timeout は音量ダイアログが自動で消えるまでの時間（ミリ秒）、navigation_mode_restore は復元用のナビゲーションモード値で、いずれも値の有無パターンで実装し、モック＋シナリオUVで検証（シナリオUUの続き）。

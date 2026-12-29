@@ -9242,6 +9242,26 @@ else
       ;;
   esac
 
+  _powerbuttonshortpress=$("$SETTINGS" get secure power_button_short_press 2>/dev/null)
+  case "$_powerbuttonshortpress" in
+    ""|null)
+      r_clear "電源ボタン短押し動作の上書き (power_button_short_press) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電源ボタン短押し動作の上書き (power_button_short_press) = ${_powerbuttonshortpress}（電源ボタンの短押し動作の上書き値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _powerbuttondoublepress=$("$SETTINGS" get secure power_button_double_press 2>/dev/null)
+  case "$_powerbuttondoublepress" in
+    ""|null)
+      r_clear "電源ボタン二度押し動作の上書き (power_button_double_press) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電源ボタン二度押し動作の上書き (power_button_double_press) = ${_powerbuttondoublepress}（電源ボタンの二度押し動作の上書き値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _notificationsound=$("$SETTINGS" get system notification_sound 2>/dev/null)
   case "$_notificationsound" in
     ""|null)

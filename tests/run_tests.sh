@@ -2757,6 +2757,12 @@ expect_contains "UW: rooted はBluetooth LEブロードキャスト名を検出"
 expect_contains "UW: clean はノートタスク既定プロファイルなし" "$OUT_A" "ノートタスクの既定プロファイル (default_note_task_profile) は設定されていません"
 expect_contains "UW: rooted はノートタスク既定プロファイルを検出" "$OUT_B" "ノートタスクの既定プロファイル (default_note_task_profile) = 1"
 
+echo "== シナリオUX: 電源ボタン短押しと二度押し動作の上書き =="
+expect_contains "UX: clean は電源ボタン短押し上書きなし" "$OUT_A" "電源ボタン短押し動作の上書き (power_button_short_press) は設定されていません"
+expect_contains "UX: rooted は電源ボタン短押し上書きを検出" "$OUT_B" "電源ボタン短押し動作の上書き (power_button_short_press) = 1"
+expect_contains "UX: clean は電源ボタン二度押し上書きなし" "$OUT_A" "電源ボタン二度押し動作の上書き (power_button_double_press) は設定されていません"
+expect_contains "UX: rooted は電源ボタン二度押し上書きを検出" "$OUT_B" "電源ボタン二度押し動作の上書き (power_button_double_press) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
