@@ -928,6 +928,26 @@ else
       ;;
   esac
 
+  _doubletapsleep=$("$SETTINGS" get secure double_tap_to_sleep 2>/dev/null)
+  case "$_doubletapsleep" in
+    ""|null)
+      r_clear "ダブルタップでスリープ (double_tap_to_sleep) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ダブルタップでスリープ (double_tap_to_sleep) = ${_doubletapsleep}（ダブルタップで画面を消してスリープさせるかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _mouserevscroll=$("$SETTINGS" get system mouse_reverse_vertical_scrolling 2>/dev/null)
+  case "$_mouserevscroll" in
+    ""|null)
+      r_clear "マウスの垂直スクロール反転 (mouse_reverse_vertical_scrolling) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マウスの垂直スクロール反転 (mouse_reverse_vertical_scrolling) = ${_mouserevscroll}（接続したマウスの垂直スクロール方向を反転させるかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

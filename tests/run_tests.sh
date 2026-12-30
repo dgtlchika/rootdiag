@@ -2967,6 +2967,12 @@ expect_contains "WF: rooted はキーリピートを検出" "$OUT_B" "物理キ�
 expect_contains "WF: clean はデュアルシェードなし" "$OUT_A" "デュアルシェード (dual_shade) は設定されていません"
 expect_contains "WF: rooted はデュアルシェードを検出" "$OUT_B" "デュアルシェード (dual_shade) = 1"
 
+echo "== シナリオWG: ダブルタップでスリープとマウスの垂直スクロール反転 =="
+expect_contains "WG: clean はダブルタップでスリープなし" "$OUT_A" "ダブルタップでスリープ (double_tap_to_sleep) は設定されていません"
+expect_contains "WG: rooted はダブルタップでスリープを検出" "$OUT_B" "ダブルタップでスリープ (double_tap_to_sleep) = 1"
+expect_contains "WG: clean はマウスの垂直スクロール反転なし" "$OUT_A" "マウスの垂直スクロール反転 (mouse_reverse_vertical_scrolling) は設定されていません"
+expect_contains "WG: rooted はマウスの垂直スクロール反転を検出" "$OUT_B" "マウスの垂直スクロール反転 (mouse_reverse_vertical_scrolling) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

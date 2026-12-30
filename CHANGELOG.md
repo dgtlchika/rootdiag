@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：ダブルタップでスリープ (double_tap_to_sleep、Settings.Secure) と マウスの垂直スクロール反転 (mouse_reverse_vertical_scrolling、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、11225行目／6346〜6347行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 7011行目／System 4143行目）で確認。既存カバーなしを grep 0件で確認。Secure キーは `settings get secure`、System キーは `settings get system` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWGで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：物理キーボードのキーリピート (key_repeat_enabled、Settings.Secure) と デュアルシェード (dual_shade、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、9440行目／11128行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認。Secure キーのため `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWFで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：生体認証の必須化 (mandatory_biometrics、Settings.Secure) と 高度な保護のUSBデータ保護 (aapm_usb_data_protection、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、11561行目／13331行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 7011行目）で確認。android-15.0.0_r1 の Settings.java には存在しない Android 16 の新規キーで、既存カバーなしを grep 0件で確認。Secure キーのため `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWEで検証。
