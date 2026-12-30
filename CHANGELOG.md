@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：eUICCスロット切替のタイムアウト (euicc_switch_slot_timeout_millis、Settings.Global) と eUICC不可視プロファイル削除のタイムアウト (euicc_removing_invisible_profiles_timeout_millis、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、17558〜17559行目／17539〜17540行目）で実ファイル確認し、いずれも @hide・非Deprecated（後者は @Readable も付与）、所属クラスはクラス開始行（Global 12732行目）で確認、既存カバーなしを grep 0件で確認。Global キーのため `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWCで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：データストール回復のアクション時間 (dsrm_duration_millis、Settings.Global) と eUICC初期化のタイムアウト (euicc_factory_reset_timeout_millis、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、13620行目／17549〜17550行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Global 12732行目）で確認、既存カバーなしを grep 0件で確認。Global キーのため `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWBで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：Wearユーザー補助ジェスチャーのOOBE中設定 (wear_accessibility_gesture_enabled_during_oobe、Settings.System) と アシストハンドルの学習イベント回数 (reminder_exp_learning_event_count、Settings.Secure、定数名は ASSIST_HANDLES_LEARNING_EVENT_COUNT)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、4791〜4792行目／12343〜12344行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（System 4010行目／Secure 6743行目）で確認、既存カバーなしを grep 0件で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWAで検証。

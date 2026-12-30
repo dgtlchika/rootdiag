@@ -848,6 +848,26 @@ else
       ;;
   esac
 
+  _euiccswitch=$("$SETTINGS" get global euicc_switch_slot_timeout_millis 2>/dev/null)
+  case "$_euiccswitch" in
+    ""|null)
+      r_clear "eUICCスロット切替のタイムアウト (euicc_switch_slot_timeout_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "eUICCスロット切替のタイムアウト (euicc_switch_slot_timeout_millis) = ${_euiccswitch}（eSIM（eUICC）のスロット切替を待つ時間がミリ秒単位で保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _euiccremove=$("$SETTINGS" get global euicc_removing_invisible_profiles_timeout_millis 2>/dev/null)
+  case "$_euiccremove" in
+    ""|null)
+      r_clear "eUICC不可視プロファイル削除のタイムアウト (euicc_removing_invisible_profiles_timeout_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "eUICC不可視プロファイル削除のタイムアウト (euicc_removing_invisible_profiles_timeout_millis) = ${_euiccremove}（eSIM（eUICC）の不可視プロファイル削除を待つ時間がミリ秒単位で保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
