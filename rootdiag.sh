@@ -1008,6 +1008,26 @@ else
       ;;
   esac
 
+  _touchpad3fingertap=$("$SETTINGS" get system touchpad_three_finger_tap_customization 2>/dev/null)
+  case "$_touchpad3fingertap" in
+    ""|null)
+      r_clear "タッチパッドの3本指タップカスタマイズ (touchpad_three_finger_tap_customization) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タッチパッドの3本指タップカスタマイズ (touchpad_three_finger_tap_customization) = ${_touchpad3fingertap}（タッチパッドの3本指タップをカスタマイズするかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _touchpadaccel=$("$SETTINGS" get system touchpad_acceleration_enabled 2>/dev/null)
+  case "$_touchpadaccel" in
+    ""|null)
+      r_clear "タッチパッドの加速 (touchpad_acceleration_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タッチパッドの加速 (touchpad_acceleration_enabled) = ${_touchpadaccel}（タッチパッドのポインター加速を使うかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

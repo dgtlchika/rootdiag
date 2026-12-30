@@ -2991,6 +2991,12 @@ expect_contains "WJ: rooted はタッチパッド入力の可視化を検出" "$
 expect_contains "WJ: clean はタッチパッドのシステムジェスチャーなし" "$OUT_A" "タッチパッドのシステムジェスチャー (touchpad_system_gestures) は設定されていません"
 expect_contains "WJ: rooted はタッチパッドのシステムジェスチャーを検出" "$OUT_B" "タッチパッドのシステムジェスチャー (touchpad_system_gestures) = 1"
 
+echo "== シナリオWK: タッチパッドの3本指タップカスタマイズと加速 =="
+expect_contains "WK: clean はタッチパッドの3本指タップカスタマイズなし" "$OUT_A" "タッチパッドの3本指タップカスタマイズ (touchpad_three_finger_tap_customization) は設定されていません"
+expect_contains "WK: rooted はタッチパッドの3本指タップカスタマイズを検出" "$OUT_B" "タッチパッドの3本指タップカスタマイズ (touchpad_three_finger_tap_customization) = 1"
+expect_contains "WK: clean はタッチパッドの加速なし" "$OUT_A" "タッチパッドの加速 (touchpad_acceleration_enabled) は設定されていません"
+expect_contains "WK: rooted はタッチパッドの加速を検出" "$OUT_B" "タッチパッドの加速 (touchpad_acceleration_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

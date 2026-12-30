@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：タッチパッドの3本指タップカスタマイズ (touchpad_three_finger_tap_customization、Settings.System) と タッチパッドの加速 (touchpad_acceleration_enabled、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、6309〜6310行目／6337〜6338行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（System 4143行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get system` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWKで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：タッチパッド入力の可視化 (touchpad_visualizer、Settings.System) と タッチパッドのシステムジェスチャー (touchpad_system_gestures、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、6055行目／6327行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（System 4143行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get system` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWJで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：マウスのスクロール加速 (mouse_scrolling_acceleration、Settings.System) と マウスのスクロール速度 (mouse_scrolling_speed、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、6367行目／6390行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（System 4143行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get system` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWIで検証。

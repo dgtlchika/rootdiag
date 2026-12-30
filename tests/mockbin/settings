@@ -974,6 +974,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         mouse_scrolling_speed) echo "1" ;;
         touchpad_visualizer) echo "1" ;;
         touchpad_system_gestures) echo "1" ;;
+        touchpad_three_finger_tap_customization) echo "1" ;;
+        touchpad_acceleration_enabled) echo "1" ;;
         lock_to_app_enabled) echo "1" ;;
         egg_mode) echo "1" ;;
         font_scale) echo "1" ;;
