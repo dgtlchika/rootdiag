@@ -2955,6 +2955,12 @@ expect_contains "WD: rooted はマルチSIMスロット有効化のタイムア�
 expect_contains "WD: clean はデータストール回復の有効アクション一覧なし" "$OUT_A" "データストール回復の有効アクション一覧 (dsrm_enabled_actions) は設定されていません"
 expect_contains "WD: rooted はデータストール回復の有効アクション一覧を検出" "$OUT_B" "データストール回復の有効アクション一覧 (dsrm_enabled_actions) = 1"
 
+echo "== シナリオWE: 生体認証の必須化と高度な保護のUSBデータ保護 =="
+expect_contains "WE: clean は生体認証の必須化なし" "$OUT_A" "生体認証の必須化 (mandatory_biometrics) は設定されていません"
+expect_contains "WE: rooted は生体認証の必須化を検出" "$OUT_B" "生体認証の必須化 (mandatory_biometrics) = 1"
+expect_contains "WE: clean は高度な保護のUSBデータ保護なし" "$OUT_A" "高度な保護のUSBデータ保護 (aapm_usb_data_protection) は設定されていません"
+expect_contains "WE: rooted は高度な保護のUSBデータ保護を検出" "$OUT_B" "高度な保護のUSBデータ保護 (aapm_usb_data_protection) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

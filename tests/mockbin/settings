@@ -101,6 +101,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         on_device_inference_unbind_timeout_ms) echo "1" ;;
         reminder_exp_learning_time_elapsed) echo "1" ;;
         reminder_exp_learning_event_count) echo "1" ;;
+        mandatory_biometrics) echo "1" ;;
+        aapm_usb_data_protection) echo "1" ;;
         suppress_doze) echo "1" ;;
         assist_gesture_setup_complete) echo "1" ;;
         lock_screen_when_trust_lost) echo "1" ;;

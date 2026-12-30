@@ -888,6 +888,26 @@ else
       ;;
   esac
 
+  _mandbio=$("$SETTINGS" get secure mandatory_biometrics 2>/dev/null)
+  case "$_mandbio" in
+    ""|null)
+      r_clear "生体認証の必須化 (mandatory_biometrics) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "生体認証の必須化 (mandatory_biometrics) = ${_mandbio}（生体認証が必須かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _aapmusb=$("$SETTINGS" get secure aapm_usb_data_protection 2>/dev/null)
+  case "$_aapmusb" in
+    ""|null)
+      r_clear "高度な保護のUSBデータ保護 (aapm_usb_data_protection) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "高度な保護のUSBデータ保護 (aapm_usb_data_protection) = ${_aapmusb}（高度な保護機能（Advanced Protection）のUSBデータ保護が有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
