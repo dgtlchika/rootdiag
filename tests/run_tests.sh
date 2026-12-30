@@ -2913,6 +2913,12 @@ expect_contains "VW: rooted は緊急熱アラートの無効化を検出" "$OUT
 expect_contains "VW: clean はオンデバイスインテリジェンスのアンバインドタイムアウトなし" "$OUT_A" "オンデバイスインテリジェンスのアンバインドタイムアウト (on_device_intelligence_unbind_timeout_ms) は設定されていません"
 expect_contains "VW: rooted はオンデバイスインテリジェンスのアンバインドタイムアウトを検出" "$OUT_B" "オンデバイスインテリジェンスのアンバインドタイムアウト (on_device_intelligence_unbind_timeout_ms) = 1"
 
+echo "== シナリオVX: プライマリGAIAアカウント削除の許可とオンデバイスインテリジェンスのアイドルタイムアウト =="
+expect_contains "VX: clean はプライマリGAIAアカウント削除の許可なし" "$OUT_A" "プライマリGAIAアカウント削除の許可 (allow_primary_gaia_account_removal_for_tests) は設定されていません"
+expect_contains "VX: rooted はプライマリGAIAアカウント削除の許可を検出" "$OUT_B" "プライマリGAIAアカウント削除の許可 (allow_primary_gaia_account_removal_for_tests) = 1"
+expect_contains "VX: clean はオンデバイスインテリジェンスのアイドルタイムアウトなし" "$OUT_A" "オンデバイスインテリジェンスのアイドルタイムアウト (on_device_intelligence_idle_timeout_ms) は設定されていません"
+expect_contains "VX: rooted はオンデバイスインテリジェンスのアイドルタイムアウトを検出" "$OUT_B" "オンデバイスインテリジェンスのアイドルタイムアウト (on_device_intelligence_idle_timeout_ms) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

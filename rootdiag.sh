@@ -2413,6 +2413,16 @@ else
       ;;
   esac
 
+  _ondeviceidle=$("$SETTINGS" get secure on_device_intelligence_idle_timeout_ms 2>/dev/null)
+  case "$_ondeviceidle" in
+    ""|null)
+      r_clear "オンデバイスインテリジェンスのアイドルタイムアウト (on_device_intelligence_idle_timeout_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "オンデバイスインテリジェンスのアイドルタイムアウト (on_device_intelligence_idle_timeout_ms) = ${_ondeviceidle}（オンデバイスインテリジェンスのアイドルタイムアウトの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _alph=$("$SETTINGS" get secure assist_long_press_home_enabled 2>/dev/null)
   case "$_alph" in
     1)
@@ -9369,6 +9379,16 @@ else
       ;;
     *)
       r_hit "緊急熱アラートの無効化 (emergency_thermal_alert_disabled) = ${_emergencythermal}（緊急熱アラートの無効化の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _gaiaremoval=$("$SETTINGS" get secure allow_primary_gaia_account_removal_for_tests 2>/dev/null)
+  case "$_gaiaremoval" in
+    ""|null)
+      r_clear "プライマリGAIAアカウント削除の許可 (allow_primary_gaia_account_removal_for_tests) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "プライマリGAIAアカウント削除の許可 (allow_primary_gaia_account_removal_for_tests) = ${_gaiaremoval}（プライマリGAIAアカウント削除の許可の値が保存されています）" "CAT_DEV"
       ;;
   esac
 
