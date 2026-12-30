@@ -1048,6 +1048,26 @@ else
       ;;
   esac
 
+  _screenoffudfps=$("$SETTINGS" get secure screen_off_udfps_enabled 2>/dev/null)
+  case "$_screenoffudfps" in
+    ""|null)
+      r_clear "画面オフ時の指紋ロック解除 (screen_off_udfps_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面オフ時の指紋ロック解除 (screen_off_udfps_enabled) = ${_screenoffudfps}（画面オフ状態で画面内指紋センサーによるロック解除を使うかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _tznotifications=$("$SETTINGS" get global time_zone_notifications 2>/dev/null)
+  case "$_tznotifications" in
+    ""|null)
+      r_clear "タイムゾーン変更通知 (time_zone_notifications) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タイムゾーン変更通知 (time_zone_notifications) = ${_tznotifications}（自動タイムゾーンでゾーンが変わった時に通知するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

@@ -3003,6 +3003,12 @@ expect_contains "WL: rooted は優先地域を検出" "$OUT_B" "優先地域 (pr
 expect_contains "WL: clean は内蔵ディスプレイのミラーリングなし" "$OUT_A" "内蔵ディスプレイのミラーリング (mirror_built_in_display) は設定されていません"
 expect_contains "WL: rooted は内蔵ディスプレイのミラーリングを検出" "$OUT_B" "内蔵ディスプレイのミラーリング (mirror_built_in_display) = 1"
 
+echo "== シナリオWM: 画面オフ時の指紋ロック解除とタイムゾーン変更通知 =="
+expect_contains "WM: clean は画面オフ時の指紋ロック解除なし" "$OUT_A" "画面オフ時の指紋ロック解除 (screen_off_udfps_enabled) は設定されていません"
+expect_contains "WM: rooted は画面オフ時の指紋ロック解除を検出" "$OUT_B" "画面オフ時の指紋ロック解除 (screen_off_udfps_enabled) = 1"
+expect_contains "WM: clean はタイムゾーン変更通知なし" "$OUT_A" "タイムゾーン変更通知 (time_zone_notifications) は設定されていません"
+expect_contains "WM: rooted はタイムゾーン変更通知を検出" "$OUT_B" "タイムゾーン変更通知 (time_zone_notifications) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
