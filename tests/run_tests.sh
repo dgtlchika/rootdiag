@@ -2895,6 +2895,12 @@ expect_contains "VT: rooted は顔仮想センサーの有効状態を検出" "$
 expect_contains "VT: clean は従来型ロック解除インテントでのアクティブアンロック起動なし" "$OUT_A" "従来型ロック解除インテントでのアクティブアンロック起動 (active_unlock_on_unlock_intent_legacy) は設定されていません"
 expect_contains "VT: rooted は従来型ロック解除インテントでのアクティブアンロック起動を検出" "$OUT_B" "従来型ロック解除インテントでのアクティブアンロック起動 (active_unlock_on_unlock_intent_legacy) = 1"
 
+echo "== シナリオVU: Bluetooth LEブロードキャスト互換性改善と全エントリポイント検索 =="
+expect_contains "VU: clean はBluetooth LEブロードキャストの互換性改善なし" "$OUT_A" "Bluetooth LEブロードキャストの互換性改善 (bluetooth_le_broadcast_improve_compatibility) は設定されていません"
+expect_contains "VU: rooted はBluetooth LEブロードキャストの互換性改善を検出" "$OUT_B" "Bluetooth LEブロードキャストの互換性改善 (bluetooth_le_broadcast_improve_compatibility) = 1"
+expect_contains "VU: clean は全エントリポイントからの検索起動なし" "$OUT_A" "全エントリポイントからの検索起動 (search_all_entrypoints_enabled) は設定されていません"
+expect_contains "VU: rooted は全エントリポイントからの検索起動を検出" "$OUT_B" "全エントリポイントからの検索起動 (search_all_entrypoints_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

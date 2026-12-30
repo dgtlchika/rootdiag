@@ -2383,6 +2383,16 @@ else
       ;;
   esac
 
+  _searchentry=$("$SETTINGS" get secure search_all_entrypoints_enabled 2>/dev/null)
+  case "$_searchentry" in
+    ""|null)
+      r_clear "全エントリポイントからの検索起動 (search_all_entrypoints_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "全エントリポイントからの検索起動 (search_all_entrypoints_enabled) = ${_searchentry}（全エントリポイントからの検索起動の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _alph=$("$SETTINGS" get secure assist_long_press_home_enabled 2>/dev/null)
   case "$_alph" in
     1)
@@ -6870,6 +6880,16 @@ else
       ;;
     *)
       r_hit "Bluetooth名 (bluetooth_name) = ${_btname}（Bluetooth Managerがアダプタ名を保存しています）" "CAT_DEV"
+      ;;
+  esac
+
+  _btlecompat=$("$SETTINGS" get secure bluetooth_le_broadcast_improve_compatibility 2>/dev/null)
+  case "$_btlecompat" in
+    ""|null)
+      r_clear "Bluetooth LEブロードキャストの互換性改善 (bluetooth_le_broadcast_improve_compatibility) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetooth LEブロードキャストの互換性改善 (bluetooth_le_broadcast_improve_compatibility) = ${_btlecompat}（Bluetooth LEブロードキャストの互換性改善の値が保存されています）" "CAT_DEV"
       ;;
   esac
 
