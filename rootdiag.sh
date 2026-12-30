@@ -1068,6 +1068,26 @@ else
       ;;
   esac
 
+  _autoclickcursorarea=$("$SETTINGS" get secure accessibility_autoclick_cursor_area_size 2>/dev/null)
+  case "$_autoclickcursorarea" in
+    ""|null)
+      r_clear "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = ${_autoclickcursorarea}（自動クリックのリング表示の半径が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _autoclickpanelpos=$("$SETTINGS" get secure accessibility_autoclick_panel_position 2>/dev/null)
+  case "$_autoclickpanelpos" in
+    ""|null)
+      r_clear "自動クリックパネルの位置 (accessibility_autoclick_panel_position) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動クリックパネルの位置 (accessibility_autoclick_panel_position) = ${_autoclickpanelpos}（自動クリックパネルの配置（gravity・座標・コーナー）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

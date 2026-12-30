@@ -3009,6 +3009,12 @@ expect_contains "WM: rooted は画面オフ時の指紋ロック解除を検出"
 expect_contains "WM: clean はタイムゾーン変更通知なし" "$OUT_A" "タイムゾーン変更通知 (time_zone_notifications) は設定されていません"
 expect_contains "WM: rooted はタイムゾーン変更通知を検出" "$OUT_B" "タイムゾーン変更通知 (time_zone_notifications) = 1"
 
+echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
+expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
+expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
+expect_contains "WN: clean は自動クリックパネルの位置なし" "$OUT_A" "自動クリックパネルの位置 (accessibility_autoclick_panel_position) は設定されていません"
+expect_contains "WN: rooted は自動クリックパネルの位置を検出" "$OUT_B" "自動クリックパネルの位置 (accessibility_autoclick_panel_position) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
