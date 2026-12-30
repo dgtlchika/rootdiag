@@ -948,6 +948,26 @@ else
       ;;
   esac
 
+  _mouseswap=$("$SETTINGS" get system mouse_swap_primary_button 2>/dev/null)
+  case "$_mouseswap" in
+    ""|null)
+      r_clear "マウスの主ボタン入れ替え (mouse_swap_primary_button) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マウスの主ボタン入れ替え (mouse_swap_primary_button) = ${_mouseswap}（接続したマウスの主ボタンを入れ替えるかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _pointerstroke=$("$SETTINGS" get system pointer_stroke_style 2>/dev/null)
+  case "$_pointerstroke" in
+    ""|null)
+      r_clear "ポインターの輪郭スタイル (pointer_stroke_style) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ポインターの輪郭スタイル (pointer_stroke_style) = ${_pointerstroke}（ポインターの輪郭スタイルが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

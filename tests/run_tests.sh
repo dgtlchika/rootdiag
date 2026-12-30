@@ -2973,6 +2973,12 @@ expect_contains "WG: rooted はダブルタップでスリープを検出" "$OUT
 expect_contains "WG: clean はマウスの垂直スクロール反転なし" "$OUT_A" "マウスの垂直スクロール反転 (mouse_reverse_vertical_scrolling) は設定されていません"
 expect_contains "WG: rooted はマウスの垂直スクロール反転を検出" "$OUT_B" "マウスの垂直スクロール反転 (mouse_reverse_vertical_scrolling) = 1"
 
+echo "== シナリオWH: マウスの主ボタン入れ替えとポインターの輪郭スタイル =="
+expect_contains "WH: clean はマウスの主ボタン入れ替えなし" "$OUT_A" "マウスの主ボタン入れ替え (mouse_swap_primary_button) は設定されていません"
+expect_contains "WH: rooted はマウスの主ボタン入れ替えを検出" "$OUT_B" "マウスの主ボタン入れ替え (mouse_swap_primary_button) = 1"
+expect_contains "WH: clean はポインターの輪郭スタイルなし" "$OUT_A" "ポインターの輪郭スタイル (pointer_stroke_style) は設定されていません"
+expect_contains "WH: rooted はポインターの輪郭スタイルを検出" "$OUT_B" "ポインターの輪郭スタイル (pointer_stroke_style) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
