@@ -1151,6 +1151,16 @@ else
       ;;
   esac
 
+  _biometricfacevirtual=$("$SETTINGS" get secure biometric_face_virtual_enabled 2>/dev/null)
+  case "$_biometricfacevirtual" in
+    ""|null)
+      r_clear "顔仮想センサーの有効状態 (biometric_face_virtual_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "顔仮想センサーの有効状態 (biometric_face_virtual_enabled) = ${_biometricfacevirtual}（顔仮想センサーの有効状態の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _biometricfingerprintvirtual=$("$SETTINGS" get secure biometric_fingerprint_virtual_enabled 2>/dev/null)
   case "$_biometricfingerprintvirtual" in
     ""|null)
@@ -6653,6 +6663,16 @@ else
       ;;
     *)
       r_hit "自動ストレージマネージャーの最終実行時刻 (automatic_storage_manager_last_run) = ${_asmlr}（自動ストレージマネージャーが実行されたことがあります）" "CAT_DEV"
+      ;;
+  esac
+
+  _auouilegacy=$("$SETTINGS" get secure active_unlock_on_unlock_intent_legacy 2>/dev/null)
+  case "$_auouilegacy" in
+    ""|null)
+      r_clear "従来型ロック解除インテントでのアクティブアンロック起動 (active_unlock_on_unlock_intent_legacy) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "従来型ロック解除インテントでのアクティブアンロック起動 (active_unlock_on_unlock_intent_legacy) = ${_auouilegacy}（従来型ロック解除インテントでアクティブアンロックが起動する設定値が保存されています）" "CAT_DEV"
       ;;
   esac
 

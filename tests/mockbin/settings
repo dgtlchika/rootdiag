@@ -6,6 +6,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
       case "$3" in
         anr_show_background) echo "1" ;;
         biometric_fingerprint_virtual_enabled) echo "1" ;;
+        biometric_face_virtual_enabled) echo "1" ;;
         mock_location) echo "1" ;;
         install_non_market_apps) echo "1" ;;
         enabled_accessibility_services) echo "com.example.a11y/.A11yService" ;;
@@ -124,6 +125,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         automatic_storage_manager_bytes_cleared) echo "12345" ;;
         automatic_storage_manager_last_run) echo "1700000000000" ;;
         active_unlock_on_unlock_intent) echo "1" ;;
+        active_unlock_on_unlock_intent_legacy) echo "1" ;;
         active_unlock_on_biometric_fail) echo "1" ;;
         show_media_when_bypassing) echo "1" ;;
         face_unlock_attention_required) echo "1" ;;

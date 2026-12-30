@@ -2889,6 +2889,12 @@ expect_contains "VS: rooted は指紋仮想センサーの有効状態を検出"
 expect_contains "VS: clean はアラームストリームの着信音連動ミュートなし" "$OUT_A" "アラームストリームの着信音連動ミュート (mute_alarm_stream_with_ringer_mode) は設定されていません"
 expect_contains "VS: rooted はアラームストリームの着信音連動ミュートを検出" "$OUT_B" "アラームストリームの着信音連動ミュート (mute_alarm_stream_with_ringer_mode) = 1"
 
+echo "== シナリオVT: 顔仮想センサーと従来型ロック解除インテントでのアクティブアンロック =="
+expect_contains "VT: clean は顔仮想センサーの有効状態なし" "$OUT_A" "顔仮想センサーの有効状態 (biometric_face_virtual_enabled) は設定されていません"
+expect_contains "VT: rooted は顔仮想センサーの有効状態を検出" "$OUT_B" "顔仮想センサーの有効状態 (biometric_face_virtual_enabled) = 1"
+expect_contains "VT: clean は従来型ロック解除インテントでのアクティブアンロック起動なし" "$OUT_A" "従来型ロック解除インテントでのアクティブアンロック起動 (active_unlock_on_unlock_intent_legacy) は設定されていません"
+expect_contains "VT: rooted は従来型ロック解除インテントでのアクティブアンロック起動を検出" "$OUT_B" "従来型ロック解除インテントでのアクティブアンロック起動 (active_unlock_on_unlock_intent_legacy) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
