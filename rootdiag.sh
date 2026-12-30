@@ -988,6 +988,26 @@ else
       ;;
   esac
 
+  _touchpadviz=$("$SETTINGS" get system touchpad_visualizer 2>/dev/null)
+  case "$_touchpadviz" in
+    ""|null)
+      r_clear "タッチパッド入力の可視化 (touchpad_visualizer) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タッチパッド入力の可視化 (touchpad_visualizer) = ${_touchpadviz}（タッチパッド入力を画面に可視化するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _touchpadsysgest=$("$SETTINGS" get system touchpad_system_gestures 2>/dev/null)
+  case "$_touchpadsysgest" in
+    ""|null)
+      r_clear "タッチパッドのシステムジェスチャー (touchpad_system_gestures) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "タッチパッドのシステムジェスチャー (touchpad_system_gestures) = ${_touchpadsysgest}（タッチパッドのシステムジェスチャーを使うかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

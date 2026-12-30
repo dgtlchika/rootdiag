@@ -2985,6 +2985,12 @@ expect_contains "WI: rooted はマウスのスクロール加速を検出" "$OUT
 expect_contains "WI: clean はマウスのスクロール速度なし" "$OUT_A" "マウスのスクロール速度 (mouse_scrolling_speed) は設定されていません"
 expect_contains "WI: rooted はマウスのスクロール速度を検出" "$OUT_B" "マウスのスクロール速度 (mouse_scrolling_speed) = 1"
 
+echo "== シナリオWJ: タッチパッド入力の可視化とシステムジェスチャー =="
+expect_contains "WJ: clean はタッチパッド入力の可視化なし" "$OUT_A" "タッチパッド入力の可視化 (touchpad_visualizer) は設定されていません"
+expect_contains "WJ: rooted はタッチパッド入力の可視化を検出" "$OUT_B" "タッチパッド入力の可視化 (touchpad_visualizer) = 1"
+expect_contains "WJ: clean はタッチパッドのシステムジェスチャーなし" "$OUT_A" "タッチパッドのシステムジェスチャー (touchpad_system_gestures) は設定されていません"
+expect_contains "WJ: rooted はタッチパッドのシステムジェスチャーを検出" "$OUT_B" "タッチパッドのシステムジェスチャー (touchpad_system_gestures) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
