@@ -2931,6 +2931,12 @@ expect_contains "VZ: rooted はBluetooth LEブロードキャストのフォー�
 expect_contains "VZ: clean はアシストハンドルの学習経過時間なし" "$OUT_A" "アシストハンドルの学習経過時間 (reminder_exp_learning_time_elapsed) は設定されていません"
 expect_contains "VZ: rooted はアシストハンドルの学習経過時間を検出" "$OUT_B" "アシストハンドルの学習経過時間 (reminder_exp_learning_time_elapsed) = 1"
 
+echo "== シナリオWA: Wearユーザー補助ジェスチャーのOOBE中設定とアシストハンドルの学習イベント回数 =="
+expect_contains "WA: clean はWearユーザー補助ジェスチャーのOOBE中設定なし" "$OUT_A" "Wearユーザー補助ジェスチャーのOOBE中設定 (wear_accessibility_gesture_enabled_during_oobe) は設定されていません"
+expect_contains "WA: rooted はWearユーザー補助ジェスチャーのOOBE中設定を検出" "$OUT_B" "Wearユーザー補助ジェスチャーのOOBE中設定 (wear_accessibility_gesture_enabled_during_oobe) = 1"
+expect_contains "WA: clean はアシストハンドルの学習イベント回数なし" "$OUT_A" "アシストハンドルの学習イベント回数 (reminder_exp_learning_event_count) は設定されていません"
+expect_contains "WA: rooted はアシストハンドルの学習イベント回数を検出" "$OUT_B" "アシストハンドルの学習イベント回数 (reminder_exp_learning_event_count) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

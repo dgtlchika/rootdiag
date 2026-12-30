@@ -2463,6 +2463,16 @@ else
       ;;
   esac
 
+  _assistcount=$("$SETTINGS" get secure reminder_exp_learning_event_count 2>/dev/null)
+  case "$_assistcount" in
+    ""|null)
+      r_clear "アシストハンドルの学習イベント回数 (reminder_exp_learning_event_count) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アシストハンドルの学習イベント回数 (reminder_exp_learning_event_count) = ${_assistcount}（タッチジェスチャーでアシストが起動された回数の累計が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _alph=$("$SETTINGS" get secure assist_long_press_home_enabled 2>/dev/null)
   case "$_alph" in
     1)
@@ -9089,6 +9099,16 @@ else
       ;;
     *)
       r_hit "Wearユーザー補助ジェスチャー (wear_accessibility_gesture_enabled) = ${_weara11ygesture}（Wear向けにユーザー補助を切り替えるトリプルプレスジェスチャーの有効設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wearoobe=$("$SETTINGS" get system wear_accessibility_gesture_enabled_during_oobe 2>/dev/null)
+  case "$_wearoobe" in
+    ""|null)
+      r_clear "Wearユーザー補助ジェスチャーのOOBE中設定 (wear_accessibility_gesture_enabled_during_oobe) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wearユーザー補助ジェスチャーのOOBE中設定 (wear_accessibility_gesture_enabled_during_oobe) = ${_wearoobe}（初期設定（OOBE）中にユーザー補助を切り替えるトリプルプレスジェスチャーが有効かどうかが保存されています）" "CAT_DEV"
       ;;
   esac
 
