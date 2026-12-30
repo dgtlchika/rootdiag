@@ -908,6 +908,26 @@ else
       ;;
   esac
 
+  _keyrepeat=$("$SETTINGS" get secure key_repeat_enabled 2>/dev/null)
+  case "$_keyrepeat" in
+    ""|null)
+      r_clear "物理キーボードのキーリピート (key_repeat_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "物理キーボードのキーリピート (key_repeat_enabled) = ${_keyrepeat}（物理キーボードのキーリピートが有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _dualshade=$("$SETTINGS" get secure dual_shade 2>/dev/null)
+  case "$_dualshade" in
+    ""|null)
+      r_clear "デュアルシェード (dual_shade) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "デュアルシェード (dual_shade) = ${_dualshade}（通知とクイック設定を別パネルに分けるデュアルシェードが有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

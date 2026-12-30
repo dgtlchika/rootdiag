@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：物理キーボードのキーリピート (key_repeat_enabled、Settings.Secure) と デュアルシェード (dual_shade、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、9440行目／11128行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認。Secure キーのため `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWFで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：生体認証の必須化 (mandatory_biometrics、Settings.Secure) と 高度な保護のUSBデータ保護 (aapm_usb_data_protection、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、11561行目／13331行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 7011行目）で確認。android-15.0.0_r1 の Settings.java には存在しない Android 16 の新規キーで、既存カバーなしを grep 0件で確認。Secure キーのため `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWEで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：マルチSIMスロット有効化のタイムアウト (enable_multi_slot_timeout_millis、Settings.Global) と データストール回復の有効アクション一覧 (dsrm_enabled_actions、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、17567〜17568行目／13630行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Global 12732行目）で確認、既存カバーなしを grep 0件で確認。Global キーのため `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWDで検証。

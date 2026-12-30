@@ -2961,6 +2961,12 @@ expect_contains "WE: rooted は生体認証の必須化を検出" "$OUT_B" "生�
 expect_contains "WE: clean は高度な保護のUSBデータ保護なし" "$OUT_A" "高度な保護のUSBデータ保護 (aapm_usb_data_protection) は設定されていません"
 expect_contains "WE: rooted は高度な保護のUSBデータ保護を検出" "$OUT_B" "高度な保護のUSBデータ保護 (aapm_usb_data_protection) = 1"
 
+echo "== シナリオWF: 物理キーボードのキーリピートとデュアルシェード =="
+expect_contains "WF: clean はキーリピートなし" "$OUT_A" "物理キーボードのキーリピート (key_repeat_enabled) は設定されていません"
+expect_contains "WF: rooted はキーリピートを検出" "$OUT_B" "物理キーボードのキーリピート (key_repeat_enabled) = 1"
+expect_contains "WF: clean はデュアルシェードなし" "$OUT_A" "デュアルシェード (dual_shade) は設定されていません"
+expect_contains "WF: rooted はデュアルシェードを検出" "$OUT_B" "デュアルシェード (dual_shade) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
