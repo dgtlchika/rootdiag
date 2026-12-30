@@ -970,6 +970,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         mouse_reverse_vertical_scrolling) echo "1" ;;
         mouse_swap_primary_button) echo "1" ;;
         pointer_stroke_style) echo "1" ;;
+        mouse_scrolling_acceleration) echo "1" ;;
+        mouse_scrolling_speed) echo "1" ;;
         lock_to_app_enabled) echo "1" ;;
         egg_mode) echo "1" ;;
         font_scale) echo "1" ;;

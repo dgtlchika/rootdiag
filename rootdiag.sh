@@ -968,6 +968,26 @@ else
       ;;
   esac
 
+  _mousescrollaccel=$("$SETTINGS" get system mouse_scrolling_acceleration 2>/dev/null)
+  case "$_mousescrollaccel" in
+    ""|null)
+      r_clear "マウスのスクロール加速 (mouse_scrolling_acceleration) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マウスのスクロール加速 (mouse_scrolling_acceleration) = ${_mousescrollaccel}（マウスのスクロール加速を使うかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _mousescrollspeed=$("$SETTINGS" get system mouse_scrolling_speed 2>/dev/null)
+  case "$_mousescrollspeed" in
+    ""|null)
+      r_clear "マウスのスクロール速度 (mouse_scrolling_speed) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マウスのスクロール速度 (mouse_scrolling_speed) = ${_mousescrollspeed}（マウスのスクロール速度が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

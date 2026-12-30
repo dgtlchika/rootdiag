@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：マウスのスクロール加速 (mouse_scrolling_acceleration、Settings.System) と マウスのスクロール速度 (mouse_scrolling_speed、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、6367行目／6390行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（System 4143行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get system` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWIで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：マウスの主ボタン入れ替え (mouse_swap_primary_button、Settings.System) と ポインターの輪郭スタイル (pointer_stroke_style、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、6356〜6357行目／6408行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（System 4143行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get system` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWHで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：ダブルタップでスリープ (double_tap_to_sleep、Settings.Secure) と マウスの垂直スクロール反転 (mouse_reverse_vertical_scrolling、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、11225行目／6346〜6347行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 7011行目／System 4143行目）で確認。既存カバーなしを grep 0件で確認。Secure キーは `settings get secure`、System キーは `settings get system` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWGで検証。
