@@ -1600,6 +1600,16 @@ else
       ;;
   esac
 
+  _btlefallback=$("$SETTINGS" get secure bluetooth_le_broadcast_fallback_active_device_address 2>/dev/null)
+  case "$_btlefallback" in
+    ""|null)
+      r_clear "Bluetooth LEブロードキャストのフォールバック有効デバイスアドレス (bluetooth_le_broadcast_fallback_active_device_address) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Bluetooth LEブロードキャストのフォールバック有効デバイスアドレス (bluetooth_le_broadcast_fallback_active_device_address) = ${_btlefallback}（Bluetooth LEブロードキャストのフォールバック用に保存された有効デバイスのアドレスです）" "CAT_DEV"
+      ;;
+  esac
+
   _diagscroll=$("$SETTINGS" get secure accessibility_allow_diagonal_scrolling 2>/dev/null)
   case "$_diagscroll" in
     1)
@@ -2440,6 +2450,16 @@ else
       ;;
     *)
       r_hit "オンデバイス推論のアンバインドタイムアウト (on_device_inference_unbind_timeout_ms) = ${_ondeviceinfer}（オンデバイス推論のアンバインドタイムアウトの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _assistlearn=$("$SETTINGS" get secure reminder_exp_learning_time_elapsed 2>/dev/null)
+  case "$_assistlearn" in
+    ""|null)
+      r_clear "アシストハンドルの学習経過時間 (reminder_exp_learning_time_elapsed) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アシストハンドルの学習経過時間 (reminder_exp_learning_time_elapsed) = ${_assistlearn}（アシストハンドルが有効だった時間の累計が保存されています）" "CAT_DEV"
       ;;
   esac
 

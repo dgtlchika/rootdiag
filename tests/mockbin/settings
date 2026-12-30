@@ -99,6 +99,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         on_device_intelligence_unbind_timeout_ms) echo "1" ;;
         on_device_intelligence_idle_timeout_ms) echo "1" ;;
         on_device_inference_unbind_timeout_ms) echo "1" ;;
+        reminder_exp_learning_time_elapsed) echo "1" ;;
         suppress_doze) echo "1" ;;
         assist_gesture_setup_complete) echo "1" ;;
         lock_screen_when_trust_lost) echo "1" ;;
@@ -184,6 +185,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         bluetooth_name) echo "MyDevice" ;;
         bluetooth_le_broadcast_code) echo "123456" ;;
         bluetooth_le_broadcast_improve_compatibility) echo "1" ;;
+        bluetooth_le_broadcast_fallback_active_device_address) echo "AA:BB:CC:DD:EE:FF" ;;
         bluetooth_addr_valid) echo "1" ;;
         attentive_timeout) echo "30000" ;;
         autofill_field_classification) echo "1" ;;

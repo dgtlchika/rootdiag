@@ -2925,6 +2925,12 @@ expect_contains "VY: rooted はユーザー補助ジェスチャの対象を検�
 expect_contains "VY: clean はオンデバイス推論のアンバインドタイムアウトなし" "$OUT_A" "オンデバイス推論のアンバインドタイムアウト (on_device_inference_unbind_timeout_ms) は設定されていません"
 expect_contains "VY: rooted はオンデバイス推論のアンバインドタイムアウトを検出" "$OUT_B" "オンデバイス推論のアンバインドタイムアウト (on_device_inference_unbind_timeout_ms) = 1"
 
+echo "== シナリオVZ: Bluetooth LEブロードキャストのフォールバックアドレスとアシストハンドルの学習経過時間 =="
+expect_contains "VZ: clean はBluetooth LEブロードキャストのフォールバックアドレスなし" "$OUT_A" "Bluetooth LEブロードキャストのフォールバック有効デバイスアドレス (bluetooth_le_broadcast_fallback_active_device_address) は設定されていません"
+expect_contains "VZ: rooted はBluetooth LEブロードキャストのフォールバックアドレスを検出" "$OUT_B" "Bluetooth LEブロードキャストのフォールバック有効デバイスアドレス (bluetooth_le_broadcast_fallback_active_device_address) = AA:BB:CC:DD:EE:FF"
+expect_contains "VZ: clean はアシストハンドルの学習経過時間なし" "$OUT_A" "アシストハンドルの学習経過時間 (reminder_exp_learning_time_elapsed) は設定されていません"
+expect_contains "VZ: rooted はアシストハンドルの学習経過時間を検出" "$OUT_B" "アシストハンドルの学習経過時間 (reminder_exp_learning_time_elapsed) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
