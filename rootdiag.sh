@@ -1028,6 +1028,26 @@ else
       ;;
   esac
 
+  _preferredregion=$("$SETTINGS" get system preferred_region 2>/dev/null)
+  case "$_preferredregion" in
+    ""|null)
+      r_clear "優先地域 (preferred_region) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "優先地域 (preferred_region) = ${_preferredregion}（地域設定で選んだ優先地域が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _mirrorbuiltin=$("$SETTINGS" get secure mirror_built_in_display 2>/dev/null)
+  case "$_mirrorbuiltin" in
+    ""|null)
+      r_clear "内蔵ディスプレイのミラーリング (mirror_built_in_display) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "内蔵ディスプレイのミラーリング (mirror_built_in_display) = ${_mirrorbuiltin}（内蔵ディスプレイを接続中の全ディスプレイへミラーリングするかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

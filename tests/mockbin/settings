@@ -102,6 +102,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         reminder_exp_learning_time_elapsed) echo "1" ;;
         reminder_exp_learning_event_count) echo "1" ;;
         mandatory_biometrics) echo "1" ;;
+        mirror_built_in_display) echo "1" ;;
         aapm_usb_data_protection) echo "1" ;;
         key_repeat_enabled) echo "1" ;;
         dual_shade) echo "1" ;;
@@ -976,6 +977,7 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         touchpad_system_gestures) echo "1" ;;
         touchpad_three_finger_tap_customization) echo "1" ;;
         touchpad_acceleration_enabled) echo "1" ;;
+        preferred_region) echo "1" ;;
         lock_to_app_enabled) echo "1" ;;
         egg_mode) echo "1" ;;
         font_scale) echo "1" ;;

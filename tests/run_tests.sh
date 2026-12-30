@@ -2997,6 +2997,12 @@ expect_contains "WK: rooted はタッチパッドの3本指タップカスタマ
 expect_contains "WK: clean はタッチパッドの加速なし" "$OUT_A" "タッチパッドの加速 (touchpad_acceleration_enabled) は設定されていません"
 expect_contains "WK: rooted はタッチパッドの加速を検出" "$OUT_B" "タッチパッドの加速 (touchpad_acceleration_enabled) = 1"
 
+echo "== シナリオWL: 優先地域と内蔵ディスプレイのミラーリング =="
+expect_contains "WL: clean は優先地域なし" "$OUT_A" "優先地域 (preferred_region) は設定されていません"
+expect_contains "WL: rooted は優先地域を検出" "$OUT_B" "優先地域 (preferred_region) = 1"
+expect_contains "WL: clean は内蔵ディスプレイのミラーリングなし" "$OUT_A" "内蔵ディスプレイのミラーリング (mirror_built_in_display) は設定されていません"
+expect_contains "WL: rooted は内蔵ディスプレイのミラーリングを検出" "$OUT_B" "内蔵ディスプレイのミラーリング (mirror_built_in_display) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
