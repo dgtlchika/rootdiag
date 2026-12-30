@@ -2949,6 +2949,12 @@ expect_contains "WC: rooted はeUICCスロット切替のタイムアウトを�
 expect_contains "WC: clean はeUICC不可視プロファイル削除のタイムアウトなし" "$OUT_A" "eUICC不可視プロファイル削除のタイムアウト (euicc_removing_invisible_profiles_timeout_millis) は設定されていません"
 expect_contains "WC: rooted はeUICC不可視プロファイル削除のタイムアウトを検出" "$OUT_B" "eUICC不可視プロファイル削除のタイムアウト (euicc_removing_invisible_profiles_timeout_millis) = 1"
 
+echo "== シナリオWD: マルチSIMスロット有効化のタイムアウトとデータストール回復の有効アクション一覧 =="
+expect_contains "WD: clean はマルチSIMスロット有効化のタイムアウトなし" "$OUT_A" "マルチSIMスロット有効化のタイムアウト (enable_multi_slot_timeout_millis) は設定されていません"
+expect_contains "WD: rooted はマルチSIMスロット有効化のタイムアウトを検出" "$OUT_B" "マルチSIMスロット有効化のタイムアウト (enable_multi_slot_timeout_millis) = 1"
+expect_contains "WD: clean はデータストール回復の有効アクション一覧なし" "$OUT_A" "データストール回復の有効アクション一覧 (dsrm_enabled_actions) は設定されていません"
+expect_contains "WD: rooted はデータストール回復の有効アクション一覧を検出" "$OUT_B" "データストール回復の有効アクション一覧 (dsrm_enabled_actions) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

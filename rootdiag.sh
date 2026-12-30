@@ -868,6 +868,26 @@ else
       ;;
   esac
 
+  _multislot=$("$SETTINGS" get global enable_multi_slot_timeout_millis 2>/dev/null)
+  case "$_multislot" in
+    ""|null)
+      r_clear "マルチSIMスロット有効化のタイムアウト (enable_multi_slot_timeout_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マルチSIMスロット有効化のタイムアウト (enable_multi_slot_timeout_millis) = ${_multislot}（複数のSIMスロットを有効化するのを待つ時間がミリ秒単位で保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _dsrmact=$("$SETTINGS" get global dsrm_enabled_actions 2>/dev/null)
+  case "$_dsrmact" in
+    ""|null)
+      r_clear "データストール回復の有効アクション一覧 (dsrm_enabled_actions) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "データストール回復の有効アクション一覧 (dsrm_enabled_actions) = ${_dsrmact}（データ通信の停滞回復（Data Stall Recovery）で有効なアクションの一覧がカンマ区切りで保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

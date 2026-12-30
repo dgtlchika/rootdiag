@@ -1064,6 +1064,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
       case "$3" in
         adb_enabled) echo "1" ;;
         dsrm_duration_millis) echo "1" ;;
+        enable_multi_slot_timeout_millis) echo "1" ;;
+        dsrm_enabled_actions) echo "1" ;;
         euicc_factory_reset_timeout_millis) echo "1" ;;
         euicc_switch_slot_timeout_millis) echo "1" ;;
         euicc_removing_invisible_profiles_timeout_millis) echo "1" ;;
