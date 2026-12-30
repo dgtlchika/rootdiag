@@ -1088,6 +1088,26 @@ else
       ;;
   esac
 
+  _fpkeyguard=$("$SETTINGS" get secure fingerprint_keyguard_enabled 2>/dev/null)
+  case "$_fpkeyguard" in
+    ""|null)
+      r_clear "キーロック画面での指紋認証 (fingerprint_keyguard_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キーロック画面での指紋認証 (fingerprint_keyguard_enabled) = ${_fpkeyguard}（キーロック画面で指紋認証を使えるかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _facekeyguard=$("$SETTINGS" get secure face_keyguard_enabled 2>/dev/null)
+  case "$_facekeyguard" in
+    ""|null)
+      r_clear "キーロック画面での顔認証 (face_keyguard_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キーロック画面での顔認証 (face_keyguard_enabled) = ${_facekeyguard}（キーロック画面で顔認証を使えるかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：キーロック画面での指紋認証 (fingerprint_keyguard_enabled、Settings.Secure) と キーロック画面での顔認証 (face_keyguard_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、11534行目／11548行目）で実ファイル確認し、いずれも @hide・@Readable、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWOで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size、Settings.Secure) と 自動クリックパネルの位置 (accessibility_autoclick_panel_position、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、9370〜9371行目／9392〜9393行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWNで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：画面オフ時の指紋ロック解除 (screen_off_udfps_enabled、Settings.Secure) と タイムゾーン変更通知 (time_zone_notifications、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、11472行目／13617行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目／Global 13340行目）で確認。既存カバーなしを grep 0件で確認。前者は `settings get secure`、後者は `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWMで検証。

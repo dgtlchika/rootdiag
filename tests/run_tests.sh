@@ -3009,6 +3009,12 @@ expect_contains "WM: rooted は画面オフ時の指紋ロック解除を検出"
 expect_contains "WM: clean はタイムゾーン変更通知なし" "$OUT_A" "タイムゾーン変更通知 (time_zone_notifications) は設定されていません"
 expect_contains "WM: rooted はタイムゾーン変更通知を検出" "$OUT_B" "タイムゾーン変更通知 (time_zone_notifications) = 1"
 
+echo "== シナリオWO: キーロック画面での指紋認証と顔認証 =="
+expect_contains "WO: clean はキーロック画面での指紋認証なし" "$OUT_A" "キーロック画面での指紋認証 (fingerprint_keyguard_enabled) は設定されていません"
+expect_contains "WO: rooted はキーロック画面での指紋認証を検出" "$OUT_B" "キーロック画面での指紋認証 (fingerprint_keyguard_enabled) = 1"
+expect_contains "WO: clean はキーロック画面での顔認証なし" "$OUT_A" "キーロック画面での顔認証 (face_keyguard_enabled) は設定されていません"
+expect_contains "WO: rooted はキーロック画面での顔認証を検出" "$OUT_B" "キーロック画面での顔認証 (face_keyguard_enabled) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
