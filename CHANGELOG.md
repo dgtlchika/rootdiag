@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：ユーザー補助ジェスチャの対象 (accessibility_gesture_targets、Settings.Secure) と オンデバイス推論のアンバインドタイムアウト (on_device_inference_unbind_timeout_ms、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、8561〜8562行目／11234〜11235行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 6743行目）で確認、既存カバーなしを grep 0件で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVYで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：プライマリGAIAアカウント削除の許可 (allow_primary_gaia_account_removal_for_tests、Settings.Secure) と オンデバイスインテリジェンスのアイドルタイムアウト (on_device_intelligence_idle_timeout_ms、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、10693〜10694行目／11224〜11225行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 6743行目）で確認、既存カバーなしを grep 0件で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVXで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：緊急熱アラートの無効化 (emergency_thermal_alert_disabled、Settings.Secure) と オンデバイスインテリジェンスのアンバインドタイムアウト (on_device_intelligence_unbind_timeout_ms、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、11742〜11743行目／11215〜11216行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 6743行目）で確認、既存カバーなしを grep 0件で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVWで検証。

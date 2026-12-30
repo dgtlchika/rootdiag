@@ -2919,6 +2919,12 @@ expect_contains "VX: rooted はプライマリGAIAアカウント削除の許可
 expect_contains "VX: clean はオンデバイスインテリジェンスのアイドルタイムアウトなし" "$OUT_A" "オンデバイスインテリジェンスのアイドルタイムアウト (on_device_intelligence_idle_timeout_ms) は設定されていません"
 expect_contains "VX: rooted はオンデバイスインテリジェンスのアイドルタイムアウトを検出" "$OUT_B" "オンデバイスインテリジェンスのアイドルタイムアウト (on_device_intelligence_idle_timeout_ms) = 1"
 
+echo "== シナリオVY: ユーザー補助ジェスチャの対象とオンデバイス推論のアンバインドタイムアウト =="
+expect_contains "VY: clean はユーザー補助ジェスチャの対象なし" "$OUT_A" "ユーザー補助ジェスチャの対象 (accessibility_gesture_targets) は設定されていません"
+expect_contains "VY: rooted はユーザー補助ジェスチャの対象を検出" "$OUT_B" "ユーザー補助ジェスチャの対象 (accessibility_gesture_targets) = com.example.a11y/.A11yService"
+expect_contains "VY: clean はオンデバイス推論のアンバインドタイムアウトなし" "$OUT_A" "オンデバイス推論のアンバインドタイムアウト (on_device_inference_unbind_timeout_ms) は設定されていません"
+expect_contains "VY: rooted はオンデバイス推論のアンバインドタイムアウトを検出" "$OUT_B" "オンデバイス推論のアンバインドタイムアウト (on_device_inference_unbind_timeout_ms) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

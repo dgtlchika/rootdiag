@@ -1590,6 +1590,16 @@ else
       ;;
   esac
 
+  _a11ygesture=$("$SETTINGS" get secure accessibility_gesture_targets 2>/dev/null)
+  case "$_a11ygesture" in
+    ""|null)
+      r_clear "ユーザー補助ジェスチャの対象 (accessibility_gesture_targets) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ユーザー補助ジェスチャの対象 (accessibility_gesture_targets) = ${_a11ygesture}（ジェスチャショートカットで切り替えるサービスや機能のコンポーネント名です）" "CAT_DEV"
+      ;;
+  esac
+
   _diagscroll=$("$SETTINGS" get secure accessibility_allow_diagonal_scrolling 2>/dev/null)
   case "$_diagscroll" in
     1)
@@ -2420,6 +2430,16 @@ else
       ;;
     *)
       r_hit "オンデバイスインテリジェンスのアイドルタイムアウト (on_device_intelligence_idle_timeout_ms) = ${_ondeviceidle}（オンデバイスインテリジェンスのアイドルタイムアウトの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _ondeviceinfer=$("$SETTINGS" get secure on_device_inference_unbind_timeout_ms 2>/dev/null)
+  case "$_ondeviceinfer" in
+    ""|null)
+      r_clear "オンデバイス推論のアンバインドタイムアウト (on_device_inference_unbind_timeout_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "オンデバイス推論のアンバインドタイムアウト (on_device_inference_unbind_timeout_ms) = ${_ondeviceinfer}（オンデバイス推論のアンバインドタイムアウトの値が保存されています）" "CAT_DEV"
       ;;
   esac
 
