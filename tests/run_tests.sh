@@ -2907,6 +2907,12 @@ expect_contains "VV: rooted は音量安全機能としてのCSDを検出" "$OUT
 expect_contains "VV: clean はVisual Queryのユーザー補助検出なし" "$OUT_A" "Visual Queryのユーザー補助検出 (visual_query_accessibility_detection_enabled) は設定されていません"
 expect_contains "VV: rooted はVisual Queryのユーザー補助検出を検出" "$OUT_B" "Visual Queryのユーザー補助検出 (visual_query_accessibility_detection_enabled) = 1"
 
+echo "== シナリオVW: 緊急熱アラートの無効化とオンデバイスインテリジェンスのアンバインドタイムアウト =="
+expect_contains "VW: clean は緊急熱アラートの無効化なし" "$OUT_A" "緊急熱アラートの無効化 (emergency_thermal_alert_disabled) は設定されていません"
+expect_contains "VW: rooted は緊急熱アラートの無効化を検出" "$OUT_B" "緊急熱アラートの無効化 (emergency_thermal_alert_disabled) = 1"
+expect_contains "VW: clean はオンデバイスインテリジェンスのアンバインドタイムアウトなし" "$OUT_A" "オンデバイスインテリジェンスのアンバインドタイムアウト (on_device_intelligence_unbind_timeout_ms) は設定されていません"
+expect_contains "VW: rooted はオンデバイスインテリジェンスのアンバインドタイムアウトを検出" "$OUT_B" "オンデバイスインテリジェンスのアンバインドタイムアウト (on_device_intelligence_unbind_timeout_ms) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

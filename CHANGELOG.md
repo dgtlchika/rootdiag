@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：緊急熱アラートの無効化 (emergency_thermal_alert_disabled、Settings.Secure) と オンデバイスインテリジェンスのアンバインドタイムアウト (on_device_intelligence_unbind_timeout_ms、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、11742〜11743行目／11215〜11216行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 6743行目）で確認、既存カバーなしを grep 0件で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVWで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：音量安全機能としてのCSD (audio_safe_csd_as_a_feature_enabled、Settings.Secure) と Visual Queryのユーザー補助検出 (visual_query_accessibility_detection_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、10643〜10644行目／11205〜11206行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 6743行目）で確認、既存カバーなしを grep 0件で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVVで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：Bluetooth LEブロードキャストの互換性改善 (bluetooth_le_broadcast_improve_compatibility、Settings.Secure) と 全エントリポイントからの検索起動 (search_all_entrypoints_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、7492〜7493行目／11197〜11198行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 6743行目）で確認、既存カバーなしを Settings.java の全文字列定数の未使用スキャン（grep 0件）で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVUで検証。

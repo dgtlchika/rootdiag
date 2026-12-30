@@ -2403,6 +2403,16 @@ else
       ;;
   esac
 
+  _ondeviceintel=$("$SETTINGS" get secure on_device_intelligence_unbind_timeout_ms 2>/dev/null)
+  case "$_ondeviceintel" in
+    ""|null)
+      r_clear "オンデバイスインテリジェンスのアンバインドタイムアウト (on_device_intelligence_unbind_timeout_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "オンデバイスインテリジェンスのアンバインドタイムアウト (on_device_intelligence_unbind_timeout_ms) = ${_ondeviceintel}（オンデバイスインテリジェンスのアンバインドタイムアウトの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _alph=$("$SETTINGS" get secure assist_long_press_home_enabled 2>/dev/null)
   case "$_alph" in
     1)
@@ -9349,6 +9359,16 @@ else
       ;;
     *)
       r_hit "音量安全機能としてのCSD (audio_safe_csd_as_a_feature_enabled) = ${_audiosafecsd}（音量安全機能としてのCSDの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _emergencythermal=$("$SETTINGS" get secure emergency_thermal_alert_disabled 2>/dev/null)
+  case "$_emergencythermal" in
+    ""|null)
+      r_clear "緊急熱アラートの無効化 (emergency_thermal_alert_disabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "緊急熱アラートの無効化 (emergency_thermal_alert_disabled) = ${_emergencythermal}（緊急熱アラートの無効化の値が保存されています）" "CAT_DEV"
       ;;
   esac
 
