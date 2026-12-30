@@ -2393,6 +2393,16 @@ else
       ;;
   esac
 
+  _visualquery=$("$SETTINGS" get secure visual_query_accessibility_detection_enabled 2>/dev/null)
+  case "$_visualquery" in
+    ""|null)
+      r_clear "Visual Queryのユーザー補助検出 (visual_query_accessibility_detection_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Visual Queryのユーザー補助検出 (visual_query_accessibility_detection_enabled) = ${_visualquery}（Visual Queryのユーザー補助検出の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _alph=$("$SETTINGS" get secure assist_long_press_home_enabled 2>/dev/null)
   case "$_alph" in
     1)
@@ -9329,6 +9339,16 @@ else
       ;;
     *)
       r_hit "クイック設定のアクセシビリティ対象 (accessibility_qs_targets) = ${_accessibilityqstargets}（クイック設定タイルで切り替えるアクセシビリティ対象が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _audiosafecsd=$("$SETTINGS" get secure audio_safe_csd_as_a_feature_enabled 2>/dev/null)
+  case "$_audiosafecsd" in
+    ""|null)
+      r_clear "音量安全機能としてのCSD (audio_safe_csd_as_a_feature_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "音量安全機能としてのCSD (audio_safe_csd_as_a_feature_enabled) = ${_audiosafecsd}（音量安全機能としてのCSDの値が保存されています）" "CAT_DEV"
       ;;
   esac
 

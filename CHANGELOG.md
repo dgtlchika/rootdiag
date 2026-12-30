@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：音量安全機能としてのCSD (audio_safe_csd_as_a_feature_enabled、Settings.Secure) と Visual Queryのユーザー補助検出 (visual_query_accessibility_detection_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、10643〜10644行目／11205〜11206行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 6743行目）で確認、既存カバーなしを grep 0件で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVVで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：Bluetooth LEブロードキャストの互換性改善 (bluetooth_le_broadcast_improve_compatibility、Settings.Secure) と 全エントリポイントからの検索起動 (search_all_entrypoints_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、7492〜7493行目／11197〜11198行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 6743行目）で確認、既存カバーなしを Settings.java の全文字列定数の未使用スキャン（grep 0件）で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVUで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：顔仮想センサーの有効状態 (biometric_face_virtual_enabled、Settings.Secure) と 従来型ロック解除インテントでのアクティブアンロック起動 (active_unlock_on_unlock_intent_legacy、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、11031〜11032行目／11072〜11073行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 6743行目）で確認、既存カバーなしを grep 0件で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVTで検証。

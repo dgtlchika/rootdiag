@@ -94,6 +94,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         assist_touch_gesture_enabled) echo "1" ;;
         assist_long_press_home_enabled) echo "1" ;;
         search_all_entrypoints_enabled) echo "1" ;;
+        visual_query_accessibility_detection_enabled) echo "1" ;;
         suppress_doze) echo "1" ;;
         assist_gesture_setup_complete) echo "1" ;;
         lock_screen_when_trust_lost) echo "1" ;;
@@ -308,6 +309,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         default_device_input_method) echo "com.example/.InputMethod" ;;
         accessibility_qs_targets) echo "com.example/.A11yService" ;;
         audio_device_inventory) echo "bt_speaker_1" ;;
+        audio_safe_csd_as_a_feature_enabled) echo "1" ;;
         dnd_settings_migrated) echo "1" ;;
         v_to_u_restore_allowlist) echo "com.example.restore" ;;
         v_to_u_restore_denylist) echo "com.example.norestore" ;;

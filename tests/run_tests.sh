@@ -2901,6 +2901,12 @@ expect_contains "VU: rooted はBluetooth LEブロードキャストの互換性�
 expect_contains "VU: clean は全エントリポイントからの検索起動なし" "$OUT_A" "全エントリポイントからの検索起動 (search_all_entrypoints_enabled) は設定されていません"
 expect_contains "VU: rooted は全エントリポイントからの検索起動を検出" "$OUT_B" "全エントリポイントからの検索起動 (search_all_entrypoints_enabled) = 1"
 
+echo "== シナリオVV: 音量安全機能としてのCSDとVisual Queryユーザー補助検出 =="
+expect_contains "VV: clean は音量安全機能としてのCSDなし" "$OUT_A" "音量安全機能としてのCSD (audio_safe_csd_as_a_feature_enabled) は設定されていません"
+expect_contains "VV: rooted は音量安全機能としてのCSDを検出" "$OUT_B" "音量安全機能としてのCSD (audio_safe_csd_as_a_feature_enabled) = 1"
+expect_contains "VV: clean はVisual Queryのユーザー補助検出なし" "$OUT_A" "Visual Queryのユーザー補助検出 (visual_query_accessibility_detection_enabled) は設定されていません"
+expect_contains "VV: rooted はVisual Queryのユーザー補助検出を検出" "$OUT_B" "Visual Queryのユーザー補助検出 (visual_query_accessibility_detection_enabled) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"
