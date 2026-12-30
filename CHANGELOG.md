@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：データストール回復のアクション時間 (dsrm_duration_millis、Settings.Global) と eUICC初期化のタイムアウト (euicc_factory_reset_timeout_millis、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、13620行目／17549〜17550行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Global 12732行目）で確認、既存カバーなしを grep 0件で確認。Global キーのため `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWBで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：Wearユーザー補助ジェスチャーのOOBE中設定 (wear_accessibility_gesture_enabled_during_oobe、Settings.System) と アシストハンドルの学習イベント回数 (reminder_exp_learning_event_count、Settings.Secure、定数名は ASSIST_HANDLES_LEARNING_EVENT_COUNT)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、4791〜4792行目／12343〜12344行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（System 4010行目／Secure 6743行目）で確認、既存カバーなしを grep 0件で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWAで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：Bluetooth LEブロードキャストのフォールバック有効デバイスアドレス (bluetooth_le_broadcast_fallback_active_device_address、Settings.Secure) と アシストハンドルの学習経過時間 (reminder_exp_learning_time_elapsed、Settings.Secure、定数名は ASSIST_HANDLES_LEARNING_TIME_ELAPSED_MILLIS)。キー名は AOSP frameworks/base の Settings.java（android-15.0.0_r1、7500〜7501行目／12335〜12336行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Secure 6743行目）で確認、既存カバーなしを grep 0件で確認。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオVZで検証。

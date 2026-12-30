@@ -2937,6 +2937,12 @@ expect_contains "WA: rooted はWearユーザー補助ジェスチャーのOOBE�
 expect_contains "WA: clean はアシストハンドルの学習イベント回数なし" "$OUT_A" "アシストハンドルの学習イベント回数 (reminder_exp_learning_event_count) は設定されていません"
 expect_contains "WA: rooted はアシストハンドルの学習イベント回数を検出" "$OUT_B" "アシストハンドルの学習イベント回数 (reminder_exp_learning_event_count) = 1"
 
+echo "== シナリオWB: データストール回復のアクション時間とeUICC初期化のタイムアウト =="
+expect_contains "WB: clean はデータストール回復のアクション時間なし" "$OUT_A" "データストール回復のアクション時間 (dsrm_duration_millis) は設定されていません"
+expect_contains "WB: rooted はデータストール回復のアクション時間を検出" "$OUT_B" "データストール回復のアクション時間 (dsrm_duration_millis) = 1"
+expect_contains "WB: clean はeUICC初期化のタイムアウトなし" "$OUT_A" "eUICC初期化のタイムアウト (euicc_factory_reset_timeout_millis) は設定されていません"
+expect_contains "WB: rooted はeUICC初期化のタイムアウトを検出" "$OUT_B" "eUICC初期化のタイムアウト (euicc_factory_reset_timeout_millis) = 1"
+
 
 echo "== シナリオQA: 端末ポリシー管理ロール資格のバイパス許可／非DPMロール保持者への仕事用プロファイル電話機能の許可 =="
 expect_contains "QA: clean はバイパス許可が未取得" "$OUT_A" "端末ポリシー管理ロール資格のバイパス許可 (bypass_device_policy_management_role_qualifications): 値が取得できませんでした"

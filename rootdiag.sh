@@ -828,6 +828,26 @@ p "■ 5. 開発者向け設定"
 if [ -z "$SETTINGS" ]; then
   r_unknown "開発者向け設定: settings コマンドが使えないため確認できませんでした"
 else
+  _dsrmdur=$("$SETTINGS" get global dsrm_duration_millis 2>/dev/null)
+  case "$_dsrmdur" in
+    ""|null)
+      r_clear "データストール回復のアクション時間 (dsrm_duration_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "データストール回復のアクション時間 (dsrm_duration_millis) = ${_dsrmdur}（データ通信の停滞回復（Data Stall Recovery）で各アクションにかける時間がミリ秒単位でカンマ区切りで保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _euiccfrt=$("$SETTINGS" get global euicc_factory_reset_timeout_millis 2>/dev/null)
+  case "$_euiccfrt" in
+    ""|null)
+      r_clear "eUICC初期化のタイムアウト (euicc_factory_reset_timeout_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "eUICC初期化のタイムアウト (euicc_factory_reset_timeout_millis) = ${_euiccfrt}（eSIM（eUICC）の初期化を待つ時間がミリ秒単位で保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

@@ -1063,6 +1063,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
     rooted)
       case "$3" in
         adb_enabled) echo "1" ;;
+        dsrm_duration_millis) echo "1" ;;
+        euicc_factory_reset_timeout_millis) echo "1" ;;
         enable_cache_quota_calculation) echo "1" ;;
         enable_deletion_helper_no_threshold_toggle) echo "1" ;;
         nr_nsa_tracking_screen_off_mode) echo "1" ;;
