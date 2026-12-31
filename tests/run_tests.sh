@@ -3111,6 +3111,12 @@ expect_contains "XE: rooted はキャッシュ最小期間を検出" "$OUT_B" "�
 expect_contains "XE: clean はキャッシュ最大期間なし" "$OUT_A" "アンインストール済みインスタントアプリのキャッシュ最大期間 (uninstalled_instant_app_max_cache_period) は設定されていません"
 expect_contains "XE: rooted はキャッシュ最大期間を検出" "$OUT_B" "アンインストール済みインスタントアプリのキャッシュ最大期間 (uninstalled_instant_app_max_cache_period) = 1"
 
+echo "== シナリオXF: 未使用の静的共有ライブラリのキャッシュ最小期間とストレージ設定キャッシュの更新しきい値 =="
+expect_contains "XF: clean はキャッシュ最小期間なし" "$OUT_A" "未使用の静的共有ライブラリのキャッシュ最小期間 (unused_static_shared_lib_min_cache_period) は設定されていません"
+expect_contains "XF: rooted はキャッシュ最小期間を検出" "$OUT_B" "未使用の静的共有ライブラリのキャッシュ最小期間 (unused_static_shared_lib_min_cache_period) = 1"
+expect_contains "XF: clean は更新しきい値なし" "$OUT_A" "ストレージ設定キャッシュの更新しきい値 (storage_settings_clobber_threshold) は設定されていません"
+expect_contains "XF: rooted は更新しきい値を検出" "$OUT_B" "ストレージ設定キャッシュの更新しきい値 (storage_settings_clobber_threshold) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

@@ -1428,6 +1428,26 @@ else
       ;;
   esac
 
+  _unusedstaticlibmincache=$("$SETTINGS" get global unused_static_shared_lib_min_cache_period 2>/dev/null)
+  case "$_unusedstaticlibmincache" in
+    ""|null)
+      r_clear "未使用の静的共有ライブラリのキャッシュ最小期間 (unused_static_shared_lib_min_cache_period) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "未使用の静的共有ライブラリのキャッシュ最小期間 (unused_static_shared_lib_min_cache_period) = ${_unusedstaticlibmincache}（未使用の静的共有ライブラリをキャッシュする最小期間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _storageclobberthreshold=$("$SETTINGS" get global storage_settings_clobber_threshold 2>/dev/null)
+  case "$_storageclobberthreshold" in
+    ""|null)
+      r_clear "ストレージ設定キャッシュの更新しきい値 (storage_settings_clobber_threshold) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ストレージ設定キャッシュの更新しきい値 (storage_settings_clobber_threshold) = ${_storageclobberthreshold}（ストレージ設定のキャッシュデータを更新するまでの時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

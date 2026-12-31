@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：未使用の静的共有ライブラリのキャッシュ最小期間 (unused_static_shared_lib_min_cache_period、Settings.Global) とストレージ設定キャッシュの更新しきい値 (storage_settings_clobber_threshold、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、18090〜18091行目／18220〜18221行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXFで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：アンインストール済みインスタントアプリのキャッシュ最小期間 (uninstalled_instant_app_min_cache_period、Settings.Global) とアンインストール済みインスタントアプリのキャッシュ最大期間 (uninstalled_instant_app_max_cache_period、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、18070〜18071行目／18080〜18081行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXEで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：インストール済みインスタントアプリのキャッシュ最小期間 (installed_instant_app_min_cache_period、Settings.Global) とインストール済みインスタントアプリのキャッシュ最大期間 (installed_instant_app_max_cache_period、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、18050〜18051行目／18060〜18061行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXDで検証。
