@@ -1128,6 +1128,26 @@ else
       ;;
   esac
 
+  _acignore=$("$SETTINGS" get secure accessibility_autoclick_ignore_minor_cursor_movement 2>/dev/null)
+  case "$_acignore" in
+    ""|null)
+      r_clear "自動クリックの微小なカーソル移動の無視 (accessibility_autoclick_ignore_minor_cursor_movement) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動クリックの微小なカーソル移動の無視 (accessibility_autoclick_ignore_minor_cursor_movement) = ${_acignore}（自動クリックで微小なカーソル移動を無視するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _acrevert=$("$SETTINGS" get secure accessibility_autoclick_revert_to_left_click 2>/dev/null)
+  case "$_acrevert" in
+    ""|null)
+      r_clear "自動クリックの左クリックへの復帰 (accessibility_autoclick_revert_to_left_click) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "自動クリックの左クリックへの復帰 (accessibility_autoclick_revert_to_left_click) = ${_acrevert}（自動クリックの種類が操作後に左クリックへ戻るかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

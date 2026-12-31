@@ -3021,6 +3021,12 @@ expect_contains "WP: rooted はアプリでの指紋認証を検出" "$OUT_B" "�
 expect_contains "WP: clean はアプリでの顔認証なし" "$OUT_A" "アプリでの顔認証 (face_app_enabled) は設定されていません"
 expect_contains "WP: rooted はアプリでの顔認証を検出" "$OUT_B" "アプリでの顔認証 (face_app_enabled) = 1"
 
+echo "== シナリオWQ: 自動クリックの微小なカーソル移動の無視と左クリックへの復帰 =="
+expect_contains "WQ: clean は自動クリックの微小なカーソル移動の無視なし" "$OUT_A" "自動クリックの微小なカーソル移動の無視 (accessibility_autoclick_ignore_minor_cursor_movement) は設定されていません"
+expect_contains "WQ: rooted は自動クリックの微小なカーソル移動の無視を検出" "$OUT_B" "自動クリックの微小なカーソル移動の無視 (accessibility_autoclick_ignore_minor_cursor_movement) = 1"
+expect_contains "WQ: clean は自動クリックの左クリックへの復帰なし" "$OUT_A" "自動クリックの左クリックへの復帰 (accessibility_autoclick_revert_to_left_click) は設定されていません"
+expect_contains "WQ: rooted は自動クリックの左クリックへの復帰を検出" "$OUT_B" "自動クリックの左クリックへの復帰 (accessibility_autoclick_revert_to_left_click) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

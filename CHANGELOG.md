@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：自動クリックの微小なカーソル移動の無視 (accessibility_autoclick_ignore_minor_cursor_movement、Settings.Secure) と 自動クリックの左クリックへの復帰 (accessibility_autoclick_revert_to_left_click、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、9381行目／9403行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWQで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：アプリでの指紋認証 (fingerptint_app_enabled、Settings.Secure) と アプリでの顔認証 (face_app_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、11541行目／11555行目）で実ファイル確認し、いずれも @hide・@Readable、所属クラスはクラス開始行（Secure 7011行目）で確認。fingerptint_app_enabled は AOSP 側の値の綴り（fingerptint）をそのまま使用。既存カバーなしを grep 0件で確認。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWPで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：キーロック画面での指紋認証 (fingerprint_keyguard_enabled、Settings.Secure) と キーロック画面での顔認証 (face_keyguard_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、11534行目／11548行目）で実ファイル確認し、いずれも @hide・@Readable、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWOで検証。
