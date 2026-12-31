@@ -3015,6 +3015,12 @@ expect_contains "WO: rooted はキーロック画面での指紋認証を検出"
 expect_contains "WO: clean はキーロック画面での顔認証なし" "$OUT_A" "キーロック画面での顔認証 (face_keyguard_enabled) は設定されていません"
 expect_contains "WO: rooted はキーロック画面での顔認証を検出" "$OUT_B" "キーロック画面での顔認証 (face_keyguard_enabled) = 1"
 
+echo "== シナリオWP: アプリでの指紋認証と顔認証 =="
+expect_contains "WP: clean はアプリでの指紋認証なし" "$OUT_A" "アプリでの指紋認証 (fingerptint_app_enabled) は設定されていません"
+expect_contains "WP: rooted はアプリでの指紋認証を検出" "$OUT_B" "アプリでの指紋認証 (fingerptint_app_enabled) = 1"
+expect_contains "WP: clean はアプリでの顔認証なし" "$OUT_A" "アプリでの顔認証 (face_app_enabled) は設定されていません"
+expect_contains "WP: rooted はアプリでの顔認証を検出" "$OUT_B" "アプリでの顔認証 (face_app_enabled) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

@@ -105,6 +105,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         screen_off_udfps_enabled) echo "1" ;;
         fingerprint_keyguard_enabled) echo "1" ;;
         face_keyguard_enabled) echo "1" ;;
+        fingerptint_app_enabled) echo "1" ;;
+        face_app_enabled) echo "1" ;;
         accessibility_autoclick_cursor_area_size) echo "1" ;;
         accessibility_autoclick_panel_position) echo "1" ;;
         mirror_built_in_display) echo "1" ;;

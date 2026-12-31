@@ -1108,6 +1108,26 @@ else
       ;;
   esac
 
+  _fpapp=$("$SETTINGS" get secure fingerptint_app_enabled 2>/dev/null)
+  case "$_fpapp" in
+    ""|null)
+      r_clear "アプリでの指紋認証 (fingerptint_app_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アプリでの指紋認証 (fingerptint_app_enabled) = ${_fpapp}（アプリで指紋認証を使えるかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _faceapp=$("$SETTINGS" get secure face_app_enabled 2>/dev/null)
+  case "$_faceapp" in
+    ""|null)
+      r_clear "アプリでの顔認証 (face_app_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アプリでの顔認証 (face_app_enabled) = ${_faceapp}（アプリで顔認証を使えるかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
