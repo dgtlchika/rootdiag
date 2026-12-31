@@ -1119,6 +1119,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         uninstalled_instant_app_max_cache_period) echo "1" ;;
         unused_static_shared_lib_min_cache_period) echo "1" ;;
         storage_settings_clobber_threshold) echo "1" ;;
+        hearing_device_local_ambient_volume) echo "1" ;;
+        backup_agent_timeout_parameters) echo "1" ;;
         force_non_debuggable_final_build_for_compat) echo "1" ;;
         install_carrier_app_notification_sleep_millis) echo "1" ;;
         power_button_long_press) echo "1" ;;

@@ -1468,6 +1468,26 @@ else
       ;;
   esac
 
+  _hearingambient=$("$SETTINGS" get global hearing_device_local_ambient_volume 2>/dev/null)
+  case "$_hearingambient" in
+    ""|null)
+      r_clear "補聴デバイスのローカル環境音量 (hearing_device_local_ambient_volume) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "補聴デバイスのローカル環境音量 (hearing_device_local_ambient_volume) = ${_hearingambient}（Bluetooth補聴デバイスごとの周辺音量リストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _backuptimeout=$("$SETTINGS" get global backup_agent_timeout_parameters 2>/dev/null)
+  case "$_backuptimeout" in
+    ""|null)
+      r_clear "バックアップエージェントのタイムアウトパラメータ (backup_agent_timeout_parameters) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バックアップエージェントのタイムアウトパラメータ (backup_agent_timeout_parameters) = ${_backuptimeout}（バックアップ／復元エージェントのタイムアウト値（ミリ秒）のリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

@@ -3123,6 +3123,12 @@ expect_contains "XG: rooted は強制フラグを検出" "$OUT_B" "非デバッ�
 expect_contains "XG: clean は非表示時間なし" "$OUT_A" "キャリアアプリ導入通知の非表示時間 (install_carrier_app_notification_sleep_millis) は設定されていません"
 expect_contains "XG: rooted は非表示時間を検出" "$OUT_B" "キャリアアプリ導入通知の非表示時間 (install_carrier_app_notification_sleep_millis) = 1"
 
+echo "== シナリオXH: 補聴デバイスのローカル環境音量とバックアップエージェントのタイムアウトパラメータ =="
+expect_contains "XH: clean は環境音量なし" "$OUT_A" "補聴デバイスのローカル環境音量 (hearing_device_local_ambient_volume) は設定されていません"
+expect_contains "XH: rooted は環境音量を検出" "$OUT_B" "補聴デバイスのローカル環境音量 (hearing_device_local_ambient_volume) = 1"
+expect_contains "XH: clean はタイムアウトパラメータなし" "$OUT_A" "バックアップエージェントのタイムアウトパラメータ (backup_agent_timeout_parameters) は設定されていません"
+expect_contains "XH: rooted はタイムアウトパラメータを検出" "$OUT_B" "バックアップエージェントのタイムアウトパラメータ (backup_agent_timeout_parameters) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
