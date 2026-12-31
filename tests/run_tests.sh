@@ -3135,6 +3135,12 @@ expect_contains "XI: rooted は通知データを検出" "$OUT_B" "補聴デバ�
 expect_contains "XI: clean は固定表示最大時間なし" "$OUT_A" "緊急ジェスチャーUIの固定表示の最大時間 (emergency_gesture_sticky_ui_max_duration_millis) は設定されていません"
 expect_contains "XI: rooted は固定表示最大時間を検出" "$OUT_B" "緊急ジェスチャーUIの固定表示の最大時間 (emergency_gesture_sticky_ui_max_duration_millis) = 1"
 
+echo "== シナリオXJ: 接続済みアプリの許可パッケージ一覧と拒否パッケージ一覧 =="
+expect_contains "XJ: clean は許可一覧なし" "$OUT_A" "接続済みアプリの許可パッケージ一覧 (connected_apps_allowed_packages) は設定されていません"
+expect_contains "XJ: rooted は許可一覧を検出" "$OUT_B" "接続済みアプリの許可パッケージ一覧 (connected_apps_allowed_packages) = 1"
+expect_contains "XJ: clean は拒否一覧なし" "$OUT_A" "接続済みアプリの拒否パッケージ一覧 (connected_apps_disallowed_packages) は設定されていません"
+expect_contains "XJ: rooted は拒否一覧を検出" "$OUT_B" "接続済みアプリの拒否パッケージ一覧 (connected_apps_disallowed_packages) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

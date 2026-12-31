@@ -1508,6 +1508,26 @@ else
       ;;
   esac
 
+  _connectedallow=$("$SETTINGS" get global connected_apps_allowed_packages 2>/dev/null)
+  case "$_connectedallow" in
+    ""|null)
+      r_clear "接続済みアプリの許可パッケージ一覧 (connected_apps_allowed_packages) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "接続済みアプリの許可パッケージ一覧 (connected_apps_allowed_packages) = ${_connectedallow}（プロファイル間通信を許可されたパッケージの許可リストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _connecteddeny=$("$SETTINGS" get global connected_apps_disallowed_packages 2>/dev/null)
+  case "$_connecteddeny" in
+    ""|null)
+      r_clear "接続済みアプリの拒否パッケージ一覧 (connected_apps_disallowed_packages) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "接続済みアプリの拒否パッケージ一覧 (connected_apps_disallowed_packages) = ${_connecteddeny}（プロファイル間通信を拒否されたパッケージの拒否リストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

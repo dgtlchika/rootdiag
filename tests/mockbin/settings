@@ -1121,6 +1121,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         storage_settings_clobber_threshold) echo "1" ;;
         hearing_device_local_ambient_volume) echo "1" ;;
         backup_agent_timeout_parameters) echo "1" ;;
+        connected_apps_allowed_packages) echo "1" ;;
+        connected_apps_disallowed_packages) echo "1" ;;
         hearing_device_local_notification) echo "1" ;;
         emergency_gesture_sticky_ui_max_duration_millis) echo "1" ;;
         force_non_debuggable_final_build_for_compat) echo "1" ;;
