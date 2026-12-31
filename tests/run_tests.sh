@@ -3105,6 +3105,12 @@ expect_contains "XD: rooted はキャッシュ最小期間を検出" "$OUT_B" "�
 expect_contains "XD: clean はキャッシュ最大期間なし" "$OUT_A" "インストール済みインスタントアプリのキャッシュ最大期間 (installed_instant_app_max_cache_period) は設定されていません"
 expect_contains "XD: rooted はキャッシュ最大期間を検出" "$OUT_B" "インストール済みインスタントアプリのキャッシュ最大期間 (installed_instant_app_max_cache_period) = 1"
 
+echo "== シナリオXE: アンインストール済みインスタントアプリのキャッシュ最小期間と最大期間 =="
+expect_contains "XE: clean はキャッシュ最小期間なし" "$OUT_A" "アンインストール済みインスタントアプリのキャッシュ最小期間 (uninstalled_instant_app_min_cache_period) は設定されていません"
+expect_contains "XE: rooted はキャッシュ最小期間を検出" "$OUT_B" "アンインストール済みインスタントアプリのキャッシュ最小期間 (uninstalled_instant_app_min_cache_period) = 1"
+expect_contains "XE: clean はキャッシュ最大期間なし" "$OUT_A" "アンインストール済みインスタントアプリのキャッシュ最大期間 (uninstalled_instant_app_max_cache_period) は設定されていません"
+expect_contains "XE: rooted はキャッシュ最大期間を検出" "$OUT_B" "アンインストール済みインスタントアプリのキャッシュ最大期間 (uninstalled_instant_app_max_cache_period) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
