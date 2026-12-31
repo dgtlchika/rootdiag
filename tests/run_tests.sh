@@ -3129,6 +3129,12 @@ expect_contains "XH: rooted は環境音量を検出" "$OUT_B" "補聴デバイ�
 expect_contains "XH: clean はタイムアウトパラメータなし" "$OUT_A" "バックアップエージェントのタイムアウトパラメータ (backup_agent_timeout_parameters) は設定されていません"
 expect_contains "XH: rooted はタイムアウトパラメータを検出" "$OUT_B" "バックアップエージェントのタイムアウトパラメータ (backup_agent_timeout_parameters) = 1"
 
+echo "== シナリオXI: 補聴デバイスのローカル通知データと緊急ジェスチャーUIの固定表示の最大時間 =="
+expect_contains "XI: clean は通知データなし" "$OUT_A" "補聴デバイスのローカル通知データ (hearing_device_local_notification) は設定されていません"
+expect_contains "XI: rooted は通知データを検出" "$OUT_B" "補聴デバイスのローカル通知データ (hearing_device_local_notification) = 1"
+expect_contains "XI: clean は固定表示最大時間なし" "$OUT_A" "緊急ジェスチャーUIの固定表示の最大時間 (emergency_gesture_sticky_ui_max_duration_millis) は設定されていません"
+expect_contains "XI: rooted は固定表示最大時間を検出" "$OUT_B" "緊急ジェスチャーUIの固定表示の最大時間 (emergency_gesture_sticky_ui_max_duration_millis) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

@@ -1488,6 +1488,26 @@ else
       ;;
   esac
 
+  _hearingnotif=$("$SETTINGS" get global hearing_device_local_notification 2>/dev/null)
+  case "$_hearingnotif" in
+    ""|null)
+      r_clear "補聴デバイスのローカル通知データ (hearing_device_local_notification) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "補聴デバイスのローカル通知データ (hearing_device_local_notification) = ${_hearingnotif}（Bluetooth補聴デバイスごとの通知データリストが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _emergencysticky=$("$SETTINGS" get global emergency_gesture_sticky_ui_max_duration_millis 2>/dev/null)
+  case "$_emergencysticky" in
+    ""|null)
+      r_clear "緊急ジェスチャーUIの固定表示の最大時間 (emergency_gesture_sticky_ui_max_duration_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "緊急ジェスチャーUIの固定表示の最大時間 (emergency_gesture_sticky_ui_max_duration_millis) = ${_emergencysticky}（緊急ジェスチャーUIが固定表示される最大時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
