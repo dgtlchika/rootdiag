@@ -1388,6 +1388,26 @@ else
       ;;
   esac
 
+  _instappmincache=$("$SETTINGS" get global installed_instant_app_min_cache_period 2>/dev/null)
+  case "$_instappmincache" in
+    ""|null)
+      r_clear "インストール済みインスタントアプリのキャッシュ最小期間 (installed_instant_app_min_cache_period) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "インストール済みインスタントアプリのキャッシュ最小期間 (installed_instant_app_min_cache_period) = ${_instappmincache}（インストール済みインスタントアプリをキャッシュする最小期間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _instappmaxcache=$("$SETTINGS" get global installed_instant_app_max_cache_period 2>/dev/null)
+  case "$_instappmaxcache" in
+    ""|null)
+      r_clear "インストール済みインスタントアプリのキャッシュ最大期間 (installed_instant_app_max_cache_period) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "インストール済みインスタントアプリのキャッシュ最大期間 (installed_instant_app_max_cache_period) = ${_instappmaxcache}（インストール済みインスタントアプリをキャッシュする最大期間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
