@@ -3033,6 +3033,12 @@ expect_contains "WR: rooted はアダプティブ接続のWi-Fiスコアラー�
 expect_contains "WR: clean はアダプティブ接続のモバイルネットワークなし" "$OUT_A" "アダプティブ接続のモバイルネットワーク (adaptive_connectivity_mobile_network_enabled) は設定されていません"
 expect_contains "WR: rooted はアダプティブ接続のモバイルネットワークを検出" "$OUT_B" "アダプティブ接続のモバイルネットワーク (adaptive_connectivity_mobile_network_enabled) = 1"
 
+echo "== シナリオWS: 画面拡大のカーソル追従モードとブラウザのコンテンツフィルタ =="
+expect_contains "WS: clean は画面拡大のカーソル追従モードなし" "$OUT_A" "画面拡大のカーソル追従モード (accessibility_magnification_cursor_following_mode) は設定されていません"
+expect_contains "WS: rooted は画面拡大のカーソル追従モードを検出" "$OUT_B" "画面拡大のカーソル追従モード (accessibility_magnification_cursor_following_mode) = 1"
+expect_contains "WS: clean はブラウザのコンテンツフィルタなし" "$OUT_A" "ブラウザのコンテンツフィルタ (browser_content_filters_enabled) は設定されていません"
+expect_contains "WS: rooted はブラウザのコンテンツフィルタを検出" "$OUT_B" "ブラウザのコンテンツフィルタ (browser_content_filters_enabled) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

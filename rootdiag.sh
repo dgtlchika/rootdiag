@@ -1168,6 +1168,26 @@ else
       ;;
   esac
 
+  _magcursor=$("$SETTINGS" get secure accessibility_magnification_cursor_following_mode 2>/dev/null)
+  case "$_magcursor" in
+    ""|null)
+      r_clear "画面拡大のカーソル追従モード (accessibility_magnification_cursor_following_mode) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面拡大のカーソル追従モード (accessibility_magnification_cursor_following_mode) = ${_magcursor}（画面拡大がカーソルに追従する方法が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _browserfilter=$("$SETTINGS" get secure browser_content_filters_enabled 2>/dev/null)
+  case "$_browserfilter" in
+    ""|null)
+      r_clear "ブラウザのコンテンツフィルタ (browser_content_filters_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ブラウザのコンテンツフィルタ (browser_content_filters_enabled) = ${_browserfilter}（ブラウザのコンテンツフィルタが有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
