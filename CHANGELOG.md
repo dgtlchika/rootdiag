@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied、Settings.Secure) と 適応型認証の制限ロック無効化 (disable_adaptive_auth_limit_lock、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、11567〜11568行目／13130〜13131行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（複数行対応の抽出で Secure 未カバーキー14件から選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWXで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：グランサブルハブの開始タイミング (when_to_start_glanceable_hub、Settings.Secure) と ヒンジ角度リッドイベント (hinge_angle_lidevent_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、10675〜10676行目／13076〜13077行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（複数行対応の抽出で Secure 未カバーキー16件から選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWWで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：スクリーンセーバーの姿勢時起動 (screensaver_activate_on_postured、Settings.Secure) と 電源ボタン二度押しジェスチャー (double_tap_power_button_gesture_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、10599〜10600行目／11285〜11286行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（複数行対応の抽出で Secure 未カバーキー16件から選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWVで検証。

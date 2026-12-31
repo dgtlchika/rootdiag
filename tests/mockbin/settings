@@ -119,6 +119,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lock_screen_notification_minimalism) echo "1" ;;
         screensaver_activate_on_postured) echo "1" ;;
         double_tap_power_button_gesture_enabled) echo "1" ;;
+        mandatory_biometrics_requirements_satisfied) echo "1" ;;
+        disable_adaptive_auth_limit_lock) echo "1" ;;
         when_to_start_glanceable_hub) echo "1" ;;
         hinge_angle_lidevent_enabled) echo "1" ;;
         accessibility_autoclick_cursor_area_size) echo "1" ;;

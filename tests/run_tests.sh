@@ -3063,6 +3063,12 @@ expect_contains "WW: rooted はグランサブルハブの開始タイミング�
 expect_contains "WW: clean はヒンジ角度リッドイベントなし" "$OUT_A" "ヒンジ角度リッドイベント (hinge_angle_lidevent_enabled) は設定されていません"
 expect_contains "WW: rooted はヒンジ角度リッドイベントを検出" "$OUT_B" "ヒンジ角度リッドイベント (hinge_angle_lidevent_enabled) = 1"
 
+echo "== シナリオWX: 生体認証必須要件の充足状態と適応型認証の制限ロック無効化 =="
+expect_contains "WX: clean は生体認証必須要件の充足状態なし" "$OUT_A" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) は設定されていません"
+expect_contains "WX: rooted は生体認証必須要件の充足状態を検出" "$OUT_B" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) = 1"
+expect_contains "WX: clean は適応型認証の制限ロック無効化なし" "$OUT_A" "適応型認証の制限ロック無効化 (disable_adaptive_auth_limit_lock) は設定されていません"
+expect_contains "WX: rooted は適応型認証の制限ロック無効化を検出" "$OUT_B" "適応型認証の制限ロック無効化 (disable_adaptive_auth_limit_lock) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

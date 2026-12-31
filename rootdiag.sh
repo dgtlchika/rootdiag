@@ -1268,6 +1268,26 @@ else
       ;;
   esac
 
+  _mandbiosat=$("$SETTINGS" get secure mandatory_biometrics_requirements_satisfied 2>/dev/null)
+  case "$_mandbiosat" in
+    ""|null)
+      r_clear "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) = ${_mandbiosat}（生体認証を必須とする要件が満たされているかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _adaptauthlock=$("$SETTINGS" get secure disable_adaptive_auth_limit_lock 2>/dev/null)
+  case "$_adaptauthlock" in
+    ""|null)
+      r_clear "適応型認証の制限ロック無効化 (disable_adaptive_auth_limit_lock) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "適応型認証の制限ロック無効化 (disable_adaptive_auth_limit_lock) = ${_adaptauthlock}（認証失敗が続いた時に端末をロックする適応型認証の制限を無効化するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
