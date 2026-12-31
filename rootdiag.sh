@@ -1248,6 +1248,26 @@ else
       ;;
   esac
 
+  _glancehub=$("$SETTINGS" get secure when_to_start_glanceable_hub 2>/dev/null)
+  case "$_glancehub" in
+    ""|null)
+      r_clear "グランサブルハブの開始タイミング (when_to_start_glanceable_hub) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グランサブルハブの開始タイミング (when_to_start_glanceable_hub) = ${_glancehub}（グランサブルハブをいつ開始するか＝開始しない／充電中は常に／直立して充電中／ドック接続時、が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _hingelid=$("$SETTINGS" get secure hinge_angle_lidevent_enabled 2>/dev/null)
+  case "$_hingelid" in
+    ""|null)
+      r_clear "ヒンジ角度リッドイベント (hinge_angle_lidevent_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ヒンジ角度リッドイベント (hinge_angle_lidevent_enabled) = ${_hingelid}（ヒンジ角度によるリッドイベントが有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

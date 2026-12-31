@@ -3057,6 +3057,12 @@ expect_contains "WV: rooted はスクリーンセーバーの姿勢時起動を�
 expect_contains "WV: clean は電源ボタン二度押しジェスチャーなし" "$OUT_A" "電源ボタン二度押しジェスチャー (double_tap_power_button_gesture_enabled) は設定されていません"
 expect_contains "WV: rooted は電源ボタン二度押しジェスチャーを検出" "$OUT_B" "電源ボタン二度押しジェスチャー (double_tap_power_button_gesture_enabled) = 1"
 
+echo "== シナリオWW: グランサブルハブの開始タイミングとヒンジ角度リッドイベント =="
+expect_contains "WW: clean はグランサブルハブの開始タイミングなし" "$OUT_A" "グランサブルハブの開始タイミング (when_to_start_glanceable_hub) は設定されていません"
+expect_contains "WW: rooted はグランサブルハブの開始タイミングを検出" "$OUT_B" "グランサブルハブの開始タイミング (when_to_start_glanceable_hub) = 1"
+expect_contains "WW: clean はヒンジ角度リッドイベントなし" "$OUT_A" "ヒンジ角度リッドイベント (hinge_angle_lidevent_enabled) は設定されていません"
+expect_contains "WW: rooted はヒンジ角度リッドイベントを検出" "$OUT_B" "ヒンジ角度リッドイベント (hinge_angle_lidevent_enabled) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

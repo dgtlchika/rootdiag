@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：グランサブルハブの開始タイミング (when_to_start_glanceable_hub、Settings.Secure) と ヒンジ角度リッドイベント (hinge_angle_lidevent_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、10675〜10676行目／13076〜13077行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（複数行対応の抽出で Secure 未カバーキー16件から選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWWで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：スクリーンセーバーの姿勢時起動 (screensaver_activate_on_postured、Settings.Secure) と 電源ボタン二度押しジェスチャー (double_tap_power_button_gesture_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、10599〜10600行目／11285〜11286行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（複数行対応の抽出で Secure 未カバーキー16件から選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWVで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：常時表示の壁紙 (doze_always_on_wallpaper_enabled、Settings.Secure) と ロック画面通知の最小化 (lock_screen_notification_minimalism、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、10315〜10316行目／11102〜11103行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（定義が2行に分かれるため複数行対応の抽出で Secure 未カバーキーを選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWUで検証。
