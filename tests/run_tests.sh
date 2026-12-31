@@ -3069,6 +3069,12 @@ expect_contains "WX: rooted は生体認証必須要件の充足状態を検出"
 expect_contains "WX: clean は適応型認証の制限ロック無効化なし" "$OUT_A" "適応型認証の制限ロック無効化 (disable_adaptive_auth_limit_lock) は設定されていません"
 expect_contains "WX: rooted は適応型認証の制限ロック無効化を検出" "$OUT_B" "適応型認証の制限ロック無効化 (disable_adaptive_auth_limit_lock) = 1"
 
+echo "== シナリオWY: Wi-Fi接続時のOTP通知の秘匿とOTP通知秘匿のロック時間 =="
+expect_contains "WY: clean はWi-Fi接続時のOTP通知の秘匿なし" "$OUT_A" "Wi-Fi接続時のOTP通知の秘匿 (redact_otp_on_wifi) は設定されていません"
+expect_contains "WY: rooted はWi-Fi接続時のOTP通知の秘匿を検出" "$OUT_B" "Wi-Fi接続時のOTP通知の秘匿 (redact_otp_on_wifi) = 1"
+expect_contains "WY: clean はOTP通知秘匿のロック時間なし" "$OUT_A" "OTP通知秘匿のロック時間 (otp_redaction_lock_time) は設定されていません"
+expect_contains "WY: rooted はOTP通知秘匿のロック時間を検出" "$OUT_B" "OTP通知秘匿のロック時間 (otp_redaction_lock_time) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

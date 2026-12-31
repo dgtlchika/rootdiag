@@ -1288,6 +1288,26 @@ else
       ;;
   esac
 
+  _otpwifi=$("$SETTINGS" get secure redact_otp_on_wifi 2>/dev/null)
+  case "$_otpwifi" in
+    ""|null)
+      r_clear "Wi-Fi接続時のOTP通知の秘匿 (redact_otp_on_wifi) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi接続時のOTP通知の秘匿 (redact_otp_on_wifi) = ${_otpwifi}（Wi-Fi接続中にワンタイムパスワード通知を秘匿するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _otplock=$("$SETTINGS" get secure otp_redaction_lock_time 2>/dev/null)
+  case "$_otplock" in
+    ""|null)
+      r_clear "OTP通知秘匿のロック時間 (otp_redaction_lock_time) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "OTP通知秘匿のロック時間 (otp_redaction_lock_time) = ${_otplock}（OTP通知が秘匿されるまでに端末がロックされている必要がある時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

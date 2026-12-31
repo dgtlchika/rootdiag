@@ -121,6 +121,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         double_tap_power_button_gesture_enabled) echo "1" ;;
         mandatory_biometrics_requirements_satisfied) echo "1" ;;
         disable_adaptive_auth_limit_lock) echo "1" ;;
+        redact_otp_on_wifi) echo "1" ;;
+        otp_redaction_lock_time) echo "1" ;;
         when_to_start_glanceable_hub) echo "1" ;;
         hinge_angle_lidevent_enabled) echo "1" ;;
         accessibility_autoclick_cursor_area_size) echo "1" ;;
