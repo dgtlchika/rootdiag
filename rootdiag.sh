@@ -1528,6 +1528,26 @@ else
       ;;
   esac
 
+  _desktopexp=$("$SETTINGS" get global override_desktop_experience_features 2>/dev/null)
+  case "$_desktopexp" in
+    ""|null)
+      r_clear "デスクトップ体験機能の上書き (override_desktop_experience_features) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "デスクトップ体験機能の上書き (override_desktop_experience_features) = ${_desktopexp}（デスクトップ体験機能の利用可否を上書きする設定値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _shadeawareness=$("$SETTINGS" get global shade_display_awareness 2>/dev/null)
+  case "$_shadeawareness" in
+    ""|null)
+      r_clear "外部ディスプレイ接続時の表示シェードポリシー (shade_display_awareness) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "外部ディスプレイ接続時の表示シェードポリシー (shade_display_awareness) = ${_shadeawareness}（外部ディスプレイ接続時に使う表示シェードのポリシーが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

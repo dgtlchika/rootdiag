@@ -3141,6 +3141,12 @@ expect_contains "XJ: rooted は許可一覧を検出" "$OUT_B" "接続済みア�
 expect_contains "XJ: clean は拒否一覧なし" "$OUT_A" "接続済みアプリの拒否パッケージ一覧 (connected_apps_disallowed_packages) は設定されていません"
 expect_contains "XJ: rooted は拒否一覧を検出" "$OUT_B" "接続済みアプリの拒否パッケージ一覧 (connected_apps_disallowed_packages) = 1"
 
+echo "== シナリオXK: デスクトップ体験機能の上書きと外部ディスプレイ接続時の表示シェードポリシー =="
+expect_contains "XK: clean はデスクトップ体験の上書きなし" "$OUT_A" "デスクトップ体験機能の上書き (override_desktop_experience_features) は設定されていません"
+expect_contains "XK: rooted はデスクトップ体験の上書きを検出" "$OUT_B" "デスクトップ体験機能の上書き (override_desktop_experience_features) = 1"
+expect_contains "XK: clean は表示シェードポリシーなし" "$OUT_A" "外部ディスプレイ接続時の表示シェードポリシー (shade_display_awareness) は設定されていません"
+expect_contains "XK: rooted は表示シェードポリシーを検出" "$OUT_B" "外部ディスプレイ接続時の表示シェードポリシー (shade_display_awareness) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

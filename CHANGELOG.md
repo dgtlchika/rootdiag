@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：デスクトップ体験機能の上書き (override_desktop_experience_features、Settings.Global) と外部ディスプレイ接続時の表示シェードポリシー (shade_display_awareness、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、14004〜14005行目／14055〜14056行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXKで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：接続済みアプリの許可パッケージ一覧 (connected_apps_allowed_packages、Settings.Global) と接続済みアプリの拒否パッケージ一覧 (connected_apps_disallowed_packages、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、17729〜17730行目／17740〜17741行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXJで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：補聴デバイスのローカル通知データ (hearing_device_local_notification、Settings.Global) と緊急ジェスチャーUIの固定表示の最大時間 (emergency_gesture_sticky_ui_max_duration_millis、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、18563〜18564行目／16943〜16944行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXIで検証。
