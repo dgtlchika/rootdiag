@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：電源ボタン長押し動作の上書き (power_button_long_press、Settings.Global) と PSSプロファイリングの強制有効化 (force_enable_pss_profiling、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、18426〜18427行目／16205〜16206行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認（power_button_long_press は末尾の引用符まで含めた完全一致で確認し、既存の power_button_long_press_duration_ms／power_button_very_long_press／power_button_triple_press とは別キー）。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXBで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：音声トリガー検出サービスの操作タイムアウト (sound_trigger_detection_service_op_timeout、Settings.Global) と 1日あたりの音声トリガー検出サービス操作上限 (max_sound_trigger_detection_service_ops_per_day、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、18364〜18365行目／18374〜18375行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認（複数行対応の抽出で Global 未カバーキー70件を確認し、値定数・Extra系・Deprecated・接頭辞断片・入れ子クラス分を除いて選定）。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXAで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：キーボードジェスチャーのユーザー補助対象 (accessibility_key_gesture_targets、Settings.Secure) と 互換UI教育の表示状態 (compat_ui_education_showing、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、8880〜8881行目／13043〜13044行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（複数行対応の抽出で Secure 未カバーキー9件を確認し、値定数・Extra系・Deprecated・proprietary を除いて選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWZで検証。

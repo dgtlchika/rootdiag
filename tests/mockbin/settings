@@ -1111,6 +1111,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         enable_multi_slot_timeout_millis) echo "1" ;;
         dsrm_enabled_actions) echo "1" ;;
         euicc_factory_reset_timeout_millis) echo "1" ;;
+        power_button_long_press) echo "1" ;;
+        force_enable_pss_profiling) echo "1" ;;
         sound_trigger_detection_service_op_timeout) echo "1" ;;
         max_sound_trigger_detection_service_ops_per_day) echo "1" ;;
         euicc_switch_slot_timeout_millis) echo "1" ;;

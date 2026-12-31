@@ -3087,6 +3087,12 @@ expect_contains "XA: rooted は音声トリガー検出サービスの操作タ�
 expect_contains "XA: clean は1日あたりの音声トリガー検出サービス操作上限なし" "$OUT_A" "1日あたりの音声トリガー検出サービス操作上限 (max_sound_trigger_detection_service_ops_per_day) は設定されていません"
 expect_contains "XA: rooted は1日あたりの音声トリガー検出サービス操作上限を検出" "$OUT_B" "1日あたりの音声トリガー検出サービス操作上限 (max_sound_trigger_detection_service_ops_per_day) = 1"
 
+echo "== シナリオXB: 電源ボタン長押し動作の上書きとPSSプロファイリングの強制有効化 =="
+expect_contains "XB: clean は電源ボタン長押し動作の上書きなし" "$OUT_A" "電源ボタン長押し動作の上書き (power_button_long_press) は設定されていません"
+expect_contains "XB: rooted は電源ボタン長押し動作の上書きを検出" "$OUT_B" "電源ボタン長押し動作の上書き (power_button_long_press) = 1"
+expect_contains "XB: clean はPSSプロファイリングの強制有効化なし" "$OUT_A" "PSSプロファイリングの強制有効化 (force_enable_pss_profiling) は設定されていません"
+expect_contains "XB: rooted はPSSプロファイリングの強制有効化を検出" "$OUT_B" "PSSプロファイリングの強制有効化 (force_enable_pss_profiling) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

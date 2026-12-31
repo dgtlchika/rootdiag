@@ -1348,6 +1348,26 @@ else
       ;;
   esac
 
+  _pblongpress=$("$SETTINGS" get global power_button_long_press 2>/dev/null)
+  case "$_pblongpress" in
+    ""|null)
+      r_clear "電源ボタン長押し動作の上書き (power_button_long_press) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電源ボタン長押し動作の上書き (power_button_long_press) = ${_pblongpress}（電源ボタンの長押し動作の上書き値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _forcepss=$("$SETTINGS" get global force_enable_pss_profiling 2>/dev/null)
+  case "$_forcepss" in
+    ""|null)
+      r_clear "PSSプロファイリングの強制有効化 (force_enable_pss_profiling) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "PSSプロファイリングの強制有効化 (force_enable_pss_profiling) = ${_forcepss}（RSSが既定でもPSS収集を行う設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
