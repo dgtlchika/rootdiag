@@ -1188,6 +1188,26 @@ else
       ;;
   esac
 
+  _searchfilter=$("$SETTINGS" get secure search_content_filters_enabled 2>/dev/null)
+  case "$_searchfilter" in
+    ""|null)
+      r_clear "検索のコンテンツフィルタ (search_content_filters_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "検索のコンテンツフィルタ (search_content_filters_enabled) = ${_searchfilter}（検索のコンテンツフィルタが有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _hctrect=$("$SETTINGS" get secure accessibility_hct_rect_prompt_status 2>/dev/null)
+  case "$_hctrect" in
+    ""|null)
+      r_clear "高コントラスト文字の矩形プロンプト状態 (accessibility_hct_rect_prompt_status) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "高コントラスト文字の矩形プロンプト状態 (accessibility_hct_rect_prompt_status) = ${_hctrect}（高コントラスト文字の矩形更新の初回プロンプトの状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

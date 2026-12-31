@@ -3039,6 +3039,12 @@ expect_contains "WS: rooted は画面拡大のカーソル追従モードを検�
 expect_contains "WS: clean はブラウザのコンテンツフィルタなし" "$OUT_A" "ブラウザのコンテンツフィルタ (browser_content_filters_enabled) は設定されていません"
 expect_contains "WS: rooted はブラウザのコンテンツフィルタを検出" "$OUT_B" "ブラウザのコンテンツフィルタ (browser_content_filters_enabled) = 1"
 
+echo "== シナリオWT: 検索のコンテンツフィルタと高コントラスト文字の矩形プロンプト状態 =="
+expect_contains "WT: clean は検索のコンテンツフィルタなし" "$OUT_A" "検索のコンテンツフィルタ (search_content_filters_enabled) は設定されていません"
+expect_contains "WT: rooted は検索のコンテンツフィルタを検出" "$OUT_B" "検索のコンテンツフィルタ (search_content_filters_enabled) = 1"
+expect_contains "WT: clean は高コントラスト文字の矩形プロンプト状態なし" "$OUT_A" "高コントラスト文字の矩形プロンプト状態 (accessibility_hct_rect_prompt_status) は設定されていません"
+expect_contains "WT: rooted は高コントラスト文字の矩形プロンプト状態を検出" "$OUT_B" "高コントラスト文字の矩形プロンプト状態 (accessibility_hct_rect_prompt_status) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

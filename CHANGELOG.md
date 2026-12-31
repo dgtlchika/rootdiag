@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：検索のコンテンツフィルタ (search_content_filters_enabled、Settings.Secure) と 高コントラスト文字の矩形プロンプト状態 (accessibility_hct_rect_prompt_status、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、8686〜8687行目／9056〜9057行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（Secure 未カバーキーの機械抽出で残26件から選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWTで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：画面拡大のカーソル追従モード (accessibility_magnification_cursor_following_mode、Settings.Secure) と ブラウザのコンテンツフィルタ (browser_content_filters_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、12599〜12600行目／8672〜8673行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（Secure 未カバーキーの機械抽出で残22件から選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWSで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：アダプティブ接続のWi-Fiスコアラー (adaptive_connectivity_wifi_enabled、Settings.Secure) と アダプティブ接続のモバイルネットワーク (adaptive_connectivity_mobile_network_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、12837〜12838行目／12845〜12846行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWRで検証。
