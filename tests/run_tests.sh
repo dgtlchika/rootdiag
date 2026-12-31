@@ -3075,6 +3075,12 @@ expect_contains "WY: rooted はWi-Fi接続時のOTP通知の秘匿を検出" "$O
 expect_contains "WY: clean はOTP通知秘匿のロック時間なし" "$OUT_A" "OTP通知秘匿のロック時間 (otp_redaction_lock_time) は設定されていません"
 expect_contains "WY: rooted はOTP通知秘匿のロック時間を検出" "$OUT_B" "OTP通知秘匿のロック時間 (otp_redaction_lock_time) = 1"
 
+echo "== シナリオWZ: キーボードジェスチャーのユーザー補助対象と互換UI教育の表示状態 =="
+expect_contains "WZ: clean はキーボードジェスチャーのユーザー補助対象なし" "$OUT_A" "キーボードジェスチャーのユーザー補助対象 (accessibility_key_gesture_targets) は設定されていません"
+expect_contains "WZ: rooted はキーボードジェスチャーのユーザー補助対象を検出" "$OUT_B" "キーボードジェスチャーのユーザー補助対象 (accessibility_key_gesture_targets) = 1"
+expect_contains "WZ: clean は互換UI教育の表示状態なし" "$OUT_A" "互換UI教育の表示状態 (compat_ui_education_showing) は設定されていません"
+expect_contains "WZ: rooted は互換UI教育の表示状態を検出" "$OUT_B" "互換UI教育の表示状態 (compat_ui_education_showing) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：キーボードジェスチャーのユーザー補助対象 (accessibility_key_gesture_targets、Settings.Secure) と 互換UI教育の表示状態 (compat_ui_education_showing、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、8880〜8881行目／13043〜13044行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（複数行対応の抽出で Secure 未カバーキー9件を確認し、値定数・Extra系・Deprecated・proprietary を除いて選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWZで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：Wi-Fi接続時のOTP通知の秘匿 (redact_otp_on_wifi、Settings.Secure) と OTP通知秘匿のロック時間 (otp_redaction_lock_time、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、13178〜13179行目／13186〜13187行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（複数行対応の抽出で Secure 未カバーキー9件から選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWYで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied、Settings.Secure) と 適応型認証の制限ロック無効化 (disable_adaptive_auth_limit_lock、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、11567〜11568行目／13130〜13131行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（複数行対応の抽出で Secure 未カバーキー14件から選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWXで検証。

@@ -1308,6 +1308,26 @@ else
       ;;
   esac
 
+  _keygest=$("$SETTINGS" get secure accessibility_key_gesture_targets 2>/dev/null)
+  case "$_keygest" in
+    ""|null)
+      r_clear "キーボードジェスチャーのユーザー補助対象 (accessibility_key_gesture_targets) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キーボードジェスチャーのユーザー補助対象 (accessibility_key_gesture_targets) = ${_keygest}（キーボードショートカットジェスチャーで切り替えるユーザー補助サービス・対象・機能の一覧（コロン区切り）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _compatedu=$("$SETTINGS" get secure compat_ui_education_showing 2>/dev/null)
+  case "$_compatedu" in
+    ""|null)
+      r_clear "互換UI教育の表示状態 (compat_ui_education_showing) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "互換UI教育の表示状態 (compat_ui_education_showing) = ${_compatedu}（互換UI教育が現在表示中かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
