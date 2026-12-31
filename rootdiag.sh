@@ -1148,6 +1148,26 @@ else
       ;;
   esac
 
+  _acwifi=$("$SETTINGS" get secure adaptive_connectivity_wifi_enabled 2>/dev/null)
+  case "$_acwifi" in
+    ""|null)
+      r_clear "アダプティブ接続のWi-Fiスコアラー (adaptive_connectivity_wifi_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アダプティブ接続のWi-Fiスコアラー (adaptive_connectivity_wifi_enabled) = ${_acwifi}（アダプティブ接続のWi-Fiスコアラーが有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _acmobile=$("$SETTINGS" get secure adaptive_connectivity_mobile_network_enabled 2>/dev/null)
+  case "$_acmobile" in
+    ""|null)
+      r_clear "アダプティブ接続のモバイルネットワーク (adaptive_connectivity_mobile_network_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アダプティブ接続のモバイルネットワーク (adaptive_connectivity_mobile_network_enabled) = ${_acmobile}（アダプティブ接続のモバイルネットワーク切替が有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

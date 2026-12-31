@@ -3027,6 +3027,12 @@ expect_contains "WQ: rooted は自動クリックの微小なカーソル移動�
 expect_contains "WQ: clean は自動クリックの左クリックへの復帰なし" "$OUT_A" "自動クリックの左クリックへの復帰 (accessibility_autoclick_revert_to_left_click) は設定されていません"
 expect_contains "WQ: rooted は自動クリックの左クリックへの復帰を検出" "$OUT_B" "自動クリックの左クリックへの復帰 (accessibility_autoclick_revert_to_left_click) = 1"
 
+echo "== シナリオWR: アダプティブ接続のWi-Fiスコアラーとモバイルネットワーク =="
+expect_contains "WR: clean はアダプティブ接続のWi-Fiスコアラーなし" "$OUT_A" "アダプティブ接続のWi-Fiスコアラー (adaptive_connectivity_wifi_enabled) は設定されていません"
+expect_contains "WR: rooted はアダプティブ接続のWi-Fiスコアラーを検出" "$OUT_B" "アダプティブ接続のWi-Fiスコアラー (adaptive_connectivity_wifi_enabled) = 1"
+expect_contains "WR: clean はアダプティブ接続のモバイルネットワークなし" "$OUT_A" "アダプティブ接続のモバイルネットワーク (adaptive_connectivity_mobile_network_enabled) は設定されていません"
+expect_contains "WR: rooted はアダプティブ接続のモバイルネットワークを検出" "$OUT_B" "アダプティブ接続のモバイルネットワーク (adaptive_connectivity_mobile_network_enabled) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
