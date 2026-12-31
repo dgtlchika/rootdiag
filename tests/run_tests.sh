@@ -3093,6 +3093,12 @@ expect_contains "XB: rooted は電源ボタン長押し動作の上書きを検�
 expect_contains "XB: clean はPSSプロファイリングの強制有効化なし" "$OUT_A" "PSSプロファイリングの強制有効化 (force_enable_pss_profiling) は設定されていません"
 expect_contains "XB: rooted はPSSプロファイリングの強制有効化を検出" "$OUT_B" "PSSプロファイリングの強制有効化 (force_enable_pss_profiling) = 1"
 
+echo "== シナリオXC: キャッシュ用ストレージ予約割合と同期の最大再試行遅延 =="
+expect_contains "XC: clean はキャッシュ用ストレージ予約割合なし" "$OUT_A" "キャッシュ用ストレージ予約割合 (sys_storage_cache_percentage) は設定されていません"
+expect_contains "XC: rooted はキャッシュ用ストレージ予約割合を検出" "$OUT_B" "キャッシュ用ストレージ予約割合 (sys_storage_cache_percentage) = 1"
+expect_contains "XC: clean は同期の最大再試行遅延なし" "$OUT_A" "同期の最大再試行遅延 (sync_max_retry_delay_in_seconds) は設定されていません"
+expect_contains "XC: rooted は同期の最大再試行遅延を検出" "$OUT_B" "同期の最大再試行遅延 (sync_max_retry_delay_in_seconds) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

@@ -1368,6 +1368,26 @@ else
       ;;
   esac
 
+  _sysstoragecache=$("$SETTINGS" get global sys_storage_cache_percentage 2>/dev/null)
+  case "$_sysstoragecache" in
+    ""|null)
+      r_clear "キャッシュ用ストレージ予約割合 (sys_storage_cache_percentage) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャッシュ用ストレージ予約割合 (sys_storage_cache_percentage) = ${_sysstoragecache}（キャッシュデータ用に予約されるストレージ割合が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _syncmaxretry=$("$SETTINGS" get global sync_max_retry_delay_in_seconds 2>/dev/null)
+  case "$_syncmaxretry" in
+    ""|null)
+      r_clear "同期の最大再試行遅延 (sync_max_retry_delay_in_seconds) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "同期の最大再試行遅延 (sync_max_retry_delay_in_seconds) = ${_syncmaxretry}（短時間のネットワーク障害時の最大再接続遅延（秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
