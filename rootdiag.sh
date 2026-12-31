@@ -1328,6 +1328,26 @@ else
       ;;
   esac
 
+  _sttimeout=$("$SETTINGS" get global sound_trigger_detection_service_op_timeout 2>/dev/null)
+  case "$_sttimeout" in
+    ""|null)
+      r_clear "音声トリガー検出サービスの操作タイムアウト (sound_trigger_detection_service_op_timeout) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "音声トリガー検出サービスの操作タイムアウト (sound_trigger_detection_service_op_timeout) = ${_sttimeout}（音声トリガー検出サービスの1操作あたりのタイムアウト（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _stmaxops=$("$SETTINGS" get global max_sound_trigger_detection_service_ops_per_day 2>/dev/null)
+  case "$_stmaxops" in
+    ""|null)
+      r_clear "1日あたりの音声トリガー検出サービス操作上限 (max_sound_trigger_detection_service_ops_per_day) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "1日あたりの音声トリガー検出サービス操作上限 (max_sound_trigger_detection_service_ops_per_day) = ${_stmaxops}（音声トリガー検出サービスの1日あたり操作回数の上限が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

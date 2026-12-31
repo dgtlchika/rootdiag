@@ -3081,6 +3081,12 @@ expect_contains "WZ: rooted はキーボードジェスチャーのユーザー�
 expect_contains "WZ: clean は互換UI教育の表示状態なし" "$OUT_A" "互換UI教育の表示状態 (compat_ui_education_showing) は設定されていません"
 expect_contains "WZ: rooted は互換UI教育の表示状態を検出" "$OUT_B" "互換UI教育の表示状態 (compat_ui_education_showing) = 1"
 
+echo "== シナリオXA: 音声トリガー検出サービスの操作タイムアウトと1日あたり操作上限 =="
+expect_contains "XA: clean は音声トリガー検出サービスの操作タイムアウトなし" "$OUT_A" "音声トリガー検出サービスの操作タイムアウト (sound_trigger_detection_service_op_timeout) は設定されていません"
+expect_contains "XA: rooted は音声トリガー検出サービスの操作タイムアウトを検出" "$OUT_B" "音声トリガー検出サービスの操作タイムアウト (sound_trigger_detection_service_op_timeout) = 1"
+expect_contains "XA: clean は1日あたりの音声トリガー検出サービス操作上限なし" "$OUT_A" "1日あたりの音声トリガー検出サービス操作上限 (max_sound_trigger_detection_service_ops_per_day) は設定されていません"
+expect_contains "XA: rooted は1日あたりの音声トリガー検出サービス操作上限を検出" "$OUT_B" "1日あたりの音声トリガー検出サービス操作上限 (max_sound_trigger_detection_service_ops_per_day) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
