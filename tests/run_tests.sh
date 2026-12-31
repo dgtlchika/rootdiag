@@ -3117,6 +3117,12 @@ expect_contains "XF: rooted はキャッシュ最小期間を検出" "$OUT_B" "�
 expect_contains "XF: clean は更新しきい値なし" "$OUT_A" "ストレージ設定キャッシュの更新しきい値 (storage_settings_clobber_threshold) は設定されていません"
 expect_contains "XF: rooted は更新しきい値を検出" "$OUT_B" "ストレージ設定キャッシュの更新しきい値 (storage_settings_clobber_threshold) = 1"
 
+echo "== シナリオXG: 非デバッグ可能ビルドの強制フラグとキャリアアプリ導入通知の非表示時間 =="
+expect_contains "XG: clean は強制フラグなし" "$OUT_A" "非デバッグ可能ビルドの強制フラグ (force_non_debuggable_final_build_for_compat) は設定されていません"
+expect_contains "XG: rooted は強制フラグを検出" "$OUT_B" "非デバッグ可能ビルドの強制フラグ (force_non_debuggable_final_build_for_compat) = 1"
+expect_contains "XG: clean は非表示時間なし" "$OUT_A" "キャリアアプリ導入通知の非表示時間 (install_carrier_app_notification_sleep_millis) は設定されていません"
+expect_contains "XG: rooted は非表示時間を検出" "$OUT_B" "キャリアアプリ導入通知の非表示時間 (install_carrier_app_notification_sleep_millis) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

@@ -1448,6 +1448,26 @@ else
       ;;
   esac
 
+  _forcenondebuggable=$("$SETTINGS" get global force_non_debuggable_final_build_for_compat 2>/dev/null)
+  case "$_forcenondebuggable" in
+    ""|null)
+      r_clear "非デバッグ可能ビルドの強制フラグ (force_non_debuggable_final_build_for_compat) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "非デバッグ可能ビルドの強制フラグ (force_non_debuggable_final_build_for_compat) = ${_forcenondebuggable}（互換性検証で非デバッグ可能ビルドとして扱うフラグが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _carrierappsleep=$("$SETTINGS" get global install_carrier_app_notification_sleep_millis 2>/dev/null)
+  case "$_carrierappsleep" in
+    ""|null)
+      r_clear "キャリアアプリ導入通知の非表示時間 (install_carrier_app_notification_sleep_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "キャリアアプリ導入通知の非表示時間 (install_carrier_app_notification_sleep_millis) = ${_carrierappsleep}（キャリアアプリ導入通知を無視した後に再表示するまでの時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
