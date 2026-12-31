@@ -117,6 +117,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_hct_rect_prompt_status) echo "1" ;;
         doze_always_on_wallpaper_enabled) echo "1" ;;
         lock_screen_notification_minimalism) echo "1" ;;
+        screensaver_activate_on_postured) echo "1" ;;
+        double_tap_power_button_gesture_enabled) echo "1" ;;
         accessibility_autoclick_cursor_area_size) echo "1" ;;
         accessibility_autoclick_panel_position) echo "1" ;;
         mirror_built_in_display) echo "1" ;;

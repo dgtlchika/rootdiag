@@ -3051,6 +3051,12 @@ expect_contains "WU: rooted は常時表示の壁紙を検出" "$OUT_B" "常時�
 expect_contains "WU: clean はロック画面通知の最小化なし" "$OUT_A" "ロック画面通知の最小化 (lock_screen_notification_minimalism) は設定されていません"
 expect_contains "WU: rooted はロック画面通知の最小化を検出" "$OUT_B" "ロック画面通知の最小化 (lock_screen_notification_minimalism) = 1"
 
+echo "== シナリオWV: スクリーンセーバーの姿勢時起動と電源ボタン二度押しジェスチャー =="
+expect_contains "WV: clean はスクリーンセーバーの姿勢時起動なし" "$OUT_A" "スクリーンセーバーの姿勢時起動 (screensaver_activate_on_postured) は設定されていません"
+expect_contains "WV: rooted はスクリーンセーバーの姿勢時起動を検出" "$OUT_B" "スクリーンセーバーの姿勢時起動 (screensaver_activate_on_postured) = 1"
+expect_contains "WV: clean は電源ボタン二度押しジェスチャーなし" "$OUT_A" "電源ボタン二度押しジェスチャー (double_tap_power_button_gesture_enabled) は設定されていません"
+expect_contains "WV: rooted は電源ボタン二度押しジェスチャーを検出" "$OUT_B" "電源ボタン二度押しジェスチャー (double_tap_power_button_gesture_enabled) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

@@ -1228,6 +1228,26 @@ else
       ;;
   esac
 
+  _sspostured=$("$SETTINGS" get secure screensaver_activate_on_postured 2>/dev/null)
+  case "$_sspostured" in
+    ""|null)
+      r_clear "スクリーンセーバーの姿勢時起動 (screensaver_activate_on_postured) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "スクリーンセーバーの姿勢時起動 (screensaver_activate_on_postured) = ${_sspostured}（端末が静止して直立している時にスクリーンセーバーを自動起動するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _dtpower=$("$SETTINGS" get secure double_tap_power_button_gesture_enabled 2>/dev/null)
+  case "$_dtpower" in
+    ""|null)
+      r_clear "電源ボタン二度押しジェスチャー (double_tap_power_button_gesture_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電源ボタン二度押しジェスチャー (double_tap_power_button_gesture_enabled) = ${_dtpower}（電源ボタンの二度押しジェスチャーが有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
