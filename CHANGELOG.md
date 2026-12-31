@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：常時表示の壁紙 (doze_always_on_wallpaper_enabled、Settings.Secure) と ロック画面通知の最小化 (lock_screen_notification_minimalism、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、10315〜10316行目／11102〜11103行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（定義が2行に分かれるため複数行対応の抽出で Secure 未カバーキーを選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWUで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：検索のコンテンツフィルタ (search_content_filters_enabled、Settings.Secure) と 高コントラスト文字の矩形プロンプト状態 (accessibility_hct_rect_prompt_status、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、8686〜8687行目／9056〜9057行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（Secure 未カバーキーの機械抽出で残26件から選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWTで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：画面拡大のカーソル追従モード (accessibility_magnification_cursor_following_mode、Settings.Secure) と ブラウザのコンテンツフィルタ (browser_content_filters_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、12599〜12600行目／8672〜8673行目）で実ファイル確認し、いずれも @hide、所属クラスはクラス開始行（Secure 7011行目）で確認。既存カバーなしを grep 0件で確認（Secure 未カバーキーの機械抽出で残22件から選定）。いずれも `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオWSで検証。

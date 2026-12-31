@@ -3045,6 +3045,12 @@ expect_contains "WT: rooted は検索のコンテンツフィルタを検出" "$
 expect_contains "WT: clean は高コントラスト文字の矩形プロンプト状態なし" "$OUT_A" "高コントラスト文字の矩形プロンプト状態 (accessibility_hct_rect_prompt_status) は設定されていません"
 expect_contains "WT: rooted は高コントラスト文字の矩形プロンプト状態を検出" "$OUT_B" "高コントラスト文字の矩形プロンプト状態 (accessibility_hct_rect_prompt_status) = 1"
 
+echo "== シナリオWU: 常時表示の壁紙とロック画面通知の最小化 =="
+expect_contains "WU: clean は常時表示の壁紙なし" "$OUT_A" "常時表示の壁紙 (doze_always_on_wallpaper_enabled) は設定されていません"
+expect_contains "WU: rooted は常時表示の壁紙を検出" "$OUT_B" "常時表示の壁紙 (doze_always_on_wallpaper_enabled) = 1"
+expect_contains "WU: clean はロック画面通知の最小化なし" "$OUT_A" "ロック画面通知の最小化 (lock_screen_notification_minimalism) は設定されていません"
+expect_contains "WU: rooted はロック画面通知の最小化を検出" "$OUT_B" "ロック画面通知の最小化 (lock_screen_notification_minimalism) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

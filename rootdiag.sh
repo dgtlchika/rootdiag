@@ -1208,6 +1208,26 @@ else
       ;;
   esac
 
+  _dozewall=$("$SETTINGS" get secure doze_always_on_wallpaper_enabled 2>/dev/null)
+  case "$_dozewall" in
+    ""|null)
+      r_clear "常時表示の壁紙 (doze_always_on_wallpaper_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "常時表示の壁紙 (doze_always_on_wallpaper_enabled) = ${_dozewall}（常時表示（AOD）でアンビエント壁紙を表示するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _locknotifmin=$("$SETTINGS" get secure lock_screen_notification_minimalism 2>/dev/null)
+  case "$_locknotifmin" in
+    ""|null)
+      r_clear "ロック画面通知の最小化 (lock_screen_notification_minimalism) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ロック画面通知の最小化 (lock_screen_notification_minimalism) = ${_locknotifmin}（ロック画面に表示する通知の数を最小化するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
