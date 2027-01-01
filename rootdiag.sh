@@ -1728,6 +1728,26 @@ else
       ;;
   esac
 
+  _a11yglobalgesture=$("$SETTINGS" get global enable_accessibility_global_gesture_enabled 2>/dev/null)
+  case "$_a11yglobalgesture" in
+    ""|null)
+      r_clear "アクセシビリティ有効化のグローバルジェスチャー (enable_accessibility_global_gesture_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アクセシビリティ有効化のグローバルジェスチャー (enable_accessibility_global_gesture_enabled) = ${_a11yglobalgesture}（設定アプリを開かずにアクセシビリティを有効化するジェスチャーの有効／無効を示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _managedprovdefer=$("$SETTINGS" get global managed_provisioning_defer_provisioning_to_role_holder 2>/dev/null)
+  case "$_managedprovdefer" in
+    ""|null)
+      r_clear "管理対象プロビジョニングのロールホルダーへの委譲 (managed_provisioning_defer_provisioning_to_role_holder) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "管理対象プロビジョニングのロールホルダーへの委譲 (managed_provisioning_defer_provisioning_to_role_holder) = ${_managedprovdefer}（管理対象デバイスのプロビジョニングをロールホルダー経由で有効化するかどうかを示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

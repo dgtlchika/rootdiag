@@ -3201,6 +3201,12 @@ expect_contains "XT: rooted は省電力モードの提案パラメータを検�
 expect_contains "XT: clean は通知ブロックヘルパーの表示比上限なし" "$OUT_A" "通知ブロックヘルパーの表示比上限 (blocking_helper_dismiss_to_view_ratio) は設定されていません"
 expect_contains "XT: rooted は通知ブロックヘルパーの表示比上限を検出" "$OUT_B" "通知ブロックヘルパーの表示比上限 (blocking_helper_dismiss_to_view_ratio) = 1"
 
+echo "== シナリオXU: アクセシビリティ有効化のグローバルジェスチャーと管理対象プロビジョニングのロールホルダーへの委譲 =="
+expect_contains "XU: clean はアクセシビリティ有効化のグローバルジェスチャーなし" "$OUT_A" "アクセシビリティ有効化のグローバルジェスチャー (enable_accessibility_global_gesture_enabled) は設定されていません"
+expect_contains "XU: rooted はアクセシビリティ有効化のグローバルジェスチャーを検出" "$OUT_B" "アクセシビリティ有効化のグローバルジェスチャー (enable_accessibility_global_gesture_enabled) = 1"
+expect_contains "XU: clean は管理対象プロビジョニングのロールホルダーへの委譲なし" "$OUT_A" "管理対象プロビジョニングのロールホルダーへの委譲 (managed_provisioning_defer_provisioning_to_role_holder) は設定されていません"
+expect_contains "XU: rooted は管理対象プロビジョニングのロールホルダーへの委譲を検出" "$OUT_B" "管理対象プロビジョニングのロールホルダーへの委譲 (managed_provisioning_defer_provisioning_to_role_holder) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
