@@ -3165,6 +3165,12 @@ expect_contains "XN: rooted はアプリ操作履歴パラメータを検出" "$
 expect_contains "XN: clean は権限自動取り消しパラメータなし" "$OUT_A" "権限の自動取り消しパラメータ (auto_revoke_parameters) は設定されていません"
 expect_contains "XN: rooted は権限自動取り消しパラメータを検出" "$OUT_B" "権限の自動取り消しパラメータ (auto_revoke_parameters) = 1"
 
+echo "== シナリオXO: バッテリー充電状態の強制レベルとテキスト分類アクションモデルのパラメータ =="
+expect_contains "XO: clean はバッテリー充電状態強制レベルなし" "$OUT_A" "バッテリー充電状態の強制レベル (battery_charging_state_enforce_level) は設定されていません"
+expect_contains "XO: rooted はバッテリー充電状態強制レベルを検出" "$OUT_B" "バッテリー充電状態の強制レベル (battery_charging_state_enforce_level) = 1"
+expect_contains "XO: clean はテキスト分類パラメータなし" "$OUT_A" "テキスト分類アクションモデルのパラメータ (text_classifier_action_model_params) は設定されていません"
+expect_contains "XO: rooted はテキスト分類パラメータを検出" "$OUT_B" "テキスト分類アクションモデルのパラメータ (text_classifier_action_model_params) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

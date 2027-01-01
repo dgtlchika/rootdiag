@@ -1129,6 +1129,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         redact_otp_notifications_from_untrusted_listeners) echo "1" ;;
         appop_history_parameters) echo "1" ;;
         auto_revoke_parameters) echo "1" ;;
+        battery_charging_state_enforce_level) echo "1" ;;
+        text_classifier_action_model_params) echo "1" ;;
         mute_alarm_stream_with_ringer_mode_user_preference) echo "1" ;;
         power_button_suppression_delay_after_gesture_wake) echo "1" ;;
         hearing_device_local_notification) echo "1" ;;

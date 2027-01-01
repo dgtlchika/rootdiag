@@ -1608,6 +1608,26 @@ else
       ;;
   esac
 
+  _batchargeenforce=$("$SETTINGS" get global battery_charging_state_enforce_level 2>/dev/null)
+  case "$_batchargeenforce" in
+    ""|null)
+      r_clear "バッテリー充電状態の強制レベル (battery_charging_state_enforce_level) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "バッテリー充電状態の強制レベル (battery_charging_state_enforce_level) = ${_batchargeenforce}（バッテリー残量がこのしきい値以上では充電中として扱う強制レベルの設定値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _textclassifierparams=$("$SETTINGS" get global text_classifier_action_model_params 2>/dev/null)
+  case "$_textclassifierparams" in
+    ""|null)
+      r_clear "テキスト分類アクションモデルのパラメータ (text_classifier_action_model_params) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "テキスト分類アクションモデルのパラメータ (text_classifier_action_model_params) = ${_textclassifierparams}（テキスト分類（TextClassifier）のアクションモデルへ読み込まれるパラメータがシリアライズされた文字列で保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
