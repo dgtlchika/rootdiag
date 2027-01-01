@@ -1918,6 +1918,26 @@ else
       ;;
   esac
 
+  _textcursorblink=$("$SETTINGS" get secure accessibility_text_cursor_blink_interval_ms 2>/dev/null)
+  case "$_textcursorblink" in
+    ""|null)
+      r_clear "テキストカーソルの点滅間隔 (accessibility_text_cursor_blink_interval_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "テキストカーソルの点滅間隔 (accessibility_text_cursor_blink_interval_ms) = ${_textcursorblink}（テキストカーソルのピクセル反転間隔（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _defaultdisplaytopology=$("$SETTINGS" get secure include_default_display_in_topology 2>/dev/null)
+  case "$_defaultdisplaytopology" in
+    ""|null)
+      r_clear "デフォルトディスプレイのトポロジへの含有 (include_default_display_in_topology) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "デフォルトディスプレイのトポロジへの含有 (include_default_display_in_topology) = ${_defaultdisplaytopology}（デフォルトディスプレイをディスプレイトポロジに含めるかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

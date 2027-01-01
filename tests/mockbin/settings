@@ -135,6 +135,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_mouse_keys_use_primary_keys) echo "1" ;;
         low_light_display_behavior) echo "1" ;;
         low_light_display_behavior_enabled) echo "1" ;;
+        accessibility_text_cursor_blink_interval_ms) echo "1" ;;
+        include_default_display_in_topology) echo "1" ;;
         when_to_start_glanceable_hub) echo "1" ;;
         hinge_angle_lidevent_enabled) echo "1" ;;
         accessibility_autoclick_cursor_area_size) echo "1" ;;

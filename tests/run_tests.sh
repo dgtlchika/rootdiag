@@ -3259,6 +3259,12 @@ expect_contains "YD: rooted は低照度時の表示動作を検出" "$OUT_B" "�
 expect_contains "YD: clean は低照度時の表示動作の有効化なし" "$OUT_A" "低照度時の表示動作の有効化 (low_light_display_behavior_enabled) は設定されていません"
 expect_contains "YD: rooted は低照度時の表示動作の有効化を検出" "$OUT_B" "低照度時の表示動作の有効化 (low_light_display_behavior_enabled) = 1"
 
+echo "== シナリオYE: テキストカーソルの点滅間隔とデフォルトディスプレイのトポロジ含有 =="
+expect_contains "YE: clean はテキストカーソルの点滅間隔なし" "$OUT_A" "テキストカーソルの点滅間隔 (accessibility_text_cursor_blink_interval_ms) は設定されていません"
+expect_contains "YE: rooted はテキストカーソルの点滅間隔を検出" "$OUT_B" "テキストカーソルの点滅間隔 (accessibility_text_cursor_blink_interval_ms) = 1"
+expect_contains "YE: clean はデフォルトディスプレイのトポロジ含有なし" "$OUT_A" "デフォルトディスプレイのトポロジへの含有 (include_default_display_in_topology) は設定されていません"
+expect_contains "YE: rooted はデフォルトディスプレイのトポロジ含有を検出" "$OUT_B" "デフォルトディスプレイのトポロジへの含有 (include_default_display_in_topology) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

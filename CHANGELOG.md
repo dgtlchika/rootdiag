@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：テキストカーソルの点滅間隔 (accessibility_text_cursor_blink_interval_ms、Settings.Secure) とデフォルトディスプレイのトポロジへの含有 (include_default_display_in_topology、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、9682〜9683行目／10393〜10394行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目、次のクラス Global は13726行目開始）で確認。いずれも @hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYEで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：低照度時の表示動作 (low_light_display_behavior、Settings.Secure) と低照度時の表示動作の有効化 (low_light_display_behavior_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、10942〜10943行目／10950〜10951行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目、次のクラス Global は13726行目開始）で確認。いずれも @hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYDで検証。
 
 - セクション5（開発者向け設定）に1項目を追加：マウスキーの主キー使用 (accessibility_mouse_keys_use_primary_keys、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、13154〜13155行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目、次のクラス Global は13726行目開始）で確認。@hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYCで検証。
