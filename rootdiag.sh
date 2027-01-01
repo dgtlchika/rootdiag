@@ -1708,6 +1708,26 @@ else
       ;;
   esac
 
+  _lowpowersuggest=$("$SETTINGS" get global low_power_mode_suggestion_params 2>/dev/null)
+  case "$_lowpowersuggest" in
+    ""|null)
+      r_clear "省電力モードの提案パラメータ (low_power_mode_suggestion_params) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "省電力モードの提案パラメータ (low_power_mode_suggestion_params) = ${_lowpowersuggest}（省電力モードを提案する条件のパラメータが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _blockinghelperratio=$("$SETTINGS" get global blocking_helper_dismiss_to_view_ratio 2>/dev/null)
+  case "$_blockinghelperratio" in
+    ""|null)
+      r_clear "通知ブロックヘルパーの表示比上限 (blocking_helper_dismiss_to_view_ratio) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "通知ブロックヘルパーの表示比上限 (blocking_helper_dismiss_to_view_ratio) = ${_blockinghelperratio}（通知の却下数と表示数の比率の上限（ブロックヘルパーを出す条件の一つ）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

@@ -3195,6 +3195,12 @@ expect_contains "XS: rooted はCVの有効化を検出" "$OUT_B" "CVの有効化
 expect_contains "XS: clean はTime Onlyモードの定数なし" "$OUT_A" "Time Onlyモードの定数 (time_only_mode_constants) は設定されていません"
 expect_contains "XS: rooted はTime Onlyモードの定数を検出" "$OUT_B" "Time Onlyモードの定数 (time_only_mode_constants) = 1"
 
+echo "== シナリオXT: 省電力モードの提案パラメータと通知ブロックヘルパーの表示比上限 =="
+expect_contains "XT: clean は省電力モードの提案パラメータなし" "$OUT_A" "省電力モードの提案パラメータ (low_power_mode_suggestion_params) は設定されていません"
+expect_contains "XT: rooted は省電力モードの提案パラメータを検出" "$OUT_B" "省電力モードの提案パラメータ (low_power_mode_suggestion_params) = 1"
+expect_contains "XT: clean は通知ブロックヘルパーの表示比上限なし" "$OUT_A" "通知ブロックヘルパーの表示比上限 (blocking_helper_dismiss_to_view_ratio) は設定されていません"
+expect_contains "XT: rooted は通知ブロックヘルパーの表示比上限を検出" "$OUT_B" "通知ブロックヘルパーの表示比上限 (blocking_helper_dismiss_to_view_ratio) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

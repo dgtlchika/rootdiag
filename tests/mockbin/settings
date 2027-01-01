@@ -1134,6 +1134,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         appop_history_parameters) echo "1" ;;
         auto_revoke_parameters) echo "1" ;;
         time_only_mode_constants) echo "1" ;;
+        low_power_mode_suggestion_params) echo "1" ;;
+        blocking_helper_dismiss_to_view_ratio) echo "1" ;;
         people_space_conversation_type) echo "1" ;;
         settings_key_reverse_charging_auto_turn_on) echo "1" ;;
         system_server_watchdog_timeout_ms) echo "1" ;;
