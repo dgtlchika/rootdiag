@@ -3237,6 +3237,12 @@ expect_contains "XZ: rooted は拡大鏡のキーボードフォーカス追従�
 expect_contains "XZ: clean はナビゲーションバーとキーボードの拡大表示なし" "$OUT_A" "ナビゲーションバーとキーボードの拡大表示 (accessibility_magnification_magnify_nav_and_ime) は設定されていません"
 expect_contains "XZ: rooted はナビゲーションバーとキーボードの拡大表示を検出" "$OUT_B" "ナビゲーションバーとキーボードの拡大表示 (accessibility_magnification_magnify_nav_and_ime) = 1"
 
+echo "== シナリオYA: マウスキーの加速と最大速度 =="
+expect_contains "YA: clean はマウスキーの加速なし" "$OUT_A" "マウスキーの加速 (accessibility_mouse_keys_acceleration) は設定されていません"
+expect_contains "YA: rooted はマウスキーの加速を検出" "$OUT_B" "マウスキーの加速 (accessibility_mouse_keys_acceleration) = 1"
+expect_contains "YA: clean はマウスキーの最大速度なし" "$OUT_A" "マウスキーの最大速度 (accessibility_mouse_keys_max_speed) は設定されていません"
+expect_contains "YA: rooted はマウスキーの最大速度を検出" "$OUT_B" "マウスキーの最大速度 (accessibility_mouse_keys_max_speed) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

@@ -1848,6 +1848,26 @@ else
       ;;
   esac
 
+  _mkaccel=$("$SETTINGS" get secure accessibility_mouse_keys_acceleration 2>/dev/null)
+  case "$_mkaccel" in
+    ""|null)
+      r_clear "マウスキーの加速 (accessibility_mouse_keys_acceleration) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マウスキーの加速 (accessibility_mouse_keys_acceleration) = ${_mkaccel}（マウスキー移動の加速値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _mkmaxspeed=$("$SETTINGS" get secure accessibility_mouse_keys_max_speed 2>/dev/null)
+  case "$_mkmaxspeed" in
+    ""|null)
+      r_clear "マウスキーの最大速度 (accessibility_mouse_keys_max_speed) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マウスキーの最大速度 (accessibility_mouse_keys_max_speed) = ${_mkmaxspeed}（マウスキーの最大速度が最小速度の倍率として保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
