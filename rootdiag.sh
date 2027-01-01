@@ -978,6 +978,16 @@ else
       ;;
   esac
 
+  _mousepointeraccel=$("$SETTINGS" get system mouse_pointer_acceleration_enabled 2>/dev/null)
+  case "$_mousepointeraccel" in
+    ""|null)
+      r_clear "マウスポインターの加速 (mouse_pointer_acceleration_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マウスポインターの加速 (mouse_pointer_acceleration_enabled) = ${_mousepointeraccel}（マウスを速く動かすほどカーソルが加速するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _mousescrollspeed=$("$SETTINGS" get system mouse_scrolling_speed 2>/dev/null)
   case "$_mousescrollspeed" in
     ""|null)
@@ -1625,6 +1635,16 @@ else
       ;;
     *)
       r_hit "テキスト分類アクションモデルのパラメータ (text_classifier_action_model_params) = ${_textclassifierparams}（テキスト分類（TextClassifier）のアクションモデルへ読み込まれるパラメータがシリアライズされた文字列で保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _watchdogtimeout=$("$SETTINGS" get global system_server_watchdog_timeout_ms 2>/dev/null)
+  case "$_watchdogtimeout" in
+    ""|null)
+      r_clear "システムサーバーのウォッチドッグタイムアウト (system_server_watchdog_timeout_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "システムサーバーのウォッチドッグタイムアウト (system_server_watchdog_timeout_ms) = ${_watchdogtimeout}（システムサーバーのウォッチドッグのタイムアウト時間（ミリ秒）が保存されています）" "CAT_DEV"
       ;;
   esac
 

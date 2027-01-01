@@ -3171,6 +3171,12 @@ expect_contains "XO: rooted はバッテリー充電状態強制レベルを検�
 expect_contains "XO: clean はテキスト分類パラメータなし" "$OUT_A" "テキスト分類アクションモデルのパラメータ (text_classifier_action_model_params) は設定されていません"
 expect_contains "XO: rooted はテキスト分類パラメータを検出" "$OUT_B" "テキスト分類アクションモデルのパラメータ (text_classifier_action_model_params) = 1"
 
+echo "== シナリオXP: マウスポインターの加速とシステムサーバーのウォッチドッグタイムアウト =="
+expect_contains "XP: clean はマウスポインター加速なし" "$OUT_A" "マウスポインターの加速 (mouse_pointer_acceleration_enabled) は設定されていません"
+expect_contains "XP: rooted はマウスポインター加速を検出" "$OUT_B" "マウスポインターの加速 (mouse_pointer_acceleration_enabled) = 1"
+expect_contains "XP: clean はウォッチドッグタイムアウトなし" "$OUT_A" "システムサーバーのウォッチドッグタイムアウト (system_server_watchdog_timeout_ms) は設定されていません"
+expect_contains "XP: rooted はウォッチドッグタイムアウトを検出" "$OUT_B" "システムサーバーのウォッチドッグタイムアウト (system_server_watchdog_timeout_ms) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

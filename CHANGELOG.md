@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：マウスポインターの加速 (mouse_pointer_acceleration_enabled、Settings.System) とシステムサーバーのウォッチドッグタイムアウト (system_server_watchdog_timeout_ms、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、6376〜6377行目／19790〜19791行目）で実ファイル確認し、いずれも @hide・非Deprecated、所属クラスはクラス開始行（System 4143行目／Global 13340行目）で確認。既存カバーなしを grep 0件で確認。前者は `settings get system`、後者は `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXPで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：バッテリー充電状態の強制レベル (battery_charging_state_enforce_level、Settings.Global) とテキスト分類アクションモデルのパラメータ (text_classifier_action_model_params、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、19642〜19643行目／19651〜19652行目）で実ファイル確認し、いずれも @hide・非Deprecated（後者は @Readable も付与）、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXOで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：アプリ操作履歴のパラメータ (appop_history_parameters、Settings.Global) と権限の自動取り消しパラメータ (auto_revoke_parameters、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、19593〜19594行目／19611〜19612行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXNで検証。
