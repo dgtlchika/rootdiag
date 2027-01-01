@@ -3271,6 +3271,10 @@ expect_contains "YF: rooted はパックテーマ機能の有効化を検出" "$
 expect_contains "YF: clean はおすすめテーマ機能の有効化なし" "$OUT_A" "おすすめテーマ機能の有効化 (suggested_theme_feature_enabled) は設定されていません"
 expect_contains "YF: rooted はおすすめテーマ機能の有効化を検出" "$OUT_B" "おすすめテーマ機能の有効化 (suggested_theme_feature_enabled) = 1"
 
+echo "== シナリオYG: 3ボタン式ナビゲーションバーのボタン順序 =="
+expect_contains "YG: clean はナビゲーションバーのボタン順序なし" "$OUT_A" "3ボタン式ナビゲーションバーのボタン順序 (nav_bar_order) は設定されていません"
+expect_contains "YG: rooted はナビゲーションバーのボタン順序を検出" "$OUT_B" "3ボタン式ナビゲーションバーのボタン順序 (nav_bar_order) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

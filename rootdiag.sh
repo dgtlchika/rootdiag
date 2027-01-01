@@ -1958,6 +1958,16 @@ else
       ;;
   esac
 
+  _navbarorder=$("$SETTINGS" get secure nav_bar_order 2>/dev/null)
+  case "$_navbarorder" in
+    ""|null)
+      r_clear "3ボタン式ナビゲーションバーのボタン順序 (nav_bar_order) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "3ボタン式ナビゲーションバーのボタン順序 (nav_bar_order) = ${_navbarorder}（0は左から右、1は右から左のボタン順序が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

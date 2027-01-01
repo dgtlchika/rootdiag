@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に1項目を追加：3ボタン式ナビゲーションバーのボタン順序 (nav_bar_order、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、12690行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目、次のクラス Global は13726行目開始）で確認。@hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYGで検証。なお同クラス範囲の未使用キーは機械抽出で残り2件のみ（本キーと、接頭辞専用の suggested.completed_category. で実キーとして不適なもの）だった。
+
 - セクション5（開発者向け設定）に2項目を追加：パックテーマ機能の有効化 (pack_theme_feature_enabled、Settings.Secure) とおすすめテーマ機能の有効化 (suggested_theme_feature_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、8831〜8832行目／8844〜8845行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目、次のクラス Global は13726行目開始）で確認。いずれも @hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYFで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：テキストカーソルの点滅間隔 (accessibility_text_cursor_blink_interval_ms、Settings.Secure) とデフォルトディスプレイのトポロジへの含有 (include_default_display_in_topology、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、9682〜9683行目／10393〜10394行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目、次のクラス Global は13726行目開始）で確認。いずれも @hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYEで検証。
