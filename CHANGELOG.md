@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：アプリ操作履歴のパラメータ (appop_history_parameters、Settings.Global) と権限の自動取り消しパラメータ (auto_revoke_parameters、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、19593〜19594行目／19611〜19612行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXNで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：着信モード連動でアラームをミュートするユーザー選択 (mute_alarm_stream_with_ringer_mode_user_preference、Settings.Global) とジェスチャー復帰後の電源ボタン抑制遅延 (power_button_suppression_delay_after_gesture_wake、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、15509〜15510行目／19665〜19666行目）で実ファイル確認し、前者は @hide・非Deprecated、後者は @hide・@Readable・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXMで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：アプリと通知の画面共有保護の無効化 (disable_screen_share_protections_for_apps_and_notifications、Settings.Global) と信頼できないリスナーへのOTP通知の秘匿 (redact_otp_notifications_from_untrusted_listeners、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、19163〜19164行目／19830〜19831行目）で実ファイル確認し、前者は @hide・@Readable・非Deprecated、後者は @hide・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXLで検証。

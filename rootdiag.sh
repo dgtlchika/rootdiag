@@ -1588,6 +1588,26 @@ else
       ;;
   esac
 
+  _appophist=$("$SETTINGS" get global appop_history_parameters 2>/dev/null)
+  case "$_appophist" in
+    ""|null)
+      r_clear "アプリ操作履歴のパラメータ (appop_history_parameters) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アプリ操作履歴のパラメータ (appop_history_parameters) = ${_appophist}（アプリ操作（AppOps）の履歴記録の動作モードやスナップショット間隔などのパラメータがカンマ区切りで保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _autorevoke=$("$SETTINGS" get global auto_revoke_parameters 2>/dev/null)
+  case "$_autorevoke" in
+    ""|null)
+      r_clear "権限の自動取り消しパラメータ (auto_revoke_parameters) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "権限の自動取り消しパラメータ (auto_revoke_parameters) = ${_autorevoke}（未使用アプリの権限を自動で取り消す動作の対象範囲やしきい値などのパラメータがカンマ区切りで保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

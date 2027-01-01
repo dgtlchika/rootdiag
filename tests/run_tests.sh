@@ -3159,6 +3159,12 @@ expect_contains "XM: rooted はアラームミュートのユーザー選択を�
 expect_contains "XM: clean は電源ボタン抑制遅延なし" "$OUT_A" "ジェスチャー復帰後の電源ボタン抑制遅延 (power_button_suppression_delay_after_gesture_wake) は設定されていません"
 expect_contains "XM: rooted は電源ボタン抑制遅延を検出" "$OUT_B" "ジェスチャー復帰後の電源ボタン抑制遅延 (power_button_suppression_delay_after_gesture_wake) = 1"
 
+echo "== シナリオXN: アプリ操作履歴のパラメータと権限の自動取り消しパラメータ =="
+expect_contains "XN: clean はアプリ操作履歴パラメータなし" "$OUT_A" "アプリ操作履歴のパラメータ (appop_history_parameters) は設定されていません"
+expect_contains "XN: rooted はアプリ操作履歴パラメータを検出" "$OUT_B" "アプリ操作履歴のパラメータ (appop_history_parameters) = 1"
+expect_contains "XN: clean は権限自動取り消しパラメータなし" "$OUT_A" "権限の自動取り消しパラメータ (auto_revoke_parameters) は設定されていません"
+expect_contains "XN: rooted は権限自動取り消しパラメータを検出" "$OUT_B" "権限の自動取り消しパラメータ (auto_revoke_parameters) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
