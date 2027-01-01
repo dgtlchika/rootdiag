@@ -1828,6 +1828,26 @@ else
       ;;
   esac
 
+  _magfollowkbd=$("$SETTINGS" get secure accessibility_magnification_follow_keyboard_enabled 2>/dev/null)
+  case "$_magfollowkbd" in
+    ""|null)
+      r_clear "拡大鏡のキーボードフォーカス追従 (accessibility_magnification_follow_keyboard_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "拡大鏡のキーボードフォーカス追従 (accessibility_magnification_follow_keyboard_enabled) = ${_magfollowkbd}（拡大鏡がキーボードフォーカスを追従する機能の有効・無効が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _magnavime=$("$SETTINGS" get secure accessibility_magnification_magnify_nav_and_ime 2>/dev/null)
+  case "$_magnavime" in
+    ""|null)
+      r_clear "ナビゲーションバーとキーボードの拡大表示 (accessibility_magnification_magnify_nav_and_ime) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ナビゲーションバーとキーボードの拡大表示 (accessibility_magnification_magnify_nav_and_ime) = ${_magnavime}（ナビゲーションバーとキーボードを拡大表示する機能の有効・無効が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

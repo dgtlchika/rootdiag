@@ -3231,6 +3231,12 @@ expect_contains "XY: rooted は電話切替リクエストの発生元を検出"
 expect_contains "XY: clean はWearのシステムステータストレイ構成なし" "$OUT_A" "Wearのシステムステータストレイ構成 (wear_system_status_tray_configuration) は設定されていません"
 expect_contains "XY: rooted はWearのシステムステータストレイ構成を検出" "$OUT_B" "Wearのシステムステータストレイ構成 (wear_system_status_tray_configuration) = 1"
 
+echo "== シナリオXZ: 拡大鏡のキーボードフォーカス追従とナビゲーションバー・キーボードの拡大表示 =="
+expect_contains "XZ: clean は拡大鏡のキーボードフォーカス追従なし" "$OUT_A" "拡大鏡のキーボードフォーカス追従 (accessibility_magnification_follow_keyboard_enabled) は設定されていません"
+expect_contains "XZ: rooted は拡大鏡のキーボードフォーカス追従を検出" "$OUT_B" "拡大鏡のキーボードフォーカス追従 (accessibility_magnification_follow_keyboard_enabled) = 1"
+expect_contains "XZ: clean はナビゲーションバーとキーボードの拡大表示なし" "$OUT_A" "ナビゲーションバーとキーボードの拡大表示 (accessibility_magnification_magnify_nav_and_ime) は設定されていません"
+expect_contains "XZ: rooted はナビゲーションバーとキーボードの拡大表示を検出" "$OUT_B" "ナビゲーションバーとキーボードの拡大表示 (accessibility_magnification_magnify_nav_and_ime) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
