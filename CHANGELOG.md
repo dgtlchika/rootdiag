@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：ペアリング済みデバイスからの位置情報取得 (obtain_paired_device_location、Settings.Global) とコンパニオンスマホのPlayストア利用可否 (phone_play_store_availability、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、19876〜19877行目／19884〜19885行目）で実ファイル確認し、所属クラスはクラス開始行（Global 13340行目、入れ子クラス Wearable 19837行目）で確認。いずれも Global の入れ子クラス Wearable 側・@hide・@Readable・非Deprecated。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る（Wearable キーの先例と同じ）。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXVで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：アクセシビリティ有効化のグローバルジェスチャー (enable_accessibility_global_gesture_enabled、Settings.Global) と管理対象プロビジョニングのロールホルダーへの委譲 (managed_provisioning_defer_provisioning_to_role_holder、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、13397〜13398行目／19798〜19799行目）で実ファイル確認し、所属クラスはクラス開始行（Global 13340行目）で確認。前者は @hide・@Readable・非Deprecated、後者は @hide・非Deprecated（r1 では @Readable 注釈なし。XS の cv_enabled と同じ扱い）。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXUで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：省電力モードの提案パラメータ (low_power_mode_suggestion_params、Settings.Global) と通知ブロックヘルパーの表示比上限 (blocking_helper_dismiss_to_view_ratio、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、17309〜17310行目／19280〜19281行目）で実ファイル確認し、いずれも @hide・@Readable・非Deprecated、所属クラスはクラス開始行（Global 13340行目）で確認。既存カバーなしを grep 0件で確認。いずれも `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXTで検証。

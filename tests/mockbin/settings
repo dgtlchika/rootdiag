@@ -1138,6 +1138,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         blocking_helper_dismiss_to_view_ratio) echo "1" ;;
         enable_accessibility_global_gesture_enabled) echo "1" ;;
         managed_provisioning_defer_provisioning_to_role_holder) echo "1" ;;
+        obtain_paired_device_location) echo "1" ;;
+        phone_play_store_availability) echo "1" ;;
         people_space_conversation_type) echo "1" ;;
         settings_key_reverse_charging_auto_turn_on) echo "1" ;;
         system_server_watchdog_timeout_ms) echo "1" ;;

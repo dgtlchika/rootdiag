@@ -1748,6 +1748,26 @@ else
       ;;
   esac
 
+  _obtainpairedloc=$("$SETTINGS" get global obtain_paired_device_location 2>/dev/null)
+  case "$_obtainpairedloc" in
+    ""|null)
+      r_clear "ペアリング済みデバイスからの位置情報取得 (obtain_paired_device_location) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ペアリング済みデバイスからの位置情報取得 (obtain_paired_device_location) = ${_obtainpairedloc}（融合位置情報プロバイダがペアリング済みデバイスから位置データを取得するかどうかを示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _phoneplaystoreavail=$("$SETTINGS" get global phone_play_store_availability 2>/dev/null)
+  case "$_phoneplaystoreavail" in
+    ""|null)
+      r_clear "コンパニオンスマホのPlayストア利用可否 (phone_play_store_availability) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "コンパニオンスマホのPlayストア利用可否 (phone_play_store_availability) = ${_phoneplaystoreavail}（ペアリング済みのコンパニオンスマホでPlayストアが利用可能かどうかを示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

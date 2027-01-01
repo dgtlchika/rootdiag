@@ -3207,6 +3207,12 @@ expect_contains "XU: rooted はアクセシビリティ有効化のグローバ�
 expect_contains "XU: clean は管理対象プロビジョニングのロールホルダーへの委譲なし" "$OUT_A" "管理対象プロビジョニングのロールホルダーへの委譲 (managed_provisioning_defer_provisioning_to_role_holder) は設定されていません"
 expect_contains "XU: rooted は管理対象プロビジョニングのロールホルダーへの委譲を検出" "$OUT_B" "管理対象プロビジョニングのロールホルダーへの委譲 (managed_provisioning_defer_provisioning_to_role_holder) = 1"
 
+echo "== シナリオXV: ペアリング済みデバイスからの位置情報取得とコンパニオンスマホのPlayストア利用可否 =="
+expect_contains "XV: clean はペアリング済みデバイスからの位置情報取得なし" "$OUT_A" "ペアリング済みデバイスからの位置情報取得 (obtain_paired_device_location) は設定されていません"
+expect_contains "XV: rooted はペアリング済みデバイスからの位置情報取得を検出" "$OUT_B" "ペアリング済みデバイスからの位置情報取得 (obtain_paired_device_location) = 1"
+expect_contains "XV: clean はコンパニオンスマホのPlayストア利用可否なし" "$OUT_A" "コンパニオンスマホのPlayストア利用可否 (phone_play_store_availability) は設定されていません"
+expect_contains "XV: rooted はコンパニオンスマホのPlayストア利用可否を検出" "$OUT_B" "コンパニオンスマホのPlayストア利用可否 (phone_play_store_availability) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
