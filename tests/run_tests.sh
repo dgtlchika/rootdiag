@@ -3153,6 +3153,12 @@ expect_contains "XL: rooted は画面共有保護の無効化を検出" "$OUT_B"
 expect_contains "XL: clean はOTP通知の秘匿なし" "$OUT_A" "信頼できないリスナーへのOTP通知の秘匿 (redact_otp_notifications_from_untrusted_listeners) は設定されていません"
 expect_contains "XL: rooted はOTP通知の秘匿を検出" "$OUT_B" "信頼できないリスナーへのOTP通知の秘匿 (redact_otp_notifications_from_untrusted_listeners) = 1"
 
+echo "== シナリオXM: 着信モード連動でアラームをミュートするユーザー選択とジェスチャー復帰後の電源ボタン抑制遅延 =="
+expect_contains "XM: clean はアラームミュートのユーザー選択なし" "$OUT_A" "着信モード連動でアラームをミュートするユーザー選択 (mute_alarm_stream_with_ringer_mode_user_preference) は設定されていません"
+expect_contains "XM: rooted はアラームミュートのユーザー選択を検出" "$OUT_B" "着信モード連動でアラームをミュートするユーザー選択 (mute_alarm_stream_with_ringer_mode_user_preference) = 1"
+expect_contains "XM: clean は電源ボタン抑制遅延なし" "$OUT_A" "ジェスチャー復帰後の電源ボタン抑制遅延 (power_button_suppression_delay_after_gesture_wake) は設定されていません"
+expect_contains "XM: rooted は電源ボタン抑制遅延を検出" "$OUT_B" "ジェスチャー復帰後の電源ボタン抑制遅延 (power_button_suppression_delay_after_gesture_wake) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

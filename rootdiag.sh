@@ -1568,6 +1568,26 @@ else
       ;;
   esac
 
+  _mutealarm=$("$SETTINGS" get global mute_alarm_stream_with_ringer_mode_user_preference 2>/dev/null)
+  case "$_mutealarm" in
+    ""|null)
+      r_clear "着信モード連動でアラームをミュートするユーザー選択 (mute_alarm_stream_with_ringer_mode_user_preference) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "着信モード連動でアラームをミュートするユーザー選択 (mute_alarm_stream_with_ringer_mode_user_preference) = ${_mutealarm}（着信モードと連動してアラーム音量をミュートするかどうかのユーザー選択値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _powerbtnsuppress=$("$SETTINGS" get global power_button_suppression_delay_after_gesture_wake 2>/dev/null)
+  case "$_powerbtnsuppress" in
+    ""|null)
+      r_clear "ジェスチャー復帰後の電源ボタン抑制遅延 (power_button_suppression_delay_after_gesture_wake) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ジェスチャー復帰後の電源ボタン抑制遅延 (power_button_suppression_delay_after_gesture_wake) = ${_powerbtnsuppress}（ジェスチャーで画面が復帰した直後に電源ボタンの電源オフ操作を抑制する遅延時間の設定値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
