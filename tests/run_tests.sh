@@ -3183,6 +3183,12 @@ expect_contains "XQ: rooted は入力ゲインインデックス設定を検出"
 expect_contains "XQ: clean はリバース充電の自動有効化なし" "$OUT_A" "リバース充電の自動有効化 (settings_key_reverse_charging_auto_turn_on) は設定されていません"
 expect_contains "XQ: rooted はリバース充電の自動有効化を検出" "$OUT_B" "リバース充電の自動有効化 (settings_key_reverse_charging_auto_turn_on) = 1"
 
+echo "== シナリオXR: 強化通話ブロックのデバッグ有効化とPeople Spaceの会話タイプ =="
+expect_contains "XR: clean は強化通話ブロックのデバッグ有効化なし" "$OUT_A" "強化通話ブロックのデバッグ有効化 (debug.enable_enhanced_calling) は設定されていません"
+expect_contains "XR: rooted は強化通話ブロックのデバッグ有効化を検出" "$OUT_B" "強化通話ブロックのデバッグ有効化 (debug.enable_enhanced_calling) = 1"
+expect_contains "XR: clean はPeople Spaceの会話タイプなし" "$OUT_A" "People Spaceの会話タイプ (people_space_conversation_type) は設定されていません"
+expect_contains "XR: rooted はPeople Spaceの会話タイプを検出" "$OUT_B" "People Spaceの会話タイプ (people_space_conversation_type) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

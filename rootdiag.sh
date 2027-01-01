@@ -998,6 +998,16 @@ else
       ;;
   esac
 
+  _debugenhancedcalling=$("$SETTINGS" get system debug.enable_enhanced_calling 2>/dev/null)
+  case "$_debugenhancedcalling" in
+    ""|null)
+      r_clear "強化通話ブロックのデバッグ有効化 (debug.enable_enhanced_calling) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "強化通話ブロックのデバッグ有効化 (debug.enable_enhanced_calling) = ${_debugenhancedcalling}（Telecomの強化通話ブロック機能が有効かどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _mousescrollspeed=$("$SETTINGS" get system mouse_scrolling_speed 2>/dev/null)
   case "$_mousescrollspeed" in
     ""|null)
@@ -1665,6 +1675,16 @@ else
       ;;
     *)
       r_hit "リバース充電の自動有効化 (settings_key_reverse_charging_auto_turn_on) = ${_reversechargingauto}（有線接続時にリバース充電を自動で有効にするかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _peoplespaceconvtype=$("$SETTINGS" get global people_space_conversation_type 2>/dev/null)
+  case "$_peoplespaceconvtype" in
+    ""|null)
+      r_clear "People Spaceの会話タイプ (people_space_conversation_type) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "People Spaceの会話タイプ (people_space_conversation_type) = ${_peoplespaceconvtype}（People Spaceに表示する会話の種類が保存されています）" "CAT_DEV"
       ;;
   esac
 
