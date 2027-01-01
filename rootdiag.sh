@@ -1938,6 +1938,26 @@ else
       ;;
   esac
 
+  _packtheme=$("$SETTINGS" get secure pack_theme_feature_enabled 2>/dev/null)
+  case "$_packtheme" in
+    ""|null)
+      r_clear "パックテーマ機能の有効化 (pack_theme_feature_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "パックテーマ機能の有効化 (pack_theme_feature_enabled) = ${_packtheme}（関連アプリでテーマを有効にするかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _suggestedtheme=$("$SETTINGS" get secure suggested_theme_feature_enabled 2>/dev/null)
+  case "$_suggestedtheme" in
+    ""|null)
+      r_clear "おすすめテーマ機能の有効化 (suggested_theme_feature_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "おすすめテーマ機能の有効化 (suggested_theme_feature_enabled) = ${_suggestedtheme}（関連アプリでおすすめテーマ機能を有効にするかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

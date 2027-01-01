@@ -3265,6 +3265,12 @@ expect_contains "YE: rooted はテキストカーソルの点滅間隔を検出"
 expect_contains "YE: clean はデフォルトディスプレイのトポロジ含有なし" "$OUT_A" "デフォルトディスプレイのトポロジへの含有 (include_default_display_in_topology) は設定されていません"
 expect_contains "YE: rooted はデフォルトディスプレイのトポロジ含有を検出" "$OUT_B" "デフォルトディスプレイのトポロジへの含有 (include_default_display_in_topology) = 1"
 
+echo "== シナリオYF: パックテーマ機能とおすすめテーマ機能の有効化 =="
+expect_contains "YF: clean はパックテーマ機能の有効化なし" "$OUT_A" "パックテーマ機能の有効化 (pack_theme_feature_enabled) は設定されていません"
+expect_contains "YF: rooted はパックテーマ機能の有効化を検出" "$OUT_B" "パックテーマ機能の有効化 (pack_theme_feature_enabled) = 1"
+expect_contains "YF: clean はおすすめテーマ機能の有効化なし" "$OUT_A" "おすすめテーマ機能の有効化 (suggested_theme_feature_enabled) は設定されていません"
+expect_contains "YF: rooted はおすすめテーマ機能の有効化を検出" "$OUT_B" "おすすめテーマ機能の有効化 (suggested_theme_feature_enabled) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
