@@ -1768,6 +1768,26 @@ else
       ;;
   esac
 
+  _altbypasswifi=$("$SETTINGS" get global alt_bypass_wifi_requirement_time_millis 2>/dev/null)
+  case "$_altbypasswifi" in
+    ""|null)
+      r_clear "Wi-Fi要件チェックのバイパス期限 (alt_bypass_wifi_requirement_time_millis) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wi-Fi要件チェックのバイパス期限 (alt_bypass_wifi_requirement_time_millis) = ${_altbypasswifi}（Wi-Fi要件チェックをスキップしなくなる時刻（エポックミリ秒）を示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _dtpowergesture=$("$SETTINGS" get secure double_tap_power_button_gesture 2>/dev/null)
+  case "$_dtpowergesture" in
+    ""|null)
+      r_clear "電源ボタン二度押しジェスチャーの動作 (double_tap_power_button_gesture) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電源ボタン二度押しジェスチャーの動作 (double_tap_power_button_gesture) = ${_dtpowergesture}（電源ボタンの二度押しで起動する対象（0=カメラ起動／1=ウォレット起動）を示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

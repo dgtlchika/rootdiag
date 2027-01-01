@@ -119,6 +119,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         lock_screen_notification_minimalism) echo "1" ;;
         screensaver_activate_on_postured) echo "1" ;;
         double_tap_power_button_gesture_enabled) echo "1" ;;
+        double_tap_power_button_gesture) echo "1" ;;
         mandatory_biometrics_requirements_satisfied) echo "1" ;;
         disable_adaptive_auth_limit_lock) echo "1" ;;
         redact_otp_on_wifi) echo "1" ;;
@@ -1140,6 +1141,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         managed_provisioning_defer_provisioning_to_role_holder) echo "1" ;;
         obtain_paired_device_location) echo "1" ;;
         phone_play_store_availability) echo "1" ;;
+        alt_bypass_wifi_requirement_time_millis) echo "1" ;;
         people_space_conversation_type) echo "1" ;;
         settings_key_reverse_charging_auto_turn_on) echo "1" ;;
         system_server_watchdog_timeout_ms) echo "1" ;;

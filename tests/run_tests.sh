@@ -3213,6 +3213,12 @@ expect_contains "XV: rooted はペアリング済みデバイスからの位置�
 expect_contains "XV: clean はコンパニオンスマホのPlayストア利用可否なし" "$OUT_A" "コンパニオンスマホのPlayストア利用可否 (phone_play_store_availability) は設定されていません"
 expect_contains "XV: rooted はコンパニオンスマホのPlayストア利用可否を検出" "$OUT_B" "コンパニオンスマホのPlayストア利用可否 (phone_play_store_availability) = 1"
 
+echo "== シナリオXW: Wi-Fi要件チェックのバイパス期限と電源ボタン二度押しジェスチャーの動作 =="
+expect_contains "XW: clean はWi-Fi要件チェックのバイパス期限なし" "$OUT_A" "Wi-Fi要件チェックのバイパス期限 (alt_bypass_wifi_requirement_time_millis) は設定されていません"
+expect_contains "XW: rooted はWi-Fi要件チェックのバイパス期限を検出" "$OUT_B" "Wi-Fi要件チェックのバイパス期限 (alt_bypass_wifi_requirement_time_millis) = 1"
+expect_contains "XW: clean は電源ボタン二度押しジェスチャーの動作なし" "$OUT_A" "電源ボタン二度押しジェスチャーの動作 (double_tap_power_button_gesture) は設定されていません"
+expect_contains "XW: rooted は電源ボタン二度押しジェスチャーの動作を検出" "$OUT_B" "電源ボタン二度押しジェスチャーの動作 (double_tap_power_button_gesture) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
