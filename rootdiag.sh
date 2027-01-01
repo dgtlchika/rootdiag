@@ -1548,6 +1548,26 @@ else
       ;;
   esac
 
+  _screenshareprotect=$("$SETTINGS" get global disable_screen_share_protections_for_apps_and_notifications 2>/dev/null)
+  case "$_screenshareprotect" in
+    ""|null)
+      r_clear "アプリと通知の画面共有保護の無効化 (disable_screen_share_protections_for_apps_and_notifications) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "アプリと通知の画面共有保護の無効化 (disable_screen_share_protections_for_apps_and_notifications) = ${_screenshareprotect}（アプリと通知の画面共有保護を無効化する設定値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _otpredact=$("$SETTINGS" get global redact_otp_notifications_from_untrusted_listeners 2>/dev/null)
+  case "$_otpredact" in
+    ""|null)
+      r_clear "信頼できないリスナーへのOTP通知の秘匿 (redact_otp_notifications_from_untrusted_listeners) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "信頼できないリスナーへのOTP通知の秘匿 (redact_otp_notifications_from_untrusted_listeners) = ${_otpredact}（信頼できない通知リスナーに対してOTPを含む通知を秘匿する設定値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

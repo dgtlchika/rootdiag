@@ -3147,6 +3147,12 @@ expect_contains "XK: rooted はデスクトップ体験の上書きを検出" "$
 expect_contains "XK: clean は表示シェードポリシーなし" "$OUT_A" "外部ディスプレイ接続時の表示シェードポリシー (shade_display_awareness) は設定されていません"
 expect_contains "XK: rooted は表示シェードポリシーを検出" "$OUT_B" "外部ディスプレイ接続時の表示シェードポリシー (shade_display_awareness) = 1"
 
+echo "== シナリオXL: アプリと通知の画面共有保護の無効化と信頼できないリスナーへのOTP通知の秘匿 =="
+expect_contains "XL: clean は画面共有保護の無効化なし" "$OUT_A" "アプリと通知の画面共有保護の無効化 (disable_screen_share_protections_for_apps_and_notifications) は設定されていません"
+expect_contains "XL: rooted は画面共有保護の無効化を検出" "$OUT_B" "アプリと通知の画面共有保護の無効化 (disable_screen_share_protections_for_apps_and_notifications) = 1"
+expect_contains "XL: clean はOTP通知の秘匿なし" "$OUT_A" "信頼できないリスナーへのOTP通知の秘匿 (redact_otp_notifications_from_untrusted_listeners) は設定されていません"
+expect_contains "XL: rooted はOTP通知の秘匿を検出" "$OUT_B" "信頼できないリスナーへのOTP通知の秘匿 (redact_otp_notifications_from_untrusted_listeners) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
