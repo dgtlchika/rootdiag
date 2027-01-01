@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に1項目を追加：マウスキーの主キー使用 (accessibility_mouse_keys_use_primary_keys、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、13154〜13155行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目、次のクラス Global は13726行目開始）で確認。@hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYCで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：HDR輝度の有効化 (hdr_brightness_enabled、Settings.Secure) とHDR輝度のブーストレベル (hdr_brightness_boost_level、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、9697〜9698行目／9706〜9707行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目、次のクラス Global は13726行目開始）で確認。いずれも @hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYBで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：マウスキーの加速 (accessibility_mouse_keys_acceleration、Settings.Secure) とマウスキーの最大速度 (accessibility_mouse_keys_max_speed、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、13138〜13139行目／13146〜13147行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目）で確認。いずれも @hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認（既存の accessibility_mouse_keys_enabled は別キー）。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYAで検証。

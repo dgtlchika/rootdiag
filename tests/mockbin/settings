@@ -132,6 +132,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         accessibility_mouse_keys_max_speed) echo "1" ;;
         hdr_brightness_enabled) echo "1" ;;
         hdr_brightness_boost_level) echo "1" ;;
+        accessibility_mouse_keys_use_primary_keys) echo "1" ;;
         when_to_start_glanceable_hub) echo "1" ;;
         hinge_angle_lidevent_enabled) echo "1" ;;
         accessibility_autoclick_cursor_area_size) echo "1" ;;

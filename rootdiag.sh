@@ -1888,6 +1888,16 @@ else
       ;;
   esac
 
+  _mkprimary=$("$SETTINGS" get secure accessibility_mouse_keys_use_primary_keys 2>/dev/null)
+  case "$_mkprimary" in
+    ""|null)
+      r_clear "マウスキーの主キー使用 (accessibility_mouse_keys_use_primary_keys) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "マウスキーの主キー使用 (accessibility_mouse_keys_use_primary_keys) = ${_mkprimary}（マウスキーを主キーで制御する設定が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
