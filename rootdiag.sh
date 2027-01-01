@@ -1788,6 +1788,26 @@ else
       ;;
   esac
 
+  _gestureprimary=$("$SETTINGS" get global gesture_primary_action_user_preference 2>/dev/null)
+  case "$_gestureprimary" in
+    ""|null)
+      r_clear "プライマリジェスチャー入力アクションのユーザー設定 (gesture_primary_action_user_preference) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "プライマリジェスチャー入力アクションのユーザー設定 (gesture_primary_action_user_preference) = ${_gestureprimary}（プライマリジェスチャー入力アクションをユーザーが有効化したかどうかを示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _gesturedismiss=$("$SETTINGS" get global gesture_dismiss_action_user_preference 2>/dev/null)
+  case "$_gesturedismiss" in
+    ""|null)
+      r_clear "却下ジェスチャー入力アクションのユーザー設定 (gesture_dismiss_action_user_preference) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "却下ジェスチャー入力アクションのユーザー設定 (gesture_dismiss_action_user_preference) = ${_gesturedismiss}（却下ジェスチャー入力アクションをユーザーが有効化したかどうかを示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

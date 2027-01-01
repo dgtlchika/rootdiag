@@ -3219,6 +3219,12 @@ expect_contains "XW: rooted はWi-Fi要件チェックのバイパス期限を�
 expect_contains "XW: clean は電源ボタン二度押しジェスチャーの動作なし" "$OUT_A" "電源ボタン二度押しジェスチャーの動作 (double_tap_power_button_gesture) は設定されていません"
 expect_contains "XW: rooted は電源ボタン二度押しジェスチャーの動作を検出" "$OUT_B" "電源ボタン二度押しジェスチャーの動作 (double_tap_power_button_gesture) = 1"
 
+echo "== シナリオXX: プライマリ／却下ジェスチャー入力アクションのユーザー設定 =="
+expect_contains "XX: clean はプライマリジェスチャー入力アクションのユーザー設定なし" "$OUT_A" "プライマリジェスチャー入力アクションのユーザー設定 (gesture_primary_action_user_preference) は設定されていません"
+expect_contains "XX: rooted はプライマリジェスチャー入力アクションのユーザー設定を検出" "$OUT_B" "プライマリジェスチャー入力アクションのユーザー設定 (gesture_primary_action_user_preference) = 1"
+expect_contains "XX: clean は却下ジェスチャー入力アクションのユーザー設定なし" "$OUT_A" "却下ジェスチャー入力アクションのユーザー設定 (gesture_dismiss_action_user_preference) は設定されていません"
+expect_contains "XX: rooted は却下ジェスチャー入力アクションのユーザー設定を検出" "$OUT_B" "却下ジェスチャー入力アクションのユーザー設定 (gesture_dismiss_action_user_preference) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
