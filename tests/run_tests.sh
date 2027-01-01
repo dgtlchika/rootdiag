@@ -3253,6 +3253,12 @@ echo "== シナリオYC: マウスキーの主キー使用 =="
 expect_contains "YC: clean はマウスキーの主キー使用なし" "$OUT_A" "マウスキーの主キー使用 (accessibility_mouse_keys_use_primary_keys) は設定されていません"
 expect_contains "YC: rooted はマウスキーの主キー使用を検出" "$OUT_B" "マウスキーの主キー使用 (accessibility_mouse_keys_use_primary_keys) = 1"
 
+echo "== シナリオYD: 低照度時の表示動作とその有効化 =="
+expect_contains "YD: clean は低照度時の表示動作なし" "$OUT_A" "低照度時の表示動作 (low_light_display_behavior) は設定されていません"
+expect_contains "YD: rooted は低照度時の表示動作を検出" "$OUT_B" "低照度時の表示動作 (low_light_display_behavior) = 1"
+expect_contains "YD: clean は低照度時の表示動作の有効化なし" "$OUT_A" "低照度時の表示動作の有効化 (low_light_display_behavior_enabled) は設定されていません"
+expect_contains "YD: rooted は低照度時の表示動作の有効化を検出" "$OUT_B" "低照度時の表示動作の有効化 (low_light_display_behavior_enabled) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

@@ -1898,6 +1898,26 @@ else
       ;;
   esac
 
+  _lowlightbehavior=$("$SETTINGS" get secure low_light_display_behavior 2>/dev/null)
+  case "$_lowlightbehavior" in
+    ""|null)
+      r_clear "低照度時の表示動作 (low_light_display_behavior) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "低照度時の表示動作 (low_light_display_behavior) = ${_lowlightbehavior}（低照度時の表示動作を示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _lowlightenabled=$("$SETTINGS" get secure low_light_display_behavior_enabled 2>/dev/null)
+  case "$_lowlightenabled" in
+    ""|null)
+      r_clear "低照度時の表示動作の有効化 (low_light_display_behavior_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "低照度時の表示動作の有効化 (low_light_display_behavior_enabled) = ${_lowlightenabled}（低照度時の表示動作の有効・無効が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)
