@@ -1808,6 +1808,26 @@ else
       ;;
   esac
 
+  _phoneswitchsrc=$("$SETTINGS" get global phone_switching_request_source 2>/dev/null)
+  case "$_phoneswitchsrc" in
+    ""|null)
+      r_clear "電話切替リクエストの発生元 (phone_switching_request_source) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電話切替リクエストの発生元 (phone_switching_request_source) = ${_phoneswitchsrc}（電話切替リクエストの発生元を示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _wearstatustray=$("$SETTINGS" get global wear_system_status_tray_configuration 2>/dev/null)
+  case "$_wearstatustray" in
+    ""|null)
+      r_clear "Wearのシステムステータストレイ構成 (wear_system_status_tray_configuration) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Wearのシステムステータストレイ構成 (wear_system_status_tray_configuration) = ${_wearstatustray}（Wearのシステムステータストレイの構成を示す値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

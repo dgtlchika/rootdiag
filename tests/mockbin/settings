@@ -1144,6 +1144,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         alt_bypass_wifi_requirement_time_millis) echo "1" ;;
         gesture_primary_action_user_preference) echo "1" ;;
         gesture_dismiss_action_user_preference) echo "1" ;;
+        phone_switching_request_source) echo "1" ;;
+        wear_system_status_tray_configuration) echo "1" ;;
         people_space_conversation_type) echo "1" ;;
         settings_key_reverse_charging_auto_turn_on) echo "1" ;;
         system_server_watchdog_timeout_ms) echo "1" ;;

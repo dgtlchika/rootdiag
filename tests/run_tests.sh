@@ -3225,6 +3225,12 @@ expect_contains "XX: rooted はプライマリジェスチャー入力アクシ�
 expect_contains "XX: clean は却下ジェスチャー入力アクションのユーザー設定なし" "$OUT_A" "却下ジェスチャー入力アクションのユーザー設定 (gesture_dismiss_action_user_preference) は設定されていません"
 expect_contains "XX: rooted は却下ジェスチャー入力アクションのユーザー設定を検出" "$OUT_B" "却下ジェスチャー入力アクションのユーザー設定 (gesture_dismiss_action_user_preference) = 1"
 
+echo "== シナリオXY: 電話切替リクエストの発生元とWearのシステムステータストレイ構成 =="
+expect_contains "XY: clean は電話切替リクエストの発生元なし" "$OUT_A" "電話切替リクエストの発生元 (phone_switching_request_source) は設定されていません"
+expect_contains "XY: rooted は電話切替リクエストの発生元を検出" "$OUT_B" "電話切替リクエストの発生元 (phone_switching_request_source) = 1"
+expect_contains "XY: clean はWearのシステムステータストレイ構成なし" "$OUT_A" "Wearのシステムステータストレイ構成 (wear_system_status_tray_configuration) は設定されていません"
+expect_contains "XY: rooted はWearのシステムステータストレイ構成を検出" "$OUT_B" "Wearのシステムステータストレイ構成 (wear_system_status_tray_configuration) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
