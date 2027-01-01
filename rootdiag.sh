@@ -1008,6 +1008,16 @@ else
       ;;
   esac
 
+  _cvenabled=$("$SETTINGS" get system cv_enabled 2>/dev/null)
+  case "$_cvenabled" in
+    ""|null)
+      r_clear "CVの有効化 (cv_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "CVの有効化 (cv_enabled) = ${_cvenabled}（CV（独自機能）を有効にするかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _mousescrollspeed=$("$SETTINGS" get system mouse_scrolling_speed 2>/dev/null)
   case "$_mousescrollspeed" in
     ""|null)
@@ -1685,6 +1695,16 @@ else
       ;;
     *)
       r_hit "People Spaceの会話タイプ (people_space_conversation_type) = ${_peoplespaceconvtype}（People Spaceに表示する会話の種類が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _timeonlymode=$("$SETTINGS" get global time_only_mode_constants 2>/dev/null)
+  case "$_timeonlymode" in
+    ""|null)
+      r_clear "Time Onlyモードの定数 (time_only_mode_constants) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "Time Onlyモードの定数 (time_only_mode_constants) = ${_timeonlymode}（Time Onlyモード固有の設定（キー=値のリスト）が保存されています）" "CAT_DEV"
       ;;
   esac
 

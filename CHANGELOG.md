@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：CVの有効化 (cv_enabled、Settings.System) とTime Onlyモードの定数 (time_only_mode_constants、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、6491〜6492行目／16756〜16757行目）で実ファイル確認し、いずれも @hide・非Deprecated（後者は @Readable も付与）、所属クラスはクラス開始行（System 4143行目／Global 13340行目）で確認。既存カバーなしを grep 0件で確認。前者は `settings get system`、後者は `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXSで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：強化通話ブロックのデバッグ有効化 (debug.enable_enhanced_calling、Settings.System) とPeople Spaceの会話タイプ (people_space_conversation_type、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、5944〜5945行目／19709〜19710行目）で実ファイル確認し、いずれも @hide・非Deprecated（前者は @Readable も付与）、所属クラスはクラス開始行（System 4143行目／Global 13340行目）で確認。既存カバーなしを grep 0件で確認。前者は `settings get system`、後者は `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXRで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：入力ゲインインデックス設定 (input_gain_index_settings、Settings.System) とリバース充電の自動有効化 (settings_key_reverse_charging_auto_turn_on、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r1、5573行目／13709〜13710行目）で実ファイル確認し、いずれも @hide・非Deprecated（前者は @Readable も付与）、所属クラスはクラス開始行（System 4143行目／Global 13340行目）で確認。既存カバーなしを grep 0件で確認。前者は `settings get system`、後者は `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXQで検証。
