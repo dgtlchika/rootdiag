@@ -1868,6 +1868,26 @@ else
       ;;
   esac
 
+  _hdren=$("$SETTINGS" get secure hdr_brightness_enabled 2>/dev/null)
+  case "$_hdren" in
+    ""|null)
+      r_clear "HDR輝度の有効化 (hdr_brightness_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "HDR輝度の有効化 (hdr_brightness_enabled) = ${_hdren}（HDR輝度の有効状態が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _hdrboost=$("$SETTINGS" get secure hdr_brightness_boost_level 2>/dev/null)
+  case "$_hdrboost" in
+    ""|null)
+      r_clear "HDR輝度のブーストレベル (hdr_brightness_boost_level) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "HDR輝度のブーストレベル (hdr_brightness_boost_level) = ${_hdrboost}（HDR輝度の強さが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _adb=$("$SETTINGS" get global adb_enabled 2>/dev/null)
   case "$_adb" in
     1)

@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：HDR輝度の有効化 (hdr_brightness_enabled、Settings.Secure) とHDR輝度のブーストレベル (hdr_brightness_boost_level、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、9697〜9698行目／9706〜9707行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目、次のクラス Global は13726行目開始）で確認。いずれも @hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYBで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：マウスキーの加速 (accessibility_mouse_keys_acceleration、Settings.Secure) とマウスキーの最大速度 (accessibility_mouse_keys_max_speed、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、13138〜13139行目／13146〜13147行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目）で確認。いずれも @hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認（既存の accessibility_mouse_keys_enabled は別キー）。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYAで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：拡大鏡のキーボードフォーカス追従 (accessibility_magnification_follow_keyboard_enabled、Settings.Secure) とナビゲーションバーとキーボードの拡大表示 (accessibility_magnification_magnify_nav_and_ime、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、12940〜12941行目／12964〜12965行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目）で確認。いずれも @hide・非Deprecated（@Readable 注釈なし）。この2キーは android-16.0.0_r1 には存在せず r3 で追加されたもの。既存カバーなしを grep 0件で確認。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオXZで検証。

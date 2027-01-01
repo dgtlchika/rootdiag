@@ -3243,6 +3243,12 @@ expect_contains "YA: rooted はマウスキーの加速を検出" "$OUT_B" "マ�
 expect_contains "YA: clean はマウスキーの最大速度なし" "$OUT_A" "マウスキーの最大速度 (accessibility_mouse_keys_max_speed) は設定されていません"
 expect_contains "YA: rooted はマウスキーの最大速度を検出" "$OUT_B" "マウスキーの最大速度 (accessibility_mouse_keys_max_speed) = 1"
 
+echo "== シナリオYB: HDR輝度の有効化とブーストレベル =="
+expect_contains "YB: clean はHDR輝度の有効化なし" "$OUT_A" "HDR輝度の有効化 (hdr_brightness_enabled) は設定されていません"
+expect_contains "YB: rooted はHDR輝度の有効化を検出" "$OUT_B" "HDR輝度の有効化 (hdr_brightness_enabled) = 1"
+expect_contains "YB: clean はHDR輝度のブーストレベルなし" "$OUT_A" "HDR輝度のブーストレベル (hdr_brightness_boost_level) は設定されていません"
+expect_contains "YB: rooted はHDR輝度のブーストレベルを検出" "$OUT_B" "HDR輝度のブーストレベル (hdr_brightness_boost_level) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
