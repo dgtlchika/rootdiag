@@ -988,6 +988,16 @@ else
       ;;
   esac
 
+  _inputgainindex=$("$SETTINGS" get system input_gain_index_settings 2>/dev/null)
+  case "$_inputgainindex" in
+    ""|null)
+      r_clear "入力ゲインインデックス設定 (input_gain_index_settings) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "入力ゲインインデックス設定 (input_gain_index_settings) = ${_inputgainindex}（入力デバイスごとの入力ゲインインデックスの対応付けが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _mousescrollspeed=$("$SETTINGS" get system mouse_scrolling_speed 2>/dev/null)
   case "$_mousescrollspeed" in
     ""|null)
@@ -1645,6 +1655,16 @@ else
       ;;
     *)
       r_hit "システムサーバーのウォッチドッグタイムアウト (system_server_watchdog_timeout_ms) = ${_watchdogtimeout}（システムサーバーのウォッチドッグのタイムアウト時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _reversechargingauto=$("$SETTINGS" get global settings_key_reverse_charging_auto_turn_on 2>/dev/null)
+  case "$_reversechargingauto" in
+    ""|null)
+      r_clear "リバース充電の自動有効化 (settings_key_reverse_charging_auto_turn_on) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "リバース充電の自動有効化 (settings_key_reverse_charging_auto_turn_on) = ${_reversechargingauto}（有線接続時にリバース充電を自動で有効にするかどうかが保存されています）" "CAT_DEV"
       ;;
   esac
 

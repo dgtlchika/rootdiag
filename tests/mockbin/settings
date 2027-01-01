@@ -999,6 +999,7 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         mouse_swap_primary_button) echo "1" ;;
         pointer_stroke_style) echo "1" ;;
         mouse_scrolling_acceleration) echo "1" ;;
+        input_gain_index_settings) echo "1" ;;
         mouse_pointer_acceleration_enabled) echo "1" ;;
         mouse_scrolling_speed) echo "1" ;;
         touchpad_visualizer) echo "1" ;;
@@ -1130,6 +1131,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         redact_otp_notifications_from_untrusted_listeners) echo "1" ;;
         appop_history_parameters) echo "1" ;;
         auto_revoke_parameters) echo "1" ;;
+        settings_key_reverse_charging_auto_turn_on) echo "1" ;;
         system_server_watchdog_timeout_ms) echo "1" ;;
         battery_charging_state_enforce_level) echo "1" ;;
         text_classifier_action_model_params) echo "1" ;;

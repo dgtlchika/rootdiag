@@ -3177,6 +3177,12 @@ expect_contains "XP: rooted はマウスポインター加速を検出" "$OUT_B"
 expect_contains "XP: clean はウォッチドッグタイムアウトなし" "$OUT_A" "システムサーバーのウォッチドッグタイムアウト (system_server_watchdog_timeout_ms) は設定されていません"
 expect_contains "XP: rooted はウォッチドッグタイムアウトを検出" "$OUT_B" "システムサーバーのウォッチドッグタイムアウト (system_server_watchdog_timeout_ms) = 1"
 
+echo "== シナリオXQ: 入力ゲインインデックス設定とリバース充電の自動有効化 =="
+expect_contains "XQ: clean は入力ゲインインデックス設定なし" "$OUT_A" "入力ゲインインデックス設定 (input_gain_index_settings) は設定されていません"
+expect_contains "XQ: rooted は入力ゲインインデックス設定を検出" "$OUT_B" "入力ゲインインデックス設定 (input_gain_index_settings) = 1"
+expect_contains "XQ: clean はリバース充電の自動有効化なし" "$OUT_A" "リバース充電の自動有効化 (settings_key_reverse_charging_auto_turn_on) は設定されていません"
+expect_contains "XQ: rooted はリバース充電の自動有効化を検出" "$OUT_B" "リバース充電の自動有効化 (settings_key_reverse_charging_auto_turn_on) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
