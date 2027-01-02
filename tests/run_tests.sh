@@ -3117,6 +3117,10 @@ expect_contains "YV: rooted はステムボタン3のデータを検出" "$OUT_B
 expect_contains "YV: clean はステムボタン3のデフォルトデータなし" "$OUT_A" "ウェアラブルのステムボタン3のデフォルトデータ (STEM_3_DEFAULT_DATA) は設定されていません"
 expect_contains "YV: rooted はステムボタン3のデフォルトデータを検出" "$OUT_B" "ウェアラブルのステムボタン3のデフォルトデータ (STEM_3_DEFAULT_DATA) = 1"
 
+echo "== シナリオYW: ウェアラブルのサンライトブースト =="
+expect_contains "YW: clean はサンライトブーストなし" "$OUT_A" "ウェアラブルのサンライトブースト (com.android.server.display.HBM_SETTING_KEY) は設定されていません"
+expect_contains "YW: rooted はサンライトブーストを検出" "$OUT_B" "ウェアラブルのサンライトブースト (com.android.server.display.HBM_SETTING_KEY) = 1"
+
 echo "== シナリオWX: 生体認証必須要件の充足状態と適応型認証の制限ロック無効化 =="
 expect_contains "WX: clean は生体認証必須要件の充足状態なし" "$OUT_A" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) は設定されていません"
 expect_contains "WX: rooted は生体認証必須要件の充足状態を検出" "$OUT_B" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) = 1"

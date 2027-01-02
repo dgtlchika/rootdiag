@@ -2218,6 +2218,16 @@ else
       ;;
   esac
 
+  _hbmkey=$("$SETTINGS" get secure com.android.server.display.HBM_SETTING_KEY 2>/dev/null)
+  case "$_hbmkey" in
+    ""|null)
+      r_clear "ウェアラブルのサンライトブースト (com.android.server.display.HBM_SETTING_KEY) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウェアラブルのサンライトブースト (com.android.server.display.HBM_SETTING_KEY) = ${_hbmkey}（ウェアラブル端末の高輝度モード（サンライトブースト）の切り替え値が保存されています。0=無効／1=有効）" "CAT_DEV"
+      ;;
+  esac
+
   _navbarorder=$("$SETTINGS" get secure nav_bar_order 2>/dev/null)
   case "$_navbarorder" in
     ""|null)
