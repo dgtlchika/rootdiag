@@ -1101,6 +1101,7 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         vibrate_in_silent) echo "1" ;;
         auto_launch_media_controls) echo "1" ;;
         cw_bt_settings_pref) echo "1" ;;
+        SHOW_GTALK_SERVICE_STATUS) echo "1" ;;
         unread_notification_dot_indicator) echo "1" ;;
         wear_tts_prewarm_enabled) echo "1" ;;
         show_rotary_input) echo "1" ;;
@@ -1153,6 +1154,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         global_actions_timeout_ms) echo "5000" ;;
         native_binder_stats) echo "enabled=true" ;;
         gesture_hint_period_days) echo "7" ;;
+        clockwork_location_time_zone_detection_enabled) echo "1" ;;
         appop_history_parameters) echo "1" ;;
         auto_revoke_parameters) echo "1" ;;
         time_only_mode_constants) echo "1" ;;

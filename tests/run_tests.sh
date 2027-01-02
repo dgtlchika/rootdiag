@@ -3305,6 +3305,12 @@ expect_contains "YL: rooted はネイティブBinder統計を検出" "$OUT_B" "�
 expect_contains "YL: clean はジェスチャーヒントの表示間隔日数なし" "$OUT_A" "ジェスチャーヒントの表示間隔日数 (gesture_hint_period_days) は設定されていません"
 expect_contains "YL: rooted はジェスチャーヒントの表示間隔日数を検出" "$OUT_B" "ジェスチャーヒントの表示間隔日数 (gesture_hint_period_days) = 7"
 
+echo "== シナリオYM: ウェアラブルの位置情報タイムゾーン検出の有効設定とGTalkサービス状態の表示 =="
+expect_contains "YM: clean はウェアラブルの位置情報タイムゾーン検出の有効設定なし" "$OUT_A" "ウェアラブルの位置情報タイムゾーン検出の有効設定 (clockwork_location_time_zone_detection_enabled) は設定されていません"
+expect_contains "YM: rooted はウェアラブルの位置情報タイムゾーン検出の有効設定を検出" "$OUT_B" "ウェアラブルの位置情報タイムゾーン検出の有効設定 (clockwork_location_time_zone_detection_enabled) = 1"
+expect_contains "YM: clean はGTalkサービス状態の表示なし" "$OUT_A" "GTalkサービス状態の表示 (SHOW_GTALK_SERVICE_STATUS) は設定されていません"
+expect_contains "YM: rooted はGTalkサービス状態の表示を検出" "$OUT_B" "GTalkサービス状態の表示 (SHOW_GTALK_SERVICE_STATUS) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

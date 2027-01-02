@@ -1678,6 +1678,26 @@ else
       ;;
   esac
 
+  _clockworktzdetect=$("$SETTINGS" get global clockwork_location_time_zone_detection_enabled 2>/dev/null)
+  case "$_clockworktzdetect" in
+    ""|null)
+      r_clear "ウェアラブルの位置情報タイムゾーン検出の有効設定 (clockwork_location_time_zone_detection_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウェアラブルの位置情報タイムゾーン検出の有効設定 (clockwork_location_time_zone_detection_enabled) = ${_clockworktzdetect}（位置情報によるタイムゾーン検出のユーザー有効設定（0=無効、1=有効）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _gtalkstatus=$("$SETTINGS" get system SHOW_GTALK_SERVICE_STATUS 2>/dev/null)
+  case "$_gtalkstatus" in
+    ""|null)
+      r_clear "GTalkサービス状態の表示 (SHOW_GTALK_SERVICE_STATUS) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "GTalkサービス状態の表示 (SHOW_GTALK_SERVICE_STATUS) = ${_gtalkstatus}（GTalkサービス状態を表示するかどうかの設定値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _mutealarm=$("$SETTINGS" get global mute_alarm_stream_with_ringer_mode_user_preference 2>/dev/null)
   case "$_mutealarm" in
     ""|null)
