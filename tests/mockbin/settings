@@ -1164,6 +1164,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         gesture_hint_period_days) echo "7" ;;
         clockwork_location_time_zone_detection_enabled) echo "1" ;;
         STEM_1_TYPE) echo "1" ;;
+        STEM_2_TYPE) echo "1" ;;
+        STEM_2_DATA) echo "1" ;;
         STEM_1_DATA) echo "1" ;;
         appop_history_parameters) echo "1" ;;
         auto_revoke_parameters) echo "1" ;;

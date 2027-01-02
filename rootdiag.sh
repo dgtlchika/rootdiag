@@ -2148,6 +2148,26 @@ else
       ;;
   esac
 
+  _stem2type=$("$SETTINGS" get global STEM_2_TYPE 2>/dev/null)
+  case "$_stem2type" in
+    ""|null)
+      r_clear "ウェアラブルのステムボタン2の種別 (STEM_2_TYPE) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウェアラブルのステムボタン2の種別 (STEM_2_TYPE) = ${_stem2type}（ウェアラブル端末のステムボタン2に割り当てられた種別が保存されています。-1=不明／0=アプリ起動／1=連絡先起動）" "CAT_DEV"
+      ;;
+  esac
+
+  _stem2data=$("$SETTINGS" get global STEM_2_DATA 2>/dev/null)
+  case "$_stem2data" in
+    ""|null)
+      r_clear "ウェアラブルのステムボタン2のデータ (STEM_2_DATA) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウェアラブルのステムボタン2のデータ (STEM_2_DATA) = ${_stem2data}（ウェアラブル端末のステムボタン2の起動対象データが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _navbarorder=$("$SETTINGS" get secure nav_bar_order 2>/dev/null)
   case "$_navbarorder" in
     ""|null)
