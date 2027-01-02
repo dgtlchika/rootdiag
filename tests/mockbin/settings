@@ -144,6 +144,7 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         action_corner_top_right_action) echo "1" ;;
         action_corner_bottom_left_action) echo "1" ;;
         action_corner_bottom_right_action) echo "1" ;;
+        em_value) echo "1" ;;
         nav_bar_order) echo "1" ;;
         when_to_start_glanceable_hub) echo "1" ;;
         glanceable_hub_restrict_to_writeless_charging) echo "1" ;;

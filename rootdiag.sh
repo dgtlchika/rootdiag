@@ -2118,6 +2118,16 @@ else
       ;;
   esac
 
+  _emvalue=$("$SETTINGS" get secure em_value 2>/dev/null)
+  case "$_emvalue" in
+    ""|null)
+      r_clear "EM値 (em_value) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "EM値 (em_value) = ${_emvalue}（プロプライエタリなEM値を保持する設定に値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _navbarorder=$("$SETTINGS" get secure nav_bar_order 2>/dev/null)
   case "$_navbarorder" in
     ""|null)
