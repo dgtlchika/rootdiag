@@ -11965,6 +11965,26 @@ else
       ;;
   esac
 
+  _radiobugwakelockth=$("$SETTINGS" get global radio_bug_wakelock_timeout_count_threshold 2>/dev/null)
+  case "$_radiobugwakelockth" in
+    ""|null)
+      r_clear "無線バグ検出のRILウェイクロックタイムアウト回数しきい値 (radio_bug_wakelock_timeout_count_threshold) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "無線バグ検出のRILウェイクロックタイムアウト回数しきい値 (radio_bug_wakelock_timeout_count_threshold) = ${_radiobugwakelockth}（無線バグ検出のRILウェイクロックタイムアウト回数のしきい値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _radiobugsyserrth=$("$SETTINGS" get global radio_bug_system_error_count_threshold 2>/dev/null)
+  case "$_radiobugsyserrth" in
+    ""|null)
+      r_clear "無線バグ検出のRILシステムエラー回数しきい値 (radio_bug_system_error_count_threshold) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "無線バグ検出のRILシステムエラー回数しきい値 (radio_bug_system_error_count_threshold) = ${_radiobugsyserrth}（無線バグ検出のRILシステムエラー回数のしきい値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _backgestureleft=$("$SETTINGS" get secure back_gesture_inset_scale_left 2>/dev/null)
   case "$_backgestureleft" in
     ""|null)

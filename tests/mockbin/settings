@@ -1187,6 +1187,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         sqlite_compatibility_wal_flags) echo "1" ;;
         bluetooth_btsnoop_default_mode) echo "1" ;;
         enable_radio_bug_detection) echo "1" ;;
+        radio_bug_wakelock_timeout_count_threshold) echo "3" ;;
+        radio_bug_system_error_count_threshold) echo "2" ;;
         development_settings_enabled) echo "1" ;;
         adb_wifi_enabled) echo "1" ;;
         stay_on_while_plugged_in) echo "7" ;;
