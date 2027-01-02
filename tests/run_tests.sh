@@ -3127,6 +3127,10 @@ expect_contains "YX: rooted はadb認証の無効を検出" "$OUT_B" "ro.adb.sec
 expect_contains "YX: clean はTCP待ち受けポートなし" "$OUT_A" "service.adb.tcp.port は設定されていません"
 expect_contains "YX: rooted はTCP待ち受けポートを検出" "$OUT_B" "service.adb.tcp.port = 5555"
 
+echo "== シナリオYY: 永続的なTCP待ち受けポートのプロパティ =="
+expect_contains "YY: clean は永続TCP待ち受けポートなし" "$OUT_A" "persist.adb.tcp.port は設定されていません"
+expect_contains "YY: rooted は永続TCP待ち受けポートを検出" "$OUT_B" "persist.adb.tcp.port = 5555"
+
 echo "== シナリオWX: 生体認証必須要件の充足状態と適応型認証の制限ロック無効化 =="
 expect_contains "WX: clean は生体認証必須要件の充足状態なし" "$OUT_A" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) は設定されていません"
 expect_contains "WX: rooted は生体認証必須要件の充足状態を検出" "$OUT_B" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) = 1"

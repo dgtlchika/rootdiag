@@ -805,6 +805,23 @@ else
       ;;
   esac
 
+  _adbtcpp=$(prop persist.adb.tcp.port)
+  case "$_adbtcpp" in
+    "")
+      r_clear "persist.adb.tcp.port は設定されていません（再起動後も残るTCP経由のadb待ち受けポートは指定されていません）" "CAT_DEV"
+      ;;
+    *[!0-9]*)
+      r_info "persist.adb.tcp.port = ${_adbtcpp}"
+      ;;
+    *)
+      if [ "$_adbtcpp" -gt 0 ]; then
+        r_hit "persist.adb.tcp.port = ${_adbtcpp}（再起動後も残るTCP経由のadb待ち受けポートが指定されています）" "CAT_DEV"
+      else
+        r_info "persist.adb.tcp.port = ${_adbtcpp}"
+      fi
+      ;;
+  esac
+
   # --- 情報表示のみ ---
   _fp=$(prop ro.build.fingerprint)
   if [ -n "$_fp" ]; then
