@@ -3293,6 +3293,12 @@ expect_contains "YJ: rooted は無線バグ検出のRILウェイクロックタ�
 expect_contains "YJ: clean は無線バグ検出のRILシステムエラー回数しきい値なし" "$OUT_A" "無線バグ検出のRILシステムエラー回数しきい値 (radio_bug_system_error_count_threshold) は設定されていません"
 expect_contains "YJ: rooted は無線バグ検出のRILシステムエラー回数しきい値を検出" "$OUT_B" "無線バグ検出のRILシステムエラー回数しきい値 (radio_bug_system_error_count_threshold) = 2"
 
+echo "== シナリオYK: 外部ストレージ読み取り強制のデフォルト値とグローバルアクションダイアログの消去タイムアウト =="
+expect_contains "YK: clean は外部ストレージ読み取り強制のデフォルト値なし" "$OUT_A" "外部ストレージ読み取り強制のデフォルト値 (read_external_storage_enforced_default) は設定されていません"
+expect_contains "YK: rooted は外部ストレージ読み取り強制のデフォルト値を検出" "$OUT_B" "外部ストレージ読み取り強制のデフォルト値 (read_external_storage_enforced_default) = 1"
+expect_contains "YK: clean はグローバルアクションダイアログの消去タイムアウトなし" "$OUT_A" "グローバルアクションダイアログの消去タイムアウト (global_actions_timeout_ms) は設定されていません"
+expect_contains "YK: rooted はグローバルアクションダイアログの消去タイムアウトを検出" "$OUT_B" "グローバルアクションダイアログの消去タイムアウト (global_actions_timeout_ms) = 5000"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

@@ -1149,6 +1149,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         shade_display_awareness) echo "1" ;;
         disable_screen_share_protections_for_apps_and_notifications) echo "1" ;;
         redact_otp_notifications_from_untrusted_listeners) echo "1" ;;
+        read_external_storage_enforced_default) echo "1" ;;
+        global_actions_timeout_ms) echo "5000" ;;
         appop_history_parameters) echo "1" ;;
         auto_revoke_parameters) echo "1" ;;
         time_only_mode_constants) echo "1" ;;

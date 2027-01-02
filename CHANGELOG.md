@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：外部ストレージ読み取り強制のデフォルト値 (read_external_storage_enforced_default、Settings.Global) とグローバルアクションダイアログの消去タイムアウト (global_actions_timeout_ms、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、16339〜16340行目／20258〜20259行目）で実ファイル確認し、所属クラスはクラス開始行（Global 13726行目）で確認。前者は @hide＋@Readable・非Deprecated、後者は @hideのみ・非Deprecated・@Readable注釈なしで、Javadoc に Global Actions Dialog の消去タイムアウト（OLED焼き付き回避）と明記された実キー。既存カバーなしを grep 0件で確認。Global キーは `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYKで検証。
+
 - セクション5（開発者向け設定）に2項目を追加：無線バグ検出のRILウェイクロックタイムアウト回数しきい値 (radio_bug_wakelock_timeout_count_threshold、Settings.Global) と無線バグ検出のRILシステムエラー回数しきい値 (radio_bug_system_error_count_threshold、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、16506〜16507行目／16516〜16517行目）で実ファイル確認し、所属クラスはクラス開始行（Global 13726行目）で確認。いずれも @hide＋@Readable・非Deprecatedで、Javadoc に count threshold と明記された実キー。既存カバーなしを grep 0件で確認（既存の enable_radio_bug_detection は別キー）。Global キーは `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYJで検証。
 
 - セクション5（開発者向け設定）に2項目を追加：CVダイナミックモードの有効化 (cv_dynamic_enabled、Settings.System) とCVの推奨強度 (cv_preferred_intensity、Settings.System)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、6604〜6605行目／6613行目）で実ファイル確認し、所属クラスはクラス開始行（System 4219行目、次のクラス Secure は7132行目開始）で確認。いずれも @hide のみ・非Deprecated（@Readable 注釈なし）。ダイナミックモードは boolean（0/1）、推奨強度は integer（0〜10）で値の意味が Javadoc に明記された実キー。既存カバーなしを grep 0件で確認（既存の cv_enabled は別キー）。System キーは `settings get system` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYIで検証。なお System／Global 範囲（Wearable 除く）の未使用キーは多行宣言も含めて機械抽出し、接頭辞専用・値定数・Deprecated・@removed・サブパラメータを除外して選定した（残候補は radio_bug 系しきい値・native_binder_stats 等わずか）。

@@ -1638,6 +1638,26 @@ else
       ;;
   esac
 
+  _readextenforced=$("$SETTINGS" get global read_external_storage_enforced_default 2>/dev/null)
+  case "$_readextenforced" in
+    ""|null)
+      r_clear "外部ストレージ読み取り強制のデフォルト値 (read_external_storage_enforced_default) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "外部ストレージ読み取り強制のデフォルト値 (read_external_storage_enforced_default) = ${_readextenforced}（外部ストレージの読み取り強制に関するデフォルト値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _globalactionstimeout=$("$SETTINGS" get global global_actions_timeout_ms 2>/dev/null)
+  case "$_globalactionstimeout" in
+    ""|null)
+      r_clear "グローバルアクションダイアログの消去タイムアウト (global_actions_timeout_ms) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グローバルアクションダイアログの消去タイムアウト (global_actions_timeout_ms) = ${_globalactionstimeout}（グローバルアクションダイアログを自動で閉じるまでの時間（ミリ秒）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _mutealarm=$("$SETTINGS" get global mute_alarm_stream_with_ringer_mode_user_preference 2>/dev/null)
   case "$_mutealarm" in
     ""|null)
