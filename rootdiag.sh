@@ -2168,6 +2168,26 @@ else
       ;;
   esac
 
+  _stem1defdata=$("$SETTINGS" get global STEM_1_DEFAULT_DATA 2>/dev/null)
+  case "$_stem1defdata" in
+    ""|null)
+      r_clear "ウェアラブルのステムボタン1のデフォルトデータ (STEM_1_DEFAULT_DATA) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウェアラブルのステムボタン1のデフォルトデータ (STEM_1_DEFAULT_DATA) = ${_stem1defdata}（ウェアラブル端末のステムボタン1のデフォルト起動対象データが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _stem2defdata=$("$SETTINGS" get global STEM_2_DEFAULT_DATA 2>/dev/null)
+  case "$_stem2defdata" in
+    ""|null)
+      r_clear "ウェアラブルのステムボタン2のデフォルトデータ (STEM_2_DEFAULT_DATA) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウェアラブルのステムボタン2のデフォルトデータ (STEM_2_DEFAULT_DATA) = ${_stem2defdata}（ウェアラブル端末のステムボタン2のデフォルト起動対象データが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _navbarorder=$("$SETTINGS" get secure nav_bar_order 2>/dev/null)
   case "$_navbarorder" in
     ""|null)
