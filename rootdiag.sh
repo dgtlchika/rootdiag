@@ -805,6 +805,16 @@ else
       ;;
   esac
 
+  _adbtlsenable=$(prop persist.adb.tls_server.enable)
+  case "$_adbtlsenable" in
+    1)
+      r_hit "persist.adb.tls_server.enable = 1（Wi-Fi経由のadb TLSサーバーが有効化されています）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "persist.adb.tls_server.enable は有効化されていません（Wi-Fi経由のadb TLSサーバーは有効化されていません）" "CAT_DEV"
+      ;;
+  esac
+
   _adbtls=$(prop service.adb.tls.port)
   case "$_adbtls" in
     "")

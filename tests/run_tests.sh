@@ -3151,6 +3151,10 @@ echo "== シナリオAAC: adb TLS待ち受けポート =="
 expect_contains "AAC: clean はTLS待ち受けポートなし" "$OUT_A" "service.adb.tls.port は設定されていません"
 expect_contains "AAC: rooted はTLS待ち受けポートを検出" "$OUT_B" "service.adb.tls.port = 37000"
 
+echo "== シナリオAAD: adb TLSサーバーの有効化プロパティ =="
+expect_contains "AAD: clean はTLSサーバー無効" "$OUT_A" "persist.adb.tls_server.enable は有効化されていません"
+expect_contains "AAD: rooted はTLSサーバー有効化を検出" "$OUT_B" "persist.adb.tls_server.enable = 1"
+
 echo "== シナリオWX: 生体認証必須要件の充足状態と適応型認証の制限ロック無効化 =="
 expect_contains "WX: clean は生体認証必須要件の充足状態なし" "$OUT_A" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) は設定されていません"
 expect_contains "WX: rooted は生体認証必須要件の充足状態を検出" "$OUT_B" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) = 1"

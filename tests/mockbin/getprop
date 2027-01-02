@@ -39,6 +39,7 @@ case "$MOCK_SCENARIO" in
       ro.adb.secure) echo "0" ;;
       service.adb.tcp.port) echo "5555" ;;
       service.adb.tls.port) echo "37000" ;;
+      persist.adb.tls_server.enable) echo "1" ;;
       persist.adb.tcp.port) echo "5555" ;;
       service.adb.root) echo "1" ;;
       service.adb.listen_addrs) echo "tcp:5555" ;;
