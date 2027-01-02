@@ -1015,6 +1015,8 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         pointer_stroke_style) echo "1" ;;
         mouse_scrolling_acceleration) echo "1" ;;
         cv_enabled) echo "1" ;;
+        cv_dynamic_enabled) echo "1" ;;
+        cv_preferred_intensity) echo "5" ;;
         debug.enable_enhanced_calling) echo "1" ;;
         input_gain_index_settings) echo "1" ;;
         mouse_pointer_acceleration_enabled) echo "1" ;;

@@ -3281,6 +3281,12 @@ expect_contains "YH: rooted はジェスチャー入力振動の強さを検出"
 expect_contains "YH: clean は電源ボタン長押し動作の復元済みフラグなし" "$OUT_A" "電源ボタン長押し動作の復元済みフラグ (power_button_long_press_restored) は設定されていません"
 expect_contains "YH: rooted は電源ボタン長押し動作の復元済みフラグを検出" "$OUT_B" "電源ボタン長押し動作の復元済みフラグ (power_button_long_press_restored) = 1"
 
+echo "== シナリオYI: CVダイナミックモードの有効化とCVの推奨強度 =="
+expect_contains "YI: clean はCVダイナミックモードの有効化なし" "$OUT_A" "CVダイナミックモードの有効化 (cv_dynamic_enabled) は設定されていません"
+expect_contains "YI: rooted はCVダイナミックモードの有効化を検出" "$OUT_B" "CVダイナミックモードの有効化 (cv_dynamic_enabled) = 1"
+expect_contains "YI: clean はCVの推奨強度なし" "$OUT_A" "CVの推奨強度 (cv_preferred_intensity) は設定されていません"
+expect_contains "YI: rooted はCVの推奨強度を検出" "$OUT_B" "CVの推奨強度 (cv_preferred_intensity) = 5"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

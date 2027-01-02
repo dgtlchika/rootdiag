@@ -1018,6 +1018,26 @@ else
       ;;
   esac
 
+  _cvdynamicenabled=$("$SETTINGS" get system cv_dynamic_enabled 2>/dev/null)
+  case "$_cvdynamicenabled" in
+    ""|null)
+      r_clear "CVダイナミックモードの有効化 (cv_dynamic_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "CVダイナミックモードの有効化 (cv_dynamic_enabled) = ${_cvdynamicenabled}（CVダイナミックモードを有効にするかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _cvpreferredintensity=$("$SETTINGS" get system cv_preferred_intensity 2>/dev/null)
+  case "$_cvpreferredintensity" in
+    ""|null)
+      r_clear "CVの推奨強度 (cv_preferred_intensity) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "CVの推奨強度 (cv_preferred_intensity) = ${_cvpreferredintensity}（CVの推奨強度の値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _mousescrollspeed=$("$SETTINGS" get system mouse_scrolling_speed 2>/dev/null)
   case "$_mousescrollspeed" in
     ""|null)
