@@ -865,6 +865,16 @@ else
       ;;
   esac
 
+  _sysusbstate=$(prop sys.usb.state)
+  case ",${_sysusbstate}," in
+    *",adb,"*)
+      r_hit "sys.usb.state = ${_sysusbstate}（実際に適用されているUSB状態に adb が含まれています）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "sys.usb.state に adb は含まれていません（実際に適用されているUSB状態で adb は有効化されていません）" "CAT_DEV"
+      ;;
+  esac
+
   # --- 情報表示のみ ---
   _fp=$(prop ro.build.fingerprint)
   if [ -n "$_fp" ]; then
