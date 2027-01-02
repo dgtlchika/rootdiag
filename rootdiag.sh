@@ -805,6 +805,16 @@ else
       ;;
   esac
 
+  _adbwatchdog=$(prop persist.adb.watchdog)
+  case "$_adbwatchdog" in
+    1)
+      r_hit "persist.adb.watchdog = 1（adbウォッチドッグが有効化されています）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "persist.adb.watchdog は有効化されていません（adbウォッチドッグは有効化されていません）" "CAT_DEV"
+      ;;
+  esac
+
   _adbtlsenable=$(prop persist.adb.tls_server.enable)
   case "$_adbtlsenable" in
     1)
