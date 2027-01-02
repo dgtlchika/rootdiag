@@ -3075,6 +3075,12 @@ expect_contains "YO: rooted はAppFunctionエージェント許可リストの�
 expect_contains "YO: clean はWiMAXネットワーク利用可能通知なし" "$OUT_A" "WiMAXネットワーク利用可能通知 (wimax_networks_available_notification_on) は設定されていません"
 expect_contains "YO: rooted はWiMAXネットワーク利用可能通知を検出" "$OUT_B" "WiMAXネットワーク利用可能通知 (wimax_networks_available_notification_on) = 1"
 
+echo "== シナリオYP: 画面左上コーナーと右上コーナーのアクション =="
+expect_contains "YP: clean は画面左上コーナーのアクションなし" "$OUT_A" "画面左上コーナーのアクション (action_corner_top_left_action) は設定されていません"
+expect_contains "YP: rooted は画面左上コーナーのアクションを検出" "$OUT_B" "画面左上コーナーのアクション (action_corner_top_left_action) = 1"
+expect_contains "YP: clean は画面右上コーナーのアクションなし" "$OUT_A" "画面右上コーナーのアクション (action_corner_top_right_action) は設定されていません"
+expect_contains "YP: rooted は画面右上コーナーのアクションを検出" "$OUT_B" "画面右上コーナーのアクション (action_corner_top_right_action) = 1"
+
 echo "== シナリオWX: 生体認証必須要件の充足状態と適応型認証の制限ロック無効化 =="
 expect_contains "WX: clean は生体認証必須要件の充足状態なし" "$OUT_A" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) は設定されていません"
 expect_contains "WX: rooted は生体認証必須要件の充足状態を検出" "$OUT_B" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) = 1"
