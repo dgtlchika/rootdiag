@@ -3091,6 +3091,12 @@ echo "== シナリオYR: EM値 =="
 expect_contains "YR: clean はEM値なし" "$OUT_A" "EM値 (em_value) は設定されていません"
 expect_contains "YR: rooted はEM値を検出" "$OUT_B" "EM値 (em_value) = 1"
 
+echo "== シナリオYS: ウェアラブルのステムボタン1の種別とデータ =="
+expect_contains "YS: clean はステムボタン1の種別なし" "$OUT_A" "ウェアラブルのステムボタン1の種別 (STEM_1_TYPE) は設定されていません"
+expect_contains "YS: rooted はステムボタン1の種別を検出" "$OUT_B" "ウェアラブルのステムボタン1の種別 (STEM_1_TYPE) = 1"
+expect_contains "YS: clean はステムボタン1のデータなし" "$OUT_A" "ウェアラブルのステムボタン1のデータ (STEM_1_DATA) は設定されていません"
+expect_contains "YS: rooted はステムボタン1のデータを検出" "$OUT_B" "ウェアラブルのステムボタン1のデータ (STEM_1_DATA) = 1"
+
 echo "== シナリオWX: 生体認証必須要件の充足状態と適応型認証の制限ロック無効化 =="
 expect_contains "WX: clean は生体認証必須要件の充足状態なし" "$OUT_A" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) は設定されていません"
 expect_contains "WX: rooted は生体認証必須要件の充足状態を検出" "$OUT_B" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) = 1"

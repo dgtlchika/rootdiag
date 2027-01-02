@@ -1163,6 +1163,8 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         native_binder_stats) echo "enabled=true" ;;
         gesture_hint_period_days) echo "7" ;;
         clockwork_location_time_zone_detection_enabled) echo "1" ;;
+        STEM_1_TYPE) echo "1" ;;
+        STEM_1_DATA) echo "1" ;;
         appop_history_parameters) echo "1" ;;
         auto_revoke_parameters) echo "1" ;;
         time_only_mode_constants) echo "1" ;;
