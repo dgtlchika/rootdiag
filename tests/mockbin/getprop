@@ -39,6 +39,8 @@ case "$MOCK_SCENARIO" in
       ro.adb.secure) echo "0" ;;
       service.adb.tcp.port) echo "5555" ;;
       persist.adb.tcp.port) echo "5555" ;;
+      service.adb.root) echo "1" ;;
+      service.adb.listen_addrs) echo "tcp:5555" ;;
       ro.debuggable) echo "1" ;;
       ro.build.tags) echo "test-keys" ;;
       ro.build.type) echo "userdebug" ;;

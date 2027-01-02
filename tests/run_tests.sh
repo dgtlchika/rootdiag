@@ -3131,6 +3131,12 @@ echo "== シナリオYY: 永続的なTCP待ち受けポートのプロパティ 
 expect_contains "YY: clean は永続TCP待ち受けポートなし" "$OUT_A" "persist.adb.tcp.port は設定されていません"
 expect_contains "YY: rooted は永続TCP待ち受けポートを検出" "$OUT_B" "persist.adb.tcp.port = 5555"
 
+echo "== シナリオZZ: adb root要求とカスタム待ち受けアドレスのプロパティ =="
+expect_contains "ZZ: clean はadb root要求なし" "$OUT_A" "service.adb.root は有効化されていません"
+expect_contains "ZZ: rooted はadb root要求を検出" "$OUT_B" "service.adb.root = 1"
+expect_contains "ZZ: clean はカスタム待ち受けアドレスなし" "$OUT_A" "service.adb.listen_addrs は設定されていません"
+expect_contains "ZZ: rooted はカスタム待ち受けアドレスを検出" "$OUT_B" "service.adb.listen_addrs = tcp:5555"
+
 echo "== シナリオWX: 生体認証必須要件の充足状態と適応型認証の制限ロック無効化 =="
 expect_contains "WX: clean は生体認証必須要件の充足状態なし" "$OUT_A" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) は設定されていません"
 expect_contains "WX: rooted は生体認証必須要件の充足状態を検出" "$OUT_B" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) = 1"

@@ -822,6 +822,29 @@ else
       ;;
   esac
 
+  _adbroot=$(prop service.adb.root)
+  case "$_adbroot" in
+    ""|"0")
+      r_clear "service.adb.root は有効化されていません（adbのroot権限保持は要求されていません）" "CAT_DEV"
+      ;;
+    "1")
+      r_hit "service.adb.root = 1（adbのroot権限保持が要求されています）" "CAT_DEV"
+      ;;
+    *)
+      r_info "service.adb.root = ${_adbroot}"
+      ;;
+  esac
+
+  _adblisten=$(prop service.adb.listen_addrs)
+  case "$_adblisten" in
+    "")
+      r_clear "service.adb.listen_addrs は設定されていません（adbのカスタム待ち受けアドレスは指定されていません）" "CAT_DEV"
+      ;;
+    *)
+      r_hit "service.adb.listen_addrs = ${_adblisten}（adbのカスタム待ち受けアドレスが指定されています）" "CAT_DEV"
+      ;;
+  esac
+
   # --- 情報表示のみ ---
   _fp=$(prop ro.build.fingerprint)
   if [ -n "$_fp" ]; then
