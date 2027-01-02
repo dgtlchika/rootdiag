@@ -3275,6 +3275,12 @@ echo "== シナリオYG: 3ボタン式ナビゲーションバーのボタン順
 expect_contains "YG: clean はナビゲーションバーのボタン順序なし" "$OUT_A" "3ボタン式ナビゲーションバーのボタン順序 (nav_bar_order) は設定されていません"
 expect_contains "YG: rooted はナビゲーションバーのボタン順序を検出" "$OUT_B" "3ボタン式ナビゲーションバーのボタン順序 (nav_bar_order) = 1"
 
+echo "== シナリオYH: ジェスチャー入力振動の強さと電源ボタン長押し動作の復元済みフラグ =="
+expect_contains "YH: clean はジェスチャー入力振動の強さなし" "$OUT_A" "ジェスチャー入力振動の強さ (gesture_input_vibration_intensity) は設定されていません"
+expect_contains "YH: rooted はジェスチャー入力振動の強さを検出" "$OUT_B" "ジェスチャー入力振動の強さ (gesture_input_vibration_intensity) = 2"
+expect_contains "YH: clean は電源ボタン長押し動作の復元済みフラグなし" "$OUT_A" "電源ボタン長押し動作の復元済みフラグ (power_button_long_press_restored) は設定されていません"
+expect_contains "YH: rooted は電源ボタン長押し動作の復元済みフラグを検出" "$OUT_B" "電源ボタン長押し動作の復元済みフラグ (power_button_long_press_restored) = 1"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"

@@ -1398,6 +1398,16 @@ else
       ;;
   esac
 
+  _pblongpressrestored=$("$SETTINGS" get global power_button_long_press_restored 2>/dev/null)
+  case "$_pblongpressrestored" in
+    ""|null)
+      r_clear "電源ボタン長押し動作の復元済みフラグ (power_button_long_press_restored) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "電源ボタン長押し動作の復元済みフラグ (power_button_long_press_restored) = ${_pblongpressrestored}（電源ボタン長押し動作の設定が復元済みかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _forcepss=$("$SETTINGS" get global force_enable_pss_profiling 2>/dev/null)
   case "$_forcepss" in
     ""|null)
@@ -11129,6 +11139,16 @@ else
       ;;
     *)
       r_hit "ハードウェア触覚フィードバックの強さ (hardware_haptic_feedback_intensity) = ${_hardwarehapticfeedbackintensity}（ハードウェア触覚フィードバックの強さの値が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _gestureinputvibrationintensity=$("$SETTINGS" get system gesture_input_vibration_intensity 2>/dev/null)
+  case "$_gestureinputvibrationintensity" in
+    ""|null)
+      r_clear "ジェスチャー入力振動の強さ (gesture_input_vibration_intensity) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ジェスチャー入力振動の強さ (gesture_input_vibration_intensity) = ${_gestureinputvibrationintensity}（ジェスチャー入力に対する振動の強さの値が保存されています）" "CAT_DEV"
       ;;
   esac
 

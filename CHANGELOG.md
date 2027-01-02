@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- セクション5（開発者向け設定）に2項目を追加：ジェスチャー入力振動の強さ (gesture_input_vibration_intensity、Settings.System) と電源ボタン長押し動作の復元済みフラグ (power_button_long_press_restored、Settings.Global)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、5575〜5576行目／18821〜18822行目）で実ファイル確認し、所属クラスはクラス開始行（System 4219行目、次のクラス Secure は7132行目開始／Global 13726行目開始）で確認。いずれも @hide のみ・非Deprecated（@Readable 注釈なし）。ジェスチャー入力振動は値の意味（0=オフ、1=弱、2=中、3=強）が Javadoc に明記され、復元済みフラグは int（0/1）で電源ボタン長押し動作の設定が復元済みかを示す実キー。既存カバーなしを grep 0件で確認。System キーは `settings get system`、Global キーは `settings get global` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYHで検証。なお Secure の未使用キーは前回で実質枯渇したため、今回は System／Global 範囲（Wearable 除く）を機械抽出し、接頭辞専用・値定数・Deprecated・@removed を除外して選定した。
+
 - セクション5（開発者向け設定）に1項目を追加：3ボタン式ナビゲーションバーのボタン順序 (nav_bar_order、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、12690行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目、次のクラス Global は13726行目開始）で確認。@hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYGで検証。なお同クラス範囲の未使用キーは機械抽出で残り2件のみ（本キーと、接頭辞専用の suggested.completed_category. で実キーとして不適なもの）だった。
 
 - セクション5（開発者向け設定）に2項目を追加：パックテーマ機能の有効化 (pack_theme_feature_enabled、Settings.Secure) とおすすめテーマ機能の有効化 (suggested_theme_feature_enabled、Settings.Secure)。キー名は AOSP frameworks/base の Settings.java（android-16.0.0_r3、8831〜8832行目／8844〜8845行目）で実ファイル確認し、所属クラスはクラス開始行（Secure 7132行目、次のクラス Global は13726行目開始）で確認。いずれも @hide・非Deprecated（@Readable 注釈なし）。既存カバーなしを grep 0件で確認。Secure キーの先例どおり `settings get secure` で読み取る。値の有無パターン（未設定／値が保存されている）で実装し、モック＋シナリオYFで検証。

@@ -1083,6 +1083,7 @@ if [ "$1" = "get" ] && [ "$2" = "system" ]; then
         ring_vibration_intensity) echo "2" ;;
         haptic_feedback_intensity) echo "2" ;;
         hardware_haptic_feedback_intensity) echo "2" ;;
+        gesture_input_vibration_intensity) echo "2" ;;
         lockscreen.disabled) echo "1" ;;
         locale_preferences) echo "ja-JP" ;;
         wifi_use_static_ip) echo "1" ;;
@@ -1172,6 +1173,7 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         force_non_debuggable_final_build_for_compat) echo "1" ;;
         install_carrier_app_notification_sleep_millis) echo "1" ;;
         power_button_long_press) echo "1" ;;
+        power_button_long_press_restored) echo "1" ;;
         force_enable_pss_profiling) echo "1" ;;
         sound_trigger_detection_service_op_timeout) echo "1" ;;
         max_sound_trigger_detection_service_ops_per_day) echo "1" ;;
