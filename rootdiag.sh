@@ -1658,6 +1658,26 @@ else
       ;;
   esac
 
+  _nativebinderstats=$("$SETTINGS" get global native_binder_stats 2>/dev/null)
+  case "$_nativebinderstats" in
+    ""|null)
+      r_clear "ネイティブBinder統計 (native_binder_stats) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ネイティブBinder統計 (native_binder_stats) = ${_nativebinderstats}（ネイティブBinder統計の収集設定（カンマ区切りのキー・値リスト）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _gesturehintperiod=$("$SETTINGS" get global gesture_hint_period_days 2>/dev/null)
+  case "$_gesturehintperiod" in
+    ""|null)
+      r_clear "ジェスチャーヒントの表示間隔日数 (gesture_hint_period_days) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ジェスチャーヒントの表示間隔日数 (gesture_hint_period_days) = ${_gesturehintperiod}（ジェスチャーヒントのセッション間隔（日数）が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _mutealarm=$("$SETTINGS" get global mute_alarm_stream_with_ringer_mode_user_preference 2>/dev/null)
   case "$_mutealarm" in
     ""|null)

@@ -3299,6 +3299,12 @@ expect_contains "YK: rooted は外部ストレージ読み取り強制のデフ�
 expect_contains "YK: clean はグローバルアクションダイアログの消去タイムアウトなし" "$OUT_A" "グローバルアクションダイアログの消去タイムアウト (global_actions_timeout_ms) は設定されていません"
 expect_contains "YK: rooted はグローバルアクションダイアログの消去タイムアウトを検出" "$OUT_B" "グローバルアクションダイアログの消去タイムアウト (global_actions_timeout_ms) = 5000"
 
+echo "== シナリオYL: ネイティブBinder統計とジェスチャーヒントの表示間隔日数 =="
+expect_contains "YL: clean はネイティブBinder統計なし" "$OUT_A" "ネイティブBinder統計 (native_binder_stats) は設定されていません"
+expect_contains "YL: rooted はネイティブBinder統計を検出" "$OUT_B" "ネイティブBinder統計 (native_binder_stats) = enabled=true"
+expect_contains "YL: clean はジェスチャーヒントの表示間隔日数なし" "$OUT_A" "ジェスチャーヒントの表示間隔日数 (gesture_hint_period_days) は設定されていません"
+expect_contains "YL: rooted はジェスチャーヒントの表示間隔日数を検出" "$OUT_B" "ジェスチャーヒントの表示間隔日数 (gesture_hint_period_days) = 7"
+
 echo "== シナリオWN: 自動クリックのカーソル領域サイズとパネル位置 =="
 expect_contains "WN: clean は自動クリックのカーソル領域サイズなし" "$OUT_A" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) は設定されていません"
 expect_contains "WN: rooted は自動クリックのカーソル領域サイズを検出" "$OUT_B" "自動クリックのカーソル領域サイズ (accessibility_autoclick_cursor_area_size) = 1"
