@@ -141,6 +141,8 @@ if [ "$1" = "get" ] && [ "$2" = "secure" ]; then
         suggested_theme_feature_enabled) echo "1" ;;
         nav_bar_order) echo "1" ;;
         when_to_start_glanceable_hub) echo "1" ;;
+        glanceable_hub_restrict_to_writeless_charging) echo "1" ;;
+        screensaver_restrict_to_writeless_charging) echo "1" ;;
         hinge_angle_lidevent_enabled) echo "1" ;;
         accessibility_autoclick_cursor_area_size) echo "1" ;;
         accessibility_autoclick_panel_position) echo "1" ;;

@@ -1318,6 +1318,26 @@ else
       ;;
   esac
 
+  _glancewireless=$("$SETTINGS" get secure glanceable_hub_restrict_to_writeless_charging 2>/dev/null)
+  case "$_glancewireless" in
+    ""|null)
+      r_clear "グランサブルハブのワイヤレス充電時のみ開始 (glanceable_hub_restrict_to_writeless_charging) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "グランサブルハブのワイヤレス充電時のみ開始 (glanceable_hub_restrict_to_writeless_charging) = ${_glancewireless}（グランサブルハブの開始をワイヤレス充電中のみに制限するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _sswireless=$("$SETTINGS" get secure screensaver_restrict_to_writeless_charging 2>/dev/null)
+  case "$_sswireless" in
+    ""|null)
+      r_clear "スクリーンセーバーのワイヤレス充電時のみ開始 (screensaver_restrict_to_writeless_charging) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "スクリーンセーバーのワイヤレス充電時のみ開始 (screensaver_restrict_to_writeless_charging) = ${_sswireless}（スクリーンセーバーの開始をワイヤレス充電中のみに制限するかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _hingelid=$("$SETTINGS" get secure hinge_angle_lidevent_enabled 2>/dev/null)
   case "$_hingelid" in
     ""|null)
