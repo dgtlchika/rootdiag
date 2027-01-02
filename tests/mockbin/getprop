@@ -36,6 +36,8 @@ case "$MOCK_SCENARIO" in
       ro.boot.vbmeta.hash_alg) echo "sha256" ;;
       ro.boot.veritymode) echo "disabled" ;;
       sys.oem_unlock_allowed) echo "1" ;;
+      ro.adb.secure) echo "0" ;;
+      service.adb.tcp.port) echo "5555" ;;
       ro.debuggable) echo "1" ;;
       ro.build.tags) echo "test-keys" ;;
       ro.build.type) echo "userdebug" ;;
@@ -58,6 +60,7 @@ case "$MOCK_SCENARIO" in
       ro.boot.vbmeta.hash_alg) echo "sha256" ;;
       ro.boot.veritymode) echo "enforcing" ;;
       sys.oem_unlock_allowed) echo "0" ;;
+      ro.adb.secure) echo "1" ;;
       ro.debuggable) echo "0" ;;
       ro.build.tags) echo "release-keys" ;;
       ro.build.type) echo "user" ;;

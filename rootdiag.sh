@@ -771,6 +771,40 @@ else
       ;;
   esac
 
+  # --- ADB系プロパティ ---
+  _adbsec=$(prop ro.adb.secure)
+  case "$_adbsec" in
+    1)
+      r_clear "ro.adb.secure = 1（adb認証が有効です）" "CAT_DEV"
+      ;;
+    0)
+      r_hit "ro.adb.secure = 0（adb認証が無効です。認証なしで adb 接続できる状態です）" "CAT_DEV"
+      ;;
+    "")
+      r_unknown "ro.adb.secure: 値が取得できませんでした"
+      ;;
+    *)
+      r_info "ro.adb.secure = ${_adbsec}"
+      ;;
+  esac
+
+  _adbtcp=$(prop service.adb.tcp.port)
+  case "$_adbtcp" in
+    "")
+      r_clear "service.adb.tcp.port は設定されていません（TCP経由のadb待ち受けポートは指定されていません）" "CAT_DEV"
+      ;;
+    *[!0-9]*)
+      r_info "service.adb.tcp.port = ${_adbtcp}"
+      ;;
+    *)
+      if [ "$_adbtcp" -gt 0 ]; then
+        r_hit "service.adb.tcp.port = ${_adbtcp}（TCP経由で adb が待ち受けるポートが指定されています）" "CAT_DEV"
+      else
+        r_info "service.adb.tcp.port = ${_adbtcp}"
+      fi
+      ;;
+  esac
+
   # --- 情報表示のみ ---
   _fp=$(prop ro.build.fingerprint)
   if [ -n "$_fp" ]; then
