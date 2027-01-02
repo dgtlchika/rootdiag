@@ -3109,6 +3109,14 @@ expect_contains "YU: rooted はステムボタン1のデフォルトデータを
 expect_contains "YU: clean はステムボタン2のデフォルトデータなし" "$OUT_A" "ウェアラブルのステムボタン2のデフォルトデータ (STEM_2_DEFAULT_DATA) は設定されていません"
 expect_contains "YU: rooted はステムボタン2のデフォルトデータを検出" "$OUT_B" "ウェアラブルのステムボタン2のデフォルトデータ (STEM_2_DEFAULT_DATA) = 1"
 
+echo "== シナリオYV: ウェアラブルのステムボタン3の種別とデータとデフォルトデータ =="
+expect_contains "YV: clean はステムボタン3の種別なし" "$OUT_A" "ウェアラブルのステムボタン3の種別 (STEM_3_TYPE) は設定されていません"
+expect_contains "YV: rooted はステムボタン3の種別を検出" "$OUT_B" "ウェアラブルのステムボタン3の種別 (STEM_3_TYPE) = 1"
+expect_contains "YV: clean はステムボタン3のデータなし" "$OUT_A" "ウェアラブルのステムボタン3のデータ (STEM_3_DATA) は設定されていません"
+expect_contains "YV: rooted はステムボタン3のデータを検出" "$OUT_B" "ウェアラブルのステムボタン3のデータ (STEM_3_DATA) = 1"
+expect_contains "YV: clean はステムボタン3のデフォルトデータなし" "$OUT_A" "ウェアラブルのステムボタン3のデフォルトデータ (STEM_3_DEFAULT_DATA) は設定されていません"
+expect_contains "YV: rooted はステムボタン3のデフォルトデータを検出" "$OUT_B" "ウェアラブルのステムボタン3のデフォルトデータ (STEM_3_DEFAULT_DATA) = 1"
+
 echo "== シナリオWX: 生体認証必須要件の充足状態と適応型認証の制限ロック無効化 =="
 expect_contains "WX: clean は生体認証必須要件の充足状態なし" "$OUT_A" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) は設定されていません"
 expect_contains "WX: rooted は生体認証必須要件の充足状態を検出" "$OUT_B" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) = 1"

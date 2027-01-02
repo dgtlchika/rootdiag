@@ -2188,6 +2188,36 @@ else
       ;;
   esac
 
+  _stem3type=$("$SETTINGS" get global STEM_3_TYPE 2>/dev/null)
+  case "$_stem3type" in
+    ""|null)
+      r_clear "ウェアラブルのステムボタン3の種別 (STEM_3_TYPE) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウェアラブルのステムボタン3の種別 (STEM_3_TYPE) = ${_stem3type}（ウェアラブル端末のステムボタン3の種別が保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _stem3data=$("$SETTINGS" get global STEM_3_DATA 2>/dev/null)
+  case "$_stem3data" in
+    ""|null)
+      r_clear "ウェアラブルのステムボタン3のデータ (STEM_3_DATA) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウェアラブルのステムボタン3のデータ (STEM_3_DATA) = ${_stem3data}（ウェアラブル端末のステムボタン3の起動対象データが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
+  _stem3defdata=$("$SETTINGS" get global STEM_3_DEFAULT_DATA 2>/dev/null)
+  case "$_stem3defdata" in
+    ""|null)
+      r_clear "ウェアラブルのステムボタン3のデフォルトデータ (STEM_3_DEFAULT_DATA) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "ウェアラブルのステムボタン3のデフォルトデータ (STEM_3_DEFAULT_DATA) = ${_stem3defdata}（ウェアラブル端末のステムボタン3のデフォルト起動対象データが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _navbarorder=$("$SETTINGS" get secure nav_bar_order 2>/dev/null)
   case "$_navbarorder" in
     ""|null)

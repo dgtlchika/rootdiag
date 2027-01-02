@@ -1167,6 +1167,9 @@ if [ "$1" = "get" ] && [ "$2" = "global" ]; then
         STEM_2_TYPE) echo "1" ;;
         STEM_1_DEFAULT_DATA) echo "1" ;;
         STEM_2_DEFAULT_DATA) echo "1" ;;
+        STEM_3_TYPE) echo "1" ;;
+        STEM_3_DATA) echo "1" ;;
+        STEM_3_DEFAULT_DATA) echo "1" ;;
         STEM_2_DATA) echo "1" ;;
         STEM_1_DATA) echo "1" ;;
         appop_history_parameters) echo "1" ;;
