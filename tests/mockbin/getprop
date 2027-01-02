@@ -38,6 +38,7 @@ case "$MOCK_SCENARIO" in
       sys.oem_unlock_allowed) echo "1" ;;
       ro.adb.secure) echo "0" ;;
       service.adb.tcp.port) echo "5555" ;;
+      service.adb.tls.port) echo "37000" ;;
       persist.adb.tcp.port) echo "5555" ;;
       service.adb.root) echo "1" ;;
       service.adb.listen_addrs) echo "tcp:5555" ;;

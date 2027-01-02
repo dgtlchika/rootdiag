@@ -805,6 +805,23 @@ else
       ;;
   esac
 
+  _adbtls=$(prop service.adb.tls.port)
+  case "$_adbtls" in
+    "")
+      r_clear "service.adb.tls.port は設定されていません（Wi-Fi経由のadb TLS待ち受けポートは指定されていません）" "CAT_DEV"
+      ;;
+    *[!0-9]*)
+      r_info "service.adb.tls.port = ${_adbtls}"
+      ;;
+    *)
+      if [ "$_adbtls" -gt 0 ]; then
+        r_hit "service.adb.tls.port = ${_adbtls}（Wi-Fi経由で adb が TLS 待ち受けるポートが指定されています）" "CAT_DEV"
+      else
+        r_info "service.adb.tls.port = ${_adbtls}"
+      fi
+      ;;
+  esac
+
   _adbtcpp=$(prop persist.adb.tcp.port)
   case "$_adbtcpp" in
     "")
