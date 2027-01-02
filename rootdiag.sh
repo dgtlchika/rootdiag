@@ -845,6 +845,26 @@ else
       ;;
   esac
 
+  _pusbconf=$(prop persist.sys.usb.config)
+  case ",${_pusbconf}," in
+    *",adb,"*)
+      r_hit "persist.sys.usb.config = ${_pusbconf}（永続的なUSB設定に adb が含まれています）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "persist.sys.usb.config に adb は含まれていません（永続的なUSB経由のadbは有効化されていません）" "CAT_DEV"
+      ;;
+  esac
+
+  _sysusbconf=$(prop sys.usb.config)
+  case ",${_sysusbconf}," in
+    *",adb,"*)
+      r_hit "sys.usb.config = ${_sysusbconf}（現在のUSB設定に adb が含まれています）" "CAT_DEV"
+      ;;
+    *)
+      r_clear "sys.usb.config に adb は含まれていません（現在のUSB設定で adb は有効化されていません）" "CAT_DEV"
+      ;;
+  esac
+
   # --- 情報表示のみ ---
   _fp=$(prop ro.build.fingerprint)
   if [ -n "$_fp" ]; then

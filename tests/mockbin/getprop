@@ -41,6 +41,8 @@ case "$MOCK_SCENARIO" in
       persist.adb.tcp.port) echo "5555" ;;
       service.adb.root) echo "1" ;;
       service.adb.listen_addrs) echo "tcp:5555" ;;
+      persist.sys.usb.config) echo "mtp,adb" ;;
+      sys.usb.config) echo "mtp,adb" ;;
       ro.debuggable) echo "1" ;;
       ro.build.tags) echo "test-keys" ;;
       ro.build.type) echo "userdebug" ;;
