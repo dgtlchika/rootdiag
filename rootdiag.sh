@@ -2098,6 +2098,26 @@ else
       ;;
   esac
 
+  _cornerbl=$("$SETTINGS" get secure action_corner_bottom_left_action 2>/dev/null)
+  case "$_cornerbl" in
+    ""|null)
+      r_clear "画面左下コーナーのアクション (action_corner_bottom_left_action) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面左下コーナーのアクション (action_corner_bottom_left_action) = ${_cornerbl}（ディスプレイ左下コーナーに割り当てられたアクション種別が保存されています。0=なし／1=ホーム／2=概要／3=通知／4=クイック設定）" "CAT_DEV"
+      ;;
+  esac
+
+  _cornerbr=$("$SETTINGS" get secure action_corner_bottom_right_action 2>/dev/null)
+  case "$_cornerbr" in
+    ""|null)
+      r_clear "画面右下コーナーのアクション (action_corner_bottom_right_action) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "画面右下コーナーのアクション (action_corner_bottom_right_action) = ${_cornerbr}（ディスプレイ右下コーナーに割り当てられたアクション種別が保存されています。0=なし／1=ホーム／2=概要／3=通知／4=クイック設定）" "CAT_DEV"
+      ;;
+  esac
+
   _navbarorder=$("$SETTINGS" get secure nav_bar_order 2>/dev/null)
   case "$_navbarorder" in
     ""|null)

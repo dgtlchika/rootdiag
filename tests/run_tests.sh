@@ -3081,6 +3081,12 @@ expect_contains "YP: rooted は画面左上コーナーのアクションを検�
 expect_contains "YP: clean は画面右上コーナーのアクションなし" "$OUT_A" "画面右上コーナーのアクション (action_corner_top_right_action) は設定されていません"
 expect_contains "YP: rooted は画面右上コーナーのアクションを検出" "$OUT_B" "画面右上コーナーのアクション (action_corner_top_right_action) = 1"
 
+echo "== シナリオYQ: 画面左下コーナーと右下コーナーのアクション =="
+expect_contains "YQ: clean は画面左下コーナーのアクションなし" "$OUT_A" "画面左下コーナーのアクション (action_corner_bottom_left_action) は設定されていません"
+expect_contains "YQ: rooted は画面左下コーナーのアクションを検出" "$OUT_B" "画面左下コーナーのアクション (action_corner_bottom_left_action) = 1"
+expect_contains "YQ: clean は画面右下コーナーのアクションなし" "$OUT_A" "画面右下コーナーのアクション (action_corner_bottom_right_action) は設定されていません"
+expect_contains "YQ: rooted は画面右下コーナーのアクションを検出" "$OUT_B" "画面右下コーナーのアクション (action_corner_bottom_right_action) = 1"
+
 echo "== シナリオWX: 生体認証必須要件の充足状態と適応型認証の制限ロック無効化 =="
 expect_contains "WX: clean は生体認証必須要件の充足状態なし" "$OUT_A" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) は設定されていません"
 expect_contains "WX: rooted は生体認証必須要件の充足状態を検出" "$OUT_B" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) = 1"
