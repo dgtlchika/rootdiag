@@ -2068,6 +2068,16 @@ else
       ;;
   esac
 
+  _appfuncagent=$("$SETTINGS" get secure app_function_agent_allowlist_enabled 2>/dev/null)
+  case "$_appfuncagent" in
+    ""|null)
+      r_clear "AppFunctionエージェント許可リストの有効化 (app_function_agent_allowlist_enabled) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "AppFunctionエージェント許可リストの有効化 (app_function_agent_allowlist_enabled) = ${_appfuncagent}（AppFunctionエージェントの許可リストを有効にするかどうかが保存されています）" "CAT_DEV"
+      ;;
+  esac
+
   _navbarorder=$("$SETTINGS" get secure nav_bar_order 2>/dev/null)
   case "$_navbarorder" in
     ""|null)
@@ -13475,6 +13485,16 @@ else
       ;;
     *)
       r_hit "Wi-Fiネットワーク利用可能通知の繰り返し遅延 (wifi_networks_available_repeat_delay) = ${_wifinetrepeat}（オープンネットワークの利用可能通知を繰り返すまでの遅延秒数が明示的に記録されている開発者向け設定です）" "CAT_DEV"
+      ;;
+  esac
+
+  _wimaxnotif=$("$SETTINGS" get global wimax_networks_available_notification_on 2>/dev/null)
+  case "$_wimaxnotif" in
+    ""|null)
+      r_clear "WiMAXネットワーク利用可能通知 (wimax_networks_available_notification_on) は設定されていません" "CAT_DEV"
+      ;;
+    *)
+      r_hit "WiMAXネットワーク利用可能通知 (wimax_networks_available_notification_on) = ${_wimaxnotif}（WiMAXの利用可能なネットワークが見つかった時に通知するかどうかが明示的に記録されている開発者向け設定です）" "CAT_DEV"
       ;;
   esac
 

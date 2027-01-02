@@ -3069,6 +3069,12 @@ expect_contains "YN: rooted はグランサブルハブのワイヤレス充電�
 expect_contains "YN: clean はスクリーンセーバーのワイヤレス充電時のみ開始なし" "$OUT_A" "スクリーンセーバーのワイヤレス充電時のみ開始 (screensaver_restrict_to_writeless_charging) は設定されていません"
 expect_contains "YN: rooted はスクリーンセーバーのワイヤレス充電時のみ開始を検出" "$OUT_B" "スクリーンセーバーのワイヤレス充電時のみ開始 (screensaver_restrict_to_writeless_charging) = 1"
 
+echo "== シナリオYO: AppFunctionエージェント許可リストとWiMAXネットワーク利用可能通知 =="
+expect_contains "YO: clean はAppFunctionエージェント許可リストの有効化なし" "$OUT_A" "AppFunctionエージェント許可リストの有効化 (app_function_agent_allowlist_enabled) は設定されていません"
+expect_contains "YO: rooted はAppFunctionエージェント許可リストの有効化を検出" "$OUT_B" "AppFunctionエージェント許可リストの有効化 (app_function_agent_allowlist_enabled) = 1"
+expect_contains "YO: clean はWiMAXネットワーク利用可能通知なし" "$OUT_A" "WiMAXネットワーク利用可能通知 (wimax_networks_available_notification_on) は設定されていません"
+expect_contains "YO: rooted はWiMAXネットワーク利用可能通知を検出" "$OUT_B" "WiMAXネットワーク利用可能通知 (wimax_networks_available_notification_on) = 1"
+
 echo "== シナリオWX: 生体認証必須要件の充足状態と適応型認証の制限ロック無効化 =="
 expect_contains "WX: clean は生体認証必須要件の充足状態なし" "$OUT_A" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) は設定されていません"
 expect_contains "WX: rooted は生体認証必須要件の充足状態を検出" "$OUT_B" "生体認証必須要件の充足状態 (mandatory_biometrics_requirements_satisfied) = 1"
